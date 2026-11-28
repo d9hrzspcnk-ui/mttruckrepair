@@ -407,6 +407,7 @@ function getSell(cost){return parseFloat((parseFloat(cost)*(1+getMarkup(cost)/10
 
 var TR={
   en:{
+    dispatch:'Dispatch', dispatchAction:'Next action', dispatchOwner:'Responsible person', dispatchDue:'Due by', dispatchOverdue:'Overdue', dispatchEdit:'Edit dispatch', dispatchHint:'Internal only. Use local device time for the deadline.', dispatchInvalid:'Enter a valid deadline.', dispatchSave:'Save', dispatchCancel:'Cancel',
     homeCheckIn:'Check In My Truck',homeCheckInSub:'Fill out your vehicle info',
     homeShop:'Shop Management',homeShopSub:'Owner / staff access',
     homeTech:'Tech Portal',homeTechSub:'Clock in · Work orders · Parts requests',
@@ -466,6 +467,7 @@ var TR={
     deletedOn:'Deleted'
   },
   es:{
+    dispatch:'Despacho', dispatchAction:'Siguiente paso', dispatchOwner:'Responsable', dispatchDue:'Fecha l\u00edmite', dispatchOverdue:'Vencido', dispatchEdit:'Editar despacho', dispatchHint:'Solo uso interno. Usa la hora local del dispositivo.', dispatchInvalid:'Ingresa una fecha v\u00e1lida.', dispatchSave:'Guardar', dispatchCancel:'Cancelar',
     homeCheckIn:'Registrar Mi Camion',homeCheckInSub:'Complete la informacion de su vehiculo',
     homeShop:'Gestion del Taller',homeShopSub:'Acceso propietario / personal',
     homeTech:'Portal del Tecnico',homeTechSub:'Marcar entrada · Ordenes · Piezas',
@@ -960,16 +962,82 @@ function svAssignTech(id){
   }
   rWO();
 }
-function rWO(){
-  var rows=activeWO().length?activeWO().map(function(w){
+function dispatchOverdue(w,now){
+  return w.status!=='Completed'&&w.dispatch&&w.dispatch.due&&Date.parse(w.dispatch.due)<now;
+}
+function serviceOrderRows(orders){
+  var now=Date.now();
+  return orders.slice().sort(function(a,b){
+    var aOverdue=!!dispatchOverdue(a,now), bOverdue=!!dispatchOverdue(b,now);
+    if(aOverdue!==bOverdue)return aOverdue?-1:1;
+    return aOverdue?Date.parse(a.dispatch.due)-Date.parse(b.dispatch.due):0;
+  }).map(function(w){
     var techAssigned=w.tech&&w.tech!=='';
     var techBadge=techAssigned?'<span style="background:#EAF3DE;color:#27500A;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">'+w.tech+'</span>':'<span style="background:#FFF3CD;color:#664D03;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">Unassigned</span>';
+    var dispatch=w.dispatch||{};
+    var due=dispatch.due ? new Date(dispatch.due) : null;
+    var overdue=dispatchOverdue(w,now);
+    var dispatchCells='<td style="padding:7px 9px;font-size:11px;min-width:95px;overflow-wrap:anywhere">'+(_spEsc(dispatch.action)||'—')+'</td>'
+      +'<td style="padding:7px 9px;font-size:11px;min-width:95px;overflow-wrap:anywhere">'+(_spEsc(dispatch.owner)||'—')+'</td>'
+      +'<td style="padding:7px 9px;font-size:11px;min-width:95px;overflow-wrap:anywhere">'+(due&&!isNaN(due.getTime())?_spEsc(due.toLocaleString(APP_LANG==='es'?'es-US':'en-US',{dateStyle:'short',timeStyle:'short'})):'—')
+      +(overdue?'<br><strong style="color:#A32D2D">'+t('dispatchOverdue')+'</strong>':'')+'</td>';
     var rsBadge=w.type==='Road Service'?'<span style="background:#FCEBEB;color:#A32D2D;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:700;margin-left:4px">🚨 ROAD SVC</span>':'';
-    return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vWO('+w.id+')">#'+w.ticket+(w.isNew?'<span style="background:#FFF3CD;color:#664D03;padding:1px 5px;border-radius:10px;font-size:9px;margin-left:4px">New</span>':'')+'</td><td style="padding:7px 9px">'+w.customer+'</td><td style="padding:7px 9px;font-size:11px">'+(w.vehicle||'—')+'</td><td style="padding:7px 9px;font-size:11px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+w.complaint+'</td><td style="padding:7px 9px;font-size:11px">'+techBadge+'</td><td style="padding:7px 9px">'+bdg(w.status)+'</td><td style="padding:7px 9px;font-size:11px">'+w.date+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs" onclick="vWO('+w.id+')">Open</button><button class="btn xs gr" onclick="assignTech('+w.id+')" title="Assign Tech"><i class="ti ti-user-plus"></i></button><button class="btn xs bl" onclick="sUpd('+w.id+')"><i class="ti ti-send"></i></button></td></tr>';
-  }).join(''):'<tr><td colspan="8" style="padding:16px;color:#888;font-size:12px">No service orders yet.</td></tr>';
-  el('pg-body').innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><div>'+(ROLE==='owner'?'<button class="btn xs" onclick="rWODeleted()">'+t('showDeletedBtn')+'</button>':'')+'</div><button onclick="aiStockSuggestions()" style="background:#534AB7;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-robot"></i>AI Stock Suggestions</button></div>'+'<div class="sr"><i class="ti ti-search" style="color:#888"></i><input placeholder="Search orders..." oninput="fWO(this.value)"></div><div class="tbl"><table><thead><tr><th>SO#</th><th>Customer</th><th>Vehicle</th><th>Complaint</th><th>Tech</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody id="wo-tb">'+rows+'</tbody></table></div>';
+    return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vWO('+w.id+')">#'+w.ticket+(w.isNew?'<span style="background:#FFF3CD;color:#664D03;padding:1px 5px;border-radius:10px;font-size:9px;margin-left:4px">New</span>':'')+'</td><td style="padding:7px 9px">'+w.customer+'</td><td style="padding:7px 9px;font-size:11px">'+(w.vehicle||'—')+'</td><td style="padding:7px 9px;font-size:11px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+w.complaint+'</td><td style="padding:7px 9px;font-size:11px">'+techBadge+'</td><td style="padding:7px 9px">'+bdg(w.status)+'</td><td style="padding:7px 9px;font-size:11px">'+w.date+'</td>'+dispatchCells+'<td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs" onclick="vWO('+w.id+')">Open</button><button class="btn xs" onclick="editDispatch('+w.id+')">'+t('dispatch')+'</button><button class="btn xs gr" onclick="assignTech('+w.id+')" title="Assign Tech"><i class="ti ti-user-plus"></i></button><button class="btn xs bl" onclick="sUpd('+w.id+')"><i class="ti ti-send"></i></button></td></tr>';
+  }).join('');
 }
-function fWO(q){var r=el('wo-tb');if(!r)return;q=q.toLowerCase();r.innerHTML=activeWO().filter(function(w){return w.customer.toLowerCase().includes(q)||String(w.ticket).includes(q)||(w.vehicle||'').toLowerCase().includes(q)||(w.status||'').toLowerCase().includes(q);}).map(function(w){return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vWO('+w.id+')">#'+w.ticket+'</td><td style="padding:7px 9px">'+w.customer+'</td><td style="padding:7px 9px;font-size:11px">'+(w.vehicle||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+w.complaint+'</td><td style="padding:7px 9px;font-size:11px">'+(w.tech||'—')+'</td><td style="padding:7px 9px">'+bdg(w.status)+'</td><td style="padding:7px 9px;font-size:11px">'+w.date+'</td><td style="padding:7px 9px"><button class="btn xs" onclick="vWO('+w.id+')">Open</button></td></tr>';}).join('');}
+function rWO(){
+  var rows=serviceOrderRows(activeWO())||'<tr><td colspan="11" style="padding:16px;color:#888;font-size:12px">No service orders yet.</td></tr>';
+  el('pg-body').innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><div>'+(ROLE==='owner'?'<button class="btn xs" onclick="rWODeleted()">'+t('showDeletedBtn')+'</button>':'')+'</div><button onclick="aiStockSuggestions()" style="background:#534AB7;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-robot"></i>AI Stock Suggestions</button></div>'+'<div class="sr"><i class="ti ti-search" style="color:#888"></i><input id="wo-search" placeholder="Search orders..." oninput="fWO(this.value)"></div><div class="tbl"><table><thead><tr><th>SO#</th><th>Customer</th><th>Vehicle</th><th>Complaint</th><th>Tech</th><th>Status</th><th>Date</th><th>'+t('dispatchAction')+'</th><th>'+t('dispatchOwner')+'</th><th>'+t('dispatchDue')+'</th><th></th></tr></thead><tbody id="wo-tb">'+rows+'</tbody></table></div>';
+}
+function fWO(q){
+  var table=el('wo-tb');if(!table)return;
+  q=q.toLowerCase();
+  table.innerHTML=serviceOrderRows(activeWO().filter(function(w){
+    var dispatch=w.dispatch||{};
+    return [w.customer,w.ticket,w.vehicle,w.status,w.tech,dispatch.action,dispatch.owner].some(function(value){
+      return String(value||'').toLowerCase().includes(q);
+    });
+  }));
+}
+function editDispatch(id){
+  var w=WO[id];if(!w)return;
+  var dispatch=w.dispatch||{};
+  var due=dispatch.due?new Date(dispatch.due):null;
+  var localDue=due&&!isNaN(due.getTime())
+    ?new Date(due.getTime()-due.getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+  oM(t('dispatchEdit')+' · SO #'+w.ticket,
+    '<p>'+t('dispatchHint')+'</p>'
+    +'<div class="fg"><label for="dispatch-action">'+t('dispatchAction')+'</label><input id="dispatch-action" maxlength="240" value="'+_spEsc(dispatch.action)+'"></div>'
+    +'<div class="fg"><label for="dispatch-owner">'+t('dispatchOwner')+'</label><input id="dispatch-owner" maxlength="80" value="'+_spEsc(dispatch.owner)+'"></div>'
+    +'<div class="fg"><label for="dispatch-due">'+t('dispatchDue')+'</label><input type="datetime-local" id="dispatch-due" value="'+localDue+'"></div>',
+    '<button class="btn bl" onclick="saveDispatch('+id+',this)">'+t('dispatchSave')+'</button>'
+    +'<button class="btn" onclick="cM()">'+t('dispatchCancel')+'</button>');
+}
+async function saveDispatch(id,button){
+  var w=WO[id];if(!w||w.deleted)return;
+  var dueInput=el('dispatch-due');
+  var due=dueInput.value?new Date(dueInput.value):null;
+  if(!dueInput.validity.valid||(due&&isNaN(due.getTime()))){
+    alert(t('dispatchInvalid'));return;
+  }
+  var before=w.dispatch;
+  w.dispatch={action:gv('dispatch-action'),owner:gv('dispatch-owner'),due:due?due.toISOString():''};
+  button.disabled=true;
+  var saved=false;
+  try{
+    saved=await saveAll();
+  }finally{
+    if(!saved)w.dispatch=before;
+    button.disabled=false;
+  }
+  if(!saved)return;
+  if(button.isConnected)cM();
+  var search=el('wo-tb');
+  if(search){
+    var query=el('wo-search').value;
+    if(query)fWO(query);else rWO();
+  }
+}
 function softDeleteWO(id){
   var w=WO[id];if(!w)return;
   oM(t('delWOQ')+' #'+w.ticket+'?',
