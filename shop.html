@@ -1248,7 +1248,31 @@ function _currentCategoryJSON(){
 // splicing), so we can safely compare record-by-record: only a change to
 // the SAME record by someone else is a real conflict; a change to a
 // different record just gets merged in alongside ours.
-var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates'];
+var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs'];
+// ctrs (woc/invc/PIN/OPIN) changes on EVERY new work order, invoice, or
+// estimate created anywhere in the shop, so with several people/kiosks
+// open at once it was going stale constantly - blocking otherwise-unrelated
+// saves outright (that's the "(ctrs)" conflict customers were hitting at
+// check-in). woc/invc only ever count up, so the higher of the two sides
+// is always safe to keep; PIN/OPIN are rare to change and only a real
+// conflict if both sides changed it to two different values.
+function _mergeCtrs(baselineJSON,serverJSON,localJSON){
+  var baseline,server,local;
+  try{
+    baseline=JSON.parse(baselineJSON||'{}');
+    server=JSON.parse(serverJSON||'{}');
+    local=JSON.parse(localJSON||'{}');
+  }catch(e){return null;}
+  var pinChangedByOthers=server.PIN!==baseline.PIN,pinChangedByUs=local.PIN!==baseline.PIN;
+  var opinChangedByOthers=server.OPIN!=baseline.OPIN,opinChangedByUs=local.OPIN!=baseline.OPIN;
+  if((pinChangedByOthers&&pinChangedByUs&&server.PIN!==local.PIN)||(opinChangedByOthers&&opinChangedByUs&&server.OPIN!=local.OPIN))return{conflict:true};
+  return{conflict:false,merged:{
+    woc:Math.max(local.woc||0,server.woc||0),
+    invc:Math.max(local.invc||0,server.invc||0),
+    PIN:pinChangedByUs?local.PIN:server.PIN,
+    OPIN:opinChangedByUs?local.OPIN:server.OPIN
+  }};
+}
 function _mergeArraysById(baselineJSON,serverJSON,localJSON){
   var baseline,server,local;
   try{
@@ -1270,10 +1294,11 @@ function _mergeArraysById(baselineJSON,serverJSON,localJSON){
   var merged=Object.keys(mergedById).map(function(id){return mergedById[id];}).sort(function(a,b){return a.id-b.id;});
   return{conflict:false,merged:merged};
 }
-function _applyMergedCategory(shortKey,mergedArr){
-  if(shortKey==='wo')WO=mergedArr;
-  else if(shortKey==='inv')INV=mergedArr;
-  else if(shortKey==='estimates')ESTIMATES=mergedArr;
+function _applyMergedCategory(shortKey,merged){
+  if(shortKey==='wo')WO=merged;
+  else if(shortKey==='inv')INV=merged;
+  else if(shortKey==='estimates')ESTIMATES=merged;
+  else if(shortKey==='ctrs'){if(merged.woc!=null)woc=merged.woc;if(merged.invc!=null)invc=merged.invc;if(merged.PIN)PIN=merged.PIN;if(merged.OPIN!=null)OPIN=merged.OPIN;}
 }
 async function checkForConflicts(keys){
   try{
@@ -1321,7 +1346,7 @@ async function saveAll(){
           if(_MERGEABLE_KEYS.indexOf(fullKey)===-1){trueConflicts.push(shortKey);continue;}
           var srvRes=await dbL(fullKey);
           if(!srvRes.ok){trueConflicts.push(shortKey);continue;}
-          var mergeResult=_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
+          var mergeResult=shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]):_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
           if(!mergeResult||mergeResult.conflict){trueConflicts.push(shortKey);continue;}
           // Safe to merge: someone else's changes were to different records
           // than ours, so combine both instead of blocking either side.
@@ -6311,7 +6336,35 @@ function ciPhSrch(q){if(q.replace(/\D/g,'').length<7)return;var m=CUST.find(func
 function ciFill(i){var c=CUST[i];function sv(id,v){var e=el(id);if(e)e.value=v||'';}sv('ci-n',c.name);sv('ci-ph',c.phone);sv('ci-em',c.email);sv('ci-dot',c.dot);sv('ci-mc',c.mc);var dd=el('ci-dd');if(dd)dd.style.display='none';var ret=el('ci-ret');if(ret)ret.style.display='flex';var rt=el('ci-ret-txt');if(rt)rt.textContent='Welcome back, '+c.name+'! '+(c.units&&c.units.length?c.units.length+' vehicle(s) on file.':'');if(c.units&&c.units.length){var u=c.units[c.units.length-1];sv('ci-type',u.type);sv('ci-yr',u.year);sv('ci-mk',u.make);sv('ci-md',u.model);sv('ci-en',u.engine);sv('ci-vin',u.vin);sv('ci-pl',u.plate);sv('ci-un',u.num);}}
 function submitCI(){var n=gv('ci-n'),ph=gv('ci-ph'),mk=gv('ci-mk'),cp=gv('ci-cp');if(!n||!mk||!cp){alert(t('ciAlertFields'));return;}if(!el('ci-terms')||!el('ci-terms').checked){alert(t('ciAlertTerms'));return;}if(isSigEmpty()){alert(t('ciAlertSig'));return;}var svcs=[];var svcMap=[['svc-diag','Diagnostic'],['svc-oil','Oil Change'],['svc-tire','Tire Change'],['svc-brake','Brake Service'],['svc-pm','Preventive Maintenance'],['svc-90','90-Day Inspection'],['svc-ann','Annual Inspection'],['svc-filter','Filter Service'],['svc-cool','Coolant Service'],['svc-elec','Electrical'],['svc-smog','Smog Test']];svcMap.forEach(function(s){if(el(s[0])&&el(s[0]).checked)svcs.push(s[1]);});var sigData=getSigData();var unit={type:el('ci-type').value,year:gv('ci-yr'),make:mk,model:gv('ci-md'),engine:gv('ci-en'),vin:gv('ci-vin'),miles:gv('ci-mi'),plate:gv('ci-pl'),num:gv('ci-un'),trailer:gv('ci-tr')};var veh=(unit.year+' '+mk+' '+unit.model).trim();var cx=CUST.findIndex(function(c){return c.name.toLowerCase()===n.toLowerCase();});if(cx===-1){CUST.push({name:n,phone:ph,email:gv('ci-em'),dot:gv('ci-dot'),mc:gv('ci-mc'),units:[unit],jobs:0,lastVisit:td()});cx=CUST.length-1;}else{CUST[cx].lastVisit=td();CUST[cx].units=CUST[cx].units||[];var _existingUnit=CUST[cx].units.find(function(u){return u.vin&&unit.vin&&u.vin===unit.vin;});if(_existingUnit){if(unit.miles)_existingUnit.miles=unit.miles;if(unit.plate)_existingUnit.plate=unit.plate;if(unit.engine)_existingUnit.engine=unit.engine;}else{CUST[cx].units.push(unit);}}WO.push({id:WO.length,ticket:woc++,custId:cx,customer:n,phone:ph,vehicle:veh,unit:unit,complaint:cp,status:'Open',tech:'',date:td(),notes:'',jobs:[],extras:[],isNew:true,authorizer:'',poNum:'',custPO:'',checklist:svcs,custSig:sigData,sigDate:new Date().toLocaleString()});
   svcs.forEach(function(s){if(PM_INTERVAL_DAYS[s])upsertPM(n,veh,s,unit.miles);});
-  saveAll();var newWO2=WO[WO.length-1];
+  var newWO2=WO[WO.length-1];
+  _ciTrySave(n,ph,cp,svcs,newWO2);
+}
+// The customer's check-in record (WO.push/CUST.push) already happened in
+// submitCI before this runs, so a retry here only needs to save again - it
+// must never re-run submitCI's push logic, which would create a second
+// duplicate work order for the same check-in. Keeping n/ph/cp/svcs/newWO2
+// in a closure (rather than round-tripping them through an onclick string)
+// avoids breaking the HTML if the customer's name/complaint contains a
+// quote character.
+async function _ciTrySave(n,ph,cp,svcs,newWO2){
+  var ok=await saveAll();
+  if(!ok){
+    // Leave the filled-in form and signature exactly as they are - nothing
+    // typed is lost, and "Try Again" just retries the save, not the whole
+    // submission, so the customer never re-enters anything or ends up with
+    // two work orders for one visit.
+    var errBox=document.createElement('div');
+    errBox.id='ci-save-err';
+    errBox.style.cssText='background:#FCEBEB;border-radius:10px;padding:12px 16px;margin-bottom:12px;font-size:14px;color:#A32D2D;display:flex;align-items:center;justify-content:space-between;gap:10px';
+    errBox.innerHTML='<span><i class="ti ti-alert-triangle"></i> Could not check in — check your connection.</span>';
+    var retryBtn=document.createElement('button');
+    retryBtn.className='btn xs rd';retryBtn.textContent='Try Again';
+    retryBtn.addEventListener('click',function(){errBox.remove();_ciTrySave(n,ph,cp,svcs,newWO2);});
+    errBox.appendChild(retryBtn);
+    var ciBody=el('ci-body');
+    if(ciBody)ciBody.insertBefore(errBox,ciBody.firstChild);
+    return;
+  }
   // Auto-send SMS confirmation to customer via the real Twilio backend (not a sms: link, which does nothing on a front-desk tablet)
   var digits=(ph||'').replace(/\D/g,'');
   var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
