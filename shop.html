@@ -7270,12 +7270,17 @@ function autoFillVIN(vinId, yrId, makeId, modelId, engId){
     if(btn){btn.innerHTML=orig;btn.disabled=false;}
     if(!info)return;
     var yr=el(yrId),mk=el(makeId),md=el(modelId),en=el(engId);
-    if(yr&&info.year&&!yr.value)yr.value=info.year;
-    if(mk&&info.make&&!mk.value)mk.value=info.make;
-    if(md&&info.model&&!md.value)md.value=info.model;
+    // Overwrite rather than only filling blanks - a returning customer's
+    // check-in pre-fills year/make/model from whatever was saved on their
+    // last visit, which can be wrong (e.g. mistyped, or a different truck
+    // than the VIN actually belongs to). Looking up a VIN is a deliberate
+    // request for the correct info for THAT vin, so it should win.
+    if(yr&&info.year)yr.value=info.year;
+    if(mk&&info.make)mk.value=info.make;
+    if(md&&info.model)md.value=info.model;
     if(en&&(info.engineModel||info.engine)){
       var eng=(info.engineModel||info.engine).trim();
-      if(!en.value)en.value=eng;
+      if(eng)en.value=eng;
     }
     // Flash green
     [yr,mk,md,en].forEach(function(e){if(e){e.style.background='#EAF3DE';e.style.borderColor='#3B6D11';setTimeout(function(){e.style.background='#f5f5f7';e.style.borderColor='';},2000);}});
