@@ -269,6 +269,11 @@ tr:last-child td{border-bottom:none}
   <div id="sin-body" style="padding:0"><div style="display:flex;align-items:center;justify-content:center;min-height:50vh"><div style="text-align:center"><i class="ti ti-loader" style="font-size:36px;color:#185FA5;animation:spin 1s linear infinite;display:block;margin-bottom:12px"></i><div style="font-size:14px;color:#888">Loading invoice...</div></div></div></div>
 </div>
 
+<!-- CUSTOMER INSPECTION REPORT -->
+<div id="SDV" class="scr" style="padding-bottom:30px;background:#f5f5f7;min-height:100vh">
+  <div id="sdv-body" style="padding:0"></div>
+</div>
+
 <!-- CUSTOMER AUTHORIZATION -->
 <div id="SAU" class="scr" style="padding-bottom:30px">
   <div id="sau-body" style="padding:0"></div>
@@ -1084,6 +1089,61 @@ var TR={
     warnDataNotConfirmed:'⚠️ No se pudo confirmar que toda su informacion se cargo (problema de conexion). La app abrira de todos modos, pero el guardado estara pausado hasta que recargue con buena se\u00f1al — esto protege su informacion de ser sobrescrita por error.'
   }
 };
+// DVI (inspections) strings
+Object.assign(TR.en,{
+dviTab:'Inspect',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
+dviStInProg:'In progress',dviStDone:'Ready to send',dviStSent:'Sent to customer',dviStPartial:'Partially approved',dviStApproved:'Approved',dviStDeclined:'Declined',
+dviAddCanned:'Add write-up',dviAddItem:'Add item',dviAddNotePhoto:'Add note / photo',dviAddPart:'Part',dviAddToWO:'Add approved to work order',dviAddTpl:'Add template',dviAddedN:'item(s) added to the work order.',
+dviAllGood:'Everything passed - nothing to approve.',dviAllInsp:'All inspections',dviAllSections:'All sections',dviAllUnits:'All units',dviApproved:'Approved',dviBackToWO:'Back to work order',
+dviCamera:'Camera',dviCancel:'Cancel',dviCannedHelp:'Saved write-ups show up when a tech marks an item yellow or red. One tap fills the note, labor hours and parts. Cost = your cost; normal markup is added.',
+dviChecked:'checked',dviCleanEmpty:'Type or speak a note first.',dviCleanFail:'Could not clean up the note. Try again.',dviCleanUp:'AI clean-up',dviCleaning:'Working...',
+dviCopyLink:'Copy link',dviCost:'cost',dviCustNoteEn:'Customer sees (English)',dviCustNoteEs:'Customer sees (Spanish)',dviCustResponse:'Customer response',dviCustSees:'Customer will see',
+dviDeclined:'Declined',dviDeclinedFollow:'declined - follow up next visit',dviDeclinedRecs:'Declined recommendations',dviDelPhotoQ:'Delete this photo?',dviDelTplQ:'Delete this template?',dviDeleteQ:'Delete this inspection?',
+dviEditCanned:'Saved write-ups',dviEditTpls:'Inspection templates',dviEmailSent:'Email sent.',dviFinish:'Finish inspection',dviFinishedMsg:'Inspection saved. The office will review it and send it to the customer.',
+dviGreen:'OK',dviItems:'items',dviKeywords:'Match words (e.g. chamber leak)',dviLibrary:'Library',dviLinkCopied:'Link copied - paste it in a text or email to the customer.',
+dviLockedNote:'Already sent to the customer - ratings are locked.',dviMicBlocked:'Microphone is blocked. Allow the microphone for this site in your phone settings, or use the keyboard microphone.',
+dviNoMic:'Voice notes are not supported in this browser. Tap the note box and use the microphone on your keyboard instead.',dviNoNoteQ:'yellow/red item(s) have no note. Finish anyway?',
+dviNoPhotos:'No photos yet.',dviNoneYet:'No inspections yet.',dviNotChecked:'not checked',dviNotePh:'What did you find? (type or tap the mic)',dviNothingSent:'Nothing was sent automatically - use Copy link.',
+dviOnWO:'on work order',dviOpenChecklist:'Open checklist',dviPartDesc:'Part description',dviPickTpl:'Pick an inspection type:',dviPlusTax:'Plus tax and shop supplies.',dviPreview:'Preview',
+dviPubAlready:'Response received from',dviPubApprTotal:'Approved total',dviPubApprove:'Approve',dviPubAuthText:'By signing, you authorize MT Truck & Trailer Repair to perform the approved work at the prices shown (plus tax and shop supplies).',
+dviPubClear:'Clear signature',dviPubDecideAll:'Please choose Approve or Decline for every item.',dviPubDecline:'Decline',dviPubEst:'Estimate',dviPubGreen:'passed',dviPubNeedName:'Please enter your name.',dviPubNeedSig:'Please sign before submitting.',
+dviPubNotFound:'Inspection not found. Please call us.',dviPubNow:'NEEDS REPAIR NOW',dviPubPassed:'items passed inspection',dviPubPhoto:'photo',dviPubQuestions:'Questions? Call',dviPubRed:'need repair now',
+dviPubSaveFail:'Could not save your response. Please try again or call',dviPubSaving:'Saving...',dviPubSign:'Signature',dviPubSoon:'NEEDS ATTENTION SOON',dviPubSubmit:'Submit my decision',
+dviPubThanks:'Thank you!',dviPubThanksA:'We received your approval and will get started. We will update you when the work is done.',dviPubThanksD:'We recorded your decision. No additional work will be done. Call us any time.',
+dviPubTitle:'Vehicle Inspection Report',dviPubYellow:'need attention soon',dviPubYourName:'Your name',dviQuickWriteups:'Quick write-ups',dviRecommended:'Recommended work',dviRed:'repair now',
+dviResend:'Resend',dviReset:'Reset to defaults',dviResetQ:'Replace with the default list? Your changes will be lost.',dviReviewSend:'Review & send',dviSave:'Save',dviSaveDone:'Save changes',
+dviSendCust:'Send to customer',dviSendTo:'Text the report to this number (leave blank to only email):',dviSentOn:'sent',dviSetDesc:'Checklists techs use in the Tech Portal, and the saved write-ups (with labor and parts) that turn findings into estimate lines.',
+dviSetTitle:'Digital Inspections',dviSpeakIn:'Speak in:',dviStartNew:'Start a new inspection',dviTech:'Tech',dviTechNote:'Tech note',dviTextSent:'Text sent.',dviThisWO:'Inspections on this job',
+dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (section, English, Spanish).',dviUncheckedQ:'item(s) are not checked yet. Finish anyway?',dviUnit:'Unit',dviUploadFail:'Upload failed. Check your signal and try again.',
+dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
+});
+Object.assign(TR.es,{
+dviTab:'Inspecci\u00f3n',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
+dviStInProg:'En progreso',dviStDone:'Lista para enviar',dviStSent:'Enviada al cliente',dviStPartial:'Aprobada en parte',dviStApproved:'Aprobada',dviStDeclined:'Rechazada',
+dviAddCanned:'Agregar descripci\u00f3n',dviAddItem:'Agregar punto',dviAddNotePhoto:'Agregar nota / foto',dviAddPart:'Parte',dviAddToWO:'Agregar aprobados a la orden',dviAddTpl:'Agregar plantilla',dviAddedN:'punto(s) agregados a la orden de trabajo.',
+dviAllGood:'Todo pas\u00f3 - nada que aprobar.',dviAllInsp:'Todas las inspecciones',dviAllSections:'Todas las secciones',dviAllUnits:'Todas las unidades',dviApproved:'Aprobado',dviBackToWO:'Volver a la orden',
+dviCamera:'C\u00e1mara',dviCancel:'Cancelar',dviCannedHelp:'Las descripciones guardadas aparecen cuando el mec\u00e1nico marca un punto amarillo o rojo. Un toque llena la nota, horas y partes. Costo = su costo; se agrega el margen normal.',
+dviChecked:'revisados',dviCleanEmpty:'Primero escriba o dicte una nota.',dviCleanFail:'No se pudo mejorar la nota. Intente otra vez.',dviCleanUp:'Mejorar con IA',dviCleaning:'Trabajando...',
+dviCopyLink:'Copiar enlace',dviCost:'costo',dviCustNoteEn:'El cliente ve (ingl\u00e9s)',dviCustNoteEs:'El cliente ve (espa\u00f1ol)',dviCustResponse:'Respuesta del cliente',dviCustSees:'El cliente ver\u00e1',
+dviDeclined:'Rechazado',dviDeclinedFollow:'rechazados - dar seguimiento en la pr\u00f3xima visita',dviDeclinedRecs:'Recomendaciones rechazadas',dviDelPhotoQ:'\u00bfBorrar esta foto?',dviDelTplQ:'\u00bfBorrar esta plantilla?',dviDeleteQ:'\u00bfBorrar esta inspecci\u00f3n?',
+dviEditCanned:'Descripciones guardadas',dviEditTpls:'Plantillas de inspecci\u00f3n',dviEmailSent:'Correo enviado.',dviFinish:'Terminar inspecci\u00f3n',dviFinishedMsg:'Inspecci\u00f3n guardada. La oficina la revisar\u00e1 y la enviar\u00e1 al cliente.',
+dviGreen:'bien',dviItems:'puntos',dviKeywords:'Palabras clave (ej. chamber leak)',dviLibrary:'Galer\u00eda',dviLinkCopied:'Enlace copiado - p\u00e9guelo en un texto o correo al cliente.',
+dviLockedNote:'Ya se envi\u00f3 al cliente - las calificaciones est\u00e1n bloqueadas.',dviMicBlocked:'El micr\u00f3fono est\u00e1 bloqueado. Perm\u00edtalo para este sitio en la configuraci\u00f3n del tel\u00e9fono, o use el micr\u00f3fono del teclado.',
+dviNoMic:'Las notas de voz no funcionan en este navegador. Toque la caja de nota y use el micr\u00f3fono del teclado.',dviNoNoteQ:'punto(s) amarillos/rojos sin nota. \u00bfTerminar de todos modos?',
+dviNoPhotos:'A\u00fan no hay fotos.',dviNoneYet:'A\u00fan no hay inspecciones.',dviNotChecked:'sin revisar',dviNotePh:'\u00bfQu\u00e9 encontr\u00f3? (escriba o toque el micr\u00f3fono)',dviNothingSent:'No se envi\u00f3 nada autom\u00e1ticamente - use Copiar enlace.',
+dviOnWO:'en la orden',dviOpenChecklist:'Abrir lista',dviPartDesc:'Descripci\u00f3n de parte',dviPickTpl:'Escoja el tipo de inspecci\u00f3n:',dviPlusTax:'M\u00e1s impuestos y materiales del taller.',dviPreview:'Vista previa',
+dviPubAlready:'Respuesta recibida de',dviPubApprTotal:'Total aprobado',dviPubApprove:'Aprobar',dviPubAuthText:'Al firmar, autoriza a MT Truck & Trailer Repair a realizar el trabajo aprobado a los precios mostrados (m\u00e1s impuestos y materiales).',
+dviPubClear:'Borrar firma',dviPubDecideAll:'Por favor escoja Aprobar o Rechazar en cada punto.',dviPubDecline:'Rechazar',dviPubEst:'Estimado',dviPubGreen:'bien',dviPubNeedName:'Por favor escriba su nombre.',dviPubNeedSig:'Por favor firme antes de enviar.',
+dviPubNotFound:'No se encontr\u00f3 la inspecci\u00f3n. Por favor ll\u00e1menos.',dviPubNow:'REPARAR AHORA',dviPubPassed:'puntos pasaron la inspecci\u00f3n',dviPubPhoto:'foto',dviPubQuestions:'\u00bfPreguntas? Llame al',dviPubRed:'reparar ahora',
+dviPubSaveFail:'No se pudo guardar su respuesta. Intente otra vez o llame al',dviPubSaving:'Guardando...',dviPubSign:'Firma',dviPubSoon:'ATENDER PRONTO',dviPubSubmit:'Enviar mi decisi\u00f3n',
+dviPubThanks:'\u00a1Gracias!',dviPubThanksA:'Recibimos su aprobaci\u00f3n y empezaremos el trabajo. Le avisaremos cuando est\u00e9 listo.',dviPubThanksD:'Registramos su decisi\u00f3n. No se har\u00e1 trabajo adicional. Ll\u00e1menos cuando guste.',
+dviPubTitle:'Reporte de Inspecci\u00f3n del Veh\u00edculo',dviPubYellow:'atender pronto',dviPubYourName:'Su nombre',dviQuickWriteups:'Descripciones r\u00e1pidas',dviRecommended:'Trabajo recomendado',dviRed:'reparar ya',
+dviResend:'Reenviar',dviReset:'Restaurar original',dviResetQ:'\u00bfReemplazar con la lista original? Se perder\u00e1n sus cambios.',dviReviewSend:'Revisar y enviar',dviSave:'Guardar',dviSaveDone:'Guardar cambios',
+dviSendCust:'Enviar al cliente',dviSendTo:'Enviar el reporte por texto a este n\u00famero (deje vac\u00edo para solo correo):',dviSentOn:'enviada',dviSetDesc:'Listas que usan los mec\u00e1nicos en el Portal T\u00e9cnico, y las descripciones guardadas (con mano de obra y partes) que convierten hallazgos en l\u00edneas del estimado.',
+dviSetTitle:'Inspecciones Digitales',dviSpeakIn:'Hablar en:',dviStartNew:'Empezar una inspecci\u00f3n nueva',dviTech:'Mec\u00e1nico',dviTechNote:'Nota del mec\u00e1nico',dviTextSent:'Texto enviado.',dviThisWO:'Inspecciones de este trabajo',
+dviTplHelp:'Cada plantilla es una lista. Toque la flecha para editar sus puntos (secci\u00f3n, ingl\u00e9s, espa\u00f1ol).',dviUncheckedQ:'punto(s) sin revisar. \u00bfTerminar de todos modos?',dviUnit:'Unidad',dviUploadFail:'Fall\u00f3 la subida. Revise la se\u00f1al e intente otra vez.',
+dviVidTooBig:'Ese video es muy grande (m\u00e1s de 50 MB). Grabe un clip m\u00e1s corto (unos 30 segundos).',dviVoice:'Nota de voz',dviYellow:'pronto'
+});
 function t(k){return(TR[APP_LANG]||TR.en)[k]||(TR.en)[k]||k;}
 function el(id){return document.getElementById(id);}
 function gv(id){var e=el(id);return e?e.value.trim():'';}
@@ -1230,7 +1290,7 @@ function _currentCategoryJSON(){
     'mttr-notifs':JSON.stringify(NOTIFS),'mttr-estc':JSON.stringify({estc:estc}),
     'mttr-tech-timelog':JSON.stringify(TECH_TIMELOG),'mttr-tech-findings':JSON.stringify(TECH_FINDINGS),
     'mttr-exp':JSON.stringify(EXPENSES),'mttr-svcreq':JSON.stringify(SVCREQ),'mttr-returns':JSON.stringify(RETURNS),
-    'mttr-engine-ref':JSON.stringify(ENGINE_REF)
+    'mttr-engine-ref':JSON.stringify(ENGINE_REF),'mttr-dvi':JSON.stringify(DVI)
   };
 }
 // Returns {ok:true, conflicts:[...]} when the server was actually asked and
@@ -1248,7 +1308,7 @@ function _currentCategoryJSON(){
 // splicing), so we can safely compare record-by-record: only a change to
 // the SAME record by someone else is a real conflict; a change to a
 // different record just gets merged in alongside ours.
-var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs'];
+var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi'];
 // ctrs (woc/invc/PIN/OPIN) changes on EVERY new work order, invoice, or
 // estimate created anywhere in the shop, so with several people/kiosks
 // open at once it was going stale constantly - blocking otherwise-unrelated
@@ -1298,6 +1358,7 @@ function _applyMergedCategory(shortKey,merged){
   if(shortKey==='wo')WO=merged;
   else if(shortKey==='inv')INV=merged;
   else if(shortKey==='estimates')ESTIMATES=merged;
+  else if(shortKey==='dvi')DVI=merged;
   else if(shortKey==='ctrs'){if(merged.woc!=null)woc=merged.woc;if(merged.invc!=null)invc=merged.invc;if(merged.PIN)PIN=merged.PIN;if(merged.OPIN!=null)OPIN=merged.OPIN;}
 }
 async function checkForConflicts(keys){
@@ -1376,7 +1437,7 @@ async function saveAll(){
   return !failed;
 }
 async function loadAll(){
-  var ks=['wo','inv','cust','parts','shop','tech','pms','appts','vendors','kits','ctrs','estimates','estc','notifs','tech-reqs','tech-clocks','tech-codes','tech-timelog','tech-findings','exp','svcreq','returns','engine-ref'];
+  var ks=['wo','inv','cust','parts','shop','tech','pms','appts','vendors','kits','ctrs','estimates','estc','notifs','tech-reqs','tech-clocks','tech-codes','tech-timelog','tech-findings','exp','svcreq','returns','engine-ref','dvi'];
   var vs=await Promise.all(ks.map(function(k){return dbL('mttr-'+k);}));
   var anyFailed=false;
   ks.forEach(function(k,i){
@@ -1389,6 +1450,7 @@ async function loadAll(){
       else if(k==='shop')Object.assign(shop,d);else if(k==='tech')TECH=d;
       else if(k==='pms')PMS=d;else if(k==='appts')APPTS=d;else if(k==='vendors')VENDORS=d;else if(k==='kits')KITS=d;
       else if(k==='tech-reqs')TECH_REQS=d;else if(k==='tech-clocks')TECH_CLOCKS=d;else if(k==='tech-codes')TECH_CODES=d;else if(k==='estimates')ESTIMATES=d;else if(k==='notifs')NOTIFS=d;else if(k==='estc'&&d.estc)estc=d.estc;else if(k==='tech-timelog')TECH_TIMELOG=d;else if(k==='tech-findings')TECH_FINDINGS=d;else if(k==='exp')EXPENSES=d;else if(k==='svcreq')SVCREQ=d;else if(k==='returns')RETURNS=d;else if(k==='engine-ref')ENGINE_REF=d;
+      else if(k==='dvi')DVI=Array.isArray(d)?d:[];
       else if(k==='ctrs'){if(d.woc)woc=d.woc;if(d.invc)invc=d.invc;if(d.PIN)PIN=d.PIN;if(d.OPIN!=null)OPIN=d.OPIN;}
     }catch(ex){anyFailed=true;}
   });
@@ -1444,7 +1506,7 @@ function seedEngineRefIfNeeded(){
   saveAll();
 }
 
-function showScr(id){['SL','SH','SP','SCI','SS','STK','SBA','SRS','SFC','SIN','SAU','SFP'].forEach(function(s){var e=el(s);if(e){e.style.display='none';}});var t=el(id);if(t){t.style.display=(id==='SH'||id==='SP'||id==='SL')?'flex':'block';}}
+function showScr(id){['SL','SH','SP','SCI','SS','STK','SBA','SRS','SFC','SIN','SAU','SFP','SDV'].forEach(function(s){var e=el(s);if(e){e.style.display='none';}});var t=el(id);if(t){t.style.display=(id==='SH'||id==='SP'||id==='SL')?'flex':'block';}}
 
 function setLang(lang){
   APP_LANG=lang;
@@ -1888,6 +1950,7 @@ function vWO(id){
     +'<button class="btn bl" onclick="saveAll();rWO();cM()">Save</button>'
     +'<button class="btn bl" onclick="prtWO('+id+')"><i class="ti ti-printer"></i>Print</button>'
     +'<button class="btn bl" onclick="txtWO('+id+')"><i class="ti ti-message"></i>Text Work Order</button>'
+    +'<button class="btn" style="background:#185FA5;color:#fff;border-color:#185FA5" onclick="saveAll();dviOwnerList('+id+')"><i class="ti ti-clipboard-check"></i>'+t('dviBtnWO')+(dviForWO(id).length?' \u00b7 '+dviStatusLabel(dviForWO(id)[dviForWO(id).length-1].status):'')+'</button>'
     +'<button class="btn" style="background:#8B4513;color:#fff;border-color:#8B4513" onclick="walkAround('+id+')"><i class="ti ti-camera"></i>Walk-Around</button>'
     +'<button class="btn" style="background:#534AB7;color:#fff;border-color:#534AB7" onclick="ownerAIAssistant('+id+')"><i class="ti ti-robot"></i>AI Help</button>'
     +'<button class="btn" style="background:#A32D2D;color:#fff;border-color:#A32D2D" onclick="saveAll();sendApproval('+id+')"><i class="ti ti-send"></i>Send for Approval</button>'
@@ -4884,9 +4947,11 @@ function vCust(i){
     +'<option value="net30"'+(c.fleetTerms==='net30'?' selected':'')+'>Net-30</option>'
     +'</select></div>'
     +'</div>'
-    +'<div class="tabs"><div class="tab on" onclick="sTb(this,\'tu\')">Units ('+(c.units||[]).length+')</div><div class="tab" onclick="sTb(this,\'tj\')">Jobs ('+jobs.length+')</div><div class="tab" onclick="sTb(this,\'ti\')">Invoices ('+invs.length+')</div></div>'
+    +'<div class="tabs"><div class="tab on" onclick="sTb(this,\'tu\')">Units ('+(c.units||[]).length+')</div><div class="tab" onclick="sTb(this,\'tj\')">Jobs ('+jobs.length+')</div><div class="tab" onclick="sTb(this,\'ti\')">Invoices ('+invs.length+')</div><div class="tab" onclick="sTb(this,\'tph\')">'+t('dviPhotosTab')+'</div><div class="tab" onclick="sTb(this,\'tdv\')">'+t('dviInspTab')+'</div></div>'
     +'<div class="tbc on" id="tu"><div id="unit-list-'+i+'">'+uRows+'</div><button class="btn xs bl" style="margin-top:10px" onclick="addU('+i+')"><i class="ti ti-plus"></i>Add Unit</button></div>'
     +'<div class="tbc" id="tj">'+jRows+'</div>'
+    +'<div class="tbc" id="tph">'+dviCustPhotosHTML(i)+'</div>'
+    +'<div class="tbc" id="tdv">'+dviCustInspHTML(i)+'</div>'
     +'<div class="tbc" id="ti">'+(unp>0.005?'<button class="btn xs bl" style="margin-bottom:10px" onclick="custBulkPay('+i+')"><i class="ti ti-cash"></i>Record Payment</button>':'')+iRows+'</div>';
   oM(esc(c.name),body,
     '<button class="btn bl" onclick="svCust('+i+')"><i class="ti ti-check"></i>Save Info</button>'
@@ -5782,6 +5847,7 @@ function rSet(){
     +'<div id="backup-lst"><div style="font-size:13px;color:#888">Loading…</div></div>'
     +'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn xs bl" onclick="backupNow()"><i class="ti ti-device-floppy"></i>Backup Now</button><button class="btn xs" onclick="loadBackupList()"><i class="ti ti-refresh"></i>Refresh List</button></div>'
     +'</div>':'')
+    +dviSettingsCard()
     +'<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div style="font-size:14px;font-weight:600">Technicians</div><button class="btn xs bl" onclick="addTech()"><i class="ti ti-plus"></i>Add</button></div><div id="tech-lst"></div></div>'
     +'<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Change PIN</div><div class="g2"><div class="fg"><label>New PIN (4 digits)</label><input id="np1" type="password" maxlength="4" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%" placeholder="New PIN"></div><div class="fg"><label>Confirm PIN</label><input id="np2" type="password" maxlength="4" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%" placeholder="Confirm"></div></div></div>'
     +'<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:6px">Office Staff Login</div><div style="font-size:12px;color:#888;margin-bottom:12px">Set a separate 4-digit PIN for an office employee. They sign in with this PIN and get a limited view: no Profit Dashboard, Reports, Tech pay, Settings, part costs, or revenue figures. Leave blank to disable office access.</div><div class="g2"><div class="fg"><label>Office PIN (4 digits)</label><input id="op1" type="text" inputmode="numeric" maxlength="4" value="'+(OPIN||'')+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%" placeholder="e.g. 5678"></div><div class="fg" style="display:flex;align-items:flex-end"><div style="font-size:12px;font-weight:600;color:'+(OPIN?'#3B6D11':'#888')+'">'+(OPIN?'● Office login active':'○ Office login off')+'</div></div></div></div>'
@@ -8697,7 +8763,7 @@ function tpLunchToggle(){
   }
   saveAll();tpShowDash();
 }
-function tpOpenWO(id){TP_WO_ID=id;TP_TAB='job';tpRenderWO();}
+function tpOpenWO(id){TP_WO_ID=id;TP_TAB='job';DVI_CUR=null;tpRenderWO();}
 function tpMarkDone(id){
   var w=WO[id];
   var checkItems=['Customer complaint addressed','All parts installed correctly','System tested and verified','Area cleaned up','Tech notes / findings saved','Customer notified of completion'];
@@ -8744,16 +8810,16 @@ function svComplete(id){
 }
 function tpPhotoClick(t){var inp=document.getElementById('tp-photo-inp');if(inp){inp.dataset.ptype=t;inp.click();}}
 function tpDiagClick(){var inp=document.getElementById('tp-diag-inp');if(inp)inp.click();}
-function tpSetTab(t){TP_TAB=t;tpRenderWO();}
+function tpSetTab(t){if(t==='dvi')DVI_CUR=null;TP_TAB=t;tpRenderWO();}
 function tpRenderWO(){
   var w=WO[TP_WO_ID];if(!w){tpShowDash();return;}
   var wp={before:getWOPhotos(w.id,'before'),after:getWOPhotos(w.id,'after')};
   var wCodes=TECH_CODES[w.id]||[];
   var wReqs=TECH_REQS.filter(function(r){return r.woId===w.id&&r.techName===TP_USER.name;});
-  var badges={job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
+  var badges={dvi:dviForWO(w.id).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
   var h='<div onclick="tpShowDash()" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:10px;padding:2px 0"><i class="ti ti-arrow-left"></i>Back to My Orders</div>';
   h+='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
-  [{k:'job',l:t('tpJob')},{k:'photos',l:t('tpPhotos')},{k:'codes',l:t('tpCodes')},{k:'parts',l:t('tpParts')},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant')}].forEach(function(tab){
+  [{k:'job',l:t('tpJob')},{k:'dvi',l:t('dviTab')},{k:'photos',l:t('tpPhotos')},{k:'codes',l:t('tpCodes')},{k:'parts',l:t('tpParts')},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant')}].forEach(function(tab){
     var active=TP_TAB===tab.k;
     var badge=badges[tab.k];
     h+='<div onclick="tpSetTab(this.dataset.tab)" data-tab="'+tab.k+'" style="flex:0 0 auto;padding:8px 14px;font-size:12px;cursor:pointer;color:'+(active?'#185FA5':'#888')+';border-bottom:2px solid '+(active?'#185FA5':'transparent')+';font-weight:'+(active?'600':'400')+';display:flex;align-items:center;gap:4px">'
@@ -8895,6 +8961,7 @@ function tpRenderWO(){
     }
   }
   if(TP_TAB==='ai'){h+=tpAIPanelHTML(w);}
+  if(TP_TAB==='dvi'){h+=dviTabHTML(w);}
   h+='<div style="height:20px"></div>';
   el('tp-body').innerHTML=h;
   if(TP_TAB==='ai'){var _tt=el('tp-ai-thread');if(_tt)_tt.scrollTop=_tt.scrollHeight;}
@@ -11462,6 +11529,865 @@ function fpRender(ci){
   body.innerHTML=h;
 }
 
+// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
+// DIGITAL VEHICLE INSPECTIONS (DVI)
+// Tekmetric-style inspections built for heavy-duty trucks and trailers:
+//  1. Checklists (templates editable in Settings) - Green / Yellow / Red / N/A
+//  2. Photos + short videos on any item, stored per customer/unit/work order
+//  3. Saved write-ups ("canned descriptions") with labor + parts that turn
+//     straight into estimate lines
+//  4. Voice notes (phone speech-to-text) + AI clean-up into a customer note
+//  5. Customer report link (?dvi=ID-CODE): approve / decline each item + sign.
+//     Approved items are added to the work order automatically by the next
+//     owner/office device that's open (so the customer's phone never has to
+//     write to the work-order list itself).
+// Data lives in its own category (mttr-dvi), one record per inspection,
+// merged record-by-record on save like work orders and invoices.
+// \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
+var DVI=[];
+var DVI_CUR=null;          // id of the inspection open on screen
+var DVI_OPEN={};           // item index -> expanded (detail panel open)
+var DVI_VLANG=null;        // voice-note language ('en-US' / 'es-US')
+var DVI_PL='en';           // language of the public customer report page
+var _dviSaveT=null,_dviRec=null,_dviRecIdx=null,_dviPollT=null,_dviPubResp={};
+
+var DVI_SEC={
+  brakes:['Brakes','Frenos'],
+  air:['Air System','Sistema de Aire'],
+  tires:['Tires & Wheels','Llantas y Rines'],
+  steer:['Steering & Suspension','Direcci\u00f3n y Suspensi\u00f3n'],
+  lights:['Lights & Electrical','Luces y El\u00e9ctrico'],
+  engine:['Engine & Fluids','Motor y Fluidos'],
+  coupling:['5th Wheel & Coupling','Quinta Rueda y Enganche'],
+  frame:['Frame, Body & Cab','Chasis, Carrocer\u00eda y Cabina'],
+  trailer:['Trailer Body','Caja del Remolque'],
+  docs:['Safety Equipment','Equipo de Seguridad']
+};
+var DVI_SEC_ORDER=['brakes','air','tires','steer','lights','engine','coupling','frame','trailer','docs'];
+
+// Item = [section, English, Spanish]
+var DVI_DEFAULT_TPLS=[
+  {id:'dot',en:'DOT Annual Inspection',es:'Inspecci\u00f3n Anual DOT',items:[
+    ['brakes','Service brakes','Frenos de servicio'],['brakes','Parking brake','Freno de estacionamiento'],
+    ['brakes','Brake linings / pads','Balatas / pastillas'],['brakes','Brake drums / rotors','Tambores / rotores'],
+    ['brakes','Brake chambers','C\u00e1maras de freno'],['brakes','Slack adjusters / pushrod stroke','Matracas / carrera del v\u00e1stago'],
+    ['brakes','Brake hoses & tubing','Mangueras y tubos de freno'],['brakes','ABS warning light','Luz de advertencia ABS'],
+    ['air','Air compressor & governor','Compresor de aire y gobernador'],['air','Low air pressure warning','Alarma de baja presi\u00f3n de aire'],
+    ['air','Tractor protection valve','V\u00e1lvula de protecci\u00f3n del tractor'],['air','Air leaks (build-up / leak-down test)','Fugas de aire (prueba de carga / ca\u00edda)'],
+    ['steer','Steering wheel free play','Juego libre del volante'],['steer','Steering gear box & column','Caja y columna de direcci\u00f3n'],
+    ['steer','Pitman arm, drag link & tie rods','Brazo pitman, barra de arrastre y terminales'],['steer','King pins','Pernos rey (king pins)'],
+    ['steer','Springs, hangers & U-bolts','Muelles, soportes y abrazaderas U'],['steer','Air bags & shocks','Bolsas de aire y amortiguadores'],
+    ['steer','Torque / radius rods','Barras de torque / radio'],
+    ['tires','Steer tires (tread & condition)','Llantas de direcci\u00f3n (piso y estado)'],['tires','Drive tires (tread & condition)','Llantas de tracci\u00f3n (piso y estado)'],
+    ['tires','Wheels, rims & lug nuts','Rines y birlos'],['tires','Hub seals / wheel bearings','Retenes / baleros de rueda'],
+    ['lights','Headlights & turn signals','Faros y direccionales'],['lights','Brake, tail & marker lights','Luces de freno, traseras y de g\u00e1libo'],
+    ['lights','Reflectors & conspicuity tape','Reflectores y cinta reflejante'],['lights','Horn','Claxon'],
+    ['engine','Exhaust system (leaks, mounts)','Sistema de escape (fugas, soportes)'],['engine','Fuel tanks, lines & caps','Tanques, l\u00edneas y tapones de combustible'],
+    ['coupling','Fifth wheel & locking jaws','Quinta rueda y mordazas'],['coupling','Fifth wheel mounting','Montaje de la quinta rueda'],
+    ['frame','Frame & cross members','Chasis y travesa\u00f1os'],['frame','Windshield (cracks in driver view)','Parabrisas (grietas en vista del chofer)'],
+    ['frame','Wipers & washers','Limpiaparabrisas y lavadores'],['frame','Mirrors','Espejos'],
+    ['frame','Seat belts','Cinturones de seguridad'],['frame','Mud flaps','Loderas'],
+    ['docs','Fire extinguisher','Extintor'],['docs','Warning triangles','Tri\u00e1ngulos de emergencia']
+  ]},
+  {id:'pm',en:'PM Service',es:'Servicio de Mantenimiento (PM)',items:[
+    ['engine','Engine oil level & condition','Nivel y estado del aceite de motor'],['engine','Oil & filter change','Cambio de aceite y filtro'],
+    ['engine','Fuel filters / water separator','Filtros de combustible / separador de agua'],['engine','Air filter / restriction indicator','Filtro de aire / indicador de restricci\u00f3n'],
+    ['engine','Coolant level & protection','Nivel y protecci\u00f3n del anticongelante'],['engine','Belts & tensioner','Bandas y tensor'],
+    ['engine','Radiator & heater hoses','Mangueras de radiador y calefacci\u00f3n'],['engine','Engine oil / coolant / fuel leaks','Fugas de aceite / anticongelante / combustible'],
+    ['engine','DEF level & emissions lights','Nivel de DEF y luces de emisiones'],['engine','Exhaust / DPF','Escape / DPF'],
+    ['engine','Transmission fluid','Aceite de transmisi\u00f3n'],['engine','Differential fluid','Aceite de diferencial'],
+    ['engine','Driveline & U-joints','Cardan y crucetas'],['engine','Chassis lube (grease all points)','Engrase de chasis (todos los puntos)'],
+    ['lights','Batteries, cables & terminals','Bater\u00edas, cables y terminales'],['lights','Charging system','Sistema de carga'],
+    ['lights','All exterior lights','Todas las luces exteriores'],['lights','Dash warning lights','Luces de advertencia del tablero'],
+    ['brakes','Brake linings','Balatas'],['brakes','Slack adjusters','Matracas'],['brakes','Brake chambers & hoses','C\u00e1maras y mangueras de freno'],
+    ['air','Air dryer','Secador de aire'],['air','Drain air tanks','Purgar tanques de aire'],['air','Air leaks','Fugas de aire'],
+    ['tires','Tire pressure & tread','Presi\u00f3n y piso de llantas'],['tires','Lug nuts & hub seals','Birlos y retenes'],
+    ['steer','Steering linkage & king pins','Varillaje de direcci\u00f3n y pernos rey'],['steer','Suspension & air bags','Suspensi\u00f3n y bolsas de aire'],
+    ['coupling','Fifth wheel (lube & adjustment)','Quinta rueda (engrase y ajuste)'],
+    ['frame','Wipers & washer fluid','Limpiaparabrisas y l\u00edquido'],['frame','A/C & heater operation','Funcionamiento de A/C y calefacci\u00f3n']
+  ]},
+  {id:'trl',en:'Trailer Inspection',es:'Inspecci\u00f3n de Remolque',items:[
+    ['coupling','King pin & upper coupler','Perno rey y placa de enganche'],['coupling','Landing gear & crank','Patas de apoyo y manivela'],
+    ['air','Glad hands & seals','Manitas (glad hands) y sellos'],['air','Air lines & hoses','L\u00edneas y mangueras de aire'],
+    ['lights','7-way cord & plug','Cable y conector de 7 v\u00edas'],['lights','Lights & reflectors','Luces y reflectores'],
+    ['lights','Conspicuity tape','Cinta reflejante'],['lights','ABS light','Luz de ABS'],
+    ['brakes','Brake linings','Balatas'],['brakes','Brake chambers','C\u00e1maras de freno'],
+    ['brakes','Slack adjusters','Matracas'],['brakes','Brake drums','Tambores'],
+    ['tires','Tires (tread & condition)','Llantas (piso y estado)'],['tires','Wheels, rims & lug nuts','Rines y birlos'],
+    ['tires','Hub seals / oil caps','Retenes / tapas de aceite'],
+    ['steer','Suspension, springs & air bags','Suspensi\u00f3n, muelles y bolsas de aire'],['steer','Axle alignment / tandem slider pins','Alineaci\u00f3n / pernos del tandem'],
+    ['frame','Frame rails & cross members','Largueros y travesa\u00f1os'],['frame','Mud flaps','Loderas'],
+    ['trailer','Floor','Piso'],['trailer','Walls, roof & lining','Paredes, techo y forro'],
+    ['trailer','Doors, hinges, latches & seals','Puertas, bisagras, cerrojos y sellos'],['trailer','Rear impact guard (ICC bar)','Defensa trasera (barra ICC)'],
+    ['trailer','Reefer unit (if equipped)','Unidad de refrigeraci\u00f3n (si aplica)'],['docs','DOT annual sticker','Calcoman\u00eda DOT anual']
+  ]},
+  {id:'quick',en:'Quick Check / Pre-Trip',es:'Revisi\u00f3n R\u00e1pida / Pre-Viaje',items:[
+    ['lights','All lights working','Todas las luces funcionan'],['lights','Dash warning lights','Luces del tablero'],
+    ['tires','Tires & wheels','Llantas y rines'],['brakes','Brakes & air leaks','Frenos y fugas de aire'],
+    ['engine','Fluid levels','Niveles de fluidos'],['engine','Leaks under truck','Fugas debajo del cami\u00f3n'],
+    ['coupling','Coupling / fifth wheel','Enganche / quinta rueda'],['frame','Wipers, horn & mirrors','Limpiadores, claxon y espejos']
+  ]}
+];
+
+// Saved write-ups. hrs = labor hours; parts cost = shop cost (marked up with the
+// normal markup tiers). Costs start at 0 - set real prices in Settings.
+function _dc(id,sec,kw,en,es,hrs,parts){return{id:id,sec:sec,kw:kw,en:en,es:es,hrs:hrs,parts:(parts||[]).map(function(p){return{desc:p[0],qty:p[1]||1,cost:p[2]||0};})};}
+var DVI_DEFAULT_CANNED=[
+  _dc('c1','brakes','chamber','Brake chamber leaking air. Replace brake chamber.','C\u00e1mara de freno con fuga de aire. Reemplazar c\u00e1mara de freno.',0.75,[['Brake chamber',1]]),
+  _dc('c2','brakes','lining pad','Brake linings worn below minimum. Replace brake shoes on this axle.','Balatas gastadas debajo del m\u00ednimo. Reemplazar balatas en este eje.',2.5,[['Brake shoe kit (axle)',1],['Hardware kit',1]]),
+  _dc('c3','brakes','slack pushrod stroke','Slack adjuster out of adjustment / pushrod stroke over limit. Replace automatic slack adjuster.','Matraca fuera de ajuste / carrera del v\u00e1stago sobre el l\u00edmite. Reemplazar matraca autom\u00e1tica.',1,[['Automatic slack adjuster',1]]),
+  _dc('c4','brakes','drum rotor','Brake drum worn or cracked beyond limit. Replace brake drums on this axle.','Tambor de freno gastado o agrietado. Reemplazar tambores en este eje.',2.5,[['Brake drum',2]]),
+  _dc('c5','brakes','hose tubing','Brake hose chafed / leaking. Replace brake hose.','Manguera de freno rozada / con fuga. Reemplazar manguera.',0.5,[['Brake hose',1]]),
+  _dc('c6','brakes','parking','Parking brake not holding. Inspect and repair parking brake.','Freno de estacionamiento no sostiene. Revisar y reparar.',1,[]),
+  _dc('c7','brakes','cam bushing','S-cam bushings worn. Replace S-cam bushings and seals.','Bujes de leva S gastados. Reemplazar bujes y sellos.',3,[['S-cam bushing kit',1]]),
+  _dc('c8','air','leak','Air leak at fitting. Replace / reseal fitting.','Fuga de aire en conexi\u00f3n. Reemplazar / resellar conexi\u00f3n.',0.5,[['Air fitting',1]]),
+  _dc('c9','air','dryer','Air dryer cartridge due. Replace air dryer cartridge.','Cartucho del secador de aire vencido. Reemplazar cartucho.',0.75,[['Air dryer cartridge',1]]),
+  _dc('c10','air','compressor governor','Air compressor slow to build pressure. Diagnose compressor / governor.','Compresor tarda en cargar presi\u00f3n. Diagnosticar compresor / gobernador.',1,[]),
+  _dc('c11','air','glad seal','Glad hand seals worn. Replace seals.','Sellos de manitas gastados. Reemplazar sellos.',0.2,[['Glad hand seal',2]]),
+  _dc('c12','tires','steer','Steer tire tread below 4/32". Replace steer tire.','Llanta de direcci\u00f3n con menos de 4/32". Reemplazar llanta.',0.75,[['Steer tire',1]]),
+  _dc('c13','tires','drive tread','Tire tread below 2/32". Replace tire.','Llanta con menos de 2/32". Reemplazar llanta.',0.5,[['Tire',1]]),
+  _dc('c14','tires','sidewall','Tire sidewall damage. Replace tire.','Da\u00f1o en costado de llanta. Reemplazar llanta.',0.5,[['Tire',1]]),
+  _dc('c15','tires','hub seal bearing','Wheel seal leaking. Replace wheel seal and service bearings.','Ret\u00e9n de rueda con fuga. Reemplazar ret\u00e9n y dar servicio a baleros.',1.5,[['Wheel seal',1],['Hub oil',1]]),
+  _dc('c16','tires','lug','Loose / missing lug nuts. Replace and torque lug nuts.','Birlos flojos / faltantes. Reemplazar y apretar birlos.',0.5,[['Lug nut',2]]),
+  _dc('c17','lights','headlight','Headlight out. Replace headlamp.','Faro fundido. Reemplazar faro.',0.3,[['Headlamp',1]]),
+  _dc('c18','lights','marker tail brake reflector','Marker / tail light out. Replace light.','Luz de g\u00e1libo / trasera fundida. Reemplazar luz.',0.3,[['LED light',1]]),
+  _dc('c19','lights','7-way cord plug','Trailer 7-way cord damaged. Replace 7-way cord.','Cable de 7 v\u00edas da\u00f1ado. Reemplazar cable.',0.5,[['7-way cord',1]]),
+  _dc('c20','lights','battery terminal cable','Battery terminals corroded. Clean / replace terminals.','Terminales de bater\u00eda sulfatadas. Limpiar / reemplazar terminales.',0.5,[['Battery terminal',2]]),
+  _dc('c21','lights','abs warning dash','ABS / dash warning light on. Diagnose fault.','Luz de ABS / tablero encendida. Diagnosticar falla.',1,[]),
+  _dc('c22','steer','tie rod drag link','Tie rod end loose. Replace tie rod end.','Terminal de direcci\u00f3n flojo. Reemplazar terminal.',1.5,[['Tie rod end',1]]),
+  _dc('c23','steer','king pin','King pin play over limit. Replace king pin set.','Juego en pernos rey sobre el l\u00edmite. Reemplazar juego de pernos rey.',6,[['King pin kit',1]]),
+  _dc('c24','steer','spring leaf','Broken leaf spring. Replace spring.','Muelle quebrado. Reemplazar muelle.',2,[['Leaf spring',1]]),
+  _dc('c25','steer','shock','Shock absorber leaking. Replace shock.','Amortiguador con fuga. Reemplazar amortiguador.',0.5,[['Shock absorber',1]]),
+  _dc('c26','steer','air bag','Air bag leaking / damaged. Replace air bag.','Bolsa de aire con fuga / da\u00f1ada. Reemplazar bolsa.',1,[['Air spring',1]]),
+  _dc('c27','steer','u-bolt','U-bolts loose. Retorque / replace U-bolts.','Abrazaderas U flojas. Reapretar / reemplazar.',1,[['U-bolt',2]]),
+  _dc('c28','engine','oil leak valve','Engine oil leak. Diagnose and repair leak.','Fuga de aceite de motor. Diagnosticar y reparar fuga.',2,[]),
+  _dc('c29','engine','coolant hose radiator','Coolant leak at hose. Replace hose and clamps.','Fuga de anticongelante en manguera. Reemplazar manguera y abrazaderas.',1,[['Coolant hose',1],['Hose clamp',2]]),
+  _dc('c30','engine','belt','Belt cracked / glazed. Replace belt.','Banda agrietada / cristalizada. Reemplazar banda.',0.5,[['Serpentine belt',1]]),
+  _dc('c31','engine','fuel filter','Fuel filters due. Replace fuel filters.','Filtros de combustible vencidos. Reemplazar filtros.',0.5,[['Fuel filter',1],['Fuel/water separator',1]]),
+  _dc('c32','engine','air filter','Air filter restricted. Replace air filter.','Filtro de aire tapado. Reemplazar filtro.',0.3,[['Air filter',1]]),
+  _dc('c33','engine','def dpf emissions exhaust','Emissions / DEF warning. Diagnose aftertreatment system.','Advertencia de emisiones / DEF. Diagnosticar sistema de postratamiento.',1,[]),
+  _dc('c34','coupling','fifth wheel jaw','Fifth wheel worn / out of adjustment. Adjust or rebuild fifth wheel.','Quinta rueda gastada / fuera de ajuste. Ajustar o reconstruir.',1,[]),
+  _dc('c35','coupling','landing gear','Landing gear damaged. Repair / replace landing gear.','Patas de apoyo da\u00f1adas. Reparar / reemplazar.',2,[['Landing gear',1]]),
+  _dc('c36','frame','mud flap','Mud flap missing / damaged. Replace mud flap.','Lodera faltante / da\u00f1ada. Reemplazar lodera.',0.3,[['Mud flap',1]]),
+  _dc('c37','frame','windshield','Windshield cracked in driver view. Replace windshield.','Parabrisas agrietado en vista del chofer. Reemplazar parabrisas.',1.5,[['Windshield',1]]),
+  _dc('c38','frame','wiper','Wiper blades worn. Replace wiper blades.','Plumas gastadas. Reemplazar plumas.',0.2,[['Wiper blade',2]]),
+  _dc('c39','trailer','door seal hinge','Trailer door seal / hinge damaged. Repair door.','Sello / bisagra de puerta da\u00f1ada. Reparar puerta.',1,[]),
+  _dc('c40','docs','extinguisher','Fire extinguisher missing / expired. Replace extinguisher.','Extintor faltante / vencido. Reemplazar extintor.',0.1,[['Fire extinguisher',1]])
+];
+
+function dviTpls(){return(shop.dviTpls&&shop.dviTpls.length)?shop.dviTpls:DVI_DEFAULT_TPLS;}
+function dviCannedList(){return(shop.dviCanned&&shop.dviCanned.length)?shop.dviCanned:DVI_DEFAULT_CANNED;}
+function dviL(pair){return(APP_LANG==='es'&&pair[1])?pair[1]:pair[0];}
+function dviSecName(k){return DVI_SEC[k]?dviL(DVI_SEC[k]):k;}
+function dviItemLabel(it,lang){lang=lang||APP_LANG;return(lang==='es'&&it.es)?it.es:(it.en||it.es||'');}
+function dviGet(id){return DVI.find(function(d){return d&&d.id===id;})||null;}
+function dviForWO(woId){return DVI.filter(function(d){return d&&!d.deleted&&d.woId===woId;});}
+function dviNewId(){var n=Date.now();while(DVI.some(function(d){return d&&d.id===n;}))n++;return n;}
+function dviQueueSave(){if(_dviSaveT)clearTimeout(_dviSaveT);_dviSaveT=setTimeout(function(){_dviSaveT=null;saveAll();},1200);}
+function dviFlushSave(){if(_dviSaveT){clearTimeout(_dviSaveT);_dviSaveT=null;}return saveAll();}
+
+// \u2500\u2500 Pricing \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function dviPartSell(p){return getSell(parseFloat(p.cost)||0);}
+function dviItemPrice(it){
+  var lab=(parseFloat(it.hrs)||0)*(parseFloat(shop.laborRate)||0);
+  var pt=0;(it.parts||[]).forEach(function(p){pt+=(parseFloat(p.qty)||0)*dviPartSell(p);});
+  return +(lab+pt).toFixed(2);
+}
+function dviFlagged(d){return(d.items||[]).map(function(it,i){return{it:it,i:i};}).filter(function(x){return x.it.rating==='r'||x.it.rating==='y';}).sort(function(a,b){return(a.it.rating==='r'?0:1)-(b.it.rating==='r'?0:1);});}
+function dviCounts(d){var c={g:0,y:0,r:0,na:0,none:0};(d.items||[]).forEach(function(it){if(it.rating&&c[it.rating]!=null)c[it.rating]++;else c.none++;});return c;}
+function dviStatusLabel(s){var m={'In progress':'dviStInProg','Done':'dviStDone','Sent':'dviStSent','Partially approved':'dviStPartial','Approved':'dviStApproved','Declined':'dviStDeclined'};return t(m[s]||'dviStInProg');}
+function dviStatusColors(s){
+  if(s==='Approved')return{bg:'#EAF3DE',c:'#27500A'};
+  if(s==='Declined')return{bg:'#FCEBEB',c:'#501313'};
+  if(s==='Partially approved')return{bg:'#FAEEDA',c:'#633806'};
+  if(s==='Sent')return{bg:'#EEEDFE',c:'#3C3489'};
+  if(s==='Done')return{bg:'#E6F1FB',c:'#0C447C'};
+  return{bg:'#f5f5f7',c:'#555'};
+}
+function dviBadge(s){var c=dviStatusColors(s);return'<span style="background:'+c.bg+';color:'+c.c+';padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600">'+dviStatusLabel(s)+'</span>';}
+
+// \u2500\u2500 Start an inspection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function dviStart(woId,tplIdx,by){
+  var w=WO[woId];var tp=dviTpls()[tplIdx];if(!w||!tp)return null;
+  var cx=(w.custId!==undefined&&CUST[w.custId])?CUST[w.custId]:CUST.find(function(c){return c.name===w.customer;});
+  var d={id:dviNewId(),woId:woId,ticket:w.ticket,customer:w.customer||'',vehicle:w.vehicle||'',
+    unitVin:(w.unit&&w.unit.vin)||'',unitNum:(w.unit&&w.unit.num)||'',custLang:(cx&&cx.lang)||'en',
+    tplId:tp.id,tplName:tp.en,tplNameEs:tp.es,tech:by||'',startedAt:new Date().toISOString(),status:'In progress',
+    code:fpGenCode()+fpGenCode(),
+    items:tp.items.map(function(x){return{sec:x[0],en:x[1],es:x[2],rating:'',note:'',media:[],hrs:0,parts:[]};})};
+  DVI.push(d);
+  return d;
+}
+function dviPickTemplate(woId,host){
+  var h='<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
+  dviTpls().forEach(function(tp,i){
+    h+='<button onclick="dviStartAndOpen('+woId+','+i+',\''+host+'\')" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;margin-bottom:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left"><span>'+esc(APP_LANG==='es'?(tp.es||tp.en):tp.en)+'</span><span style="font-size:12px;color:#888;font-weight:400">'+tp.items.length+' '+t('dviItems')+' \u203a</span></button>';
+  });
+  return h;
+}
+function dviStartAndOpen(woId,tplIdx,host){
+  var by=(host==='tp'&&TP_USER)?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  var d=dviStart(woId,tplIdx,by);if(!d)return;
+  DVI_CUR=d.id;DVI_OPEN={};
+  saveAll();
+  if(host==='tp'){tpRenderWO();}else{dviOpenModal(d.id);}
+}
+
+// \u2500\u2500 Checklist screen (Tech Portal tab and owner modal share this) \u2500\u2500
+function dviTabHTML(w){
+  var list=dviForWO(w.id);
+  if(DVI_CUR&&!list.some(function(d){return d.id===DVI_CUR;}))DVI_CUR=null;
+  if(DVI_CUR)return'<div id="dvi-host">'+dviChecklistHTML(dviGet(DVI_CUR))+'</div>';
+  var h='<div id="dvi-host">';
+  if(list.length){
+    h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:2px 0 7px">'+t('dviThisWO')+'</div>';
+    list.forEach(function(d){
+      var c=dviCounts(d);
+      h+='<div onclick="DVI_CUR='+d.id+';DVI_OPEN={};tpRenderWO()" style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;border:0.5px solid rgba(0,0,0,0.1);cursor:pointer">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="font-weight:600;font-size:14px">'+esc(APP_LANG==='es'?(d.tplNameEs||d.tplName):d.tplName)+'</div>'+dviBadge(d.status)+'</div>'
+        +'<div style="font-size:12px;color:#888">'+new Date(d.startedAt).toLocaleDateString()+(d.tech?' \u00b7 '+esc(d.tech):'')+'</div>'
+        +dviCountChips(c)+'</div>';
+    });
+  }
+  h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-top:6px"><div style="font-size:14px;font-weight:600;margin-bottom:8px"><i class="ti ti-clipboard-check" style="color:#185FA5"></i> '+t('dviStartNew')+'</div>'+dviPickTemplate(w.id,'tp')+'</div>';
+  h+='</div>';
+  return h;
+}
+function dviCountChips(c){
+  function ch(n,bg,col,lbl){return'<span style="display:inline-flex;align-items:center;gap:4px;background:'+bg+';color:'+col+';padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700">'+n+' '+lbl+'</span>';}
+  return'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+ch(c.r,'#FCEBEB','#A32D2D',t('dviRed'))+ch(c.y,'#FFF3CD','#8a5a00',t('dviYellow'))+ch(c.g,'#EAF3DE','#27500A',t('dviGreen'))+(c.none?ch(c.none,'#f0f0f2','#666',t('dviNotChecked')):'')+'</div>';
+}
+function dviProgressHTML(d){
+  var n=(d.items||[]).length,done=(d.items||[]).filter(function(it){return!!it.rating;}).length;var pct=n?Math.round(done*100/n):0;
+  return'<div id="dvi-prog" style="position:sticky;top:0;z-index:5;background:#f5f5f7;padding:8px 0 10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#555;margin-bottom:5px"><span>'+done+' / '+n+' '+t('dviChecked')+'</span><span>'+pct+'%</span></div>'
+    +'<div style="height:8px;background:#e3e3e8;border-radius:6px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:#185FA5;border-radius:6px;transition:width .2s"></div></div></div>';
+}
+function dviChecklistHTML(d){
+  if(!d)return'';
+  var locked=d.status==='Sent'||d.status==='Approved'||d.status==='Declined'||d.status==='Partially approved';
+  var h='<div onclick="DVI_CUR=null;dviBack()" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:8px"><i class="ti ti-arrow-left"></i>'+t('dviAllInsp')+'</div>';
+  h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:15px">'+esc(APP_LANG==='es'?(d.tplNameEs||d.tplName):d.tplName)+'</div>'+dviBadge(d.status)+'</div>'
+    +'<div style="font-size:12px;color:#888;margin-top:2px">SO #'+esc(String(d.ticket||''))+' \u00b7 '+esc(d.vehicle||'')+'</div>'
+    +(locked?'<div style="font-size:12px;color:#633806;background:#FAEEDA;border-radius:8px;padding:7px 9px;margin-top:8px">'+t('dviLockedNote')+'</div>':'')
+    +'</div>';
+  h+=dviProgressHTML(d);
+  var lastSec='';
+  (d.items||[]).forEach(function(it,i){
+    if(it.sec!==lastSec){lastSec=it.sec;h+='<div style="font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin:14px 2px 6px">'+esc(dviSecName(it.sec))+'</div>';}
+    h+='<div id="dvi-it-'+i+'">'+dviItemHTML(d,it,i,locked)+'</div>';
+  });
+  h+='<div style="height:10px"></div>';
+  if(!locked)h+='<button onclick="dviFinish()" style="width:100%;padding:16px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-circle-check"></i> '+(d.status==='Done'?t('dviSaveDone'):t('dviFinish'))+'</button>';
+  h+='<div style="height:30px"></div>';
+  return h;
+}
+var DVI_RBTN=[['g','#3B6D11','#EAF3DE','ti-check'],['y','#BA7517','#FFF3CD','ti-alert-triangle'],['r','#A32D2D','#FCEBEB','ti-x'],['na','#888','#f0f0f2','']];
+function dviItemHTML(d,it,i,locked){
+  var col=it.rating==='r'?'#A32D2D':it.rating==='y'?'#BA7517':it.rating==='g'?'#3B6D11':'#d0d0d5';
+  var h='<div style="background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;border-left:5px solid '+col+'">';
+  h+='<div style="font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.3">'+esc(dviItemLabel(it))+(it.media&&it.media.length?' <span style="font-size:11px;color:#185FA5;font-weight:500"><i class="ti ti-camera"></i>'+it.media.length+'</span>':'')+'</div>';
+  // Big glove-friendly rating buttons
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr 0.8fr;gap:8px">';
+  DVI_RBTN.forEach(function(b){
+    var on=it.rating===b[0];
+    var lbl=b[0]==='na'?'N/A':b[0]==='g'?t('dviBtnOk'):b[0]==='y'?t('dviBtnSoon'):t('dviBtnNow');
+    h+='<button '+(locked?'disabled ':'')+'onclick="dviRate('+i+',\''+b[0]+'\')" style="height:58px;border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.05;border:2px solid '+(on?b[1]:'#e3e3e8')+';background:'+(on?b[1]:b[2])+';color:'+(on?'#fff':b[1])+'">'+(b[3]?'<i class="ti '+b[3]+'"></i><span style="display:block;font-size:12px;font-weight:700">'+lbl+'</span>':lbl)+'</button>';
+  });
+  h+='</div>';
+  var open=(it.rating==='y'||it.rating==='r')||DVI_OPEN[i];
+  if(!open&&!locked){h+='<button onclick="DVI_OPEN['+i+']=1;dviRefreshItem('+i+')" style="margin-top:8px;background:none;border:none;color:#185FA5;font-size:13px;cursor:pointer;font-family:inherit;padding:4px 0"><i class="ti ti-camera"></i> '+t('dviAddNotePhoto')+'</button>';}
+  if(open){h+=dviDetailHTML(d,it,i,locked);}
+  else if(it.note){h+='<div style="font-size:13px;color:#555;margin-top:8px;white-space:pre-wrap">'+esc(it.note)+'</div>';}
+  h+='</div>';
+  return h;
+}
+function dviDetailHTML(d,it,i,locked){
+  var h='<div style="margin-top:12px;border-top:0.5px solid var(--bd);padding-top:10px">';
+  // Canned write-ups for this section
+  if(!locked&&(it.rating==='y'||it.rating==='r')){
+    var cands=dviCannedFor(it);
+    if(cands.length){
+      h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:6px">'+t('dviQuickWriteups')+'</div><div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">';
+      cands.forEach(function(c){
+        var on=it.cannedId===c.id;
+        h+='<button onclick="dviUseCanned('+i+',\''+c.id+'\')" style="text-align:left;padding:11px 12px;border-radius:10px;font-size:13px;line-height:1.35;cursor:pointer;font-family:inherit;border:1.5px solid '+(on?'#185FA5':'#e3e3e8')+';background:'+(on?'#E6F1FB':'#fafafa')+';color:#1d1d1f">'+(on?'<i class="ti ti-check" style="color:#185FA5"></i> ':'')+esc(APP_LANG==='es'?(c.es||c.en):c.en)+'<span style="display:block;font-size:11px;color:#888;margin-top:2px">'+(c.hrs||0)+' hr'+((c.parts&&c.parts.length)?' \u00b7 '+c.parts.map(function(p){return esc(p.desc);}).join(', '):'')+'</span></button>';
+      });
+      h+='</div>';
+    }
+  }
+  // Note + voice + AI clean-up
+  h+='<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px">'
+    +'<textarea id="dvi-note-'+i+'" '+(locked?'readonly ':'')+'rows="3" placeholder="'+esc(t('dviNotePh'))+'" oninput="dviSetNote('+i+',this.value)" style="flex:1;padding:10px;font-size:14px;border-radius:10px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;resize:vertical">'+esc(it.note||'')+'</textarea>'
+    +(locked?'':'<button id="dvi-mic-'+i+'" onclick="dviMic('+i+')" title="'+esc(t('dviVoice'))+'" style="width:54px;height:54px;flex-shrink:0;border-radius:50%;border:none;background:'+(_dviRecIdx===i?'#A32D2D':'#185FA5')+';color:#fff;font-size:24px;cursor:pointer"><i class="ti '+(_dviRecIdx===i?'ti-player-stop':'ti-microphone')+'"></i></button>')
+    +'</div>';
+  if(!locked){
+    h+='<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">'
+      +'<span style="font-size:11px;color:#888">'+t('dviSpeakIn')+'</span>'
+      +['en-US','es-US'].map(function(l){var on=dviVLang()===l;return'<button onclick="DVI_VLANG=\''+l+'\';dviRefreshItem('+i+')" style="padding:5px 10px;border-radius:14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid '+(on?'#185FA5':'#ddd')+';background:'+(on?'#185FA5':'#fff')+';color:'+(on?'#fff':'#555')+'">'+(l==='en-US'?'English':'Espa\u00f1ol')+'</button>';}).join('')
+      +'<button onclick="dviClean('+i+')" id="dvi-clean-'+i+'" style="margin-left:auto;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid #534AB7;background:#EEEDFE;color:#3C3489"><i class="ti ti-sparkles"></i> '+t('dviCleanUp')+'</button>'
+      +'</div>';
+  }
+  if(it.custEn){
+    h+='<div style="background:#EEEDFE;border-radius:10px;padding:9px 11px;margin-bottom:10px"><div style="font-size:10px;font-weight:700;color:#3C3489;text-transform:uppercase;margin-bottom:3px">'+t('dviCustSees')+'</div>'
+      +'<div style="font-size:13px;color:#1d1d1f">'+esc(it.custEn)+'</div>'+(it.custEs?'<div style="font-size:12px;color:#555;margin-top:4px;font-style:italic">'+esc(it.custEs)+'</div>':'')+'</div>';
+  }
+  // Photos / video
+  h+='<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px">';
+  (it.media||[]).forEach(function(m,mi){h+=dviMediaThumb(m,locked?null:('dviDelMedia('+i+','+mi+')'));});
+  (it._pending||[]).forEach(function(){h+='<div style="width:84px;height:84px;flex-shrink:0;border-radius:10px;background:#f0f0f2;display:flex;align-items:center;justify-content:center;color:#888"><i class="ti ti-loader" style="animation:spin 1s linear infinite;font-size:22px"></i></div>';});
+  h+='</div>';
+  if(!locked){
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+      +'<label style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;background:#185FA5;color:#fff;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer"><i class="ti ti-camera"></i>'+t('dviCamera')+'<input type="file" accept="image/*,video/*" capture="environment" style="display:none" onchange="dviAddMedia('+i+',this)"></label>'
+      +'<label style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;background:#f5f5f7;color:#1d1d1f;border:0.5px solid rgba(0,0,0,0.15);border-radius:10px;font-size:14px;cursor:pointer"><i class="ti ti-photo"></i>'+t('dviLibrary')+'<input type="file" accept="image/*,video/*" multiple style="display:none" onchange="dviAddMedia('+i+',this)"></label>'
+      +'</div>';
+  }
+  h+='</div>';
+  return h;
+}
+function dviMediaThumb(m,delCall){
+  var inner=m.type==='vid'
+    ?'<video src="'+esc(m.url)+'" preload="metadata" muted playsinline style="width:84px;height:84px;object-fit:cover;border-radius:10px;background:#000"></video><i class="ti ti-player-play-filled" style="position:absolute;left:30px;top:30px;color:#fff;font-size:24px;pointer-events:none"></i>'
+    :'<img src="'+esc(m.url)+'" style="width:84px;height:84px;object-fit:cover;border-radius:10px;border:0.5px solid rgba(0,0,0,0.1)">';
+  return'<div style="position:relative;flex-shrink:0;cursor:pointer" onclick="window.open(\''+esc(m.url).replace(/'/g,'%27')+'\',\'_blank\')">'+inner
+    +(delCall?'<button onclick="event.stopPropagation();'+delCall+'" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:none;background:#A32D2D;color:#fff;font-size:13px;cursor:pointer">\u00d7</button>':'')+'</div>';
+}
+function dviBack(){
+  if(el('dvi-modal-host')){dviOwnerList(dviCurWO());return;}
+  tpRenderWO();
+}
+var _dviModalWO=null;
+function dviCurWO(){return _dviModalWO;}
+function dviRefreshItem(i){
+  var d=dviGet(DVI_CUR);if(!d)return;
+  var box=el('dvi-it-'+i);if(!box)return;
+  var locked=d.status==='Sent'||d.status==='Approved'||d.status==='Declined'||d.status==='Partially approved';
+  box.innerHTML=dviItemHTML(d,d.items[i],i,locked);
+  var pg=el('dvi-prog');if(pg)pg.outerHTML=dviProgressHTML(d);
+}
+function dviRate(i,r){
+  var d=dviGet(DVI_CUR);if(!d)return;var it=d.items[i];
+  it.rating=(it.rating===r)?'':r;
+  it.ratedAt=new Date().toISOString();
+  if(it.rating==='y'||it.rating==='r')DVI_OPEN[i]=1;else delete DVI_OPEN[i];
+  dviRefreshItem(i);dviQueueSave();
+}
+function dviSetNote(i,v){var d=dviGet(DVI_CUR);if(!d)return;d.items[i].note=v;dviQueueSave();}
+function dviCannedFor(it){
+  var words=(it.en||'').toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2;});
+  return dviCannedList().filter(function(c){return c.sec===it.sec;}).map(function(c){
+    var kw=((c.kw||'')+' '+(c.en||'')).toLowerCase();var score=0;
+    words.forEach(function(w){if(kw.indexOf(w)>-1)score++;});
+    (c.kw||'').toLowerCase().split(/\s+/).forEach(function(k){if(k&&(it.en||'').toLowerCase().indexOf(k)>-1)score+=3;});
+    return{c:c,s:score};
+  }).sort(function(a,b){return b.s-a.s;}).slice(0,6).map(function(x){return x.c;});
+}
+function dviUseCanned(i,cid){
+  var d=dviGet(DVI_CUR);if(!d)return;var it=d.items[i];
+  var c=dviCannedList().find(function(x){return x.id===cid;});if(!c)return;
+  if(it.cannedId===cid){it.cannedId='';dviRefreshItem(i);dviQueueSave();return;}
+  it.cannedId=cid;
+  var txt=APP_LANG==='es'?(c.es||c.en):c.en;
+  if(!it.note||dviCannedList().some(function(x){return x.en===it.note||x.es===it.note;}))it.note=txt;
+  else if(it.note.indexOf(txt)===-1)it.note=txt+'\n'+it.note;
+  it.custEn=c.en;it.custEs=c.es||'';
+  it.laborDesc=c.en;it.hrs=parseFloat(c.hrs)||0;
+  it.parts=(c.parts||[]).map(function(p){return{desc:p.desc,qty:p.qty||1,cost:parseFloat(p.cost)||0};});
+  dviRefreshItem(i);dviQueueSave();
+}
+function dviVLang(){return DVI_VLANG||(APP_LANG==='es'?'es-US':'en-US');}
+
+// \u2500\u2500 Voice notes (phone speech-to-text) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function dviMic(i){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(_dviRec){try{_dviRec.stop();}catch(e){}var was=_dviRecIdx;_dviRec=null;_dviRecIdx=null;if(was!==null)dviRefreshItem(was);if(was===i)return;}
+  if(!SR){alert(t('dviNoMic'));var ta=el('dvi-note-'+i);if(ta)ta.focus();return;}
+  var d=dviGet(DVI_CUR);if(!d)return;
+  var rec=new SR();rec.lang=dviVLang();rec.interimResults=true;rec.continuous=true;
+  var base=d.items[i].note?d.items[i].note.replace(/\s+$/,'')+' ':'';
+  rec.onresult=function(ev){
+    var fin='',interim='';
+    for(var k=0;k<ev.results.length;k++){if(ev.results[k].isFinal)fin+=ev.results[k][0].transcript;else interim+=ev.results[k][0].transcript;}
+    var txt=(base+fin+interim).replace(/\s+/g,' ');
+    var ta=el('dvi-note-'+i);if(ta)ta.value=txt;
+    d.items[i].note=(base+fin).trim();
+  };
+  rec.onerror=function(e){if(e&&e.error==='not-allowed')alert(t('dviMicBlocked'));};
+  rec.onend=function(){if(_dviRec===rec){_dviRec=null;_dviRecIdx=null;dviRefreshItem(i);dviQueueSave();}};
+  _dviRec=rec;_dviRecIdx=i;
+  try{rec.start();}catch(e){_dviRec=null;_dviRecIdx=null;alert(t('dviNoMic'));}
+  dviRefreshItem(i);
+}
+
+// \u2500\u2500 AI clean-up: rough tech note -> short customer-facing note (EN + ES) \u2500\u2500
+async function dviClean(i){
+  var d=dviGet(DVI_CUR);if(!d)return;var it=d.items[i];
+  var raw=(it.note||'').trim();
+  if(!raw){alert(t('dviCleanEmpty'));return;}
+  var b=el('dvi-clean-'+i);if(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader" style="animation:spin 1s linear infinite;display:inline-block"></i> '+t('dviCleaning');}
+  var sys='You rewrite a heavy-duty truck mechanic\'s rough inspection note (it may be in Spanish, English or Spanglish, and may come from speech-to-text) into a short, clear, professional note for the truck owner / fleet manager. '
+    +'Inspection item: "'+(it.en||'')+'". Condition: '+(it.rating==='r'?'needs repair now':'needs attention soon')+'. '
+    +'Keep every fact the mechanic gave (measurements, side/axle/position, part names). Do not invent facts, prices, or specs. 1-3 sentences. Say what was found and what is recommended. '
+    +'Reply ONLY with JSON: {"en":"English version","es":"Spanish version"} - no other text.';
+  var out=await callClaudeChat([{role:'user',content:raw}],sys);
+  if(b){b.disabled=false;}
+  var en='',es='';
+  try{var m=(out||'').match(/\{[\s\S]*\}/);var j=JSON.parse(m?m[0]:out);en=j.en||'';es=j.es||'';}catch(e){if(out&&out.indexOf('\u26a0')!==0)en=out.trim();}
+  if(!en){alert(t('dviCleanFail')+(out&&out.indexOf('\u26a0')===0?'\n'+out:''));dviRefreshItem(i);return;}
+  it.noteRaw=raw;it.custEn=en;it.custEs=es;
+  dviRefreshItem(i);dviQueueSave();
+}
+
+// \u2500\u2500 Photos / video upload (Supabase Storage, by customer / unit / work order) \u2500\u2500
+function dviSlug(s){return String(s||'na').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'na';}
+function dviMediaPath(d,ext){
+  return 'dvi/'+dviSlug(d.customer)+'/'+dviSlug(d.unitNum||(d.unitVin?d.unitVin.slice(-8):d.vehicle))+'/so-'+dviSlug(d.ticket)+'/'+Date.now()+'-'+Math.floor(Math.random()*1000)+'.'+ext;
+}
+async function dviUploadBlob(blob,path){
+  try{
+    var res=await fetch(SB+'/storage/v1/object/mt%20photos/'+path,{method:'POST',headers:{'Content-Type':blob.type||'application/octet-stream','apikey':SK,'Authorization':'Bearer '+SK},body:blob});
+    if(res.ok)return SB+'/storage/v1/object/public/mt%20photos/'+path;
+    var txt='';try{txt=await res.text();}catch(e){}
+    console.log('DVI upload failed',res.status,txt);
+    return null;
+  }catch(e){console.log('DVI upload error',e);return null;}
+}
+function dviAddMedia(i,inp){
+  var d=dviGet(DVI_CUR);if(!d)return;var it=d.items[i];
+  var files=Array.prototype.slice.call(inp.files||[]);inp.value='';
+  if(!files.length)return;
+  if(!it.media)it.media=[];
+  files.forEach(function(f){
+    var isVid=(f.type||'').indexOf('video')===0;
+    if(isVid&&f.size>50*1024*1024){alert(t('dviVidTooBig'));return;}
+    it._pending=(it._pending||[]).concat([1]);dviRefreshItem(i);
+    var done=function(url,type){
+      it._pending.pop();
+      if(url){it.media.push({url:url,type:type,at:new Date().toISOString(),by:(TP_USER?TP_USER.name:ROLE)});saveAll();}
+      else alert(t('dviUploadFail'));
+      dviRefreshItem(i);
+    };
+    if(isVid){
+      var ext=(f.name&&f.name.indexOf('.')>-1)?f.name.split('.').pop().toLowerCase():'mp4';
+      dviUploadBlob(f,dviMediaPath(d,ext)).then(function(u){done(u,'vid');});
+    }else{
+      var rd=new FileReader();
+      rd.onload=function(ev){
+        _rcResize(ev.target.result,1600,0.75).then(function(small){
+          uploadToStorage(small,dviMediaPath(d,'jpg')).then(function(u){done(u,'img');});
+        });
+      };
+      rd.readAsDataURL(f);
+    }
+  });
+}
+function dviDelMedia(i,mi){
+  var d=dviGet(DVI_CUR);if(!d)return;
+  if(!confirm(t('dviDelPhotoQ')))return;
+  d.items[i].media.splice(mi,1);dviRefreshItem(i);dviQueueSave();
+}
+function dviFinish(){
+  var d=dviGet(DVI_CUR);if(!d)return;
+  var c=dviCounts(d);
+  if(c.none&&!confirm(c.none+' '+t('dviUncheckedQ')))return;
+  var missing=dviFlagged(d).filter(function(x){return!(x.it.note||'').trim();});
+  if(missing.length&&!confirm(missing.length+' '+t('dviNoNoteQ')))return;
+  if(d.status==='In progress'){d.status='Done';d.doneAt=new Date().toISOString();d.doneBy=TP_USER?TP_USER.name:ROLE;}
+  if(_dviRec){try{_dviRec.stop();}catch(e){}}
+  dviFlushSave();
+  var w=WO[d.woId];if(w){w.dviStatus=d.status;}
+  alert(t('dviFinishedMsg'));
+  DVI_CUR=null;dviBack();
+}
+
+// \u2500\u2500 Owner / office: inspections on a work order \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function dviOwnerList(woId){
+  _dviModalWO=woId;DVI_CUR=null;
+  var w=WO[woId];if(!w)return;
+  var list=dviForWO(woId);
+  var h='<div id="dvi-modal-host">';
+  if(list.length){
+    list.forEach(function(d){
+      var c=dviCounts(d);var fl=dviFlagged(d);var tot=fl.reduce(function(s,x){return s+dviItemPrice(x.it);},0);
+      h+='<div style="background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">'+esc(d.tplName)+'</div>'+dviBadge(d.status)+'</div>'
+        +'<div style="font-size:12px;color:#888;margin-top:2px">'+new Date(d.startedAt).toLocaleString()+(d.tech?' \u00b7 '+esc(d.tech):'')+(d.sentAt?' \u00b7 '+t('dviSentOn')+' '+new Date(d.sentAt).toLocaleDateString():'')+'</div>'
+        +dviCountChips(c)
+        +(fl.length?'<div style="font-size:13px;margin-top:8px">'+t('dviRecommended')+': <b>'+fm(tot)+'</b></div>':'')
+        +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'
+        +'<button class="btn bl xs" onclick="dviReview('+d.id+')"><i class="ti ti-file-search"></i>'+t('dviReviewSend')+'</button>'
+        +'<button class="btn xs" onclick="dviOpenModal('+d.id+')"><i class="ti ti-clipboard-check"></i>'+t('dviOpenChecklist')+'</button>'
+        +(ROLE==='owner'?'<button class="btn rd xs" onclick="dviSoftDelete('+d.id+')"><i class="ti ti-trash"></i></button>':'')
+        +'</div></div>';
+    });
+  }else{
+    h+='<div style="font-size:13px;color:#888;padding:10px;background:#f5f5f7;border-radius:10px;margin-bottom:12px">'+t('dviNoneYet')+'</div>';
+  }
+  h+='<div style="font-size:14px;font-weight:600;margin:6px 0 8px">'+t('dviStartNew')+'</div>'+dviPickTemplate(woId,'mod');
+  h+='</div>';
+  oM(t('dviTitle')+' \u2014 SO #'+w.ticket,h,'<button class="btn" onclick="cM();vWO('+woId+')">'+t('dviBackToWO')+'</button>');
+}
+function dviOpenModal(id){
+  var d=dviGet(id);if(!d)return;
+  DVI_CUR=id;DVI_OPEN={};_dviModalWO=d.woId;
+  oM(t('dviTitle')+' \u2014 SO #'+d.ticket,'<div id="dvi-modal-host" style="background:#f5f5f7;margin:-4px;padding:4px;border-radius:10px"><div id="dvi-host">'+dviChecklistHTML(d)+'</div></div>','<button class="btn" onclick="dviOwnerList('+d.woId+')">'+t('dviAllInsp')+'</button>');
+}
+function dviSoftDelete(id){
+  var d=dviGet(id);if(!d)return;
+  if(!confirm(t('dviDeleteQ')))return;
+  d.deleted=true;d.deletedAt=new Date().toISOString();saveAll();dviOwnerList(d.woId);
+}
+
+// Owner review: price each flagged item, then send to the customer
+function dviReview(id){
+  var d=dviGet(id);if(!d)return;
+  _dviModalWO=d.woId;
+  var fl=dviFlagged(d);
+  var h='<div id="dvi-modal-host">'
+    +'<div style="background:#f5f5f7;border-radius:10px;padding:10px 12px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">'+esc(d.customer)+'</div>'+dviBadge(d.status)+'</div><div style="font-size:12px;color:#888">'+esc(d.vehicle)+' \u00b7 '+esc(d.tplName)+'</div>'+dviCountChips(dviCounts(d))+'</div>';
+  if(!fl.length)h+='<div style="font-size:13px;color:#27500A;background:#EAF3DE;border-radius:10px;padding:10px 12px;margin-bottom:10px">'+t('dviAllGood')+'</div>';
+  fl.forEach(function(x){
+    var it=x.it,i=x.i;var red=it.rating==='r';
+    var resp=it.resp==='approved'?'<span style="background:#EAF3DE;color:#27500A;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">'+t('dviApproved')+(it.addedToWO?' \u00b7 '+t('dviOnWO'):'')+'</span>':it.resp==='declined'?'<span style="background:#FCEBEB;color:#501313;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700">'+t('dviDeclined')+'</span>':'';
+    h+='<div style="border:1px solid var(--bd);border-left:5px solid '+(red?'#A32D2D':'#BA7517')+';border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff">'
+      +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px"><div style="font-weight:700;font-size:14px">'+esc(it.en)+'</div>'+resp+'</div>'
+      +'<div style="font-size:11px;color:#888;margin-bottom:3px">'+t('dviTechNote')+'</div><div style="font-size:13px;margin-bottom:6px;white-space:pre-wrap">'+esc(it.note||'\u2014')+'</div>'
+      +'<div class="fg" style="margin-bottom:6px"><label>'+t('dviCustNoteEn')+'</label><textarea rows="2" style="width:100%;padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit" onchange="dviSetF('+d.id+','+i+',\'custEn\',this.value)">'+esc(it.custEn||it.note||'')+'</textarea></div>'
+      +'<div class="fg" style="margin-bottom:6px"><label>'+t('dviCustNoteEs')+'</label><textarea rows="2" style="width:100%;padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit" onchange="dviSetF('+d.id+','+i+',\'custEs\',this.value)">'+esc(it.custEs||'')+'</textarea></div>'
+      +((it.media&&it.media.length)?'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px">'+it.media.map(function(m){return dviMediaThumb(m,null);}).join('')+'</div>':'')
+      +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><span style="background:#E6F1FB;color:#0C447C;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700">'+t('jbJob').toUpperCase()+'</span><input class="li" style="flex:1 1 180px;min-width:0" value="'+esc(it.laborDesc||it.custEn||it.en)+'" onchange="dviSetF('+d.id+','+i+',\'laborDesc\',this.value)"><input class="li" type="number" step="0.25" style="width:60px" value="'+(it.hrs||0)+'" onchange="dviSetF('+d.id+','+i+',\'hrs\',parseFloat(this.value)||0);dviReview('+d.id+')"><span style="font-size:11px;color:#888">hr</span></div>'
+      +(it.parts||[]).map(function(p,pi){return'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 7px 14px;padding-bottom:6px;border-bottom:0.5px dashed var(--bd)"><input class="li" style="flex:1 1 100%;min-width:0" placeholder="'+esc(t('dviPartDesc'))+'" value="'+esc(p.desc)+'" onchange="dviSetP('+d.id+','+i+','+pi+',\'desc\',this.value)"><span style="font-size:11px;color:#888">'+t('dviQty')+'</span><input class="li" type="number" style="width:46px" value="'+(p.qty||1)+'" onchange="dviSetP('+d.id+','+i+','+pi+',\'qty\',parseFloat(this.value)||1);dviReview('+d.id+')"><span style="font-size:11px;color:#888">'+t('dviCost')+' $</span><input class="li" type="number" step="0.01" style="width:70px" value="'+(p.cost||0)+'" onchange="dviSetP('+d.id+','+i+','+pi+',\'cost\',parseFloat(this.value)||0);dviReview('+d.id+')"><span style="font-size:12px;color:#555;flex:1;text-align:right">'+fm((p.qty||1)*dviPartSell(p))+'</span><button class="btn rd xs" onclick="dviDelP('+d.id+','+i+','+pi+')">\u00d7</button></div>';}).join('')
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><button class="btn xs" style="background:#fff;border:1px dashed #BA7517;color:#8a5a00" onclick="dviAddP('+d.id+','+i+')"><i class="ti ti-plus"></i>'+t('dviAddPart')+'</button><div style="font-size:14px;font-weight:700">'+fm(dviItemPrice(it))+'</div></div>'
+      +'</div>';
+  });
+  var total=fl.reduce(function(s,x){return s+dviItemPrice(x.it);},0);
+  if(fl.length)h+='<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;padding:8px 4px 2px"><span>'+t('dviRecommended')+'</span><span>'+fm(total)+'</span></div><div style="font-size:11px;color:#888;padding:0 4px 10px">'+t('dviPlusTax')+'</div>';
+  var declined=fl.filter(function(x){return x.it.resp==='declined';});
+  if(d.custResp)h+='<div style="background:#f5f5f7;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px"><b>'+t('dviCustResponse')+':</b> '+esc(d.custResp.name||'')+' \u00b7 '+new Date(d.custResp.at).toLocaleString()+(d.custResp.sig?'<br><img src="'+esc(d.custResp.sig)+'" style="max-width:200px;height:60px;object-fit:contain;background:#fff;border-radius:6px;margin-top:6px">':'')+(declined.length?'<br><span style="color:#A32D2D">'+declined.length+' '+t('dviDeclinedFollow')+'</span>':'')+'</div>';
+  h+='</div>';
+  var link=dviLink(d);
+  oM(t('dviReviewSend')+' \u2014 SO #'+d.ticket,h,
+    (fl.length?'<button class="btn bl" onclick="dviSend('+d.id+')"><i class="ti ti-send"></i>'+(d.sentAt?t('dviResend'):t('dviSendCust'))+'</button>':'')
+    +'<button class="btn" onclick="dviCopyLink('+d.id+')"><i class="ti ti-link"></i>'+t('dviCopyLink')+'</button>'
+    +'<button class="btn" onclick="window.open(\''+link+'\',\'_blank\')"><i class="ti ti-eye"></i>'+t('dviPreview')+'</button>'
+    +(fl.some(function(x){return x.it.resp==='approved'&&!x.it.addedToWO;})?'<button class="btn gr" onclick="dviApplyApprovals('+d.id+',true)"><i class="ti ti-plus"></i>'+t('dviAddToWO')+'</button>':'')
+    +'<button class="btn" onclick="dviOwnerList('+d.woId+')">'+t('dviAllInsp')+'</button>');
+}
+function dviSetF(id,i,f,v){var d=dviGet(id);if(!d)return;d.items[i][f]=v;dviQueueSave();}
+function dviSetP(id,i,pi,f,v){var d=dviGet(id);if(!d)return;d.items[i].parts[pi][f]=v;dviQueueSave();}
+function dviAddP(id,i){var d=dviGet(id);if(!d)return;d.items[i].parts=d.items[i].parts||[];d.items[i].parts.push({desc:'',qty:1,cost:0});dviReview(id);}
+function dviDelP(id,i,pi){var d=dviGet(id);if(!d)return;d.items[i].parts.splice(pi,1);dviQueueSave();dviReview(id);}
+function dviLink(d){return window.location.origin+window.location.pathname+'?dvi='+d.id+'-'+d.code;}
+function dviCopyLink(id){
+  var d=dviGet(id);if(!d)return;var link=dviLink(d);
+  if(navigator.clipboard)navigator.clipboard.writeText(link).then(function(){alert(t('dviLinkCopied'));}).catch(function(){prompt(t('dviCopyLink'),link);});
+  else prompt(t('dviCopyLink'),link);
+}
+async function dviSend(id){
+  var d=dviGet(id);if(!d)return;
+  var w=WO[d.woId]||{};
+  var cx=(w.custId!==undefined&&CUST[w.custId])?CUST[w.custId]:CUST.find(function(c){return c.name===d.customer;});
+  var phone=(cx&&(cx.cell||cx.phone))||w.phone||'';
+  var email=(cx&&cx.email)||'';
+  var es=(cx&&cx.lang==='es')||d.custLang==='es';
+  var fl=dviFlagged(d);var nR=fl.filter(function(x){return x.it.rating==='r';}).length,nY=fl.length-nR;
+  var link=dviLink(d);
+  var msg=es
+    ?(shop.name+': Inspecci\u00f3n de su '+(d.vehicle||'unidad')+' (SO #'+d.ticket+') lista. '+nR+' urgente(s), '+nY+' para pronto. Vea fotos y apruebe aqu\u00ed: '+link)
+    :(shop.name+': Inspection report for your '+(d.vehicle||'unit')+' (SO #'+d.ticket+') is ready. '+nR+' need repair now, '+nY+' need attention soon. See photos and approve here: '+link);
+  var to=prompt(t('dviSendTo'),phone);
+  if(to===null)return;
+  var sentSms=false,sentEmail=false;
+  if(to&&to.replace(/[^0-9]/g,'').length>=10){
+    var tel='+1'+to.replace(/[^0-9]/g,'').slice(-10);
+    try{var r=await fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})});sentSms=r.ok;}catch(e){}
+    if(!sentSms)window.open('sms:'+tel+'?body='+encodeURIComponent(msg));
+  }
+  if(email&&typeof emailjs!=='undefined'){
+    try{
+      await emailjs.send(ES,ET,{email:email,to_email:email,to_name:d.customer,from_name:shop.name,
+        subject:(es?'Reporte de inspecci\u00f3n':'Inspection report')+' \u2014 SO #'+d.ticket,
+        message:msg.replace(link,'<a href="'+link+'">'+link+'</a>'),shop_phone:shop.phone,shop_addr:shop.addr});
+      sentEmail=true;
+    }catch(e){}
+  }
+  d.sentAt=new Date().toISOString();d.sentTo=[sentSms?to:'',sentEmail?email:''].filter(Boolean).join(', ');
+  if(d.status==='In progress'||d.status==='Done')d.status='Sent';
+  if(WO[d.woId])WO[d.woId].dviStatus=d.status;
+  await saveAll();
+  alert((sentSms?t('dviTextSent')+' ':'')+(sentEmail?t('dviEmailSent')+' ':'')+(!sentSms&&!sentEmail?t('dviNothingSent'):''));
+  dviReview(id);
+}
+
+// Approved items -> work order lines (runs on owner/office devices only)
+function dviApplyApprovals(id,manual){
+  var d=dviGet(id);if(!d)return 0;
+  var w=WO[d.woId];if(!w)return 0;
+  var added=0;
+  (d.items||[]).forEach(function(it){
+    if(it.resp!=='approved'||it.addedToWO)return;
+    var desc=(it.laborDesc||it.custEn||it.en)+' [Inspection]';
+    var rate=parseFloat(shop.laborRate)||0;
+    if(w.jobs||!w.lines||!w.lines.length){
+      w.jobs=w.jobs||[];w.extras=w.extras||[];
+      var j={desc:desc,hrs:parseFloat(it.hrs)||0,rate:rate,tax:false,parts:[],laborSubtotal:0,subtotal:0,fromDvi:d.id};
+      (it.parts||[]).forEach(function(p){if(!p.desc&&!p.cost)return;var c=parseFloat(p.cost)||0,q=parseFloat(p.qty)||1,mk=getMarkup(c),s=getSell(c);j.parts.push({partNum:'',desc:p.desc||'',cost:c,markup:mk,qty:q,sell:s,tax:true,subtotal:+(q*s).toFixed(2)});});
+      w.jobs.push(j);jobRecalc(d.woId,w.jobs.length-1);
+    }else{
+      w.lines.push({type:'labor',desc:desc,cat:'Other',hrs:parseFloat(it.hrs)||0,rate:rate,tax:false,subtotal:+((parseFloat(it.hrs)||0)*rate).toFixed(2)});
+      (it.parts||[]).forEach(function(p){if(!p.desc&&!p.cost)return;var c=parseFloat(p.cost)||0,q=parseFloat(p.qty)||1,s=getSell(c);w.lines.push({type:'part',partNum:'',desc:p.desc||'',qty:q,cost:c,sell:s,markup:getMarkup(c),tax:true,subtotal:+(q*s).toFixed(2)});});
+    }
+    it.addedToWO=true;it.addedAt=new Date().toISOString();added++;
+  });
+  w.dviStatus=d.status;
+  if(added||manual){saveAll();}
+  if(manual){alert(added+' '+t('dviAddedN'));dviReview(id);}
+  return added;
+}
+
+// Background check (owner/office screens): pick up customer responses and
+// finished inspections, notify, and add approved work to the work order.
+function dviSeenKey(d){return 'dvi-seen-'+d.id+'-'+d.status+'-'+((d.custResp&&d.custResp.at)||'');}
+function dviSeen(k){try{return localStorage.getItem(k)==='1';}catch(e){return false;}}
+function dviMarkSeen(k){try{localStorage.setItem(k,'1');}catch(e){}}
+async function dviPoll(){
+  var ss=el('SS');if(!ss||ss.style.display==='none')return;
+  if(_dviSaveT||_saveInFlight>0||_loadState!=='ok')return;
+  var res=await dbL('mttr-dvi');if(!res.ok)return;
+  if(res.updatedAt&&res.updatedAt!==_LOAD_TS['mttr-dvi']){
+    // Only adopt the server copy if this device has no unsaved DVI changes.
+    if(JSON.stringify(DVI)===_LAST_SAVED['mttr-dvi']){
+      try{DVI=JSON.parse(res.value||'[]');}catch(e){return;}
+      _LOAD_TS['mttr-dvi']=res.updatedAt;_LAST_SAVED['mttr-dvi']=JSON.stringify(DVI);
+    }
+  }
+  var changed=false;
+  DVI.forEach(function(d){
+    if(!d||d.deleted)return;
+    var k=dviSeenKey(d);
+    var isResp=d.custResp&&(d.status==='Approved'||d.status==='Partially approved'||d.status==='Declined');
+    if((isResp||d.status==='Done')&&!dviSeen(k)){
+      dviMarkSeen(k);
+      if(isResp){
+        var n=dviApplyApprovals(d.id,false);
+        NOTIFS.unshift({id:'N-'+Date.now()+'-'+d.id,type:'dvi',icon:'ti-clipboard-check',color:d.status==='Declined'?'#A32D2D':'#3B6D11',bg:d.status==='Declined'?'#FCEBEB':'#EAF3DE',msg:'Inspection '+dviStatusLabel(d.status)+': '+d.customer+' \u00b7 SO #'+d.ticket+(n?' \u00b7 '+n+' added to work order':''),read:false,ts:Date.now(),link:'w'});
+      }else{
+        NOTIFS.unshift({id:'N-'+Date.now()+'-'+d.id,type:'dvi',icon:'ti-clipboard-check',color:'#185FA5',bg:'#E6F1FB',msg:'Inspection finished: '+d.customer+' \u00b7 SO #'+d.ticket+' \u2014 review & send',read:false,ts:Date.now(),link:'w'});
+      }
+      if(WO[d.woId])WO[d.woId].dviStatus=d.status;
+      changed=true;
+    }
+  });
+  if(changed){saveAll();if(typeof updNotifBell==='function')updNotifBell();}
+}
+function dviStartPoll(){if(_dviPollT)clearInterval(_dviPollT);_dviPollT=setInterval(function(){dviPoll();},30000);setTimeout(dviPoll,4000);}
+
+// \u2500\u2500 Customer "Photos" + "Inspections" tabs \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function dviCustMedia(c){
+  var groups=[];
+  activeWO().filter(function(w){return w.customer===c.name;}).forEach(function(w){
+    var items=[];
+    var tp=w.tpPhotos||{};
+    ['before','after','diag'].forEach(function(k){(tp[k]||[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)items.push({url:u,type:'img',tag:k});});});
+    TECH_FINDINGS.filter(function(f){return f.woId===w.id;}).forEach(function(f){(f.photos||[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)items.push({url:u,type:'img',tag:'finding'});});});
+    dviForWO(w.id).forEach(function(d){(d.items||[]).forEach(function(it){(it.media||[]).forEach(function(m){items.push({url:m.url,type:m.type,tag:it.en});});});});
+    if(items.length)groups.push({w:w,items:items});
+  });
+  return groups.reverse();
+}
+function dviCustPhotosHTML(ci){
+  var c=CUST[ci];if(!c)return'';
+  var groups=dviCustMedia(c);
+  if(!groups.length)return'<div style="font-size:13px;color:#888;padding:8px 0">'+t('dviNoPhotos')+'</div>';
+  var vehs=[];groups.forEach(function(g){if(g.w.vehicle&&vehs.indexOf(g.w.vehicle)===-1)vehs.push(g.w.vehicle);});
+  var h=vehs.length>1?'<select onchange="dviFilterPhotos(this.value)" style="width:100%;padding:8px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit;margin-bottom:10px"><option value="">'+t('dviAllUnits')+'</option>'+vehs.map(function(v){return'<option>'+esc(v)+'</option>';}).join('')+'</select>':'';
+  groups.forEach(function(g){
+    h+='<div class="dvi-pg" data-veh="'+esc(g.w.vehicle||'')+'" style="margin-bottom:12px"><div style="font-size:12px;font-weight:600;margin-bottom:6px"><span style="color:#185FA5;cursor:pointer" onclick="cM();vWO('+g.w.id+')">SO #'+g.w.ticket+'</span> \u00b7 '+esc(g.w.vehicle||'')+' <span style="color:#888;font-weight:400">'+esc(g.w.date||'')+' \u00b7 '+g.items.length+'</span></div>'
+      +'<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">'+g.items.map(function(m){return dviMediaThumb(m,null);}).join('')+'</div></div>';
+  });
+  return h;
+}
+function dviFilterPhotos(v){Array.prototype.forEach.call(document.querySelectorAll('.dvi-pg'),function(e){e.style.display=(!v||e.getAttribute('data-veh')===v)?'':'none';});}
+function dviCustInspHTML(ci){
+  var c=CUST[ci];if(!c)return'';
+  var list=DVI.filter(function(d){return d&&!d.deleted&&d.customer===c.name;}).slice().reverse();
+  if(!list.length)return'<div style="font-size:13px;color:#888;padding:8px 0">'+t('dviNoneYet')+'</div>';
+  return list.map(function(d){
+    var dec=dviFlagged(d).filter(function(x){return x.it.resp==='declined';});
+    return'<div style="border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer" onclick="cM();dviReview('+d.id+')">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:13px">SO #'+d.ticket+' \u00b7 '+esc(d.vehicle||'')+'</div>'+dviBadge(d.status)+'</div>'
+      +'<div style="font-size:11px;color:#888">'+esc(d.tplName)+' \u00b7 '+new Date(d.startedAt).toLocaleDateString()+'</div>'
+      +(dec.length?'<div style="margin-top:6px;font-size:12px;color:#A32D2D"><b>'+t('dviDeclinedRecs')+':</b> '+dec.map(function(x){return esc(x.it.en);}).join(', ')+'</div>':'')
+      +'</div>';
+  }).join('');
+}
+
+// \u2500\u2500 Settings: templates + saved write-ups editors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+var _dviEdT=null,_dviEdC=null;
+function dviSettingsCard(){
+  return'<div class="card" style="border:1.5px solid #185FA5"><div style="font-size:14px;font-weight:600;margin-bottom:4px;color:#0C447C"><i class="ti ti-clipboard-check" style="font-size:16px;vertical-align:-2px"></i> '+t('dviSetTitle')+'</div>'
+    +'<div style="font-size:12px;color:#888;margin-bottom:10px">'+t('dviSetDesc')+'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn xs bl" onclick="dviEditTpls()"><i class="ti ti-list-check"></i>'+t('dviEditTpls')+' ('+dviTpls().length+')</button><button class="btn xs bl" onclick="dviEditCanned()"><i class="ti ti-message-2"></i>'+t('dviEditCanned')+' ('+dviCannedList().length+')</button></div></div>';
+}
+function dviEditTpls(){_dviEdT=JSON.parse(JSON.stringify(dviTpls()));dviRenderTplEd(-1);}
+function dviRenderTplEd(open){
+  var secOpts=function(sel){return DVI_SEC_ORDER.map(function(k){return'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(DVI_SEC[k][0])+'</option>';}).join('');};
+  var h='<div style="font-size:12px;color:#888;margin-bottom:10px">'+t('dviTplHelp')+'</div>';
+  _dviEdT.forEach(function(tp,ti){
+    h+='<div style="border:1px solid var(--bd);border-radius:10px;margin-bottom:8px;overflow:hidden">'
+      +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#f5f5f7"><input class="li" style="flex:1 1 140px;min-width:0;font-weight:600" value="'+esc(tp.en)+'" onchange="_dviEdT['+ti+'].en=this.value"><input class="li" style="flex:1 1 140px;min-width:0" placeholder="Espa\u00f1ol" value="'+esc(tp.es||'')+'" onchange="_dviEdT['+ti+'].es=this.value">'
+      +'<button class="btn xs" onclick="dviRenderTplEd('+(open===ti?-1:ti)+')">'+(open===ti?'\u25b2':'\u25bc')+' '+tp.items.length+'</button><button class="btn rd xs" onclick="if(confirm(\''+t('dviDelTplQ')+'\')){_dviEdT.splice('+ti+',1);dviRenderTplEd(-1);}">\u00d7</button></div>';
+    if(open===ti){
+      h+='<div style="padding:8px 10px">';
+      tp.items.forEach(function(it,ii){
+        h+='<div style="border-bottom:0.5px solid var(--bd);padding:6px 0 8px"><div style="display:flex;gap:4px;align-items:center;margin-bottom:4px"><select class="li" style="flex:1;min-width:0" onchange="_dviEdT['+ti+'].items['+ii+'][0]=this.value">'+secOpts(it[0])+'</select>'
+          +'<button class="btn xs" onclick="dviMvItem('+ti+','+ii+',-1)">\u2191</button><button class="btn xs" onclick="dviMvItem('+ti+','+ii+',1)">\u2193</button><button class="btn rd xs" onclick="_dviEdT['+ti+'].items.splice('+ii+',1);dviRenderTplEd('+ti+')">\u00d7</button></div>'
+          +'<input class="li" style="width:100%;margin-bottom:4px" placeholder="English" value="'+esc(it[1])+'" onchange="_dviEdT['+ti+'].items['+ii+'][1]=this.value"><input class="li" style="width:100%" placeholder="Espa\u00f1ol" value="'+esc(it[2]||'')+'" onchange="_dviEdT['+ti+'].items['+ii+'][2]=this.value"></div>';
+      });
+      h+='<button class="btn xs bl" onclick="_dviEdT['+ti+'].items.push([\'brakes\',\'\',\'\']);dviRenderTplEd('+ti+')"><i class="ti ti-plus"></i>'+t('dviAddItem')+'</button></div>';
+    }
+    h+='</div>';
+  });
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn xs bl" onclick="_dviEdT.push({id:\'t\'+Date.now(),en:\'New Inspection\',es:\'\',items:[[\'brakes\',\'\',\'\']]});dviRenderTplEd(_dviEdT.length-1)"><i class="ti ti-plus"></i>'+t('dviAddTpl')+'</button>'
+    +'<button class="btn xs" onclick="if(confirm(\''+t('dviResetQ')+'\')){_dviEdT=JSON.parse(JSON.stringify(DVI_DEFAULT_TPLS));dviRenderTplEd(-1);}">'+t('dviReset')+'</button></div>';
+  oM(t('dviEditTpls'),h,'<button class="btn bl" onclick="dviSaveTpls()"><i class="ti ti-device-floppy"></i>'+t('dviSave')+'</button><button class="btn" onclick="cM()">'+t('dviCancel')+'</button>');
+}
+function dviMvItem(ti,ii,dir){var a=_dviEdT[ti].items;var j=ii+dir;if(j<0||j>=a.length)return;var x=a[ii];a[ii]=a[j];a[j]=x;dviRenderTplEd(ti);}
+function dviSaveTpls(){
+  _dviEdT.forEach(function(tp){tp.items=tp.items.filter(function(it){return(it[1]||'').trim();});});
+  shop.dviTpls=_dviEdT;saveAll();cM();rSet();
+}
+function dviEditCanned(){_dviEdC=JSON.parse(JSON.stringify(dviCannedList()));dviRenderCannedEd('');}
+function dviRenderCannedEd(sec){
+  var h='<div style="font-size:12px;color:#888;margin-bottom:8px">'+t('dviCannedHelp')+'</div>'
+    +'<select class="li" style="width:100%;margin-bottom:10px" onchange="dviRenderCannedEd(this.value)"><option value="">'+t('dviAllSections')+'</option>'+DVI_SEC_ORDER.map(function(k){return'<option value="'+k+'"'+(k===sec?' selected':'')+'>'+esc(DVI_SEC[k][0])+'</option>';}).join('')+'</select>';
+  _dviEdC.forEach(function(c,ci){
+    if(sec&&c.sec!==sec)return;
+    h+='<div style="border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-bottom:8px">'
+      +'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:4px"><select class="li" style="flex:1 1 120px;min-width:0" onchange="_dviEdC['+ci+'].sec=this.value">'+DVI_SEC_ORDER.map(function(k){return'<option value="'+k+'"'+(k===c.sec?' selected':'')+'>'+esc(DVI_SEC[k][0])+'</option>';}).join('')+'</select>'
+      +'<input class="li" style="flex:1 1 140px;min-width:0" placeholder="'+esc(t('dviKeywords'))+'" value="'+esc(c.kw||'')+'" onchange="_dviEdC['+ci+'].kw=this.value"><input class="li" type="number" step="0.25" style="width:60px" value="'+(c.hrs||0)+'" onchange="_dviEdC['+ci+'].hrs=parseFloat(this.value)||0"><span style="font-size:11px;color:#888;align-self:center">hr</span><button class="btn rd xs" onclick="_dviEdC.splice('+ci+',1);dviRenderCannedEd(\''+sec+'\')">\u00d7</button></div>'
+      +'<textarea class="li" rows="2" style="width:100%;margin-bottom:4px" onchange="_dviEdC['+ci+'].en=this.value">'+esc(c.en)+'</textarea>'
+      +'<textarea class="li" rows="2" style="width:100%;margin-bottom:4px" placeholder="Espa\u00f1ol" onchange="_dviEdC['+ci+'].es=this.value">'+esc(c.es||'')+'</textarea>'
+      +(c.parts||[]).map(function(p,pi){return'<div style="display:flex;gap:4px;margin:0 0 4px 14px"><input class="li" style="flex:1" value="'+esc(p.desc)+'" onchange="_dviEdC['+ci+'].parts['+pi+'].desc=this.value"><input class="li" type="number" style="width:46px" value="'+(p.qty||1)+'" onchange="_dviEdC['+ci+'].parts['+pi+'].qty=parseFloat(this.value)||1"><span style="font-size:11px;color:#888;align-self:center">'+t('dviCost')+' $</span><input class="li" type="number" step="0.01" style="width:70px" value="'+(p.cost||0)+'" onchange="_dviEdC['+ci+'].parts['+pi+'].cost=parseFloat(this.value)||0"><button class="btn rd xs" onclick="_dviEdC['+ci+'].parts.splice('+pi+',1);dviRenderCannedEd(\''+sec+'\')">\u00d7</button></div>';}).join('')
+      +'<button class="btn xs" style="margin-left:14px;background:#fff;border:1px dashed #BA7517;color:#8a5a00" onclick="_dviEdC['+ci+'].parts=_dviEdC['+ci+'].parts||[];_dviEdC['+ci+'].parts.push({desc:\'\',qty:1,cost:0});dviRenderCannedEd(\''+sec+'\')"><i class="ti ti-plus"></i>'+t('dviAddPart')+'</button>'
+      +'</div>';
+  });
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn xs bl" onclick="_dviEdC.unshift({id:\'c\'+Date.now(),sec:\''+(sec||'brakes')+'\',kw:\'\',en:\'\',es:\'\',hrs:1,parts:[]});dviRenderCannedEd(\''+sec+'\')"><i class="ti ti-plus"></i>'+t('dviAddCanned')+'</button>'
+    +'<button class="btn xs" onclick="if(confirm(\''+t('dviResetQ')+'\')){_dviEdC=JSON.parse(JSON.stringify(DVI_DEFAULT_CANNED));dviRenderCannedEd(\'\');}">'+t('dviReset')+'</button></div>';
+  oM(t('dviEditCanned'),h,'<button class="btn bl" onclick="dviSaveCanned()"><i class="ti ti-device-floppy"></i>'+t('dviSave')+'</button><button class="btn" onclick="cM()">'+t('dviCancel')+'</button>');
+}
+function dviSaveCanned(){shop.dviCanned=_dviEdC.filter(function(c){return(c.en||'').trim();});saveAll();cM();rSet();}
+
+// \u2500\u2500 Public customer report (?dvi=ID-CODE) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function dvT(k){return(TR[DVI_PL]||TR.en)[k]||TR.en[k]||k;}
+function showDviPage(param){
+  var body=el('sdv-body');if(!body)return;
+  var parts=String(param||'').split('-');var id=parseInt(parts[0],10);var code=parts.slice(1).join('-');
+  var d=DVI.find(function(x){return x&&x.id===id&&x.code===code&&!x.deleted;});
+  if(!d){body.innerHTML='<div style="padding:60px 20px;text-align:center;color:#888">'+dvT('dviPubNotFound')+'<br><br>'+esc(shop.phone)+'</div>';return;}
+  if(!DVI_PL||DVI_PL==='auto')DVI_PL=d.custLang==='es'?'es':'en';
+  var fl=dviFlagged(d);
+  var answered=!!d.custResp;
+  fl.forEach(function(x){if(_dviPubResp[x.i]===undefined)_dviPubResp[x.i]=x.it.resp||'';});
+  var es=DVI_PL==='es';
+  function note(it){return es?(it.custEs||it.custEn||it.note||''):(it.custEn||it.note||'');}
+  function lbl(it){return es?(it.es||it.en):it.en;}
+  var c=dviCounts(d);
+  var h='<div style="background:#185FA5;padding:20px 16px 22px;color:#fff">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:19px;font-weight:800">'+esc(shop.name)+'</div>'
+    +'<div style="display:flex;gap:4px">'+['en','es'].map(function(l){return'<button onclick="DVI_PL=\''+l+'\';showDviPage(\''+esc(param)+'\')" style="padding:4px 10px;border-radius:12px;border:1px solid rgba(255,255,255,0.6);background:'+(DVI_PL===l?'#fff':'transparent')+';color:'+(DVI_PL===l?'#185FA5':'#fff')+';font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">'+l.toUpperCase()+'</button>';}).join('')+'</div></div>'
+    +'<div style="font-size:14px;opacity:.85;margin-top:2px">'+dvT('dviPubTitle')+'</div></div>';
+  h+='<div style="padding:14px;max-width:640px;margin:0 auto">';
+  h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">'+esc(d.vehicle||'')+(d.unitNum?' \u00b7 '+dvT('dviUnit')+' '+esc(d.unitNum):'')+'</div>'
+    +'<div style="font-size:12px;color:#888">'+esc(d.customer)+' \u00b7 SO #'+esc(String(d.ticket))+' \u00b7 '+new Date(d.doneAt||d.startedAt).toLocaleDateString()+(d.tech?' \u00b7 '+dvT('dviTech')+': '+esc(d.tech):'')+'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'
+    +'<span style="background:#FCEBEB;color:#A32D2D;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700">'+c.r+' '+dvT('dviPubRed')+'</span>'
+    +'<span style="background:#FFF3CD;color:#8a5a00;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700">'+c.y+' '+dvT('dviPubYellow')+'</span>'
+    +'<span style="background:#EAF3DE;color:#27500A;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700">'+c.g+' '+dvT('dviPubGreen')+'</span></div></div>';
+  if(answered)h+='<div style="background:#EAF3DE;color:#27500A;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;font-weight:600">\u2713 '+dvT('dviPubAlready')+' '+esc(d.custResp.name||'')+' \u00b7 '+new Date(d.custResp.at).toLocaleString()+'</div>';
+  fl.forEach(function(x){
+    var it=x.it,i=x.i,red=it.rating==='r';var r=_dviPubResp[i];
+    h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;border-left:6px solid '+(red?'#A32D2D':'#BA7517')+'">'
+      +'<div style="display:inline-block;background:'+(red?'#A32D2D':'#BA7517')+';color:#fff;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-bottom:6px">'+(red?dvT('dviPubNow'):dvT('dviPubSoon'))+'</div>'
+      +'<div style="font-size:15px;font-weight:700;margin-bottom:4px">'+esc(lbl(it))+'</div>'
+      +'<div style="font-size:14px;color:#333;line-height:1.5;margin-bottom:8px">'+esc(note(it))+'</div>';
+    if(it.media&&it.media.length){
+      h+='<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px">'+it.media.map(function(m){
+        return m.type==='vid'?'<video src="'+esc(m.url)+'" controls playsinline preload="metadata" style="height:150px;max-width:240px;border-radius:10px;background:#000;flex-shrink:0"></video>'
+          :'<img src="'+esc(m.url)+'" onclick="window.open(this.src,\'_blank\')" style="height:150px;max-width:220px;object-fit:cover;border-radius:10px;flex-shrink:0;cursor:pointer">';
+      }).join('')+'</div>';
+    }
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:13px;color:#888">'+dvT('dviPubEst')+'</span><span style="font-size:18px;font-weight:800;color:#185FA5">'+fm(dviItemPrice(it))+'</span></div>';
+    if(answered){
+      h+='<div style="text-align:center;padding:8px;border-radius:10px;font-weight:700;background:'+(it.resp==='approved'?'#EAF3DE':'#FCEBEB')+';color:'+(it.resp==='approved'?'#27500A':'#501313')+'">'+(it.resp==='approved'?dvT('dviApproved'):dvT('dviDeclined'))+'</div>';
+    }else{
+      h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+        +'<button id="sdv-a-'+i+'" onclick="dviPubPick('+d.id+','+i+',\'approved\')" style="padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;border:2px solid #3B6D11;background:'+(r==='approved'?'#3B6D11':'#fff')+';color:'+(r==='approved'?'#fff':'#3B6D11')+'">\u2713 '+dvT('dviPubApprove')+'</button>'
+        +'<button id="sdv-d-'+i+'" onclick="dviPubPick('+d.id+','+i+',\'declined\')" style="padding:13px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;border:2px solid #A32D2D;background:'+(r==='declined'?'#A32D2D':'#fff')+';color:'+(r==='declined'?'#fff':'#A32D2D')+'">\u2717 '+dvT('dviPubDecline')+'</button></div>';
+    }
+    h+='</div>';
+  });
+  var greens=(d.items||[]).filter(function(it){return it.rating==='g';});
+  if(greens.length)h+='<details style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px"><summary style="font-size:14px;font-weight:600;color:#27500A;cursor:pointer">\u2713 '+greens.length+' '+dvT('dviPubPassed')+'</summary><div style="margin-top:8px">'+greens.map(function(it){return'<div style="font-size:13px;padding:5px 0;border-bottom:0.5px solid #eee;display:flex;justify-content:space-between;gap:8px"><span>'+esc(lbl(it))+'</span>'+((it.media&&it.media.length)?'<a href="'+esc(it.media[0].url)+'" target="_blank" style="color:#185FA5;font-size:12px">'+dvT('dviPubPhoto')+'</a>':'')+'</div>';}).join('')+'</div></details>';
+  var appr=fl.filter(function(x){return _dviPubResp[x.i]==='approved';}).reduce(function(s,x){return s+dviItemPrice(x.it);},0);
+  if(fl.length){
+    h+='<div style="background:#E6F1FB;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;color:#0C447C;font-weight:600">'+dvT('dviPubApprTotal')+'</div><div style="font-size:11px;color:#888">'+dvT('dviPlusTax')+'</div></div><div id="sdv-total" style="font-size:22px;font-weight:800;color:#185FA5">'+fm(appr)+'</div></div>';
+  }
+  if(!answered&&fl.length){
+    h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px">'
+      +'<div style="font-size:14px;font-weight:600;margin-bottom:6px">'+dvT('dviPubYourName')+'</div>'
+      +'<input id="sdv-name" value="'+esc(window._dviPubName||'')+'" oninput="window._dviPubName=this.value" style="width:100%;padding:11px;font-size:15px;border:1px solid #ddd;border-radius:10px;font-family:inherit;margin-bottom:10px">'
+      +'<div style="font-size:14px;font-weight:600;margin-bottom:4px">'+dvT('dviPubSign')+'</div>'
+      +'<div style="font-size:12px;color:#888;margin-bottom:6px">'+dvT('dviPubAuthText')+'</div>'
+      +'<canvas id="sdv-sig" width="600" height="200" style="width:100%;height:150px;border:1.5px solid #ddd;border-radius:10px;background:#fff;touch-action:none"></canvas>'
+      +'<button onclick="var c=el(\'sdv-sig\');c.getContext(\'2d\').clearRect(0,0,c.width,c.height)" style="font-size:12px;color:#888;background:none;border:none;cursor:pointer;font-family:inherit;padding:4px 0">'+dvT('dviPubClear')+'</button>'
+      +'<button id="sdv-submit" onclick="dviPubSubmit(\''+esc(param)+'\')" style="width:100%;margin-top:8px;padding:15px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit">'+dvT('dviPubSubmit')+'</button></div>';
+  }
+  h+='<div style="text-align:center;font-size:12px;color:#888;padding:14px 0">'+dvT('dviPubQuestions')+' '+esc(shop.phone)+'<br>'+esc(shop.name)+' \u00b7 '+esc(shop.addr)+'</div></div>';
+  body.innerHTML=h;
+  var cv=el('sdv-sig');if(cv)wireSigPad(cv,function(){});
+}
+// Update one item's choice in place (re-rendering the page would wipe a signature already drawn)
+function dviPubPick(id,i,val){
+  var d=dviGet(id);if(!d)return;
+  _dviPubResp[i]=val;
+  var a=el('sdv-a-'+i),b=el('sdv-d-'+i);
+  if(a){a.style.background=val==='approved'?'#3B6D11':'#fff';a.style.color=val==='approved'?'#fff':'#3B6D11';}
+  if(b){b.style.background=val==='declined'?'#A32D2D':'#fff';b.style.color=val==='declined'?'#fff':'#A32D2D';}
+  var tot=dviFlagged(d).filter(function(x){return _dviPubResp[x.i]==='approved';}).reduce(function(s,x){return s+dviItemPrice(x.it);},0);
+  var te=el('sdv-total');if(te)te.textContent=fm(tot);
+}
+async function dviPubSubmit(param){
+  var parts=String(param).split('-');var id=parseInt(parts[0],10);
+  var d=dviGet(id);if(!d||d.custResp)return;
+  var fl=dviFlagged(d);
+  var undecided=fl.filter(function(x){return!_dviPubResp[x.i];});
+  if(undecided.length){alert(dvT('dviPubDecideAll'));return;}
+  var name=(el('sdv-name')&&el('sdv-name').value||'').trim();
+  if(!name){alert(dvT('dviPubNeedName'));return;}
+  var cv=el('sdv-sig');var blank=document.createElement('canvas');blank.width=cv.width;blank.height=cv.height;
+  if(cv.toDataURL()===blank.toDataURL()){alert(dvT('dviPubNeedSig'));return;}
+  var btn=el('sdv-submit');if(btn){btn.disabled=true;btn.textContent=dvT('dviPubSaving');}
+  var before=JSON.stringify(d);
+  fl.forEach(function(x){x.it.resp=_dviPubResp[x.i];x.it.respAt=new Date().toISOString();});
+  var nA=fl.filter(function(x){return x.it.resp==='approved';}).length;
+  d.status=nA===fl.length?'Approved':nA===0?'Declined':'Partially approved';
+  d.custResp={name:name,sig:cv.toDataURL('image/png'),at:new Date().toISOString(),ua:navigator.userAgent,lang:DVI_PL};
+  var ok=await saveAll();
+  if(!ok){
+    var orig=JSON.parse(before);Object.keys(orig).forEach(function(k){d[k]=orig[k];});delete d.custResp;
+    if(btn){btn.disabled=false;btn.textContent=dvT('dviPubSubmit');}
+    alert(dvT('dviPubSaveFail')+' '+shop.phone);return;
+  }
+  if(typeof emailjs!=='undefined'&&shop.email){
+    try{emailjs.send(ES,ET,{email:shop.email,to_email:shop.email,to_name:shop.name,from_name:d.customer,subject:'Inspection '+d.status+' \u2014 SO #'+d.ticket,message:d.customer+' ('+name+') '+d.status.toLowerCase()+' the inspection for '+d.vehicle+' (SO #'+d.ticket+'): '+nA+' of '+fl.length+' items approved.',shop_phone:shop.phone,shop_addr:shop.addr});}catch(e){}
+  }
+  el('sdv-body').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;text-align:center;padding:30px;gap:14px">'
+    +'<div style="font-size:56px">'+(nA?'\u2705':'\ud83d\udccb')+'</div><div style="font-size:22px;font-weight:800">'+dvT('dviPubThanks')+'</div>'
+    +'<div style="font-size:14px;color:#666;max-width:300px">'+(nA?dvT('dviPubThanksA'):dvT('dviPubThanksD'))+'</div>'
+    +'<div style="font-size:13px;color:#888">'+esc(shop.name)+' \u00b7 '+esc(shop.phone)+'</div></div>';
+}
+
 (async function(){
   var skip=setTimeout(function(){var b=el('skip-load');if(b)b.style.display='block';},4000);
   var loadedOK=false;
@@ -11477,7 +12403,11 @@ function fpRender(ci){
   var invParam=urlP.get('inv');
   var authParam=urlP.get('auth');
   var portalParam=urlP.get('portal');
-  if(invParam!==null){
+  var dviParam=urlP.get('dvi');
+  if(dviParam!==null){
+    showScr('SDV');
+    showDviPage(dviParam);
+  } else if(invParam!==null){
     showScr('SIN');
     showSharedInvoice(invParam);
   } else if(authParam!==null){
@@ -11497,6 +12427,7 @@ function fpRender(ci){
   }
   startBackgroundPoll();
   updNotifBell();
+  if(dviParam===null)dviStartPoll();
 })();
 </script>
 </body>
