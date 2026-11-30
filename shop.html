@@ -1914,7 +1914,7 @@ function walkAround(wid){
     // Mileage & VIN
     +'<div class="g2" style="margin-bottom:12px">'
     +'<div class="fg" style="margin-bottom:0"><label>Mileage at Drop-Off *</label><input id="wa-miles" type="number" value="'+(wa.miles||w.unit&&w.unit.miles||'')+'" placeholder="Current odometer" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"></div>'
-    +'<div class="fg" style="margin-bottom:0"><label>VIN Confirmed</label><div style="display:flex;gap:5px"><input id="wa-vin" value="'+(wa.vin||w.unit&&w.unit.vin||'')+'" placeholder="17-digit VIN" style="flex:1;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit"><button type="button" onclick="scanVINBtn(this.dataset.f)" data-f="wa-vin" title="Scan VIN barcode" style="padding:7px 11px;background:#534AB7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit"><i class="ti ti-scan"></i></button><button type="button" onclick="vinQuickLookup(this.dataset.f)" data-f="wa-vin" style="padding:7px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit"><i class=ti ti-search></i> Lookup</button></div></div>'
+    +'<div class="fg" style="margin-bottom:0"><label>VIN Confirmed</label><div style="display:flex;gap:5px"><input id="wa-vin" value="'+(wa.vin||w.unit&&w.unit.vin||'')+'" placeholder="17-digit VIN" maxlength="17" style="flex:1;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit"><button type="button" onclick="scanVINBtn(this.dataset.f)" data-f="wa-vin" title="Scan VIN barcode" style="padding:7px 11px;background:#534AB7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit"><i class="ti ti-scan"></i></button><button type="button" onclick="vinQuickLookup(this.dataset.f)" data-f="wa-vin" style="padding:7px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit"><i class=ti ti-search></i> Lookup</button></div></div>'
     +'</div>'
     // Photos grid
     +'<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px"><i class="ti ti-camera"></i> Vehicle Photos ('+takenCount+'/4) — date/time stamped automatically</div>'
@@ -2172,7 +2172,7 @@ function nWO(){
     +'<div id="nw2-unitnew" style="display:none;margin-top:8px">'
     +'<div class="fg full"><label>Unit Type</label><select id="nw2-type" '+F+'>'+typeO+'</select></div>'
     +'<div class="fg full"><label>VIN \u2014 scan or type, auto-fills below</label><div style="display:flex;gap:5px">'
-    +'<input id="nw2-vin" placeholder="17-digit VIN" style="flex:1;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;font-family:inherit;text-transform:uppercase">'
+    +'<input id="nw2-vin" placeholder="17-digit VIN" maxlength="17" style="flex:1;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;font-family:inherit;text-transform:uppercase">'
     +'<button type="button" onclick="scanVINBtn(this.dataset.f)" data-f="nw2-vin" title="Scan VIN barcode" style="padding:7px 11px;background:#534AB7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit"><i class="ti ti-scan"></i></button>'
     +'<button type="button" onclick="vinQuickLookup(this.dataset.f)" data-f="nw2-vin" style="padding:7px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit"><i class="ti ti-search"></i></button></div></div>'
     +'<div class="g2"><div class="fg"><label>Year</label><input id="nw2-yr" '+F+'></div>'
@@ -6248,7 +6248,7 @@ function buildCI(){
     +'<div class="fg"><label>Make *</label><input id="ci-mk" placeholder="Freightliner..." style="width:100%"></div>'
     +'<div class="fg"><label>Model</label><input id="ci-md" placeholder="Cascadia..." style="width:100%"></div>'
     +'<div class="fg"><label>Engine</label><input id="ci-en" placeholder="DD15, ISX..." style="width:100%"></div>'
-    +'<div class="fg"><label>VIN</label><div style="display:flex;gap:5px"><input id="ci-vin" placeholder="17-digit VIN" style="flex:1" onblur="if(this.value.length>=11)ciVINLookup()"><button type="button" onclick="scanVINBtn(this.dataset.f)" data-f="ci-vin" title="Scan VIN barcode" style="padding:7px 11px;background:#534AB7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit"><i class="ti ti-scan"></i></button><button type="button" onclick="ciVINLookup()" style="padding:7px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;white-space:nowrap"><i class="ti ti-search"></i> Lookup</button></div></div>'
+    +'<div class="fg"><label>VIN</label><div style="display:flex;gap:5px"><input id="ci-vin" placeholder="17-digit VIN" maxlength="17" style="flex:1" onblur="if(this.value.length>=11)ciVINLookup()"><button type="button" onclick="scanVINBtn(this.dataset.f)" data-f="ci-vin" title="Scan VIN barcode" style="padding:7px 11px;background:#534AB7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit"><i class="ti ti-scan"></i></button><button type="button" onclick="ciVINLookup()" style="padding:7px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;white-space:nowrap"><i class="ti ti-search"></i> Lookup</button></div></div>'
     +'<div class="fg"><label>Miles</label><input id="ci-mi" type="number" placeholder="Odometer" style="width:100%"></div>'
     +'<div class="fg"><label>License Plate</label><input id="ci-pl" placeholder="ABC-1234" style="width:100%"></div>'
     +'<div class="fg"><label>Unit #</label><input id="ci-un" placeholder="Fleet number" style="width:100%"></div>'
@@ -7198,7 +7198,13 @@ function invVIN(inv){
   return'';
 }
 async function decodeVIN(vin, callback){
-  vin=vin.trim().toUpperCase();
+  // Barcode scanners (camera or USB-gun style) occasionally double-fire or
+  // leave stray characters, producing a VIN-field value longer than a real
+  // 17-character VIN (e.g. the scan repeating its first few characters at
+  // the end). Rather than silently failing NHTSA's lookup on that garbage,
+  // strip anything that isn't a valid VIN character and cap it at 17 so a
+  // glitched scan still has a chance to decode correctly.
+  vin=vin.trim().toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g,'').slice(0,17);
   if(vin.length<11){alert(t('errVinTooShort'));return;}
   try{
     var res=await fetch(AIPROXY+'/decode-vin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vin:vin})});
@@ -7455,7 +7461,7 @@ function buildFleetCI(){
     +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">Unit # *</label><input id="fc-unit" placeholder="Unit number" style="width:100%;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"></div>'
     +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">Year/Make</label><input id="fc-vehicle" placeholder="2020 Freightliner..." style="width:100%;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"></div>'
     +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">Mileage</label><input id="fc-miles" type="number" placeholder="Miles" style="width:100%;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"></div>'
-    +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">VIN</label><div style="display:flex;gap:5px"><input id="fc-vin" placeholder="VIN" style="flex:1;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"><button type="button" onclick="autoFillVINFleet()" style="padding:9px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit"><i class="ti ti-search"></i></button></div></div>'
+    +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">VIN</label><div style="display:flex;gap:5px"><input id="fc-vin" placeholder="VIN" maxlength="17" style="flex:1;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"><button type="button" onclick="autoFillVINFleet()" style="padding:9px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit"><i class="ti ti-search"></i></button></div></div>'
     +'</div></div>';
 
   // Additional notes
