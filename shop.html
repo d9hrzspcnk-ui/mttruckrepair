@@ -1236,6 +1236,42 @@ function _currentCategoryJSON(){
 // verify, so don't save" - NOT as "no conflicts found" - since a network
 // hiccup during this check is exactly what used to let saves silently
 // overwrite newer data on the server.
+// With several workers always having the app open, a conflict check that
+// blocks a save just because SOMETHING in the whole invoices/work-orders
+// list changed (even a different, unrelated record) made the app nearly
+// unusable for real multi-user use - everyone constantly blocked everyone
+// else. These three categories store one record per `id` that's assigned
+// once on creation and never reused or reordered (soft-delete only, no
+// splicing), so we can safely compare record-by-record: only a change to
+// the SAME record by someone else is a real conflict; a change to a
+// different record just gets merged in alongside ours.
+var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates'];
+function _mergeArraysById(baselineJSON,serverJSON,localJSON){
+  var baseline,server,local;
+  try{
+    baseline=JSON.parse(baselineJSON||'[]');
+    server=JSON.parse(serverJSON||'[]');
+    local=JSON.parse(localJSON||'[]');
+  }catch(e){return null;}
+  if(!Array.isArray(baseline)||!Array.isArray(server)||!Array.isArray(local))return null;
+  function byId(arr){var m={};arr.forEach(function(r){if(r&&r.id!=null)m[r.id]=r;});return m;}
+  var baseById=byId(baseline),srvById=byId(server),locById=byId(local);
+  var changedByOthers={},changedByUs={};
+  Object.keys(srvById).forEach(function(id){if(JSON.stringify(srvById[id])!==JSON.stringify(baseById[id]))changedByOthers[id]=true;});
+  Object.keys(locById).forEach(function(id){if(JSON.stringify(locById[id])!==JSON.stringify(baseById[id]))changedByUs[id]=true;});
+  var conflictIds=Object.keys(changedByUs).filter(function(id){return changedByOthers[id];});
+  if(conflictIds.length)return{conflict:true,conflictIds:conflictIds};
+  var mergedById={};
+  Object.keys(srvById).forEach(function(id){mergedById[id]=srvById[id];});
+  Object.keys(changedByUs).forEach(function(id){mergedById[id]=locById[id];});
+  var merged=Object.keys(mergedById).map(function(id){return mergedById[id];}).sort(function(a,b){return a.id-b.id;});
+  return{conflict:false,merged:merged};
+}
+function _applyMergedCategory(shortKey,mergedArr){
+  if(shortKey==='wo')WO=mergedArr;
+  else if(shortKey==='inv')INV=mergedArr;
+  else if(shortKey==='estimates')ESTIMATES=mergedArr;
+}
 async function checkForConflicts(keys){
   try{
     var r=await fetchT(SB+'/rest/v1/shop_data?select=key,updated_at',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}},15000);
@@ -1275,10 +1311,26 @@ async function saveAll(){
         return false;
       }
       if(cf.conflicts.length){
-        var ci=el('sv-ind');
-        if(ci){ci.innerHTML='<i class="ti ti-alert-triangle"></i>NOT SAVED';ci.style.color='#A32D2D';ci.style.opacity='1';}
-        alert(t('errSaveConflictPre')+cf.conflicts.join(', ')+t('errSaveConflictPost'));
-        return false;
+        var trueConflicts=[];
+        for(var ci2=0;ci2<cf.conflicts.length;ci2++){
+          var shortKey=cf.conflicts[ci2];
+          var fullKey='mttr-'+shortKey;
+          if(_MERGEABLE_KEYS.indexOf(fullKey)===-1){trueConflicts.push(shortKey);continue;}
+          var srvRes=await dbL(fullKey);
+          if(!srvRes.ok){trueConflicts.push(shortKey);continue;}
+          var mergeResult=_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
+          if(!mergeResult||mergeResult.conflict){trueConflicts.push(shortKey);continue;}
+          // Safe to merge: someone else's changes were to different records
+          // than ours, so combine both instead of blocking either side.
+          all[fullKey]=JSON.stringify(mergeResult.merged);
+          _applyMergedCategory(shortKey,mergeResult.merged);
+        }
+        if(trueConflicts.length){
+          var ci=el('sv-ind');
+          if(ci){ci.innerHTML='<i class="ti ti-alert-triangle"></i>NOT SAVED';ci.style.color='#A32D2D';ci.style.opacity='1';}
+          alert(t('errSaveConflictPre')+trueConflicts.join(', ')+t('errSaveConflictPost'));
+          return false;
+        }
       }
     }
     var batchTs=new Date().toISOString();
