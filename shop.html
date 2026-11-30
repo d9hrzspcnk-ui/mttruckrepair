@@ -204,6 +204,7 @@ tr:last-child td{border-bottom:none}
     <div class="ni" id="n-c" onclick="goP('c')"><i class="ti ti-users"></i>Customers</div>
     <div class="ni" id="n-p" onclick="goP('p')"><i class="ti ti-box"></i>Inventory<span class="nb" id="nb-p">0</span></div>
     <div class="ni" id="n-pm" onclick="goP('pm')"><i class="ti ti-engine"></i>PM<span class="nb" id="nb-pm" style="display:none">0</span></div>
+    <div class="ni" id="n-cr" onclick="goP('cr')"><i class="ti ti-book"></i>Engine Ref</div>
     <div class="ni" id="n-a" onclick="goP('a')"><i class="ti ti-calendar"></i>Appts</div>
     <div class="ni" id="n-sr" onclick="goP('sr')"><i class="ti ti-clipboard-list"></i>Requests<span class="nb" id="nb-sr" style="display:none">0</span></div>
     <div class="ni" id="n-r" onclick="goP('r')"><i class="ti ti-chart-bar"></i>Reports</div><div class="ni" id="n-pf" onclick="goP('pf')"><i class="ti ti-chart-pie"></i>Profit</div><div class="ni" id="n-t" onclick="goP('t')"><i class="ti ti-id-badge"></i>Techs<span class="nb" id="nb-t">0</span></div><div class="ni" id="n-s" onclick="goP('s')"><i class="ti ti-settings"></i>Settings</div>
@@ -308,7 +309,7 @@ tr:last-child td{border-bottom:none}
 var SB='https://hkiydqsvvorhvazpmkwb.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhraXlkcXN2dm9yaHZhenBta3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNTM5NjAsImV4cCI6MjA5NDcyOTk2MH0.LKEcb5SlZqT2RYQRx9Pr3gW6H3pVCboIXGrSjqq5f_0';
 var ES='service_72vdqgv',ET='template_eia8k4h',EK='QC4JaQRWi_9mkE1ze';
 var PIN='1234',OPIN='',ROLE='owner',pe='',APP_LANG='en';
-var WO=[],INV=[],CUST=[],PARTS=[],TECH=['Guillermo'],PMS=[],APPTS=[],VENDORS=[],KITS=[],ESTIMATES=[],EXPENSES=[],SVCREQ=[],RETURNS=[];
+var WO=[],INV=[],CUST=[],PARTS=[],TECH=['Guillermo'],PMS=[],APPTS=[],VENDORS=[],KITS=[],ESTIMATES=[],EXPENSES=[],SVCREQ=[],RETURNS=[],ENGINE_REF=[];
 // Soft-delete: records are never spliced out (their array index is their .id,
 // and other code depends on that staying stable). Every list/search/report/
 // export must read through these instead of the raw arrays so a deleted
@@ -1088,6 +1089,7 @@ function el(id){return document.getElementById(id);}
 function gv(id){var e=el(id);return e?e.value.trim():'';}
 function fm(n){return '$'+parseFloat(n||0).toFixed(2);}
 function td(){return new Date().toLocaleDateString();}
+function td2(){return new Date().toISOString().slice(0,10);}
 function bdg(s,p){var m={'Open':'#E6F1FB,#0C447C','In Progress':'#FFF3CD,#664D03','Completed':'#D1E7DD,#0A3622','Waiting Parts':'#F8D7DA,#58151C','Paid':'#D1E7DD,#0A3622','Unpaid':'#F8D7DA,#58151C','Partial':'#FFF3CD,#664D03','Written Off':'#E5E5EA,#48484A','Pending':'#FFF3CD,#664D03','Approved':'#D1E7DD,#0A3622','Declined':'#F8D7DA,#58151C'};var c=(m[s]||'#E6F1FB,#0C447C').split(',');return'<span style="background:'+c[0]+';color:'+c[1]+';padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600">'+s+'</span>';}
 function invActive(iv){return iv.status!=='Paid'&&iv.status!=='Written Off';}
 
@@ -1227,7 +1229,8 @@ function _currentCategoryJSON(){
     'mttr-tech-codes':JSON.stringify(TECH_CODES),'mttr-estimates':JSON.stringify(ESTIMATES),
     'mttr-notifs':JSON.stringify(NOTIFS),'mttr-estc':JSON.stringify({estc:estc}),
     'mttr-tech-timelog':JSON.stringify(TECH_TIMELOG),'mttr-tech-findings':JSON.stringify(TECH_FINDINGS),
-    'mttr-exp':JSON.stringify(EXPENSES),'mttr-svcreq':JSON.stringify(SVCREQ),'mttr-returns':JSON.stringify(RETURNS)
+    'mttr-exp':JSON.stringify(EXPENSES),'mttr-svcreq':JSON.stringify(SVCREQ),'mttr-returns':JSON.stringify(RETURNS),
+    'mttr-engine-ref':JSON.stringify(ENGINE_REF)
   };
 }
 // Returns {ok:true, conflicts:[...]} when the server was actually asked and
@@ -1348,7 +1351,7 @@ async function saveAll(){
   return !failed;
 }
 async function loadAll(){
-  var ks=['wo','inv','cust','parts','shop','tech','pms','appts','vendors','kits','ctrs','estimates','estc','notifs','tech-reqs','tech-clocks','tech-codes','tech-timelog','tech-findings','exp','svcreq','returns'];
+  var ks=['wo','inv','cust','parts','shop','tech','pms','appts','vendors','kits','ctrs','estimates','estc','notifs','tech-reqs','tech-clocks','tech-codes','tech-timelog','tech-findings','exp','svcreq','returns','engine-ref'];
   var vs=await Promise.all(ks.map(function(k){return dbL('mttr-'+k);}));
   var anyFailed=false;
   ks.forEach(function(k,i){
@@ -1360,7 +1363,7 @@ async function loadAll(){
       if(k==='wo')WO=d;else if(k==='inv')INV=d;else if(k==='cust')CUST=d;else if(k==='parts')PARTS=d;
       else if(k==='shop')Object.assign(shop,d);else if(k==='tech')TECH=d;
       else if(k==='pms')PMS=d;else if(k==='appts')APPTS=d;else if(k==='vendors')VENDORS=d;else if(k==='kits')KITS=d;
-      else if(k==='tech-reqs')TECH_REQS=d;else if(k==='tech-clocks')TECH_CLOCKS=d;else if(k==='tech-codes')TECH_CODES=d;else if(k==='estimates')ESTIMATES=d;else if(k==='notifs')NOTIFS=d;else if(k==='estc'&&d.estc)estc=d.estc;else if(k==='tech-timelog')TECH_TIMELOG=d;else if(k==='tech-findings')TECH_FINDINGS=d;else if(k==='exp')EXPENSES=d;else if(k==='svcreq')SVCREQ=d;else if(k==='returns')RETURNS=d;
+      else if(k==='tech-reqs')TECH_REQS=d;else if(k==='tech-clocks')TECH_CLOCKS=d;else if(k==='tech-codes')TECH_CODES=d;else if(k==='estimates')ESTIMATES=d;else if(k==='notifs')NOTIFS=d;else if(k==='estc'&&d.estc)estc=d.estc;else if(k==='tech-timelog')TECH_TIMELOG=d;else if(k==='tech-findings')TECH_FINDINGS=d;else if(k==='exp')EXPENSES=d;else if(k==='svcreq')SVCREQ=d;else if(k==='returns')RETURNS=d;else if(k==='engine-ref')ENGINE_REF=d;
       else if(k==='ctrs'){if(d.woc)woc=d.woc;if(d.invc)invc=d.invc;if(d.PIN)PIN=d.PIN;if(d.OPIN!=null)OPIN=d.OPIN;}
     }catch(ex){anyFailed=true;}
   });
@@ -1372,6 +1375,48 @@ async function loadAll(){
   if(!anyFailed)_LAST_SAVED=_currentCategoryJSON();
   _loadState=anyFailed?'incomplete':'ok';
   return !anyFailed;
+}
+// One-time seed of Cummins engine reference data (maintenance intervals,
+// part numbers, and manual document numbers/links) gathered from QuickServe
+// for the shop's 5 registered engines. Numbers and part numbers are plain
+// facts, not Cummins' copyrighted text - no manual/procedure content is
+// copied here, only document titles and numbers used to build a link back
+// to the real thing on QuickServe. Runs once; after that staff edit this
+// data directly in the Engine Reference screen, same as any other category.
+function seedEngineRefIfNeeded(){
+  if(shop._engineRefSeeded||ENGINE_REF.length)return;
+  var today=td2();
+  ENGINE_REF=[
+    {id:0,esn:'80054454',model:'X15 CM2350 X114B',oilFilterPart:'4367100',
+     oilInterval:'Vocational use (dump/mixer/delivery/logging/fire truck/crane/refuse/recreational): 20,000 mi / 500 hrs / 12 mo. Regular highway trucking: based on fuel economy - see Fuel Filter interval note for the duty-cycle bands.',
+     fuelInterval:'Pressure-side filter by duty cycle (standard oil / extended-life oil): Extreme Severe (<3mpg) ~4,500mi; Severe (3-4.9mpg) ~25,000/~40,000mi; Short Haul (5-5.9mpg) ~40,000/~50,000mi; Normal (6-6.9mpg) ~50,000/~60,000mi; Light (7+mpg) ~60,000/~75,000mi.',
+     dpfInterval:'DPF cleaning by duty cycle: Severe (≤5.5mpg) 250,000-400,000mi; Normal (5.5-6.5mpg) 400,000-600,000mi; Light (6.5-7.5mpg) 600,000-800,000mi.',
+     notes:'',checkedDate:today,
+     manuals:[{title:'Wiring Diagram',docNum:'5411185'},{title:'Fault Code Troubleshooting Manual',docNum:'5411184'},{title:'Service Manual',docNum:'5411181'},{title:'Fluids for Cummins® Products Service Manual',docNum:'5411406'},{title:'Owners Manual',docNum:'5411183'},{title:'Operation and Maintenance Manual',docNum:'5411182'}]},
+    {id:1,esn:'79317362',model:'ISX CM871',oilFilterPart:'3101869',
+     oilInterval:'25,000 mi / 800 hrs / 6 mo (oil and fuel filter changed together at this interval).',
+     fuelInterval:'Same as oil - 25,000 mi / 800 hrs / 6 mo.',
+     dpfInterval:'',notes:'',checkedDate:today,
+     manuals:[{title:'Wiring Diagram',docNum:'4021575'},{title:'Fault Code Troubleshooting Manual',docNum:'5612994'},{title:'Service Manual (Signature/ISX/QSX15)',docNum:'3666239'},{title:'Fluids for Cummins® Products Service Manual',docNum:'5411406'},{title:'Holset® Air Compressors Master Repair Manual',docNum:'3666121'},{title:'ICON Idle Control System Master Repair Manual',docNum:'3666415'},{title:'Owners Manual',docNum:'4960314'},{title:'Operation and Maintenance Manual',docNum:'3666251'}]},
+    {id:2,esn:'73912936',model:'ISB6.7 CM2350 B101',oilFilterPart:'3937736',
+     oilInterval:'15,000 mi / 500 hrs / 6 mo (oil and fuel filter changed together at this interval).',
+     fuelInterval:'Same as oil - 15,000 mi / 500 hrs / 6 mo.',
+     dpfInterval:'',notes:'',checkedDate:today,
+     manuals:[{title:'Wiring Diagram',docNum:'4310801'},{title:'Fault Code Troubleshooting Manual',docNum:'4310800'},{title:'Service Manual',docNum:'2883567'},{title:'Fluids for Cummins® Products Service Manual',docNum:'5411406'},{title:'Owners Manual',docNum:'2883566'},{title:'Operation and Maintenance Manual',docNum:'2883565'}]},
+    {id:3,esn:'79918221',model:'ISX15 CM2350 X101',oilFilterPart:'4367100',
+     oilInterval:'Vocational use: 20,000 mi / 500 hrs / 12 mo. Regular highway trucking: based on fuel economy, same bands as ESN 80054454 (same engine platform).',
+     fuelInterval:'Same fuel-economy bands as ESN 80054454 (same engine platform): Extreme Severe ~4,500mi; Severe ~25,000/~40,000mi; Short Haul ~40,000/~50,000mi; Normal ~50,000/~60,000mi; Light ~60,000/~75,000mi.',
+     dpfInterval:'Same bands as ESN 80054454 (same engine platform): Severe 250,000-400,000mi; Normal 400,000-600,000mi; Light 600,000-800,000mi.',
+     notes:'',checkedDate:today,
+     manuals:[{title:'Wiring Diagram',docNum:'4310638'},{title:'Fault Code Troubleshooting Manual',docNum:'4310637'},{title:'Service Manual',docNum:'4310641'},{title:'Fluids for Cummins® Products Service Manual',docNum:'5411406'},{title:'Owners Manual',docNum:'4310639'},{title:'Operation and Maintenance Manual',docNum:'4310640'}]},
+    {id:4,esn:'79429854',model:'ISX15 CM2250',oilFilterPart:'2882674',
+     oilInterval:'25,000 mi / 800 hrs / 6 mo (oil and fuel filter changed together at this interval).',
+     fuelInterval:'Same as oil - 25,000 mi / 800 hrs / 6 mo.',
+     dpfInterval:'',notes:'May contain a cylinder block requiring 152mm cylinder liners - check TSB110277 before ordering parts or starting any work on this engine.',checkedDate:today,
+     manuals:[{title:'Wiring Diagram',docNum:'4022234'},{title:'Fault Code Troubleshooting Manual',docNum:'5579805'},{title:'Service Manual',docNum:'4022250'},{title:'PowerGen QSX15 Service Manual',docNum:'4310664'},{title:'Fluids for Cummins® Products Service Manual',docNum:'5411406'},{title:'Owners Manual',docNum:'2883360'},{title:'PowerGen Owners Manual',docNum:'4310665'},{title:'Operation and Maintenance Manual',docNum:'2883361'},{title:'PowerGen Operation and Maintenance Manual',docNum:'4310666'}]}
+  ];
+  shop._engineRefSeeded=true;
+  saveAll();
 }
 
 function showScr(id){['SL','SH','SP','SCI','SS','STK','SBA','SRS','SFC','SIN','SAU','SFP'].forEach(function(s){var e=el(s);if(e){e.style.display='none';}});var t=el(id);if(t){t.style.display=(id==='SH'||id==='SP'||id==='SL')?'flex':'block';}}
@@ -1400,16 +1445,16 @@ function updD(){for(var i=0;i<4;i++){var d=el('d'+i);if(d){d.style.background=i<
 
 function goP(p){
   curP=p;
-  var t={d:'Dashboard',w:'Service Orders',e:'Estimates',i:'Invoices',c:'Customers',p:'Inventory',pm:'PM Tracker',a:'Appointments',sr:'Service Requests',r:'Reports & QuickBooks',s:'Settings',t:'Tech Activity',pf:'Profit Dashboard'};
-  var b={d:'New Order',w:'New Order',e:'New Estimate',i:'New Invoice',c:'New Customer',p:'Add Part',pm:'Add PM',a:'New Appt',sr:'',r:'Export to QB',s:'Save',t:'',pf:''};
+  var t={d:'Dashboard',w:'Service Orders',e:'Estimates',i:'Invoices',c:'Customers',p:'Inventory',pm:'PM Tracker',a:'Appointments',sr:'Service Requests',r:'Reports & QuickBooks',s:'Settings',t:'Tech Activity',pf:'Profit Dashboard',cr:'Engine Reference'};
+  var b={d:'New Order',w:'New Order',e:'New Estimate',i:'New Invoice',c:'New Customer',p:'Add Part',pm:'Add PM',a:'New Appt',sr:'',r:'Export to QB',s:'Save',t:'',pf:'',cr:'Add Engine'};
   el('pg-title').textContent=t[p]||p;
   el('hdr-lbl').textContent=b[p]||'New';
   document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on');});
   var nav=el('n-'+p);if(nav)nav.classList.add('on');
-  if(p==='d')rDash();else if(p==='w')rWO();else if(p==='e')rEST();else if(p==='i')rINV();else if(p==='c')rCUST();else if(p==='p')rParts();else if(p==='pm')rPM();else if(p==='a')rAppts();else if(p==='sr')rSvcReq();else if(p==='r')rReports();else if(p==='s')rSet();else if(p==='t')rOwnerTechs();else if(p==='pf')rProfit();
+  if(p==='d')rDash();else if(p==='w')rWO();else if(p==='e')rEST();else if(p==='i')rINV();else if(p==='c')rCUST();else if(p==='p')rParts();else if(p==='pm')rPM();else if(p==='a')rAppts();else if(p==='sr')rSvcReq();else if(p==='r')rReports();else if(p==='s')rSet();else if(p==='t')rOwnerTechs();else if(p==='pf')rProfit();else if(p==='cr')rEngineRef();
 }
 function hdrAct(){
-  if(curP==='d'||curP==='w')nWO();else if(curP==='e')nEst();else if(curP==='i')nInv();else if(curP==='c')nCust();else if(curP==='p')nPart();else if(curP==='pm')nPM();else if(curP==='a')nAppt();else if(curP==='s')saveSet();
+  if(curP==='d'||curP==='w')nWO();else if(curP==='e')nEst();else if(curP==='i')nInv();else if(curP==='c')nCust();else if(curP==='p')nPart();else if(curP==='pm')nPM();else if(curP==='a')nAppt();else if(curP==='s')saveSet();else if(curP==='cr')nEngineRef();
 }
 var _modLock=false;
 function oM(title,body,acts){el('m-title').textContent=title;el('m-body').innerHTML=body;el('m-act').innerHTML=acts||'';el('MOD').style.display='block';}
@@ -5546,6 +5591,71 @@ function isDue(p){
   return dueByMiles||dueByDate;
 }
 
+// ── CUMMINS ENGINE REFERENCE ────────────────────────────────
+// Maintenance intervals, part numbers, and manual document numbers for the
+// shop's registered Cummins engines. Only facts and document titles/numbers
+// are stored here - never full manual/procedure text, which stays on
+// QuickServe (qsLink builds a direct link back to the real document there).
+function qsLink(docNum){return'https://quickserve.cummins.com/qs3/portal/service/manual/en/'+docNum+'/';}
+function rEngineRef(){
+  var rows=ENGINE_REF.length?ENGINE_REF.map(function(e,i){return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vEngineRef('+i+')">'+esc(e.esn)+'</td><td style="padding:7px 9px">'+esc(e.model)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(e.oilFilterPart||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+(e.manuals||[]).length+' doc(s)</td><td style="padding:7px 9px;font-size:11px;color:#888">'+(e.checkedDate||'—')+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs" onclick="vEngineRef('+i+')">View</button><button class="btn xs rd" onclick="delEngineRef('+i+')">Del</button></td></tr>';}).join(''):'<tr><td colspan="6" style="padding:16px;color:#888;font-size:12px">No engines yet. Click Add Engine.</td></tr>';
+  el('pg-body').innerHTML='<div style="font-size:12px;color:#888;margin-bottom:10px">Maintenance intervals, part numbers, and manual links by Cummins Engine Serial Number (ESN). Facts and links only - open the manual link on QuickServe for full procedures/diagrams.</div><div class="sr"><i class="ti ti-search" style="color:#888"></i><input placeholder="Search ESN or model..." oninput="fEngineRef(this.value)"></div><div class="tbl"><table><thead><tr><th>ESN</th><th>Model</th><th>Oil Filter #</th><th>Manuals</th><th>Checked</th><th></th></tr></thead><tbody id="er-tb">'+rows+'</tbody></table></div>';
+}
+function fEngineRef(q){
+  var r=el('er-tb');if(!r)return;q=q.toLowerCase();
+  var hits=ENGINE_REF.filter(function(e){return(e.esn||'').toLowerCase().includes(q)||(e.model||'').toLowerCase().includes(q);});
+  r.innerHTML=hits.length?hits.map(function(e){var i=ENGINE_REF.indexOf(e);return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vEngineRef('+i+')">'+esc(e.esn)+'</td><td style="padding:7px 9px">'+esc(e.model)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(e.oilFilterPart||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+(e.manuals||[]).length+' doc(s)</td><td style="padding:7px 9px;font-size:11px;color:#888">'+(e.checkedDate||'—')+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs" onclick="vEngineRef('+i+')">View</button><button class="btn xs rd" onclick="delEngineRef('+i+')">Del</button></td></tr>';}).join(''):'<tr><td colspan="6" style="padding:16px;color:#888;font-size:12px">No matches.</td></tr>';
+}
+function nEngineRef(){
+  oM('Add Engine',
+    '<div class="g2">'
+    +'<div class="fg"><label>Engine Serial Number (ESN) *</label><input id="er-esn" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Model</label><input id="er-model" placeholder="e.g. X15 CM2350 X114B" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Oil Filter Part #</label><input id="er-oilpart" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Checked Date</label><input id="er-checked" type="date" value="'+td2()+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg full"><label>Oil Change Interval</label><textarea id="er-oilint" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical"></textarea></div>'
+    +'<div class="fg full"><label>Fuel Filter Interval</label><textarea id="er-fuelint" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical"></textarea></div>'
+    +'<div class="fg full"><label>DPF Interval (if applicable)</label><textarea id="er-dpfint" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical"></textarea></div>'
+    +'<div class="fg full"><label>Notes</label><textarea id="er-notes" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical"></textarea></div>'
+    +'<div class="fg full"><label>Manuals (one per line: Title | Document Number)</label><textarea id="er-manuals" rows="4" placeholder="Wiring Diagram | 5411185&#10;Fault Code Troubleshooting Manual | 5411184" style="width:100%;padding:8px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:monospace;resize:vertical"></textarea></div>'
+    +'</div>',
+    '<button class="btn bl" onclick="svEngineRef(null)"><i class="ti ti-check"></i>Save</button><button class="btn" onclick="cM()">Cancel</button>'
+  );
+}
+function vEngineRef(i){
+  var e=ENGINE_REF[i];if(!e)return;
+  var manualRows=(e.manuals||[]).map(function(m){return'<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--bd)"><div style="font-size:13px">'+esc(m.title)+' <span style="color:#888;font-size:11px">('+esc(m.docNum)+')</span></div><a href="'+qsLink(m.docNum)+'" target="_blank" class="btn xs bl">Open on QuickServe</a></div>';}).join('')||'<p style="font-size:12px;color:#888">No manuals listed.</p>';
+  oM('Engine '+e.esn+' — '+e.model,
+    '<div class="g2">'
+    +'<div class="fg"><label>Engine Serial Number (ESN)</label><input id="er-esn" value="'+esc(e.esn)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Model</label><input id="er-model" value="'+esc(e.model)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Oil Filter Part #</label><input id="er-oilpart" value="'+esc(e.oilFilterPart||'')+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Checked Date</label><input id="er-checked" type="date" value="'+esc(e.checkedDate||td2())+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg full"><label>Oil Change Interval</label><textarea id="er-oilint" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical">'+esc(e.oilInterval||'')+'</textarea></div>'
+    +'<div class="fg full"><label>Fuel Filter Interval</label><textarea id="er-fuelint" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical">'+esc(e.fuelInterval||'')+'</textarea></div>'
+    +'<div class="fg full"><label>DPF Interval (if applicable)</label><textarea id="er-dpfint" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical">'+esc(e.dpfInterval||'')+'</textarea></div>'
+    +'<div class="fg full"><label>Notes</label><textarea id="er-notes" rows="2" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;resize:vertical">'+esc(e.notes||'')+'</textarea></div>'
+    +'<div class="fg full"><label>Manuals (one per line: Title | Document Number)</label><textarea id="er-manuals" rows="4" style="width:100%;padding:8px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:monospace;resize:vertical">'+(e.manuals||[]).map(function(m){return esc(m.title)+' | '+esc(m.docNum);}).join('\n')+'</textarea></div>'
+    +'</div>'
+    +'<div style="font-size:12px;font-weight:600;margin:14px 0 6px;color:#555;text-transform:uppercase;letter-spacing:.5px">Quick Links</div>'
+    +manualRows,
+    '<button class="btn bl" onclick="svEngineRef('+i+')"><i class="ti ti-check"></i>Save</button><button class="btn" onclick="cM()">Cancel</button>'
+  );
+}
+function svEngineRef(i){
+  var esn=gv('er-esn');
+  if(!esn){alert('Enter the Engine Serial Number (ESN).');return;}
+  var manuals=gv('er-manuals').split('\n').map(function(line){var p=line.split('|');return p.length>1?{title:p[0].trim(),docNum:p[1].trim()}:null;}).filter(function(m){return m&&m.title&&m.docNum;});
+  var rec={id:(i!=null&&ENGINE_REF[i])?ENGINE_REF[i].id:ENGINE_REF.length,esn:esn,model:gv('er-model'),oilFilterPart:gv('er-oilpart'),
+    oilInterval:gv('er-oilint'),fuelInterval:gv('er-fuelint'),dpfInterval:gv('er-dpfint'),notes:gv('er-notes'),
+    checkedDate:el('er-checked')?el('er-checked').value:td2(),manuals:manuals};
+  if(i!=null&&ENGINE_REF[i])ENGINE_REF[i]=rec;else ENGINE_REF.push(rec);
+  saveAll();cM();rEngineRef();
+}
+function delEngineRef(i){
+  if(!confirm('Delete this engine reference entry?'))return;
+  ENGINE_REF.splice(i,1);saveAll();rEngineRef();
+}
 function rPM(){
   var due=PMS.filter(isDue);
   var rows=PMS.length?PMS.map(function(p,i){return'<tr><td style="padding:7px 9px;font-weight:600">'+esc(p.customer)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(p.vehicle)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(p.pmType)+'</td><td style="padding:7px 9px;font-size:11px">'+(p.lastDate||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+(p.dueMiles?p.dueMiles+' mi':'—')+'</td><td style="padding:7px 9px;font-size:11px">'+(p.dueDate||'—')+'</td><td style="padding:7px 9px">'+(isDue(p)?'<span style="background:#F8D7DA;color:#58151C;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">Due Soon</span>':'<span style="background:#D1E7DD;color:#0A3622;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">OK</span>')+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs bl" onclick="sPMRem('+i+')"><i class="ti ti-send"></i></button><button class="btn xs" onclick="ePM('+i+')">Edit</button><button class="btn xs rd" onclick="PMS.splice('+i+',1);saveAll();rPM()">Del</button></td></tr>';}).join(''):'<tr><td colspan="8" style="padding:16px;color:#888;font-size:12px">No PM schedules. Click Add PM.</td></tr>';
@@ -11295,6 +11405,7 @@ function fpRender(ci){
   clearTimeout(skip);
   if(!loadedOK)setTimeout(function(){alert(t('warnDataNotConfirmed'));},300);
   migrateTech();
+  if(loadedOK)seedEngineRefIfNeeded();
   el('SL').style.display='none';
   // Check URL params for direct links
   var urlP=new URLSearchParams(window.location.search);
