@@ -4944,6 +4944,50 @@ function svCustBulkPay(ci){
   if(res.newlyPaid.length===1)autoNotify('invoice_paid',res.newlyPaid[0]);
   else vCust(ci);
 }
+var CUMMINS_PROFILES=[
+  ['X15 CM2350 X114B Efficiency Series','5411182','5411184','5411185'],
+  ['ISX CM871','3666251','5612994','4021575'],
+  ['ISB6.7 CM2350 B101','2883565','4310800','4310801'],
+  ['ISX15 CM2350 X101','4310640','4310637','4310638'],
+  ['ISX15 CM2250','2883361','5579805','4022234']
+];
+Object.assign(TR.en,{
+  cumminsReference:'Cummins engine reference',cumminsSelect:'Choose an engine version',
+  cumminsMaintenance:'Operation & Maintenance',cumminsFaults:'Fault code manual',
+  cumminsWiring:'Wiring diagram',cumminsParts:'Cummins Parts',
+  cumminsMatch:'Match the full engine version before using these references. Use the truck\'s actual ESN for parts fitment and campaigns.',
+  cumminsEngine:'Engine version'
+});
+Object.assign(TR.es,{
+  cumminsReference:'Referencia de motores Cummins',cumminsSelect:'Seleccione la versi\u00f3n del motor',
+  cumminsMaintenance:'Operaci\u00f3n y mantenimiento',cumminsFaults:'Manual de c\u00f3digos de falla',
+  cumminsWiring:'Diagrama el\u00e9ctrico',cumminsParts:'Repuestos Cummins',
+  cumminsMatch:'Confirme la versi\u00f3n completa del motor. Use el n\u00famero de serie real del motor para verificar repuestos y campa\u00f1as.',
+  cumminsEngine:'Versi\u00f3n del motor'
+});
+function cumminsReference(){
+  var options=CUMMINS_PROFILES.map(function(profile,index){
+    return '<option value="'+index+'">'+esc(profile[0])+'</option>';
+  }).join('');
+  return '<details style="margin:8px 0;padding:10px;background:#fff;border:0.5px solid var(--bd);border-radius:8px">'
+    +'<summary style="cursor:pointer;color:#185FA5;font-weight:600">'+t('cumminsReference')+'</summary>'
+    +'<select aria-label="'+t('cumminsEngine')+'" style="width:100%;margin:8px 0" onchange="showCumminsReference(this)">'
+    +'<option value="">'+t('cumminsSelect')+'</option>'+options+'</select>'
+    +'<div></div><p style="font-size:12px;color:#555;margin:6px 0 0">'+t('cumminsMatch')+'</p></details>';
+}
+function showCumminsReference(select){
+  var profile=select.value===''?null:CUMMINS_PROFILES[Number(select.value)];
+  var portal='https://quickserve.cummins.com/qs3/portal/service/';
+  var refs=profile?[
+    [portal+'manual/en/'+profile[1]+'/',t('cumminsMaintenance')],
+    [portal+'manual/en/'+profile[2]+'/',t('cumminsFaults')],
+    [portal+'wiring/english/'+profile[3]+'/',t('cumminsWiring')],
+    ['https://parts.cummins.com/',t('cumminsParts')]
+  ]:[];
+  select.nextElementSibling.innerHTML=refs.map(function(ref){
+    return '<a style="display:block;margin:5px 0" href="'+ref[0]+'" target="_blank" rel="noopener noreferrer">'+ref[1]+'</a>';
+  }).join('');
+}
 function buildUnitRows(ci){
   var c=CUST[ci];
   if(!c.units||!c.units.length)return'<p style="font-size:13px;color:#888;padding:8px 0">No units on file.</p>';
@@ -4962,7 +5006,7 @@ function buildUnitRows(ci){
       +'<span><strong>Plate:</strong> '+esc(u.plate||'—')+'</span>'
       +'<span><strong>Miles:</strong> '+esc(u.miles||'—')+'</span>'
       +'<span><strong>Trailer #:</strong> '+esc(u.trailer||'—')+'</span>'
-      +'</div></div>';
+      +'</div>'+cumminsReference()+'</div>';
   }).join('');
 }
 function svCust(i){
@@ -8686,6 +8730,7 @@ function tpRenderWO(){
     });
   }
   if(TP_TAB==='codes'){
+    h+=cumminsReference();
     var diagPhs=getWODiagPhotos(w.id);
     h+='<input id="tp-diag-inp" type="file" accept="image/*" capture="environment" style="display:none" onchange="tpAddDiagPhoto(this)">'
       +'<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
