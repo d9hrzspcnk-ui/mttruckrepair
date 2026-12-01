@@ -1360,7 +1360,65 @@ function _currentCategoryJSON(){
 // splicing), so we can safely compare record-by-record: only a change to
 // the SAME record by someone else is a real conflict; a change to a
 // different record just gets merged in alongside ours.
-var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi'];
+var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi','mttr-tech-timelog','mttr-tech-reqs','mttr-tech-findings','mttr-tech-clocks','mttr-tech-codes'];
+// Tech Portal data changes from several phones at once all day (every
+// clock-in, lunch, parts request). These lists keep their order (newest
+// first) and can have records removed, so they use their own merge:
+var _ORDERED_LIST_KEYS=['tech-timelog','tech-reqs','tech-findings'];
+var _KEYED_OBJ_KEYS=['tech-clocks','tech-codes'];
+// Record-by-record merge for lists with string ids that keep their order
+// and may have records removed. Only the same record changed differently
+// on both sides is a real conflict.
+function _mergeOrderedById(baselineJSON,serverJSON,localJSON){
+  var baseline,server,local;
+  try{baseline=JSON.parse(baselineJSON||'[]');server=JSON.parse(serverJSON||'[]');local=JSON.parse(localJSON||'[]');}catch(e){return null;}
+  if(!Array.isArray(baseline)||!Array.isArray(server)||!Array.isArray(local))return null;
+  function byId(arr){var m={};arr.forEach(function(r){if(r&&r.id!=null)m[r.id]=r;});return m;}
+  if(local.some(function(r){return !r||r.id==null;})||server.some(function(r){return !r||r.id==null;}))return null;
+  var B=byId(baseline),S=byId(server),L=byId(local);
+  function js(x){return JSON.stringify(x);}
+  var conflict=[];
+  var out={};
+  // start from the server copy
+  Object.keys(S).forEach(function(id){out[id]=S[id];});
+  // our edits and additions
+  Object.keys(L).forEach(function(id){
+    if(js(L[id])===js(B[id]))return;            // we didn't touch it
+    if(js(L[id])===js(S[id]))return;            // same as server already
+    if(B[id]!==undefined&&js(S[id])!==js(B[id]))conflict.push(id); // both changed it differently (or they deleted it)
+    else out[id]=L[id];
+  });
+  // our deletions
+  Object.keys(B).forEach(function(id){
+    if(L[id]!==undefined)return;
+    if(S[id]!==undefined&&js(S[id])!==js(B[id]))conflict.push(id);
+    else delete out[id];
+  });
+  if(conflict.length)return{conflict:true,conflictIds:conflict};
+  // order: our new records first (as they appear locally), then the server order
+  var merged=[],seen={};
+  local.forEach(function(r){if(S[r.id]===undefined&&out[r.id]&&!seen[r.id]){merged.push(out[r.id]);seen[r.id]=1;}});
+  server.forEach(function(r){if(out[r.id]&&!seen[r.id]){merged.push(out[r.id]);seen[r.id]=1;}});
+  return{conflict:false,merged:merged};
+}
+// Key-by-key merge for objects like {techName: clock} or {woId: [codes]}.
+function _mergeKeyedObj(baselineJSON,serverJSON,localJSON){
+  var B,S,L;
+  try{B=JSON.parse(baselineJSON||'{}');S=JSON.parse(serverJSON||'{}');L=JSON.parse(localJSON||'{}');}catch(e){return null;}
+  if(!B||!S||!L||Array.isArray(S)||Array.isArray(L))return null;
+  function js(x){return JSON.stringify(x);}
+  var out=JSON.parse(JSON.stringify(S)),conflict=[];
+  var keys={};[B,S,L].forEach(function(o){Object.keys(o).forEach(function(k){keys[k]=1;});});
+  Object.keys(keys).forEach(function(k){
+    var ours=js(L[k])!==js(B[k]),theirs=js(S[k])!==js(B[k]);
+    if(!ours)return;
+    if(js(L[k])===js(S[k]))return;
+    if(theirs){conflict.push(k);return;}
+    if(L[k]===undefined)delete out[k];else out[k]=L[k];
+  });
+  if(conflict.length)return{conflict:true,conflictIds:conflict};
+  return{conflict:false,merged:out};
+}
 // ctrs (woc/invc/PIN/OPIN) changes on EVERY new work order, invoice, or
 // estimate created anywhere in the shop, so with several people/kiosks
 // open at once it was going stale constantly - blocking otherwise-unrelated
@@ -1398,7 +1456,7 @@ function _mergeArraysById(baselineJSON,serverJSON,localJSON){
   var changedByOthers={},changedByUs={};
   Object.keys(srvById).forEach(function(id){if(JSON.stringify(srvById[id])!==JSON.stringify(baseById[id]))changedByOthers[id]=true;});
   Object.keys(locById).forEach(function(id){if(JSON.stringify(locById[id])!==JSON.stringify(baseById[id]))changedByUs[id]=true;});
-  var conflictIds=Object.keys(changedByUs).filter(function(id){return changedByOthers[id];});
+  var conflictIds=Object.keys(changedByUs).filter(function(id){return changedByOthers[id]&&JSON.stringify(locById[id])!==JSON.stringify(srvById[id]);});
   if(conflictIds.length)return{conflict:true,conflictIds:conflictIds};
   var mergedById={};
   Object.keys(srvById).forEach(function(id){mergedById[id]=srvById[id];});
@@ -1411,6 +1469,11 @@ function _applyMergedCategory(shortKey,merged){
   else if(shortKey==='inv')INV=merged;
   else if(shortKey==='estimates')ESTIMATES=merged;
   else if(shortKey==='dvi')DVI=merged;
+  else if(shortKey==='tech-timelog')TECH_TIMELOG=merged;
+  else if(shortKey==='tech-reqs')TECH_REQS=merged;
+  else if(shortKey==='tech-findings')TECH_FINDINGS=merged;
+  else if(shortKey==='tech-clocks')TECH_CLOCKS=merged;
+  else if(shortKey==='tech-codes')TECH_CODES=merged;
   else if(shortKey==='ctrs'){if(merged.woc!=null)woc=merged.woc;if(merged.invc!=null)invc=merged.invc;if(merged.PIN)PIN=merged.PIN;if(merged.OPIN!=null)OPIN=merged.OPIN;}
 }
 async function checkForConflicts(keys){
@@ -1459,7 +1522,10 @@ async function saveAll(){
           if(_MERGEABLE_KEYS.indexOf(fullKey)===-1){trueConflicts.push(shortKey);continue;}
           var srvRes=await dbL(fullKey);
           if(!srvRes.ok){trueConflicts.push(shortKey);continue;}
-          var mergeResult=shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]):_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
+          var mergeResult=shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :_ORDERED_LIST_KEYS.indexOf(shortKey)!==-1?_mergeOrderedById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :_KEYED_OBJ_KEYS.indexOf(shortKey)!==-1?_mergeKeyedObj(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
           if(!mergeResult||mergeResult.conflict){trueConflicts.push(shortKey);continue;}
           // Safe to merge: someone else's changes were to different records
           // than ours, so combine both instead of blocking either side.
