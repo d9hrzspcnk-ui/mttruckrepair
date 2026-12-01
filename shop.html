@@ -1148,6 +1148,7 @@ dviTplHelp:'Cada plantilla es una lista. Toque la flecha para editar sus puntos 
 dviVidTooBig:'Ese video es muy grande (m\u00e1s de 50 MB). Grabe un clip m\u00e1s corto (unos 30 segundos).',dviVoice:'Nota de voz',dviYellow:'pronto'
 });
 Object.assign(TR.en,{
+techLangLbl:'Tech Portal language',
 jtTitle:'Job Timer',jtNotStarted:'Not Started',jtWorking:'Working',jtWaitParts:'Waiting \u2014 Parts',jtWaitApproval:'Waiting \u2014 Customer Approval',jtPaused:'Paused',jtCompleted:'Completed',jtWaitTime:'Wait time',jtStartedAt:'Started',jtRunningFor:'Running for',jtHelp:'Tap Start when you begin working on this truck. It pauses by itself when you clock out, go to lunch, or start another job.',jtStart:'Start Job',jtWaitBtn:'Waiting for Parts',jtResume:'Back to Work',jtFinish:'Finished',jtTotal:'Total',jtNeedClockIn:'Clock in first, then start the job timer.',jtNeedEndLunch:'End your lunch first, then start the job timer.',
 prTitle:'Tech Productivity',prLast4:'Last 4 wks',prTech:'Tech',prPaid:'Paid hrs',prJob:'Job hrs',prBilled:'Billed hrs',prProd:'Productivity',prEff:'Efficiency',prCost:'Labor cost',prBilledRev:'Billed labor',prCPB:'Cost / billed hr',prShopTotal:'Shop total',prNoData:'No clock-in or job timer data for this week yet.',
 prExplain:'<strong>Productivity</strong> = job hrs \u00F7 paid hrs (target {pt}%): how much of the paid day went to trucks. <strong>Efficiency</strong> = billed hrs \u00F7 job hrs (target {et}%): over 100% means the job was billed for more time than it took. Labor cost = paid hrs \u00D7 tech $/hr \u00D7 (1 + {b}% payroll taxes &amp; comp). Billed hrs come from invoices dated this week.',
@@ -1156,6 +1157,7 @@ prFlagTitle:'Jobs that took over 125% of billed time',prHrsWorked:'hrs worked',p
 prSetTitle:'Productivity Settings',prSetHelp:'Each tech\'s $/hr is set in Settings \u2192 Technicians. Burden covers payroll taxes and workers\' comp on top of wages.',prBurden:'Labor burden %',prProdTarget:'Productivity target %',prEffTarget:'Efficiency target %',prSave:'Save',prCancel:'Cancel'
 });
 Object.assign(TR.es,{
+techLangLbl:'Idioma del Portal',
 jtTitle:'Cronometro del trabajo',jtNotStarted:'Sin iniciar',jtWorking:'Trabajando',jtWaitParts:'Esperando \u2014 Partes',jtWaitApproval:'Esperando \u2014 Aprobacion del cliente',jtPaused:'En pausa',jtCompleted:'Terminado',jtWaitTime:'Tiempo de espera',jtStartedAt:'Inicio',jtRunningFor:'Contando para',jtHelp:'Toca Iniciar cuando empieces a trabajar en este camion. Se pausa solo cuando marcas salida, vas a comer o empiezas otro trabajo.',jtStart:'Iniciar trabajo',jtWaitBtn:'Esperando partes',jtResume:'Volver al trabajo',jtFinish:'Terminado',jtTotal:'Total',jtNeedClockIn:'Marca tu entrada primero y luego inicia el cronometro.',jtNeedEndLunch:'Termina tu comida primero y luego inicia el cronometro.',
 prTitle:'Productividad de mecanicos',prLast4:'Ultimas 4 sem',prTech:'Mecanico',prPaid:'Hrs pagadas',prJob:'Hrs de trabajo',prBilled:'Hrs cobradas',prProd:'Productividad',prEff:'Eficiencia',prCost:'Costo de mano de obra',prBilledRev:'Mano de obra cobrada',prCPB:'Costo / hr cobrada',prShopTotal:'Total del taller',prNoData:'Todavia no hay entradas ni cronometro para esta semana.',
 prExplain:'<strong>Productividad</strong> = hrs de trabajo \u00F7 hrs pagadas (meta {pt}%): cuanto del dia pagado se fue en camiones. <strong>Eficiencia</strong> = hrs cobradas \u00F7 hrs de trabajo (meta {et}%): mas de 100% significa que se cobro mas tiempo del que tomo. Costo = hrs pagadas \u00D7 $/hr \u00D7 (1 + {b}% impuestos de nomina y seguro). Hrs cobradas salen de facturas de esta semana.',
@@ -6074,7 +6076,7 @@ function rTechs(){
   tl2.forEach(function(tc,i){
     var d=document.createElement('div');
     d.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--bd)';
-    d.innerHTML='<div><div style="font-size:14px;font-weight:500">'+esc(tc.name)+(tc.isParts?' <span style="color:#534AB7;font-size:11px;font-weight:600">· Parts Guy</span>':'')+'</div><div style="font-size:11px;color:#888">PIN: '+esc(tc.pin)+(tc.phone?' · '+esc(tc.phone):'')+'</div></div>';
+    d.innerHTML='<div><div style="font-size:14px;font-weight:500">'+esc(tc.name)+(tc.isParts?' <span style="color:#534AB7;font-size:11px;font-weight:600">· Parts Guy</span>':'')+(tc.lang==='es'?' <span style="color:#185FA5;font-size:11px;font-weight:600">\u00B7 Espa\u00F1ol</span>':'')+'</div><div style="font-size:11px;color:#888">PIN: '+esc(tc.pin)+(tc.phone?' · '+esc(tc.phone):'')+'</div></div>';
     var btns=document.createElement('div');btns.style.display='flex';btns.style.gap='6px';
     var eBtn=document.createElement('button');eBtn.className='btn xs';eBtn.textContent='Edit';
     eBtn.addEventListener('click',function(){tpEditTech(i);});
@@ -6091,6 +6093,7 @@ function addTech(){
     +'<div class="fg"><label>Cell Phone (for SMS alerts)</label><input id="at-ph" type="tel" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Role / Notes</label><input id="at-r" placeholder="e.g. Lead Tech" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Tech Cost ($/hr) — for Profit reports</label><input id="at-pay" type="number" placeholder="e.g. 35" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>'+t('techLangLbl')+'</label><select id="at-lang" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"><option value="en"'+(''!=='es'?' selected':'')+'>English</option><option value="es"'+(''==='es'?' selected':'')+'>Espa\u00F1ol</option></select></div>'
     +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#EEEDFE;border-radius:8px;padding:10px 12px"><input type="checkbox" id="at-isparts" style="width:18px;height:18px;accent-color:#534AB7;flex-shrink:0"><label for="at-isparts" style="font-size:13px;cursor:pointer">This is the <strong>Parts Guy</strong> — gets the Parts Portal (inventory, returns, requests, scan) instead of job tools when they log in.</label></div>'
     +'</div>'
     +'<div style="background:#E6F1FB;border-radius:8px;padding:10px;font-size:12px;color:#0C447C;margin-top:4px"><i class="ti ti-info-circle"></i> PIN is used to log into the Tech Portal. Phone enables SMS notifications when WOs are assigned.</div>',
@@ -6105,7 +6108,7 @@ function svAddTech(){
   if(!p||p.length!==4||!/^\d{4}$/.test(p)){alert(t('errPinMustBe4Digits'));return;}
   var exists=getTechList().find(function(tc){return tc.pin===p;});
   if(exists){alert(t('errPinAlreadyUsedPre')+p+t('errPinAlreadyUsedMid')+exists.name+t('errPinAlreadyUsedSuffix'));return;}
-  TECH.push({name:n,pin:p,phone:el('at-ph')?el('at-ph').value.trim():'',pay:parseFloat(el('at-pay')?el('at-pay').value:'')||0,isParts:el('at-isparts')?el('at-isparts').checked:false});
+  TECH.push({name:n,pin:p,phone:el('at-ph')?el('at-ph').value.trim():'',pay:parseFloat(el('at-pay')?el('at-pay').value:'')||0,isParts:el('at-isparts')?el('at-isparts').checked:false,lang:el('at-lang')?el('at-lang').value:'en'});
   saveAll();cM();rTechs();
 }
 function tpEditTech(i){
@@ -6116,6 +6119,7 @@ function tpEditTech(i){
     +'<div class="fg"><label>Portal PIN (4 digits)</label><input id="et-p" type="tel" maxlength="4" value="'+esc(tc.pin)+'" placeholder="1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Cell Phone</label><input id="et-ph" type="tel" value="'+esc(tc.phone||'')+'" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Tech Cost ($/hr) — for Profit reports</label><input id="et-pay" type="number" value="'+(tc.pay||'')+'" placeholder="e.g. 35" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>'+t('techLangLbl')+'</label><select id="et-lang" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"><option value="en"'+((tc.lang||'')!=='es'?' selected':'')+'>English</option><option value="es"'+((tc.lang||'')==='es'?' selected':'')+'>Espa\u00F1ol</option></select></div>'
     +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#EEEDFE;border-radius:8px;padding:10px 12px"><input type="checkbox" id="et-isparts" '+(tc.isParts?'checked':'')+' style="width:18px;height:18px;accent-color:#534AB7;flex-shrink:0"><label for="et-isparts" style="font-size:13px;cursor:pointer">This is the <strong>Parts Guy</strong> — gets the Parts Portal instead of job tools when they log in.</label></div>'
     +'</div>',
     ''
@@ -6130,7 +6134,7 @@ function tpEditTech(i){
       if(!n){alert(t('errEnterNameShort'));return;}
       if(p&&(p.length!==4||!/^\d{4}$/.test(p))){alert(t('errPinMustBe4Digits'));return;}
       var finalPin=p||tc.pin;
-      TECH[i]={name:n,pin:finalPin,phone:ph,pay:parseFloat(el('et-pay')?el('et-pay').value:'')||0,isParts:el('et-isparts')?el('et-isparts').checked:false};
+      TECH[i]=Object.assign({},(TECH[i]&&typeof TECH[i]==='object')?TECH[i]:{},{name:n,pin:finalPin,phone:ph,pay:parseFloat(el('et-pay')?el('et-pay').value:'')||0,isParts:el('et-isparts')?el('et-isparts').checked:false,lang:el('et-lang')?el('et-lang').value:'en'});
       saveAll();cM();rTechs();
     });
     var cn=document.createElement('button');cn.className='btn';cn.textContent='Cancel';
@@ -8530,6 +8534,120 @@ function goTechPortal(){
   el('tp-body').innerHTML=tpLoginHTML();
 }
 
+// ── TECH PORTAL LANGUAGE ──────────────────────────────────
+// Each tech can be set to English or Spanish (Settings -> Technicians).
+// When that tech signs in, the Tech Portal switches to their language, and it
+// goes back to whatever the device was on when they sign out. Screens built
+// with t() switch on their own; the older Tech Portal screens have their
+// English text swapped from this list as they appear.
+var TP_ES={
+'Got Parts — snap receipt':'Traje partes — foto del recibo',
+'For a parts run that’s not tied to one of your own jobs — snap it here and the owner will route each item to the right customer.':'Para partes que no son de uno de tus trabajos — toma la foto aqui y el dueno manda cada parte al cliente correcto.',
+'No open orders assigned to you':'No tienes ordenes abiertas',
+'On Lunch Break':'En hora de comida',
+'You have a job on hold. Pick up one of these while you wait:':'Tienes un trabajo en espera. Toma uno de estos mientras esperas:',
+'Grab It':'Tomarlo',
+'Parts Requests':'Pedidos de partes',
+'Parts receipt sent':'Recibo de partes enviado',
+'✓ Approved — go ahead and order':'✓ Aprobado — puedes pedirla',
+'✗ Denied by owner':'✗ Negado por el dueno',
+'Back to My Orders':'Volver a mis ordenes',
+'Job':'Trabajo','Inspect':'Inspeccion','Photos':'Fotos','Diag Codes':'Codigos','Parts':'Partes','Assistant':'Asistente',
+'Customer Complaint':'Queja del cliente',
+'Owner Notes for You':'Notas del dueno para ti',
+'Tech Findings / Notes':'Hallazgos / notas del mecanico',
+'Save Notes':'Guardar notas',
+'Additional Findings':'Hallazgos adicionales',
+'Found something else? Document it here — photos, description, and severity. Owner reviews and notifies customer.':'¿Encontraste algo mas? Documentalo aqui — fotos, descripcion y gravedad. El dueno lo revisa y avisa al cliente.',
+'Found something else? Document it with photos and description. Owner reviews and notifies customer — all saved for your records.':'¿Encontraste algo mas? Documentalo con fotos y descripcion. El dueno lo revisa y avisa al cliente — todo queda guardado.',
+'Minor Issue':'Problema menor','Major Issue':'Problema mayor','Safety Issue — Must Fix':'Problema de seguridad — hay que arreglarlo',
+'Minor':'Menor','Major':'Mayor','Safety':'Seguridad',
+'Add Photos':'Agregar fotos',
+'Report to Owner':'Reportar al dueno',
+'Mark Job Complete':'Marcar trabajo terminado',
+'Job Completed':'Trabajo terminado',
+'+ Photo':'+ Foto',
+'Log Diagnostic Code':'Registrar codigo de diagnostico',
+'Unknown engine':'Motor desconocido',
+'Lookup':'Buscar','Add':'Agregar',
+'Cummins QuickServe — Official Codes':'Cummins QuickServe — Codigos oficiales',
+'Photo of Diagnostic Screen':'Foto de la pantalla de diagnostico',
+'No codes logged yet':'Todavia no hay codigos',
+'I Got Parts — snap receipt':'Traje partes — foto del recibo',
+'Snap the receipt for parts you picked up — it goes to the owner to log. No prices needed.':'Toma foto del recibo de las partes que recogiste — le llega al dueno. No hace falta poner precios.',
+'Request Parts / Report Issue':'Pedir partes / reportar problema',
+'Normal':'Normal','High':'Alta','Urgent':'Urgente',
+'Send to Owner for Approval':'Mandar al dueno para aprobar',
+'Owner reviews → approves or denies → can forward to customer for approval if needed':'El dueno revisa → aprueba o niega → puede mandarlo al cliente si hace falta',
+'Pending':'Pendiente','Approved':'Aprobado','Denied':'Negado','Logged':'Registrado','Routed':'Registrado',
+'Pending owner review':'Esperando revision del dueno','Notified':'Avisado','Customer notified':'Cliente avisado',
+'Open':'Abierta','In Progress':'En proceso','Waiting - Parts':'Esperando partes','Waiting - Approval':'Esperando aprobacion','Completed':'Terminada',
+'Completion Checklist':'Lista para terminar',
+'Customer complaint addressed':'Se atendio la queja del cliente',
+'All parts installed correctly':'Todas las partes bien instaladas',
+'System tested and verified':'Sistema probado y verificado',
+'Area cleaned up':'Area limpia',
+'Tech notes / findings saved':'Notas / hallazgos guardados',
+'Customer notified of completion':'Cliente avisado que esta listo',
+'Tech Signature':'Firma del mecanico',
+'Clear signature':'Borrar firma',
+'Sign & Mark Complete':'Firmar y marcar terminado',
+'Cancel':'Cancelar','Save':'Guardar','Close':'Cerrar',
+'Who are these parts for?':'¿Para quien son estas partes?',
+'Send to Owner':'Mandar al dueno','Item':'Parte','Qty':'Cant',
+'PH:Describe what you found, what was done, any issues noticed...':'Describe lo que encontraste, lo que se hizo y cualquier problema...',
+'PH:Describe what you found in detail...':'Describe con detalle lo que encontraste...',
+'PH:Describe what you found in detail — be specific for the customer record...':'Describe con detalle lo que encontraste — se especifico para el registro del cliente...',
+'PH:e.g. 272, SPN 3251, P0401...':'ej. 272, SPN 3251, P0401...',
+'PH:Note — what did you observe? (optional)':'Nota — ¿que observaste? (opcional)',
+'PH:Part name...':'Nombre de la parte...',
+'PH:Reason / what did you find?':'Razon / ¿que encontraste?'
+};
+var TP_ES_RX=[
+[/^My Work Orders \((\d+)\)$/,'Mis ordenes ($1)'],
+[/^While You Wait — Available Jobs \((\d+)\)$/,'Mientras esperas — trabajos disponibles ($1)'],
+[/^\+(\d+) more available$/,'+$1 mas disponibles'],
+[/^(\d+) photos$/,'$1 fotos'],
+[/^(\d+) diag$/,'$1 diag'],
+[/^(\d+) parts req$/,'$1 pedidos de partes'],
+[/^before Photos \((\d+)\)$/,'Fotos de antes ($1)'],
+[/^after Photos \((\d+)\)$/,'Fotos de despues ($1)'],
+[/^No before photos yet — tap to add$/,'Todavia no hay fotos de antes — toca para agregar'],
+[/^No after photos yet — tap to add$/,'Todavia no hay fotos de despues — toca para agregar'],
+[/^Submitted \((\d+)\)$/,'Enviados ($1)'],
+[/^Complete Job — SO #(.+)$/,'Terminar trabajo — Orden #$1'],
+[/^WO #(.+)$/,'Orden #$1'],
+[/^In: (.+)$/,'Entrada: $1']
+];
+function tpEsText(s){
+  var k=s.trim();if(!k)return null;
+  if(Object.prototype.hasOwnProperty.call(TP_ES,k))return s.replace(k,TP_ES[k]);
+  for(var i=0;i<TP_ES_RX.length;i++){if(TP_ES_RX[i][0].test(k))return s.replace(k,k.replace(TP_ES_RX[i][0],TP_ES_RX[i][1]));}
+  return null;
+}
+function tpLocalize(root){
+  if(APP_LANG!=='es'||!root||!TP_USER)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,r;
+  while((n=w.nextNode())){r=tpEsText(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r;}
+  root.querySelectorAll('[placeholder]').forEach(function(e){var k='PH:'+e.getAttribute('placeholder');if(TP_ES[k])e.setAttribute('placeholder',TP_ES[k]);});
+}
+var _tpLocObs=null,_tpPrevLang=null;
+function tpLangStart(user){
+  _tpPrevLang=APP_LANG;
+  if(user&&(user.lang==='es'||user.lang==='en')&&user.lang!==APP_LANG)setLang(user.lang);
+  if(!_tpLocObs&&typeof MutationObserver!=='undefined'){
+    _tpLocObs=new MutationObserver(function(muts){
+      if(APP_LANG!=='es'||!TP_USER)return;
+      var seen=[];
+      muts.forEach(function(m){var tg=m.target.nodeType===1?m.target:m.target.parentNode;if(tg&&seen.indexOf(tg)===-1){seen.push(tg);tpLocalize(tg);}});
+    });
+    ['tp-body','MOD'].forEach(function(id){var e=el(id);if(e)_tpLocObs.observe(e,{childList:true,subtree:true});});
+  }
+}
+function tpLangEnd(){
+  if(_tpPrevLang&&_tpPrevLang!==APP_LANG)setLang(_tpPrevLang);
+  _tpPrevLang=null;
+}
 function tpLoginHTML(){
   return '<div style="min-height:460px;background:#185FA5;margin:-14px;padding:30px 20px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">'
     +'<i class="ti ti-truck" style="font-size:42px;color:rgba(255,255,255,0.9);display:block;margin-bottom:8px"></i>'
@@ -8556,7 +8674,7 @@ function tpPk(n){
   if(TP_PIN.length===4){
     var techs=getTechList();
     var found=techs.find(function(t){return t.pin===TP_PIN;});
-    if(found){TP_USER=found;TP_PIN='';if(found.isParts){ppShowDash();}else{tpShowDash();}}
+    if(found){TP_USER=found;TP_PIN='';tpLangStart(found);if(found.isParts){ppShowDash();}else{tpShowDash();}}
     else{var e=el('tp-err');if(e)e.style.display='block';setTimeout(function(){TP_PIN='';tpUpdD();var e2=el('tp-err');if(e2)e2.style.display='none';},800);}
   }
 }
@@ -8588,7 +8706,7 @@ function tpRenderDash(){
   var myWOs=activeWO().filter(function(w){return getTN(w.tech||'')===TP_USER.name&&w.status!=='Completed';});
   var myReqs=TECH_REQS.filter(function(r){return r.techName===TP_USER.name;});
   var clkd=!!TECH_CLOCKS[TP_USER.name];
-  var secs=clkd?Math.floor((Date.now()-TECH_CLOCKS[TP_USER.name])/1000):0;
+  var secs=clkd?Math.floor((Date.now()-getClkTs(TECH_CLOCKS[TP_USER.name]))/1000):0;
   var h='';
   var clkObj=TECH_CLOCKS[TP_USER.name];
   var onLunch=isOnLunch(clkObj);
@@ -9416,6 +9534,7 @@ function notifyPartsGuy(msg){
 function tpSignOut(){
   if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
   TP_USER=null;TP_WO_ID=null;TP_TAB='job';TP_PIN='';
+  tpLangEnd();
   el('tp-hdr-name').textContent='Tech Portal';
   el('tp-hdr-btn').style.display='none';
   el('tp-body').innerHTML=tpLoginHTML();
