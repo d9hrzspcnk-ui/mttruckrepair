@@ -1147,6 +1147,22 @@ dviSetTitle:'Inspecciones Digitales',dviSpeakIn:'Hablar en:',dviStartNew:'Empeza
 dviTplHelp:'Cada plantilla es una lista. Toque la flecha para editar sus puntos (secci\u00f3n, ingl\u00e9s, espa\u00f1ol).',dviUncheckedQ:'punto(s) sin revisar. \u00bfTerminar de todos modos?',dviUnit:'Unidad',dviUploadFail:'Fall\u00f3 la subida. Revise la se\u00f1al e intente otra vez.',
 dviVidTooBig:'Ese video es muy grande (m\u00e1s de 50 MB). Grabe un clip m\u00e1s corto (unos 30 segundos).',dviVoice:'Nota de voz',dviYellow:'pronto'
 });
+Object.assign(TR.en,{
+jtTitle:'Job Timer',jtNotStarted:'Not Started',jtWorking:'Working',jtWaitParts:'Waiting \u2014 Parts',jtWaitApproval:'Waiting \u2014 Customer Approval',jtPaused:'Paused',jtCompleted:'Completed',jtWaitTime:'Wait time',jtStartedAt:'Started',jtRunningFor:'Running for',jtHelp:'Tap Start when you begin working on this truck. It pauses by itself when you clock out, go to lunch, or start another job.',jtStart:'Start Job',jtWaitBtn:'Waiting for Parts',jtResume:'Back to Work',jtFinish:'Finished',jtTotal:'Total',jtNeedClockIn:'Clock in first, then start the job timer.',jtNeedEndLunch:'End your lunch first, then start the job timer.',
+prTitle:'Tech Productivity',prLast4:'Last 4 wks',prTech:'Tech',prPaid:'Paid hrs',prJob:'Job hrs',prBilled:'Billed hrs',prProd:'Productivity',prEff:'Efficiency',prCost:'Labor cost',prBilledRev:'Billed labor',prCPB:'Cost / billed hr',prShopTotal:'Shop total',prNoData:'No clock-in or job timer data for this week yet.',
+prExplain:'<strong>Productivity</strong> = job hrs \u00F7 paid hrs (target {pt}%): how much of the paid day went to trucks. <strong>Efficiency</strong> = billed hrs \u00F7 job hrs (target {et}%): over 100% means the job was billed for more time than it took. Labor cost = paid hrs \u00D7 tech $/hr \u00D7 (1 + {b}% payroll taxes &amp; comp). Billed hrs come from invoices dated this week.',
+prNoPay:'Some techs have no $/hr set, so their labor cost shows \u2014. Add it in Settings \u2192 Technicians.',prNoTimer:'No job timer hours yet. Techs start the timer on each service order in the Tech Portal (Job tab).',
+prFlagTitle:'Jobs that took over 125% of billed time',prHrsWorked:'hrs worked',prHrsBilled:'hrs billed',
+prSetTitle:'Productivity Settings',prSetHelp:'Each tech\'s $/hr is set in Settings \u2192 Technicians. Burden covers payroll taxes and workers\' comp on top of wages.',prBurden:'Labor burden %',prProdTarget:'Productivity target %',prEffTarget:'Efficiency target %',prSave:'Save',prCancel:'Cancel'
+});
+Object.assign(TR.es,{
+jtTitle:'Cronometro del trabajo',jtNotStarted:'Sin iniciar',jtWorking:'Trabajando',jtWaitParts:'Esperando \u2014 Partes',jtWaitApproval:'Esperando \u2014 Aprobacion del cliente',jtPaused:'En pausa',jtCompleted:'Terminado',jtWaitTime:'Tiempo de espera',jtStartedAt:'Inicio',jtRunningFor:'Contando para',jtHelp:'Toca Iniciar cuando empieces a trabajar en este camion. Se pausa solo cuando marcas salida, vas a comer o empiezas otro trabajo.',jtStart:'Iniciar trabajo',jtWaitBtn:'Esperando partes',jtResume:'Volver al trabajo',jtFinish:'Terminado',jtTotal:'Total',jtNeedClockIn:'Marca tu entrada primero y luego inicia el cronometro.',jtNeedEndLunch:'Termina tu comida primero y luego inicia el cronometro.',
+prTitle:'Productividad de mecanicos',prLast4:'Ultimas 4 sem',prTech:'Mecanico',prPaid:'Hrs pagadas',prJob:'Hrs de trabajo',prBilled:'Hrs cobradas',prProd:'Productividad',prEff:'Eficiencia',prCost:'Costo de mano de obra',prBilledRev:'Mano de obra cobrada',prCPB:'Costo / hr cobrada',prShopTotal:'Total del taller',prNoData:'Todavia no hay entradas ni cronometro para esta semana.',
+prExplain:'<strong>Productividad</strong> = hrs de trabajo \u00F7 hrs pagadas (meta {pt}%): cuanto del dia pagado se fue en camiones. <strong>Eficiencia</strong> = hrs cobradas \u00F7 hrs de trabajo (meta {et}%): mas de 100% significa que se cobro mas tiempo del que tomo. Costo = hrs pagadas \u00D7 $/hr \u00D7 (1 + {b}% impuestos de nomina y seguro). Hrs cobradas salen de facturas de esta semana.',
+prNoPay:'Algunos mecanicos no tienen $/hr, asi que su costo sale \u2014. Agregalo en Configuracion \u2192 Tecnicos.',prNoTimer:'Todavia no hay horas de cronometro. Los mecanicos inician el cronometro en cada orden en el Portal (pestana Trabajo).',
+prFlagTitle:'Trabajos que tomaron mas de 125% del tiempo cobrado',prHrsWorked:'hrs trabajadas',prHrsBilled:'hrs cobradas',
+prSetTitle:'Ajustes de productividad',prSetHelp:'El $/hr de cada mecanico se pone en Configuracion \u2192 Tecnicos. La carga cubre impuestos de nomina y seguro de trabajadores ademas del sueldo.',prBurden:'Carga laboral %',prProdTarget:'Meta de productividad %',prEffTarget:'Meta de eficiencia %',prSave:'Guardar',prCancel:'Cancelar'
+});
 function t(k){return(TR[APP_LANG]||TR.en)[k]||(TR.en)[k]||k;}
 function el(id){return document.getElementById(id);}
 function gv(id){var e=el(id);return e?e.value.trim():'';}
@@ -8741,6 +8757,7 @@ function tpClockToggle(){
       entry.clockOut=Date.now();
       if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=Date.now();
     }
+    jtPauseFor(TP_USER.name,'clockout');
     delete TECH_CLOCKS[TP_USER.name];
     saveAll();tpShowDash();
     if(entry)tpShiftChecklist('post',entry.id);
@@ -8765,6 +8782,7 @@ function tpLunchToggle(){
   } else {
     clk.onLunch=true;clk.lunchStart=Date.now();
     if(entry){entry.lunchStart=Date.now();}
+    jtPauseFor(TP_USER.name,'lunch');
   }
   saveAll();tpShowDash();
 }
@@ -8841,6 +8859,7 @@ function tpRenderWO(){
       +'<div style="font-size:13px;padding:9px 11px;background:#f5f5f7;border-radius:8px;margin-bottom:10px">'+esc(w.complaint)+'</div>'
       +(w.techNotes?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:4px">Owner Notes for You</div><div style="font-size:13px;padding:9px 11px;background:#FFF3CD;border-radius:8px;color:#664D03;margin-bottom:10px">'+esc(w.techNotes)+'</div>':'')
       +'</div>';
+    h+=buildJobTimerCard(w.id);
     h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
       +'<div style="font-size:13px;font-weight:600;margin-bottom:8px">Tech Findings / Notes</div>'
       +'<textarea id="tp-tech-notes" placeholder="Describe what you found, what was done, any issues noticed..." rows="4" style="width:100%;padding:9px 11px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;resize:none;margin-bottom:8px">'+esc(w.techFindings||'')+'</textarea>'
@@ -8969,6 +8988,7 @@ function tpRenderWO(){
   if(TP_TAB==='dvi'){h+=dviTabHTML(w);}
   h+='<div style="height:20px"></div>';
   el('tp-body').innerHTML=h;
+  if(TP_TAB==='job'&&w.jobTimer&&w.jobTimer.status==='running')startJTTick(w.id);
   if(TP_TAB==='ai'){var _tt=el('tp-ai-thread');if(_tt)_tt.scrollTop=_tt.scrollHeight;}
 }
 function tpSaveFindings(id){
@@ -9055,6 +9075,10 @@ function updFindingsBadge(){
 }
 
 // ── JOB TIMER ─────────────────────────────────────────────
+// One timer per service order. Each start/resume/pause/finish is logged with
+// the tech's name, and those log entries are what the Tech Productivity
+// report adds up as "job hours". A tech can only run one job at a time, must
+// be clocked in to run one, and clocking out or going to lunch pauses it.
 function getJobTimer(woId){
   var w=WO[woId];if(!w)return null;
   if(!w.jobTimer)w.jobTimer={status:'idle',activeMs:0,partsMs:0,lastStartMs:0,lastWaitMs:0,log:[],startedAt:null,completedAt:null};
@@ -9074,34 +9098,66 @@ function fmtMs(ms){
   var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;
   return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');
 }
+// Name of the tech whose time a running timer is counting (whoever last
+// started/resumed it; falls back to the assigned tech).
+function jtRunner(w){
+  var jt=w&&w.jobTimer;if(!jt||jt.status!=='running')return '';
+  for(var i=(jt.log||[]).length-1;i>=0;i--){var a=jt.log[i].action;if(a==='start'||a==='resumed')return jt.log[i].tech||getTN(w.tech||'');}
+  return getTN(w.tech||'');
+}
+// Pause every job this tech has running (clock-out, lunch, or starting a
+// different job). Returns how many were paused.
+function jtPauseFor(name,reason,atMs){
+  var n=0,ts=atMs||Date.now();
+  WO.forEach(function(w,i){
+    if(!w||w.deleted||jtRunner(w)!==name)return;
+    var jt=w.jobTimer;
+    jt.activeMs+=Math.max(0,ts-jt.lastStartMs);
+    jt.status='paused';
+    jt.log.push({action:'paused',reason:reason||'',ts:ts,tech:name});
+    n++;
+  });
+  return n;
+}
+function jtCanRun(){
+  if(!TP_USER)return false;
+  var clk=TECH_CLOCKS[TP_USER.name];
+  if(!clk){alert(t('jtNeedClockIn'));return false;}
+  if(isOnLunch(clk)){alert(t('jtNeedEndLunch'));return false;}
+  return true;
+}
 function buildJobTimerCard(woId){
   var jt=getJobTimer(woId);
   var status=jt.status;
   var elapsed=jt_elapsed(jt);
   var wait=jt_waitTotal(jt);
-  var colors={idle:{bg:'#f5f5f7',c:'#888',border:'rgba(0,0,0,0.1)'},running:{bg:'#EAF3DE',c:'#27500A',border:'#3B6D11'},waiting:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},done:{bg:'#E6F1FB',c:'#0C447C',border:'#185FA5'}};
+  var colors={idle:{bg:'#f5f5f7',c:'#888',border:'rgba(0,0,0,0.1)'},running:{bg:'#EAF3DE',c:'#27500A',border:'#3B6D11'},waiting:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},paused:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},done:{bg:'#E6F1FB',c:'#0C447C',border:'#185FA5'}};
   var col=colors[status]||colors.idle;
+  var lbl=status==='idle'?t('jtNotStarted'):status==='running'?t('jtWorking'):status==='waiting'?(jt.waitType==='approval'?t('jtWaitApproval'):t('jtWaitParts')):status==='paused'?t('jtPaused'):t('jtCompleted');
+  var btn='flex:1;padding:10px;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;';
   var h='<div style="background:'+col.bg+';border:1.5px solid '+col.border+';border-radius:12px;padding:14px;margin-bottom:12px">'
-    +'<div style="font-size:11px;font-weight:600;color:'+col.c+';text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px"><i class="ti ti-clock"></i> Job Timer — '+(status==='idle'?'Not Started':status==='running'?'Working':status==='waiting'?(jt.waitType==='approval'?'Waiting — Customer Approval':'Waiting — Parts'):'Completed')+'</div>';
+    +'<div style="font-size:11px;font-weight:600;color:'+col.c+';text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px"><i class="ti ti-clock"></i> '+t('jtTitle')+' — '+lbl+'</div>';
   if(status!=='idle'){
     h+='<div id="jt-display-'+woId+'" style="font-size:32px;font-weight:700;color:'+col.c+';font-variant-numeric:tabular-nums;letter-spacing:2px;margin-bottom:4px">'+fmtMs(elapsed)+'</div>';
-    if(wait>0)h+='<div style="font-size:12px;color:#BA7517">⏸ Parts wait: '+fmtMs(wait)+'</div>';
-    if(jt.startedAt)h+='<div style="font-size:11px;color:#888;margin-top:2px">Started: '+new Date(jt.startedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div>';
+    if(wait>0)h+='<div style="font-size:12px;color:#BA7517">⏸ '+t('jtWaitTime')+': '+fmtMs(wait)+'</div>';
+    if(jt.startedAt)h+='<div style="font-size:11px;color:#888;margin-top:2px">'+t('jtStartedAt')+': '+new Date(jt.startedAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div>';
+    if(status==='running'){var rn=jtRunner(WO[woId]);if(rn&&TP_USER&&rn!==TP_USER.name)h+='<div style="font-size:11px;color:#888;margin-top:2px">'+t('jtRunningFor')+': '+esc(rn)+'</div>';}
+  } else {
+    h+='<div style="font-size:12px;color:#888">'+t('jtHelp')+'</div>';
   }
-  // Buttons
   h+='<div style="display:flex;gap:8px;margin-top:10px">';
   if(status==='idle'){
-    h+='<button onclick="jtStart('+woId+')" style="flex:1;padding:10px;background:#3B6D11;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-player-play"></i> Start Job</button>';
+    h+='<button onclick="jtStart('+woId+')" style="'+btn+'background:#3B6D11"><i class="ti ti-player-play"></i> '+t('jtStart')+'</button>';
   } else if(status==='running'){
-    h+='<button onclick="jtWait('+woId+')" style="flex:1;padding:10px;background:#BA7517;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-package"></i> Waiting for Parts</button>';
-  } else if(status==='waiting'){
-    h+='<button onclick="jtResume('+woId+')" style="flex:1;padding:10px;background:#3B6D11;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-player-play"></i> Back to Work</button>';
+    h+='<button onclick="jtWait('+woId+')" style="'+btn+'background:#BA7517"><i class="ti ti-package"></i> '+t('jtWaitBtn')+'</button>';
+  } else if(status==='waiting'||status==='paused'){
+    h+='<button onclick="jtResume('+woId+')" style="'+btn+'background:#3B6D11"><i class="ti ti-player-play"></i> '+t('jtResume')+'</button>';
   }
-  if(status==='running'||status==='waiting'){
-    h+='<button onclick="jtFinish('+woId+')" style="flex:1;padding:10px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-flag"></i> Finished</button>';
+  if(status==='running'||status==='waiting'||status==='paused'){
+    h+='<button onclick="jtFinish('+woId+')" style="'+btn+'background:#185FA5"><i class="ti ti-flag"></i> '+t('jtFinish')+'</button>';
   }
   if(status==='done'){
-    h+='<div style="font-size:14px;font-weight:600;color:#185FA5">Total: '+fmtMs(elapsed)+' active'+( wait>0?' | Parts wait: '+fmtMs(wait):'')+'</div>';
+    h+='<div style="font-size:14px;font-weight:600;color:#185FA5">'+t('jtTotal')+': '+fmtMs(elapsed)+(wait>0?' | '+t('jtWaitTime')+': '+fmtMs(wait):'')+'</div>';
   }
   h+='</div></div>';
   return h;
@@ -9115,10 +9171,12 @@ function tpGrabJob(id){
   tpOpenWO(id);
 }
 function jtStart(woId){
-  var jt=getJobTimer(woId);
-  jt.status='running';jt.lastStartMs=Date.now();
-  if(!jt.startedAt)jt.startedAt=Date.now();
-  jt.log.push({action:'start',ts:Date.now(),tech:TP_USER?TP_USER.name:''});
+  if(!jtCanRun())return;
+  var jt=getJobTimer(woId),now=Date.now();
+  jtPauseFor(TP_USER.name,'switched',now);
+  jt.status='running';jt.lastStartMs=now;
+  if(!jt.startedAt)jt.startedAt=now;
+  jt.log.push({action:'start',ts:now,tech:TP_USER.name});
   saveAll();tpRenderWO();startJTTick(woId);
 }
 function jtWait(woId,wtype){
@@ -9132,13 +9190,15 @@ function jtWait(woId,wtype){
   saveAll();tpRenderWO();tpShowDash();
 }
 function jtResume(woId){
-  var jt=getJobTimer(woId);
-  jt.partsMs+=Date.now()-jt.lastWaitMs;
-  jt.lastStartMs=Date.now();
+  if(!jtCanRun())return;
+  var jt=getJobTimer(woId),now=Date.now();
+  if(jt.status==='waiting')jt.partsMs+=now-jt.lastWaitMs;
+  jtPauseFor(TP_USER.name,'switched',now);
+  jt.lastStartMs=now;
   jt.status='running';
-  jt.log.push({action:'resumed',ts:Date.now(),tech:TP_USER?TP_USER.name:''});
-  WO[woId].status='In Progress';
-  saveAll();tpRenderWO();tpShowDash();startJTTick(woId);
+  jt.log.push({action:'resumed',ts:now,tech:TP_USER.name});
+  if(WO[woId].status==='Waiting - Parts'||WO[woId].status==='Waiting - Approval')WO[woId].status='In Progress';
+  saveAll();tpRenderWO();startJTTick(woId);
 }
 function jtFinish(woId){
   var jt=getJobTimer(woId);
@@ -9154,10 +9214,112 @@ function startJTTick(woId){
   if(_jtTick)clearInterval(_jtTick);
   _jtTick=setInterval(function(){
     var jt=WO[woId]?WO[woId].jobTimer:null;
-    if(!jt||jt.status==='done'||jt.status==='idle'){clearInterval(_jtTick);return;}
     var d=document.getElementById('jt-display-'+woId);
-    if(d)d.textContent=fmtMs(jt_elapsed(jt));
+    if(!jt||jt.status!=='running'||!d){clearInterval(_jtTick);_jtTick=null;return;}
+    d.textContent=fmtMs(jt_elapsed(jt));
   },1000);
+}
+
+// ── TECH PRODUCTIVITY (time math) ─────────────────────────
+// Paid time = clock-in to clock-out minus lunch. Job time = the job timer's
+// running stretches, counted only while that tech was actually on the clock
+// (so a timer left running overnight can't inflate the numbers).
+function prodPaidIntervals(name,nowMs){
+  var out=[];
+  TECH_TIMELOG.forEach(function(e){
+    if(!e||e.techName!==name||!e.clockIn)return;
+    var end=e.clockOut||nowMs;if(end<=e.clockIn)return;
+    if(e.lunchStart&&e.lunchStart>e.clockIn&&e.lunchStart<end){
+      var le=Math.min(e.lunchEnd||end,end);
+      out.push([e.clockIn,e.lunchStart]);
+      if(le<end)out.push([le,end]);
+    } else out.push([e.clockIn,end]);
+  });
+  return out;
+}
+// All running stretches on one WO: [{tech,s,e}]
+function prodJobSegments(w,nowMs){
+  var jt=w&&w.jobTimer;if(!jt||!jt.log)return [];
+  var segs=[],open=null;
+  jt.log.forEach(function(x){
+    if(x.action==='start'||x.action==='resumed'){
+      if(open)segs.push({tech:open.tech,s:open.s,e:x.ts});
+      open={tech:x.tech||getTN(w.tech||''),s:x.ts};
+    } else if(open&&(x.action==='paused'||x.action==='finished'||String(x.action).indexOf('waiting_for_')===0)){
+      segs.push({tech:open.tech,s:open.s,e:x.ts});open=null;
+    }
+  });
+  if(open)segs.push({tech:open.tech,s:open.s,e:jt.status==='running'?nowMs:open.s});
+  return segs.filter(function(g){return g.tech&&g.e>g.s;});
+}
+function prodOverlapMs(a0,a1,list){
+  var t=0;list.forEach(function(iv){var s=Math.max(a0,iv[0]),e=Math.min(a1,iv[1]);if(e>s)t+=e-s;});
+  return t;
+}
+function prodClip(list,w0,w1){
+  var o=[];list.forEach(function(iv){var s=Math.max(iv[0],w0),e=Math.min(iv[1],w1);if(e>s)o.push([s,e]);});return o;
+}
+function prodInvHrs(inv){
+  var h=0;
+  if(inv.jobs&&inv.jobs.length)inv.jobs.forEach(function(j){h+=parseFloat(j.hrs)||0;});
+  else (inv.lines||[]).forEach(function(l){if(l.type==='labor')h+=parseFloat(l.hrs)||0;});
+  return h;
+}
+function prodWeekStart(offset){
+  var d=new Date();d.setHours(0,0,0,0);
+  var dow=(d.getDay()+6)%7; // Monday=0
+  d.setDate(d.getDate()-dow+7*(offset||0));
+  return d.getTime();
+}
+// Stats for each tech between w0 and w1 (ms).
+function prodCompute(w0,w1,nowMs){
+  nowMs=nowMs||Date.now();
+  var techs=getTechList().filter(function(x){return !x.isParts;}).map(function(x){return x.name;});
+  var st={};
+  function S(n){if(!st[n])st[n]={paid:0,job:0,billed:0,billedRev:0,jobsOver:[]};return st[n];}
+  techs.forEach(S);
+  var paidIv={};
+  function piv(n){if(!paidIv[n])paidIv[n]=prodPaidIntervals(n,nowMs);return paidIv[n];}
+  Object.keys(st).forEach(function(n){var c=prodClip(piv(n),w0,w1);c.forEach(function(iv){S(n).paid+=iv[1]-iv[0];});});
+  // job time in this window, and each tech's share of each WO (all-time) for splitting billed hours
+  var shareByTicket={};
+  activeWO().forEach(function(w){
+    var segs=prodJobSegments(w,nowMs);if(!segs.length)return;
+    var tot={};
+    segs.forEach(function(g){
+      var on=prodOverlapMs(g.s,g.e,piv(g.tech));
+      tot[g.tech]=(tot[g.tech]||0)+on;
+      var inWin=prodOverlapMs(g.s,g.e,prodClip(piv(g.tech),w0,w1));
+      if(inWin>0)S(g.tech).job+=inWin;
+    });
+    shareByTicket[w.ticket]=tot;
+  });
+  var woByTicket={};WO.forEach(function(w){if(w)woByTicket[w.ticket]=w;});
+  var flagged=[];
+  activeInv().forEach(function(inv){
+    var d=new Date(inv.date).getTime();if(isNaN(d)||d<w0||d>=w1)return;
+    var hrs=prodInvHrs(inv);
+    var rev=parseFloat(inv.labor)||0;
+    var w=(inv.woTicket!==undefined&&inv.woTicket!=='—')?woByTicket[inv.woTicket]:null;
+    var share=w?shareByTicket[w.ticket]:null;
+    var totMs=0;if(share)Object.keys(share).forEach(function(k){totMs+=share[k];});
+    if(share&&totMs>0){
+      Object.keys(share).forEach(function(k){var f=share[k]/totMs;S(k).billed+=hrs*f;S(k).billedRev+=rev*f;});
+      var jobH=totMs/3600000;
+      if(hrs>0&&jobH>hrs*1.25)flagged.push({ticket:w.ticket,customer:inv.customer||w.customer||'',techs:Object.keys(share).join(', '),jobH:jobH,billH:hrs});
+      else if(hrs===0&&jobH>0.25)flagged.push({ticket:w.ticket,customer:inv.customer||w.customer||'',techs:Object.keys(share).join(', '),jobH:jobH,billH:0});
+    } else if(w&&w.tech){
+      var tn=getTN(w.tech);S(tn).billed+=hrs;S(tn).billedRev+=rev;
+    }
+  });
+  var burden=(shop.laborBurden!=null?parseFloat(shop.laborBurden):20)/100;
+  var rows=Object.keys(st).map(function(n){
+    var x=st[n],paid=x.paid/3600000,job=x.job/3600000,pay=techPayRate(n);
+    var cost=pay>0?paid*pay*(1+burden):0;
+    return{name:n,paid:paid,job:job,billed:x.billed,billedRev:x.billedRev,pay:pay,cost:cost,
+      prod:paid>0?job/paid*100:null,eff:job>0?x.billed/job*100:null,cpb:x.billed>0&&cost>0?cost/x.billed:null};
+  }).filter(function(r){return r.paid>0||r.job>0||r.billed>0;});
+  return{rows:rows,flagged:flagged};
 }
 function tpAddPhoto(inp){
   var f=inp.files[0];if(!f||TP_WO_ID===null)return;
@@ -10069,6 +10231,7 @@ function svForceClockOut(idx){
     if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=Math.min(out,Date.now());
     entry.forced=true;entry.edited=true;entry.editedAt=new Date().toLocaleString();
   }
+  jtPauseFor(tech.name,'forced',entry?Math.min(entry.clockOut,Date.now()):Date.now());
   delete TECH_CLOCKS[tech.name];
   saveAll();cM();rOwnerTechs('live');
 }
@@ -11348,11 +11511,86 @@ function rProfit(){
   var tRows=techKeys.length?techKeys.map(function(k){var x=byTech[k];return'<tr><td style="padding:7px 9px;font-weight:600">'+k+'</td><td style="padding:7px 9px">'+x.jobs+'</td><td style="padding:7px 9px">'+fm(x.labor)+'</td><td style="padding:7px 9px;font-weight:600;color:#185FA5">'+fm(x.rev)+'</td><td style="padding:7px 9px;font-size:11px">'+fm(x.jobs?x.rev/x.jobs:0)+'</td></tr>';}).join(''):'<tr><td colspan="5" style="padding:12px;color:#888;font-size:11px">No invoices linked to a tech in this range. Assign techs on work orders to track this.</td></tr>';
   var custKeys=Object.keys(byCust).sort(function(a,b){return byCust[b].rev-byCust[a].rev;}).slice(0,10);
   var cRows=custKeys.length?custKeys.map(function(k){var x=byCust[k];return'<tr><td style="padding:7px 9px;font-weight:600">'+k+'</td><td style="padding:7px 9px">'+x.jobs+'</td><td style="padding:7px 9px;color:'+(x.pp>=0?'#3B6D11':'#A32D2D')+'">'+fm(x.pp)+'</td><td style="padding:7px 9px;font-weight:600;color:#185FA5">'+fm(x.rev)+'</td></tr>';}).join(''):'<tr><td colspan="4" style="padding:12px;color:#888;font-size:11px">No invoices in this range.</td></tr>';
+  h+=prodReportHTML();
   h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">';
   h+='<div class="card"><div style="font-size:13px;font-weight:600;margin-bottom:8px"><i class="ti ti-id-badge" style="color:#185FA5"></i> Revenue by Mechanic</div><div class="tbl"><table><thead><tr><th>Tech</th><th>Jobs</th><th>Labor</th><th>Revenue</th><th>Avg/Job</th></tr></thead><tbody>'+tRows+'</tbody></table></div></div>';
   h+='<div class="card"><div style="font-size:13px;font-weight:600;margin-bottom:8px"><i class="ti ti-users" style="color:#185FA5"></i> Top Customers</div><div class="tbl"><table><thead><tr><th>Customer</th><th>Jobs</th><th>Parts Profit</th><th>Revenue</th></tr></thead><tbody>'+cRows+'</tbody></table></div></div>';
   h+='</div>';
   el('pg-body').innerHTML=h;
+}
+
+// ── TECH PRODUCTIVITY REPORT (Profit Dashboard, owner only) ──
+var PF_PW=0,PF_P4=false;
+function prodSetWeek(d){if(d==='4'){PF_P4=!PF_P4;}else{PF_PW=Math.min(0,PF_PW+parseInt(d,10));}rProfit();}
+function prodColor(v,target){
+  if(v==null)return'#888';
+  if(v>=target)return'#3B6D11';
+  if(v>=target-10)return'#BA7517';
+  return'#A32D2D';
+}
+function prodSettings(){
+  oM(t('prSetTitle'),
+    '<div style="font-size:12px;color:#888;margin-bottom:12px">'+t('prSetHelp')+'</div>'
+    +'<div class="fg"><label>'+t('prBurden')+'</label><input id="pr-burden" type="number" step="1" value="'+(shop.laborBurden!=null?shop.laborBurden:20)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>'+t('prProdTarget')+'</label><input id="pr-pt" type="number" step="1" value="'+(shop.prodTarget!=null?shop.prodTarget:85)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>'+t('prEffTarget')+'</label><input id="pr-et" type="number" step="1" value="'+(shop.effTarget!=null?shop.effTarget:100)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>',
+    '<button class="btn bl" onclick="prodSaveSettings()"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function prodSaveSettings(){
+  var b=parseFloat(gv('pr-burden')),p=parseFloat(gv('pr-pt')),e=parseFloat(gv('pr-et'));
+  if(!isNaN(b)&&b>=0)shop.laborBurden=b;
+  if(!isNaN(p)&&p>0)shop.prodTarget=p;
+  if(!isNaN(e)&&e>0)shop.effTarget=e;
+  saveAll();cM();rProfit();
+}
+function prodReportHTML(){
+  var w0=prodWeekStart(PF_PW-(PF_P4?3:0)),w1=prodWeekStart(PF_PW+1);
+  var r=prodCompute(w0,w1,Date.now());
+  var pt=shop.prodTarget!=null?parseFloat(shop.prodTarget):85,et=shop.effTarget!=null?parseFloat(shop.effTarget):100;
+  var d0=new Date(w0),d1=new Date(w1-86400000);
+  var rng=(d0.getMonth()+1)+'/'+d0.getDate()+' – '+(d1.getMonth()+1)+'/'+d1.getDate();
+  var nb='padding:5px 11px;border-radius:16px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;border:0.5px solid var(--bd);background:#fff;color:#555';
+  var h='<div class="card" style="margin-bottom:12px">'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
+    +'<div style="font-size:13px;font-weight:600"><i class="ti ti-stopwatch" style="color:#185FA5"></i> '+t('prTitle')+'</div>'
+    +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
+    +'<button onclick="prodSetWeek(this.dataset.d)" data-d="-1" style="'+nb+'">‹</button>'
+    +'<span style="font-size:12px;font-weight:600;min-width:90px;text-align:center">'+(PF_P4?t('prLast4')+' · ':'')+rng+'</span>'
+    +'<button onclick="prodSetWeek(this.dataset.d)" data-d="1" style="'+nb+(PF_PW>=0?';opacity:.35':'')+'"'+(PF_PW>=0?' disabled':'')+'>›</button>'
+    +'<button onclick="prodSetWeek(this.dataset.d)" data-d="4" style="'+nb+(PF_P4?';background:#185FA5;color:#fff;border-color:#185FA5':'')+'">'+t('prLast4')+'</button>'
+    +'<button onclick="prodSettings()" style="'+nb+'"><i class="ti ti-settings"></i></button>'
+    +'</div></div>';
+  if(!r.rows.length){
+    h+='<div style="font-size:13px;color:#888">'+t('prNoData')+'</div></div>';
+    return h;
+  }
+  var th='padding:6px 8px;font-size:11px;white-space:nowrap',td='padding:7px 8px;white-space:nowrap';
+  h+='<div class="tbl"><table><thead><tr><th style="'+th+'">'+t('prTech')+'</th><th style="'+th+'">'+t('prPaid')+'</th><th style="'+th+'">'+t('prJob')+'</th><th style="'+th+'">'+t('prBilled')+'</th><th style="'+th+'">'+t('prProd')+'</th><th style="'+th+'">'+t('prEff')+'</th><th style="'+th+'">'+t('prCost')+'</th><th style="'+th+'">'+t('prBilledRev')+'</th><th style="'+th+'">'+t('prCPB')+'</th></tr></thead><tbody>';
+  var T={paid:0,job:0,billed:0,cost:0,rev:0},anyNoPay=false;
+  function pct(v){return v==null?'—':v.toFixed(0)+'%';}
+  function row(n,x,bold){
+    return'<tr'+(bold?' style="border-top:1px solid var(--bd)"':'')+'><td style="'+td+';font-weight:600">'+esc(n)+'</td><td style="'+td+'">'+x.paid.toFixed(1)+'</td><td style="'+td+'">'+x.job.toFixed(1)+'</td><td style="'+td+'">'+x.billed.toFixed(1)+'</td>'
+      +'<td style="'+td+';font-weight:600;color:'+prodColor(x.prod,pt)+'">'+pct(x.prod)+'</td><td style="'+td+';font-weight:600;color:'+prodColor(x.eff,et)+'">'+pct(x.eff)+'</td>'
+      +'<td style="'+td+'">'+(x.cost>0?fm(x.cost):'—')+'</td><td style="'+td+'">'+fm(x.billedRev)+'</td><td style="'+td+'">'+(x.cpb!=null?fm(x.cpb):'—')+'</td></tr>';
+  }
+  r.rows.sort(function(a,b){return b.paid-a.paid;}).forEach(function(x){
+    if(!(x.pay>0))anyNoPay=true;
+    T.paid+=x.paid;T.job+=x.job;T.billed+=x.billed;T.cost+=x.cost;T.rev+=x.billedRev;
+    h+=row(x.name,x);
+  });
+  h+=row(t('prShopTotal'),{paid:T.paid,job:T.job,billed:T.billed,billedRev:T.rev,cost:T.cost,prod:T.paid>0?T.job/T.paid*100:null,eff:T.job>0?T.billed/T.job*100:null,cpb:T.billed>0&&T.cost>0?T.cost/T.billed:null},true);
+  h+='</tbody></table></div>';
+  h+='<div style="font-size:11px;color:#888;margin-top:8px;line-height:1.45">'+t('prExplain').replace('{pt}',pt).replace('{et}',et).replace('{b}',(shop.laborBurden!=null?shop.laborBurden:20))+'</div>';
+  if(anyNoPay)h+='<div style="font-size:11px;color:#664D03;background:#FFF3CD;border-radius:8px;padding:7px 10px;margin-top:8px"><i class="ti ti-alert-triangle"></i> '+t('prNoPay')+'</div>';
+  if(T.job===0&&T.paid>0)h+='<div style="font-size:11px;color:#0C447C;background:#E6F1FB;border-radius:8px;padding:7px 10px;margin-top:8px"><i class="ti ti-info-circle"></i> '+t('prNoTimer')+'</div>';
+  if(r.flagged.length){
+    h+='<div style="font-size:12px;font-weight:600;margin:12px 0 6px;color:#A32D2D"><i class="ti ti-flag"></i> '+t('prFlagTitle')+'</div>';
+    r.flagged.forEach(function(f){
+      h+='<div style="font-size:12px;padding:6px 0;border-bottom:0.5px solid var(--bd)">#'+esc(String(f.ticket))+' · '+esc(f.customer)+' · '+esc(f.techs)+' — <strong>'+f.jobH.toFixed(1)+'</strong> '+t('prHrsWorked')+' / <strong>'+f.billH.toFixed(1)+'</strong> '+t('prHrsBilled')+'</div>';
+    });
+  }
+  h+='</div>';
+  return h;
 }
 
 // ==================== FLEET CUSTOMER PORTAL ====================
