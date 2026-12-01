@@ -11203,7 +11203,7 @@ function tpDecide(id,ok){
       +'<input id="pr-qty" type="number" min="1" value="'+(r.qty||1)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div>'
       +'<div class="fg"><label>Note back to tech (optional)</label>'
       +'<input id="pr-note" placeholder="e.g. Ordered from FleetPride, arrives tomorrow..." style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
-      +(custPhone?'<div style="background:#f5f5f7;border-radius:8px;padding:10px;font-size:12px;color:#555;margin-top:4px"><i class="ti ti-user"></i> Customer: <strong>'+r.part+'</strong> — text them for approval if needed</div>':'<div style="font-size:12px;color:#888;margin-top:4px">No customer phone on file to send notification.</div>'),
+      +(custPhone?'<div style="background:#f5f5f7;border-radius:8px;padding:10px;font-size:12px;color:#555;margin-top:4px"><i class="ti ti-user"></i> "Approve + Text Customer" sends a link showing the part photos and price so they can approve or decline online.</div>':'<div style="font-size:12px;color:#888;margin-top:4px">No customer phone on file to send notification.</div>'),
       '<button class="btn bl" id="approve-btn-internal"><i class="ti ti-check"></i>Approve</button>'
       +(custPhone?'<button class="btn gr" id="approve-btn-customer"><i class="ti ti-message"></i>Approve + Text Customer</button>':'')
       +'<button class="btn" onclick="cM()">Cancel</button>'
@@ -11263,9 +11263,11 @@ function svApprove(id,notifyCustomer){
     var cx=w?CUST.find(function(cc){return cc.name===w.customer;}):null;
     var ph=cx?cx.phone:(w?w.phone||'':'');
     if(ph){
-      var est=r.estimatedCost?(' Estimated cost: $'+r.estimatedCost+'. Please call '+shop.phone+' to approve.'):'';
-      var msg='Hi '+r.techName.split(' ')[0]+' found your '+(w?w.vehicle:'truck')+' needs '+r.part+' (qty: '+r.qty+').'+est+' — '+shop.name;
-      sms(ph,msg);
+      var custPrice=(typeof sell!=='undefined'&&sell>0)?sell:0;
+      var finding={id:'TF-'+Date.now(),woId:r.woId,woTicket:w?w.ticket:'',customer:w?w.customer:r.techName,vehicle:w?w.vehicle:'',techName:r.techName,description:r.part+' ×'+r.qty+(r.partNum?' (#'+r.partNum+')':'')+(r.reason?' — '+r.reason:''),severity:'Part Needed',photos:r.photos||[],estimate:custPrice,customerPhone:ph,submittedAt:new Date().toLocaleString(),submittedTs:Date.now(),ownerNotified:true,customerNotified:true,customerNotifiedAt:new Date().toLocaleString(),customerResponse:null,customerResponseAt:null,customerResponseNote:''};
+      TECH_FINDINGS.unshift(finding);
+      saveAll();
+      sndAuthLink(r.woId,0);
     }
   }
   _afterPartsDecision();
