@@ -1115,6 +1115,7 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 always confirm in official service software before major repairs.',aicGotIt:'Got it',
 prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
 prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'In stock / ready',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
 dviTab:'Inspect',dviPhotosCount:'photos/videos',dviOtherPhotos:'Notes and photos on items that passed',woPhTitle:'Tech photos',woPhBefore:'Before',woPhAfter:'After',woPhDiag:'Diagnostic screen',woPhFindings:'Additional findings',woPhNone:'No photos yet.',woPhLoading:'Loading photos...',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
@@ -1144,6 +1145,7 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2014 siempre confirma en el software oficial de servicio antes de reparaciones grandes.',aicGotIt:'Entendido',
 prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
 prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'En inventario / lista',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
 dviTab:'Inspecci\u00f3n',dviPhotosCount:'fotos/videos',dviOtherPhotos:'Notas y fotos en puntos que pasaron',woPhTitle:'Fotos del mec\u00e1nico',woPhBefore:'Antes',woPhAfter:'Despu\u00e9s',woPhDiag:'Pantalla de diagn\u00f3stico',woPhFindings:'Hallazgos adicionales',woPhNone:'A\u00fan no hay fotos.',woPhLoading:'Cargando fotos...',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
@@ -3404,7 +3406,8 @@ function tpQuickLookup(vehicle){
 }
 function aiDiagCode(code, vehicle, engine){
   var btn=event.target;
-  aiLoading(btn,'Looking up...');
+  var esL=(typeof TP_USER!=='undefined'&&TP_USER&&TP_USER.lang==='es')||APP_LANG==='es';
+  aiLoading(btn,t('aicLooking'));
   if(!engine){var es=el('tp-code-eng');if(es)engine=es.value;}
   var prompt='You are a master heavy-duty diesel technician at a truck and trailer repair shop. Look up fault code "'+code+'".\n'
     +'Vehicle: '+(vehicle||'heavy-duty diesel truck')+'\n'
@@ -3414,13 +3417,14 @@ function aiDiagCode(code, vehicle, engine){
     +'2. Only treat it as OBD-II if it literally starts with P, B, C, or U.\n'
     +'3. If you are NOT confident what this exact code means on this exact engine, say "NOT CONFIRMED — verify in official service software" at the top, give your best interpretation labeled as such, and do not present a guess as fact.\n\n'
     +'Return in this exact format:\n\nCODE SYSTEM:\n(Cummins proprietary / J1939 SPN-FMI / OBD-II / etc.)\n\nWHAT IT MEANS:\n(one or two sentences)\n\nCOMMON CAUSES:\n- cause 1\n- cause 2\n- cause 3\n\nRECOMMENDED FIX:\n(brief action)\n\nURGENCY: (Low/Medium/High/Critical)';
+  if(esL)prompt+='\n\nLANGUAGE: The mechanic reading this speaks Spanish. Write the WHOLE answer in simple, clear Latin-American shop Spanish (the words mechanics use in US truck shops). Use these headings instead of the English ones: SISTEMA DEL CODIGO, QUE SIGNIFICA, CAUSAS COMUNES, REPARACION RECOMENDADA, URGENCIA (Baja/Media/Alta/Critica). If not confirmed, start with "NO CONFIRMADO \u2014 verificar en el software oficial de servicio". Keep part names, code numbers and brand names as they are.';
   callClaude(prompt).then(function(result){
     aiDone(btn);
     if(!result)return;
-    oM('Fault Code: '+code+(engine?' — '+engine:''),
-      '<div style="background:#f5f5f7;border-radius:8px;padding:12px;font-size:13px;line-height:1.7;white-space:pre-wrap">'+result+'</div>'
-      +'<div style="font-size:11px;color:#888;margin-top:8px"><i class="ti ti-alert-triangle" style="vertical-align:-1px"></i> AI lookup — always confirm in official service software before major repairs.</div>',
-      '<button class="btn bl" onclick="cM()">Got it</button>'
+    oM(t('aicTitle')+': '+code+(engine?' — '+engine:''),
+      '<div style="background:#f5f5f7;border-radius:8px;padding:12px;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(result)+'</div>'
+      +'<div style="font-size:12px;color:#888;margin-top:8px"><i class="ti ti-alert-triangle" style="vertical-align:-1px"></i> '+t('aicWarn')+'</div>',
+      '<button class="btn bl" onclick="cM()">'+t('aicGotIt')+'</button>'
     );
   });
 }
