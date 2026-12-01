@@ -295,6 +295,7 @@ tr:last-child td{border-bottom:none}
   <div id="tp-hdr" style="background:#185FA5;color:#fff;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20">
     <button onclick="tpSignOut();goHome()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px"><i class="ti ti-home" style="font-size:14px"></i><span id="tp-main-lbl">Main</span></button>
     <div id="tp-hdr-name" style="font-size:15px;font-weight:600">Tech Portal</div>
+    <button id="tp-lang-btn" onclick="tpToggleLang()" style="display:none;background:#fff;border:none;color:#185FA5;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-right:6px">ES</button>
     <button id="tp-hdr-btn" onclick="tpSignOut()" style="display:none;background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit"><span id="tp-signout-lbl">Sign out</span></button>
     <div id="tp-hdr-spacer" style="width:58px;display:none"></div>
   </div>
@@ -1149,7 +1150,7 @@ aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 alway
 prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
 prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'Already in stock (skip ordering)',prkNotYet:'Not here yet \u2014 back to Ordered',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
 dviTab:'Inspect',dviPhotosCount:'photos/videos',dviOtherPhotos:'Notes and photos on items that passed',woPhTitle:'Tech photos',woPhBefore:'Before',woPhAfter:'After',woPhDiag:'Diagnostic screen',woPhFindings:'Additional findings',woPhNone:'No photos yet.',woPhLoading:'Loading photos...',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
-apTitle:'Customer approval',apApproved:'Approved',apDeclined:'Declined',apPending:'Waiting on customer',apNone:'Not sent (original work)',apBy:'by',apViaLink:'signed online',apViaManual:'recorded by shop',apViaInsp:'from inspection',apDeclNotBilled:'Declined jobs are not charged',apHistory:'Approval history',apNoHistory:'No approval requests sent yet.',apSendTitle:'Send for Approval',apPickJobs:'Check the jobs the customer needs to approve. They get a link to approve or decline each one and sign.',apPhone:'Text to',apEmail:'Email to',apSendHelp:'Answers come back into this work order by themselves. The tech sees them in the Tech Portal.',apSendBtn:'Send approval link',apOldWay:'Free-text message instead',apNoJobs:'Add jobs to this work order first.',apNoneSel:'Check at least one job.',apSent:'Approval link sent',apWhoPromptA:'Who approved it, and how? (e.g. Mike - by phone)',apWhoPromptD:'Who declined it, and how? (e.g. Mike - by phone)',apSetLabel:'Approval',apPendingInv:' job(s) are still waiting on customer approval. Create the invoice anyway?',apDeclinedNote:'Customer declined:',apWorkTitle:'Work to do on this truck',apGo:'OK to do',apGoApproved:'Customer approved - go ahead',apWait:'Waiting on customer - do not start',apStop:'Customer declined - do NOT do',tpnApprY:'SO {w}: {j} APPROVED - go ahead',tpnApprN:'SO {w}: {j} DECLINED - do not do it',apPubTitle:'Approval Request',jdBtn:'Mark this job done',jsPauseBtn:'Pause',jsPartsBtn:'Waiting for parts',jsResume:'Resume job',jsPaused:'Paused',jsParts:'Waiting for parts',jsPauseQ:'Why are you pausing? (optional)',jsPartsQ:'Which part are you waiting for? (optional)',jdTitle:'Job done',jdNote:'What did you do? (optional)',jdPhoto:'Add photo',jdSave:'Job done',jdDoneBy:'Done',jdUndo:'Undo',jdUndoQ:'Mark this job as NOT done?',jdWait:'Wait for the photos to finish uploading.',jdAllDone:'All jobs done! Tap Finish on the job timer.',appUpdReady:'New version of the app is ready',appUpdBtn:'Update',apLocked:'Locked copy on file',apCode:'code',apNotLocked:'No locked copy yet',apPrint:'Print / PDF',apMiniWait:'awaiting OK',apMiniDecl:'declined',
+apTitle:'Customer approval',apApproved:'Approved',apDeclined:'Declined',apPending:'Waiting on customer',apNone:'Not sent (original work)',apBy:'by',apViaLink:'signed online',apViaManual:'recorded by shop',apViaInsp:'from inspection',apDeclNotBilled:'Declined jobs are not charged',apHistory:'Approval history',apNoHistory:'No approval requests sent yet.',apSendTitle:'Send for Approval',apPickJobs:'Check the jobs the customer needs to approve. They get a link to approve or decline each one and sign.',apPhone:'Text to',apEmail:'Email to',apSendHelp:'Answers come back into this work order by themselves. The tech sees them in the Tech Portal.',apSendBtn:'Send approval link',apOldWay:'Free-text message instead',apNoJobs:'Add jobs to this work order first.',apNoneSel:'Check at least one job.',apSent:'Approval link sent',apWhoPromptA:'Who approved it, and how? (e.g. Mike - by phone)',apWhoPromptD:'Who declined it, and how? (e.g. Mike - by phone)',apSetLabel:'Approval',apPendingInv:' job(s) are still waiting on customer approval. Create the invoice anyway?',apDeclinedNote:'Customer declined:',apWorkTitle:'Work to do on this truck',apGo:'OK to do',apGoApproved:'Customer approved - go ahead',apWait:'Waiting on customer - do not start',apStop:'Customer declined - do NOT do',tpnApprY:'SO {w}: {j} APPROVED - go ahead',tpnApprN:'SO {w}: {j} DECLINED - do not do it',apPubTitle:'Approval Request',jdBtn:'Mark this job done',wuTitle:'Write-up',wuAdd:'Add write-up',wuEdit:'Edit write-up',wuHelp:'Explain what you found and what you did on this job. Type or tap the mic and talk. The office cleans it up for the invoice.',wuMic:'Talk instead of typing',wuMicStop:'Stop',wuInvLabel:'Write-up for the invoice',wuAI:'Clean up with AI',wuTechWrote:'Tech wrote',wuNoTech:'Tech has not written this up yet. You can still type it below or let AI write it from the job and parts.',wuCleanPh:'What prints on the invoice (blank = tech write-up as is)',wuNothing:'There is nothing to clean up yet. Add a write-up or parts first.',wuAIFail:'AI could not clean it up right now. Try again.',jsPauseBtn:'Pause',jsPartsBtn:'Waiting for parts',jsResume:'Resume job',jsPaused:'Paused',jsParts:'Waiting for parts',jsPauseQ:'Why are you pausing? (optional)',jsPartsQ:'Which part are you waiting for? (optional)',jdTitle:'Job done',jdNote:'What did you do? (optional)',jdPhoto:'Add photo',jdSave:'Job done',jdDoneBy:'Done',jdUndo:'Undo',jdUndoQ:'Mark this job as NOT done?',jdWait:'Wait for the photos to finish uploading.',jdAllDone:'All jobs done! Tap Finish on the job timer.',appUpdReady:'New version of the app is ready',appUpdBtn:'Update',apLocked:'Locked copy on file',apCode:'code',apNotLocked:'No locked copy yet',apPrint:'Print / PDF',apMiniWait:'awaiting OK',apMiniDecl:'declined',
 dviStInProg:'In progress',dviStDone:'Ready to send',dviStSent:'Sent to customer',dviStPartial:'Partially approved',dviStApproved:'Approved',dviStDeclined:'Declined',
 dviAddCanned:'Add write-up',dviAddItem:'Add item',dviAddNotePhoto:'Add note / photo',dviAddPart:'Part',dviAddToWO:'Add approved to work order',dviAddTpl:'Add template',dviAddedN:'item(s) added to the work order.',
 dviAllGood:'Everything passed - nothing to approve.',dviAllInsp:'All inspections',dviAllSections:'All sections',dviAllUnits:'All units',dviApproved:'Approved',dviBackToWO:'Back to work order',
@@ -1184,7 +1185,7 @@ aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2
 prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
 prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'Ya hay en inventario (no pedir)',prkNotYet:'No ha llegado \u2014 regresar a Pedida',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
 dviTab:'Inspecci\u00f3n',dviPhotosCount:'fotos/videos',dviOtherPhotos:'Notas y fotos en puntos que pasaron',woPhTitle:'Fotos del mec\u00e1nico',woPhBefore:'Antes',woPhAfter:'Despu\u00e9s',woPhDiag:'Pantalla de diagn\u00f3stico',woPhFindings:'Hallazgos adicionales',woPhNone:'A\u00fan no hay fotos.',woPhLoading:'Cargando fotos...',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
-apTitle:'Aprobacion del cliente',apApproved:'Aprobado',apDeclined:'Rechazado',apPending:'Esperando al cliente',apNone:'Sin enviar (trabajo original)',apBy:'por',apViaLink:'firmado en linea',apViaManual:'registrado por el taller',apViaInsp:'de la inspeccion',apDeclNotBilled:'Los trabajos rechazados no se cobran',apHistory:'Historial de aprobaciones',apNoHistory:'No se han enviado solicitudes.',apSendTitle:'Enviar para aprobacion',apPickJobs:'Marque los trabajos que el cliente debe aprobar.',apPhone:'Texto a',apEmail:'Correo a',apSendHelp:'Las respuestas regresan solas a esta orden.',apSendBtn:'Enviar enlace',apOldWay:'Mensaje libre',apNoJobs:'Agregue trabajos primero.',apNoneSel:'Marque al menos un trabajo.',apSent:'Enlace enviado',apWhoPromptA:'Quien lo aprobo y como?',apWhoPromptD:'Quien lo rechazo y como?',apSetLabel:'Aprobacion',apPendingInv:' trabajo(s) esperan aprobacion. Crear la factura de todos modos?',apDeclinedNote:'El cliente rechazo:',apWorkTitle:'Trabajo a hacer en este camion',apGo:'Si, hazlo',apGoApproved:'Cliente aprobo - adelante',apWait:'Esperando al cliente - no empieces',apStop:'Cliente rechazo - NO lo hagas',tpnApprY:'SO {w}: {j} APROBADO - adelante',tpnApprN:'SO {w}: {j} RECHAZADO - no lo hagas',apPubTitle:'Solicitud de Aprobacion',jdBtn:'Marcar trabajo terminado',jsPauseBtn:'Pausar',jsPartsBtn:'Esperando partes',jsResume:'Seguir trabajo',jsPaused:'En pausa',jsParts:'Esperando partes',jsPauseQ:'Por que pausas? (opcional)',jsPartsQ:'Que parte esperas? (opcional)',jdTitle:'Trabajo terminado',jdNote:'Que hiciste? (opcional)',jdPhoto:'Agregar foto',jdSave:'Trabajo terminado',jdDoneBy:'Terminado',jdUndo:'Deshacer',jdUndoQ:'Marcar este trabajo como NO terminado?',jdWait:'Espera a que terminen de subir las fotos.',jdAllDone:'Todos los trabajos listos! Toca Terminar en el reloj.',appUpdReady:'Hay una nueva version de la app',appUpdBtn:'Actualizar',apLocked:'Copia bloqueada guardada',apCode:'codigo',apNotLocked:'Sin copia bloqueada',apPrint:'Imprimir / PDF',apMiniWait:'esperan OK',apMiniDecl:'rechazados',
+apTitle:'Aprobacion del cliente',apApproved:'Aprobado',apDeclined:'Rechazado',apPending:'Esperando al cliente',apNone:'Sin enviar (trabajo original)',apBy:'por',apViaLink:'firmado en linea',apViaManual:'registrado por el taller',apViaInsp:'de la inspeccion',apDeclNotBilled:'Los trabajos rechazados no se cobran',apHistory:'Historial de aprobaciones',apNoHistory:'No se han enviado solicitudes.',apSendTitle:'Enviar para aprobacion',apPickJobs:'Marque los trabajos que el cliente debe aprobar.',apPhone:'Texto a',apEmail:'Correo a',apSendHelp:'Las respuestas regresan solas a esta orden.',apSendBtn:'Enviar enlace',apOldWay:'Mensaje libre',apNoJobs:'Agregue trabajos primero.',apNoneSel:'Marque al menos un trabajo.',apSent:'Enlace enviado',apWhoPromptA:'Quien lo aprobo y como?',apWhoPromptD:'Quien lo rechazo y como?',apSetLabel:'Aprobacion',apPendingInv:' trabajo(s) esperan aprobacion. Crear la factura de todos modos?',apDeclinedNote:'El cliente rechazo:',apWorkTitle:'Trabajo a hacer en este camion',apGo:'Si, hazlo',apGoApproved:'Cliente aprobo - adelante',apWait:'Esperando al cliente - no empieces',apStop:'Cliente rechazo - NO lo hagas',tpnApprY:'SO {w}: {j} APROBADO - adelante',tpnApprN:'SO {w}: {j} RECHAZADO - no lo hagas',apPubTitle:'Solicitud de Aprobacion',jdBtn:'Marcar trabajo terminado',wuTitle:'Reporte',wuAdd:'Escribir reporte',wuEdit:'Editar reporte',wuHelp:'Explica que encontraste y que hiciste en este trabajo. Escribe o toca el microfono y habla. La oficina lo arregla para la factura.',wuMic:'Hablar en vez de escribir',wuMicStop:'Parar',wuInvLabel:'Reporte para la factura',wuAI:'Arreglar con IA',wuTechWrote:'Tecnico escribio',wuNoTech:'El tecnico no ha escrito el reporte.',wuCleanPh:'Lo que sale en la factura',wuNothing:'No hay nada que arreglar todavia.',wuAIFail:'La IA no pudo ahora. Intenta otra vez.',jsPauseBtn:'Pausar',jsPartsBtn:'Esperando partes',jsResume:'Seguir trabajo',jsPaused:'En pausa',jsParts:'Esperando partes',jsPauseQ:'Por que pausas? (opcional)',jsPartsQ:'Que parte esperas? (opcional)',jdTitle:'Trabajo terminado',jdNote:'Que hiciste? (opcional)',jdPhoto:'Agregar foto',jdSave:'Trabajo terminado',jdDoneBy:'Terminado',jdUndo:'Deshacer',jdUndoQ:'Marcar este trabajo como NO terminado?',jdWait:'Espera a que terminen de subir las fotos.',jdAllDone:'Todos los trabajos listos! Toca Terminar en el reloj.',appUpdReady:'Hay una nueva version de la app',appUpdBtn:'Actualizar',apLocked:'Copia bloqueada guardada',apCode:'codigo',apNotLocked:'Sin copia bloqueada',apPrint:'Imprimir / PDF',apMiniWait:'esperan OK',apMiniDecl:'rechazados',
 dviStInProg:'En progreso',dviStDone:'Lista para enviar',dviStSent:'Enviada al cliente',dviStPartial:'Aprobada en parte',dviStApproved:'Aprobada',dviStDeclined:'Rechazada',
 dviAddCanned:'Agregar descripci\u00f3n',dviAddItem:'Agregar punto',dviAddNotePhoto:'Agregar nota / foto',dviAddPart:'Parte',dviAddToWO:'Agregar aprobados a la orden',dviAddTpl:'Agregar plantilla',dviAddedN:'punto(s) agregados a la orden de trabajo.',
 dviAllGood:'Todo pas\u00f3 - nada que aprobar.',dviAllInsp:'Todas las inspecciones',dviAllSections:'Todas las secciones',dviAllUnits:'Todas las unidades',dviApproved:'Aprobado',dviBackToWO:'Volver a la orden',
@@ -2239,7 +2240,7 @@ function bJobLns(id){
     var h='<div style="background:'+(_as==='declined'?'#FBF6F6':'#fff')+';border:1px solid '+(_as==='declined'?'#E8B4B4':'var(--bd)')+';border-radius:10px;padding:10px;margin-bottom:9px">'
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap"><span style="font-size:10px;color:#888;font-weight:600">'+t('apSetLabel')+'</span>'+apprChip(_as)
       +'<select class="li" style="width:auto;font-size:11px;padding:3px 6px;margin-left:auto" onchange="apprSetManual('+id+','+ji+',this.value)">'+[['',t('apNone')],['pending',t('apPending')],['approved',t('apApproved')],['declined',t('apDeclined')]].map(function(o){return'<option value="'+o[0]+'"'+(_as===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'
-      +apprWhoLine(j)+jdDoneHTML(j,true)+jdStatusHTML(j)
+      +apprWhoLine(j)+jdDoneHTML(j,true)+jdStatusHTML(j)+(_as==='declined'?'':wuOfficeHTML(id,ji,j))
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span style="background:#E6F1FB;color:#0C447C;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700">'+t('jbJob').toUpperCase()+'</span>'
       +'<input class="li" value="'+esc(j.desc||'')+'" placeholder="'+t('jbDescPlaceholder')+'" style="flex:1;font-weight:600" oninput="WO['+id+'].jobs['+ji+'].desc=this.value">'
       +'<button onclick="WO['+id+'].jobs.splice('+ji+',1);rJobLns('+id+')" class="btn rd xs">×</button></div>'
@@ -4487,7 +4488,7 @@ function rINV(){
 function vInv(id){var i=INV[id];var ll,pl;var hist=(i.history||[]).slice().reverse();
 var histHtml=hist.length?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:10px 0 5px">Send History</div><div style="background:#f5f5f7;border-radius:8px;padding:2px 10px">'+hist.map(function(h){var ok=h.status==='sent';return'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);font-size:12px"><div>'+(h.type==='text-invoice'?'<i class="ti ti-message"></i> Text':h.type==='auto-reminder'?'<i class="ti ti-bell"></i> Auto-Reminder':'<i class="ti ti-mail"></i> Email')+' to '+esc(h.to||'—')+'</div><div style="text-align:right"><span style="color:'+(ok?'#3B6D11':'#A32D2D')+';font-weight:600">'+(ok?'Sent':'Failed')+'</span><br><span style="color:#888;font-size:10px">'+h.at+'</span></div></div>';}).join('')+'</div>':'';
 if(i.jobs){
-  ll=(i.jobs||[]).map(function(j){return'<tr><td style="padding:6px 9px">'+esc(j.desc||'')+'</td><td style="padding:6px 9px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(j.laborSubtotal)+'</td></tr>';}).join('');
+  ll=(i.jobs||[]).map(function(j){var _w4=invJobWriteup(i,j);return(_w4?'<tr><td colspan="3" style="padding:4px 9px 0;font-size:11px;color:#555;white-space:pre-wrap"><b>Work performed:</b> '+esc(_w4)+'</td></tr>':'')+'<tr><td style="padding:6px 9px">'+esc(j.desc||'')+'</td><td style="padding:6px 9px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(j.laborSubtotal)+'</td></tr>';}).join('');
   pl='';(i.jobs||[]).forEach(function(j){(j.parts||[]).forEach(function(l){pl+='<tr><td style="padding:6px 9px">'+(l.partNum?esc(l.partNum)+': ':'')+esc(l.desc||'')+'</td><td style="padding:6px 9px">'+l.qty+' x '+fm(l.sell)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(l.subtotal)+'</td></tr>';});});
   (i.extras||[]).forEach(function(x){pl+='<tr><td style="padding:6px 9px">'+esc(x.desc||'')+'</td><td style="padding:6px 9px">—</td><td style="padding:6px 9px;font-weight:600">'+fm(x.subtotal)+'</td></tr>';});
 }else{
@@ -4921,6 +4922,7 @@ function prtInv(id){
   if(i.jobs){
     (i.jobs||[]).forEach(function(j){
       rows+='<tr class="ln" style="background:#f5f5f7"><td colspan="6" style="font-weight:bold;color:#0F2A47">'+_escFind(j.desc||t('jbJob'))+'</td></tr>';
+      var _wu=invJobWriteup(i,j);if(_wu)rows+='<tr class="ln"><td colspan="6" style="font-size:11px;color:#333;white-space:pre-wrap;padding-top:4px;padding-bottom:6px"><b>Work performed:</b> '+_escFind(_wu)+'</td></tr>';
       var ltx=(j.tax!==false)?'Y':'N';
       rows+='<tr class="ln"><td>'+t('jbLabor')+'</td><td>'+_escFind(j.desc||'')+'</td><td class="r">'+(parseFloat(j.hrs)||0).toFixed(2)+'</td><td class="r">'+fm(j.rate)+'</td><td class="r b">'+fm(j.laborSubtotal)+'</td><td class="c">'+ltx+'</td></tr>';
       lineSum+=parseFloat(j.laborSubtotal)||0;
@@ -5135,6 +5137,7 @@ function sndInvEmail(id){
     (inv.jobs||[]).forEach(function(j){
       if(!j)return;
       invRows+='<tr style="background:#f5f5f7"><td colspan="4" style="padding:7px 10px;font-weight:bold;color:#0F2A47">'+(j.desc||'Job')+'</td></tr>';
+      var _wu2=invJobWriteup(inv,j);if(_wu2)invRows+='<tr><td colspan="4" style="padding:4px 10px 8px;font-size:12px;color:#333;white-space:pre-wrap"><b>Work performed:</b> '+esc(_wu2)+'</td></tr>';
       invRows+='<tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px;color:#185FA5;font-weight:bold">Labor</td><td style="padding:7px 10px">'+(j.desc||'')+'</td><td style="padding:7px 10px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:7px 10px;text-align:right;font-weight:bold">$'+(parseFloat(j.laborSubtotal)||0).toFixed(2)+'</td></tr>';
       (j.parts||[]).forEach(function(l){
         if(!l)return;
@@ -5287,6 +5290,7 @@ function emInv(id,em){
     (i.jobs||[]).forEach(function(j){
       if(!j)return;
       rows+='<tr style="background:#f5f5f7"><td colspan="4" style="padding:7px 10px;font-weight:bold;color:#0F2A47">'+(j.desc||'Job')+'</td></tr>';
+      var _wu3=invJobWriteup(i,j);if(_wu3)rows+='<tr><td colspan="4" style="padding:4px 10px 8px;font-size:12px;color:#333;white-space:pre-wrap"><b>Work performed:</b> '+esc(_wu3)+'</td></tr>';
       rows+='<tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px;color:#185FA5;font-weight:bold">Labor</td><td style="padding:7px 10px">'+(j.desc||'')+'</td><td style="padding:7px 10px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:7px 10px;text-align:right;font-weight:bold">$'+(parseFloat(j.laborSubtotal)||0).toFixed(2)+'</td></tr>';
       (j.parts||[]).forEach(function(l){
         if(!l)return;
@@ -9045,7 +9049,21 @@ function tpLangStart(user){
     ['tp-body','MOD'].forEach(function(id){var e=el(id);if(e)_tpLocObs.observe(e,{childList:true,subtree:true});});
   }
 }
+// EN/ES switch in the Tech Portal header. The choice is saved on the tech's
+// profile so the portal opens in his language next time too.
+function tpLangBtnUpd(){var b=el('tp-lang-btn');if(!b)return;b.style.display=TP_USER?'inline-block':'none';b.textContent=APP_LANG==='es'?'EN':'ES';b.title=APP_LANG==='es'?'Switch to English':'Cambiar a Espa\u00f1ol';}
+function tpToggleLang(){
+  if(!TP_USER)return;
+  var nl=APP_LANG==='es'?'en':'es';
+  setLang(nl);TP_USER.lang=nl;
+  try{(TECH||[]).forEach(function(x){if(x&&typeof x==='object'&&x.name===TP_USER.name&&(!TP_USER.pin||x.pin===TP_USER.pin))x.lang=nl;});saveAll();}catch(e){}
+  tpLangBtnUpd();
+  if(TP_USER.isParts&&typeof ppRender==='function')ppRender();
+  else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&el('tp-body')&&typeof tpRenderWO==='function'&&WO[TP_WO_ID])tpRenderWO();
+  else tpShowDash();
+}
 function tpLangEnd(){
+  var lb=el('tp-lang-btn');if(lb)lb.style.display='none';
   try{document.body.classList.remove('tp-on');}catch(e){}
   if(_tpPrevLang&&_tpPrevLang!==APP_LANG)setLang(_tpPrevLang);
   _tpPrevLang=null;
@@ -9084,6 +9102,7 @@ function tpShowDash(){
   if(TP_TICK)clearInterval(TP_TICK);
   el('tp-hdr-name').textContent=TP_USER.name;
   el('tp-hdr-btn').style.display='block';
+  tpLangBtnUpd();
   var ml=document.getElementById('tp-main-lbl');if(ml)ml.textContent=t('tpMain');
   var sl=document.getElementById('tp-signout-lbl');if(sl)sl.textContent=t('tpSignOut');
   var sp=el('tp-hdr-spacer');if(sp)sp.style.display='none';
@@ -10425,6 +10444,7 @@ function ppShowDash(){
   if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
   el('tp-hdr-name').textContent='Parts Portal — '+TP_USER.name;
   el('tp-hdr-btn').style.display='block';
+  tpLangBtnUpd();
   var sp=el('tp-hdr-spacer');if(sp)sp.style.display='none';
   PP_TAB='needed';
   ppRender();
@@ -14033,6 +14053,7 @@ function invRecordHTML(i,w,forPrint){
     if(jt.log&&jt.log.length)h+='<div style="'+M+';margin-bottom:4px">'+jt.log.map(function(l){return recDT(l.ts)+' '+esc(l.action||'')+(l.reason?' ('+esc(l.reason)+')':'')+(l.tech?' — '+esc(l.tech):'');}).join('<br>')+'</div>';
   }
   (w.jobs||[]).forEach(function(j){if(j.statusLog&&j.statusLog.length)h+='<div style="'+M+'">'+esc(j.desc||'')+': '+j.statusLog.map(function(x){return recDT(x.at)+' '+(x.s==='parts'?'waiting for parts':x.s)+' ('+esc(x.by||'')+')'+(x.note?' \u2014 '+esc(x.note):'');}).join('; ')+'</div>';});
+  (w.jobs||[]).forEach(function(j){if(j.writeup||j.writeupClean)h+='<div style="'+R+';border-left:3px solid #185FA5;padding-left:8px;margin:4px 0"><b>Write-up: '+esc(j.desc||'')+'</b>'+(j.writeup?'<div style="'+M+'">Tech'+(j.writeupBy?' ('+esc(j.writeupBy)+')':'')+': '+esc(j.writeup)+'</div>':'')+(j.writeupClean?'<div>On invoice: '+esc(j.writeupClean)+'</div>':'')+'</div>';});
   (w.jobs||[]).forEach(function(j){if(j.techDone){var d=j.techDone;h+='<div style="'+R+';border-left:3px solid #3B6D11;padding-left:8px;margin:4px 0"><b>Job done: '+esc(j.desc||'')+'</b><div style="'+M+'">'+esc(d.by||'')+' \u00b7 '+recDT(d.at)+'</div>'+(d.note?'<div>'+esc(d.note)+'</div>':'')+strip(d.photos)+'</div>';}});
   if(w.techNotes)h+='<div style="'+R+'"><b>Tech notes:</b> '+esc(w.techNotes)+'</div>';
   if(w.techFindings)h+='<div style="'+R+'"><b>Findings:</b> '+esc(w.techFindings)+'</div>';
@@ -14145,6 +14166,7 @@ function jdSave(){
   var who=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');
   j.techDone={by:who,at:Date.now(),note:(F.note||'').trim(),photos:F.photos.map(function(p){return p.url;})};
   if(j.techStatus){if(!j.statusLog)j.statusLog=[];delete j.techStatus;}
+  if(j.techDone.note&&!(j.writeup||'').trim()){j.writeup=j.techDone.note;j.writeupBy=who;j.writeupAt=Date.now();}
   var c=jdCount(w);
   techDoneNotify(w,who+' finished job "'+(j.desc||'')+'" on SO #'+w.ticket+' — '+(w.customer||'')+' ('+c.d+' of '+c.n+' jobs done)'+(j.techDone.photos.length?' · '+j.techDone.photos.length+' photo(s)':'')+(j.techDone.note?' — '+j.techDone.note:'')+(c.d>=c.n?'. ALL JOBS DONE.':''));
   JD=null;saveAll();cM();
@@ -14192,6 +14214,80 @@ function jdDoneHTML(j,small){
     +'</div>';
 }
 
+
+// ── JOB WRITE-UPS ────────────────────────────────────────────
+// j.writeup      = what the tech wrote (any language)
+// j.writeupClean = the office's cleaned-up version (AI or by hand) - this is
+//                  what prints on the invoice; falls back to the tech's text.
+var WU=null,_wuRec=null;
+function jobWriteupText(j){return((j&&(j.writeupClean||j.writeup))||'').trim();}
+// invoice job -> write-up (invoices made before this feature look it up on the WO)
+function invJobWriteup(i,j,k){
+  var s=jobWriteupText(j);if(s)return s;
+  var w=typeof invFindWO==='function'?invFindWO(i):null;if(!w||!w.jobs)return'';
+  var m=w.jobs.find(function(x){return x&&x.desc===j.desc;});
+  return m?jobWriteupText(m):'';
+}
+function tpWriteupOpen(woId,ji){
+  var j=WO[woId]&&WO[woId].jobs&&WO[woId].jobs[ji];if(!j)return;
+  WU={woId:woId,ji:ji};
+  oM(t('wuTitle')+' — '+(j.desc||''),
+    '<div style="font-size:13px;color:#555;margin-bottom:8px">'+t('wuHelp')+'</div>'
+    +'<textarea id="wu-text" rows="7" style="width:100%;padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit">'+esc(j.writeup||'')+'</textarea>'
+    +'<button id="wu-mic" class="btn" style="width:100%;justify-content:center;min-height:44px;margin-top:8px" onclick="wuMic()"><i class="ti ti-microphone"></i>'+t('wuMic')+'</button>',
+    '<button class="btn bl" style="min-height:46px" onclick="wuSave()"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="wuStop();WU=null;cM()">'+t('prCancel')+'</button>');
+}
+function wuStop(){if(_wuRec){try{_wuRec.stop();}catch(e){}_wuRec=null;}var b=el('wu-mic');if(b)b.innerHTML='<i class="ti ti-microphone"></i>'+t('wuMic');}
+function wuMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(_wuRec){wuStop();return;}
+  if(!SR){alert(t('dviNoMic'));var ta0=el('wu-text');if(ta0)ta0.focus();return;}
+  var ta=el('wu-text');var base=ta&&ta.value?ta.value.replace(/\s+$/,'')+' ':'';
+  var rec=new SR();rec.lang=APP_LANG==='es'?'es-US':'en-US';rec.interimResults=true;rec.continuous=true;
+  rec.onresult=function(ev){var s='';for(var k=0;k<ev.results.length;k++)s+=ev.results[k][0].transcript;var x=el('wu-text');if(x)x.value=(base+s).replace(/\s+/g,' ');};
+  rec.onend=function(){if(_wuRec===rec)wuStop();};
+  _wuRec=rec;try{rec.start();}catch(e){}
+  var b=el('wu-mic');if(b)b.innerHTML='<i class="ti ti-player-stop"></i>'+t('wuMicStop');
+}
+function wuSave(){
+  wuStop();var F=WU;if(!F)return;
+  var j=WO[F.woId]&&WO[F.woId].jobs&&WO[F.woId].jobs[F.ji];if(!j)return;
+  var v=(gv('wu-text')||'').trim();
+  var changed=v!==(j.writeup||'');
+  j.writeup=v;j.writeupBy=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');j.writeupAt=Date.now();
+  if(changed&&v&&TP_USER)techDoneNotify(WO[F.woId],TP_USER.name+' wrote up job "'+(j.desc||'')+'" on SO #'+WO[F.woId].ticket+': '+v.slice(0,140)+(v.length>140?'…':''));
+  WU=null;saveAll();cM();
+  if(TP_USER)tpRenderWO();else if(el('wjb'+F.woId))rJobLns(F.woId,true);
+}
+function wuOfficeHTML(id,ji,j){
+  return'<div style="background:#F4F8FC;border:0.5px solid #cfe0f1;border-radius:8px;padding:8px 9px;margin:6px 0 8px">'
+    +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span style="font-size:11px;font-weight:700;color:#0C447C"><i class="ti ti-notes"></i> '+t('wuInvLabel')+'</span>'
+    +'<button class="btn xs" style="margin-left:auto" id="wu-ai-'+id+'-'+ji+'" onclick="wuAI('+id+','+ji+')"><i class="ti ti-sparkles"></i>'+t('wuAI')+'</button></div>'
+    +(j.writeup?'<div style="font-size:11px;color:#666;margin-bottom:5px;white-space:pre-wrap"><b>'+t('wuTechWrote')+(j.writeupBy?' ('+esc(j.writeupBy)+')':'')+':</b> '+esc(j.writeup)+'</div>':'<div style="font-size:11px;color:#999;margin-bottom:5px">'+t('wuNoTech')+'</div>')
+    +'<textarea class="li" id="wu-clean-'+id+'-'+ji+'" rows="3" placeholder="'+t('wuCleanPh')+'" style="width:100%;font-size:12px;white-space:pre-wrap" oninput="WO['+id+'].jobs['+ji+'].writeupClean=this.value">'+esc(j.writeupClean||'')+'</textarea>'
+    +'</div>';
+}
+async function wuAI(id,ji){
+  var w=WO[id];var j=w&&w.jobs&&w.jobs[ji];if(!j)return;
+  var src=(j.writeupClean||j.writeup||'').trim();
+  var parts=(j.parts||[]).filter(function(p){return p&&(p.desc||'').trim();}).map(function(p){return p.desc+(parseFloat(p.qty)>1?' x'+p.qty:'');});
+  if(!src&&!parts.length){alert(t('wuNothing'));return;}
+  var b=el('wu-ai-'+id+'-'+ji);if(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader"></i>…';}
+  var prompt='You write the "work performed" description for a heavy-duty truck repair invoice. Rewrite the technician\'s notes below into clear, professional English the fleet customer will read on the invoice.\n'
+    +'Rules: 2-5 short sentences or a few short lines. Keep every fact (parts, measurements, findings, what was replaced/adjusted/tested). Do NOT add work, parts or findings that are not in the notes. Translate Spanish to English. No prices, no greeting, no headings, no markdown. Output only the description.\n\n'
+    +'Vehicle: '+(w.vehicle||'')+'\nCustomer complaint: '+(w.complaint||'')+'\nJob: '+(j.desc||'')+'\nParts on this job: '+(parts.join(', ')||'none')+'\nLabor hours: '+(j.hrs||0)+'\nTechnician notes: '+(src||'(none - describe the job from the job name and parts only)');
+  var out=null;
+  try{
+    var res=await fetch(AIPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,max_tokens:500,messages:[{role:'user',content:prompt}]})});
+    var data=await res.json();out=data.content?data.content.map(function(x){return x.text||'';}).join('').trim():null;
+  }catch(e){out=null;}
+  if(b){b.disabled=false;b.innerHTML='<i class="ti ti-sparkles"></i>'+t('wuAI');}
+  if(!out){alert(t('wuAIFail'));return;}
+  j.writeupClean=out;
+  var ta=el('wu-clean-'+id+'-'+ji);if(ta)ta.value=out;
+  saveAll();
+}
+
 // Tech Portal: the jobs on this truck and whether each one is OK to do.
 function tpWorkListHTML(w){
   if(!w.jobs||!w.jobs.length)return'';
@@ -14209,6 +14305,8 @@ function tpWorkListHTML(w){
       +'<div style="font-size:14px;font-weight:600;margin-bottom:5px'+(s==='declined'?';text-decoration:line-through':'')+'">'+esc(j.desc||(t('jbJob')+' '+(ji+1)))+'</div>'
       +(parts.length?'<div style="font-size:12px;color:#666;margin-bottom:6px">'+parts.map(function(p){var q=parseFloat(p.qty)||1;return esc(p.desc)+(q!==1?' x'+q:'');}).join(' · ')+'</div>':'')
       +(j.techDone?'':'<span style="display:inline-flex;align-items:center;gap:4px;background:'+st.bg+';color:'+st.c+';padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700"><i class="ti '+st.ic+'"></i>'+t(st.k)+'</span>')
+      +(s==='declined'||s==='pending'?'':('<div style="margin-top:6px">'+(j.writeup?'<div style="font-size:12px;color:#333;background:#f5f5f7;border-radius:6px;padding:6px 8px;margin-bottom:5px;white-space:pre-wrap"><b>'+t('wuTitle')+':</b> '+esc(j.writeup)+'</div>':'')
+        +'<button onclick="tpWriteupOpen('+w.id+','+ji+')" style="width:100%;min-height:40px;border-radius:9px;border:1px solid #185FA5;background:#fff;color:#185FA5;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-notes"></i> '+t(j.writeup?'wuEdit':'wuAdd')+'</button></div>'))
       +(s==='declined'||s==='pending'?'':(j.techDone
         ?jdDoneHTML(j)+'<button onclick="tpJobUndo('+w.id+','+ji+')" style="background:none;border:none;color:#888;font-size:12px;padding:2px 0;font-family:inherit"><i class="ti ti-arrow-back-up"></i> '+t('jdUndo')+'</button>'
         :(jdStatusHTML(j)
