@@ -1115,6 +1115,7 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+tpnArrived:'Your part is here: {p}',tpnArrivedKey:'is here',tpnOrdered:'Ordered: {p}',tpnApproved:'Approved: {p}',tpnDenied:'Denied: {p}',tpnNewJob:'New job assigned to you: {n}',tpnNewReq:'{n} new parts request(s)',
 aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 always confirm in official service software before major repairs.',aicGotIt:'Got it',
 prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
 prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'In stock / ready',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
@@ -1145,6 +1146,7 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+tpnArrived:'Ya llego tu parte: {p}',tpnArrivedKey:'llego',tpnOrdered:'Pedida: {p}',tpnApproved:'Aprobada: {p}',tpnDenied:'Negada: {p}',tpnNewJob:'Nuevo trabajo para ti: {n}',tpnNewReq:'{n} pedido(s) de partes nuevo(s)',
 aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2014 siempre confirma en el software oficial de servicio antes de reparaciones grandes.',aicGotIt:'Entendido',
 prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
 prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'En inventario / lista',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
@@ -5964,7 +5966,7 @@ function declineSvcReq(idx){
 
 function toggleAIKeyVis(){var i=document.getElementById('s-aikey');if(i)i.type=i.type==='password'?'text':'password';}
 function rSet(){
-  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
+  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Alert texts to (your cell, comma for more)</label><input id="salert" type="tel" value="'+esc(shop.alertPhone||'')+'" placeholder="760-555-1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
     +(ROLE==='owner'?'<div class="card" style="border:1.5px solid #185FA5;margin-bottom:12px">'
     +'<div style="font-size:14px;font-weight:600;margin-bottom:4px;color:#0C447C"><i class="ti ti-database-export" style="font-size:16px;vertical-align:-2px"></i> Daily Backups</div>'
     +'<div style="font-size:12px;color:#888;margin-bottom:10px">A full snapshot of everything — invoices, customers, inventory, work orders, all of it — is taken automatically once a day and kept for 14 days, whether or not anyone has the app open. Download one anytime, or restore your data back to a specific day if something ever goes wrong.</div>'
@@ -6436,7 +6438,7 @@ function sendAllLowAlerts(){
     '<button class="btn" onclick="cM()">Close</button>'
   );
 }
-function saveSet(){shop.name=gv('sn')||shop.name;shop.phone=gv('sp');shop.email=gv('se');shop.addr=gv('sa');shop.laborRate=parseFloat(el('slr').value)||125;shop.markup=parseFloat(el('smk').value)||45;shop.suppliesRate=parseFloat(el('ssu').value)||7.4;shop.taxRate=parseFloat(el('stx').value)||8;shop.terms=el('ster').value;if(el('swar'))shop.warranty=el('swar').value;
+function saveSet(){shop.name=gv('sn')||shop.name;shop.phone=gv('sp');if(el('salert'))shop.alertPhone=gv('salert').trim();shop.email=gv('se');shop.addr=gv('sa');shop.laborRate=parseFloat(el('slr').value)||125;shop.markup=parseFloat(el('smk').value)||45;shop.suppliesRate=parseFloat(el('ssu').value)||7.4;shop.taxRate=parseFloat(el('stx').value)||8;shop.terms=el('ster').value;if(el('swar'))shop.warranty=el('swar').value;
   var scl=el('s-clover');if(scl)shop.clover=scl.value.trim().replace(/^https?:\/\//,'');
   var sv=el('s-venmo');if(sv)shop.venmo=sv.value.trim();
   var sz=el('s-zelle');if(sz)shop.zelle=sz.value.trim();
@@ -8777,7 +8779,7 @@ function tpPk(n){
   if(TP_PIN.length===4){
     var techs=getTechList();
     var found=techs.find(function(t){return t.pin===TP_PIN;});
-    if(found){TP_USER=found;TP_PIN='';tpLangStart(found);if(found.isParts){ppShowDash();}else{tpShowDash();}}
+    if(found){TP_USER=found;TP_PIN='';tpLangStart(found);tpStartPoll();if(found.isParts){ppShowDash();}else{tpShowDash();}}
     else{var e=el('tp-err');if(e)e.style.display='block';setTimeout(function(){TP_PIN='';tpUpdD();var e2=el('tp-err');if(e2)e2.style.display='none';},800);}
   }
 }
@@ -9582,6 +9584,106 @@ function tpSubmitParts(woId){
   notifyPartsGuy('Parts needed: '+req.part+' x'+req.qty+' — '+TP_USER.name+', WO #'+(w?w.ticket:woId)+' ('+req.priority+'). Open the Parts Portal to handle it.');
   tpRenderWO();
 }
+// ── LIVE UPDATES + ALERTS ─────────────────────────────────
+// Texts to the owner (Settings > Shop Info > "Alert texts to") and a live
+// refresh of the Tech Portal every 15 seconds, with a pop-up + sound when
+// something changes for the signed-in tech (part approved / ordered /
+// arrived, new job assigned) or, for the parts guy, a new request.
+function smsTo(phone,msg){
+  var digits=String(phone||'').replace(/\D/g,'');
+  var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
+  if(!tel)return false;
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
+  return true;
+}
+function ownerAlertPhones(){return String(shop.alertPhone||'').split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);}
+function ownerAlert(msg){var n=0;ownerAlertPhones().forEach(function(p){if(smsTo(p,msg))n++;});return n;}
+
+var _tpPollT=null,_tpSeen=null;
+function tpChime(){
+  try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=window._tpAC||(window._tpAC=new C());
+    [0,0.18].forEach(function(d,i){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=i?1175:880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.0001,ctx.currentTime+d);g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+d+0.25);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.3);});
+  }catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}
+}
+function tpToast(msg,color){
+  var bx=el('tp-toast');
+  if(!bx){bx=document.createElement('div');bx.id='tp-toast';document.body.appendChild(bx);}
+  bx.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2000;max-width:560px;margin:0 auto;background:'+(color||'#185FA5')+';color:#fff;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:flex-start;cursor:pointer';
+  bx.innerHTML='<i class="ti ti-bell-ringing" style="font-size:22px"></i><div style="flex:1">'+msg+'</div><span style="font-size:22px;line-height:1">×</span>';
+  bx.onclick=function(){bx.style.display='none';};
+  bx.style.display='flex';
+  clearTimeout(window._tpToastT);window._tpToastT=setTimeout(function(){bx.style.display='none';},20000);
+  tpChime();
+}
+// snapshot of what matters to this user, to spot changes between polls
+function tpSnapshot(){
+  var me=TP_USER?TP_USER.name:'';var snap={reqs:{},wos:{},pend:{}};
+  TECH_REQS.forEach(function(r){
+    if(r.type==='got')return;
+    if(r.techName===me)snap.reqs[r.id]=r.status+'|'+(prStage(r)||'');
+    if(r.status==='Pending')snap.pend[r.id]=1;
+  });
+  WO.forEach(function(w){if(w&&!w.deleted&&getTN(w.tech||'')===me)snap.wos[w.id]=1;});
+  return snap;
+}
+function tpBusy(){
+  var a=document.activeElement;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT')&&el('STK')&&el('STK').contains(a))return true;
+  if(el('MOD')&&el('MOD').style.display==='block')return true;
+  if(_dviRec||_prfRec)return true;
+  if(PRF&&(PRF.photos.length||(PRF.note||'').trim()||PRF.lines.some(function(l){return (l.part||'').trim();})))return true;
+  return false;
+}
+async function tpAdopt(key,cur){
+  var res=await dbL(key);if(!res.ok||!res.updatedAt||res.updatedAt===_LOAD_TS[key])return null;
+  if(JSON.stringify(cur)!==_LAST_SAVED[key])return null; // unsaved changes here - the next save merges
+  var v;try{v=JSON.parse(res.value);}catch(e){return null;}
+  _LOAD_TS[key]=res.updatedAt;_LAST_SAVED[key]=res.value;
+  return v;
+}
+async function tpPoll(){
+  if(!TP_USER||_loadState!=='ok'||document.hidden)return;
+  try{
+    var before=_tpSeen||tpSnapshot();var changed=false;
+    var nr=await tpAdopt('mttr-tech-reqs',TECH_REQS);if(nr){TECH_REQS=nr;changed=true;}
+    var nw=await tpAdopt('mttr-wo',WO);if(nw){WO=nw;changed=true;}
+    var nc=await tpAdopt('mttr-tech-clocks',TECH_CLOCKS);if(nc){TECH_CLOCKS=nc;changed=true;}
+    var nt=await tpAdopt('mttr-tech-timelog',TECH_TIMELOG);if(nt){TECH_TIMELOG=nt;changed=true;}
+    var after=tpSnapshot();_tpSeen=after;
+    if(!changed)return;
+    var msgs=[];
+    Object.keys(after.reqs).forEach(function(id){
+      if(before.reqs[id]===after.reqs[id])return;
+      var r=prGet(id);if(!r)return;
+      var st=prStage(r);
+      var name='<strong>'+esc(r.part)+'</strong>';
+      if(st==='arrived')msgs.push(t('tpnArrived').replace('{p}',name)+(r.location?' — '+t('prkWhere')+': '+esc(r.location):''));
+      else if(st==='ordered')msgs.push(t('tpnOrdered').replace('{p}',name)+(r.eta?' — '+t('prkEta')+' '+prFmtDate(r.eta):''));
+      else if(r.status==='Approved'&&st==='approved')msgs.push(t('tpnApproved').replace('{p}',name));
+      else if(r.status==='Denied')msgs.push(t('tpnDenied').replace('{p}',name));
+    });
+    Object.keys(after.wos).forEach(function(id){if(!before.wos[id]&&WO[id])msgs.push(t('tpnNewJob').replace('{n}','#'+esc(String(WO[id].ticket)))+' — '+esc(WO[id].customer||''));});
+    if(TP_USER.isParts){
+      var nNew=Object.keys(after.pend).filter(function(id){return !before.pend[id];}).length;
+      if(nNew)msgs.push(t('tpnNewReq').replace('{n}',nNew));
+    }
+    if(msgs.length)tpToast(msgs.join('<br>'),msgs.some(function(m){return m.indexOf(t('tpnArrivedKey'))>-1;})?'#3B6D11':'#185FA5');
+    if(!tpBusy()){
+      if(TP_USER.isParts)ppRender();
+      else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&WO[TP_WO_ID])tpRenderWO();
+      else tpShowDash();
+    }
+  }catch(e){}
+}
+function tpStartPoll(){
+  if(_tpPollT)clearInterval(_tpPollT);
+  _tpSeen=tpSnapshot();
+  _tpPollT=setInterval(tpPoll,15000);
+}
+function tpStopPoll(){if(_tpPollT){clearInterval(_tpPollT);_tpPollT=null;}_tpSeen=null;}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&_tpPollT)tpPoll();});
+
 // ── PARTS REQUEST FORM (photos + voice + AI) ──────────────
 // The tech snaps the old part / its tag, says what he needs, and the AI
 // fills in the part lines (name, qty, part # it can read). He checks the
@@ -9717,7 +9819,7 @@ function prfSubmit(woId){
   var summary=lines.map(function(l){return l.part.trim()+' x'+(l.qty||1);}).join(', ');
   var msg='Parts needed: '+summary+' — '+TP_USER.name+', WO #'+(w?w.ticket:woId)+' ('+F.prio+')'+(photos.length?' · '+photos.length+' photo(s)':'');
   notifyPartsGuy(msg+'. Open the Parts Portal to handle it.');
-  if(shop.phone){try{window.open('sms:'+shop.phone.replace(/\D/g,'')+'?body='+encodeURIComponent(msg+'. Open app Techs tab to approve.'));}catch(e){}}
+  if(!ownerAlert(msg+'. Open the app (Techs > Parts) to approve.')&&shop.phone){try{window.open('sms:'+shop.phone.replace(/\D/g,'')+'?body='+encodeURIComponent(msg+'. Open app Techs tab to approve.'));}catch(e){}}
   PRF=null;tpRenderWO();
 }
 // Photos + part # shown to the office / parts guy on a request
@@ -9822,6 +9924,7 @@ function prSaveArrived(id){
   prLog(r,'arrived',r.location);
   saveAll();cM();
   if(txt)prTextTech(r);
+  if(TP_USER)ownerAlert('Part arrived: '+r.part+' x'+r.qty+(r.woTicket?' (SO #'+r.woTicket+')':'')+' for '+r.techName+(r.location?' \u2014 '+r.location:'')+' \u2014 marked by '+TP_USER.name);
   prRefresh();
 }
 function prTextTech(r){
@@ -9873,6 +9976,7 @@ function notifyPartsGuy(msg){
 function tpSignOut(){
   if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
   TP_USER=null;TP_WO_ID=null;TP_TAB='job';TP_PIN='';
+  tpStopPoll();
   tpLangEnd();
   el('tp-hdr-name').textContent='Tech Portal';
   el('tp-hdr-btn').style.display='none';
