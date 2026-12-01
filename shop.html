@@ -1115,6 +1115,8 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+smsTestBtn:'Send test text',smsTestBad:'Enter a 10-digit cell number first.',smsTestOk:'Test text sent to {n}. If it doesn\'t show up in a minute, the number may be wrong or block short-code texts.',smsTestFail:'The text did NOT go out. Message from the texting service:',prkNoPhone:'{n} has no cell number in Settings \u2192 Technicians, so no text was sent. He\'ll still see it in the app.',prkTexted:'Texted {n} that the part is here \u2713',prkTextFail:'Could not text {n}.',
+jtPauseBtn:'Pause',jtPauseTitle:'Pause this job',jtPauseHelp:'The job clock stops until you tap Back to Work. You stay clocked in.',jtRsnHelping:'Helping another tech',jtRsnBreak:'Short break',jtRsnOther:'Other',jtRsnLunch:'lunch',jtRsnClockout:'clocked out',jtRsnSwitched:'switched jobs',
 tpnArrived:'Your part is here: {p}',tpnArrivedKey:'is here',tpnOrdered:'Ordered: {p}',tpnApproved:'Approved: {p}',tpnDenied:'Denied: {p}',tpnNewJob:'New job assigned to you: {n}',tpnNewReq:'{n} new parts request(s)',
 aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 always confirm in official service software before major repairs.',aicGotIt:'Got it',
 prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
@@ -1146,6 +1148,8 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+smsTestBtn:'Mandar texto de prueba',smsTestBad:'Primero pon un numero de 10 digitos.',smsTestOk:'Texto de prueba mandado a {n}. Si no llega en un minuto, el numero puede estar mal.',smsTestFail:'El texto NO salio. Mensaje del servicio de textos:',prkNoPhone:'{n} no tiene numero en Configuracion \u2192 Tecnicos, asi que no se mando texto. Igual lo vera en la app.',prkTexted:'Se le mando texto a {n} que llego la parte \u2713',prkTextFail:'No se pudo mandar texto a {n}.',
+jtPauseBtn:'Pausar',jtPauseTitle:'Pausar este trabajo',jtPauseHelp:'El reloj del trabajo se detiene hasta que toques Volver al trabajo. Sigues marcado de entrada.',jtRsnHelping:'Ayudando a otro mecanico',jtRsnBreak:'Descanso corto',jtRsnOther:'Otro',jtRsnLunch:'comida',jtRsnClockout:'salida',jtRsnSwitched:'cambio de trabajo',
 tpnArrived:'Ya llego tu parte: {p}',tpnArrivedKey:'llego',tpnOrdered:'Pedida: {p}',tpnApproved:'Aprobada: {p}',tpnDenied:'Negada: {p}',tpnNewJob:'Nuevo trabajo para ti: {n}',tpnNewReq:'{n} pedido(s) de partes nuevo(s)',
 aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2014 siempre confirma en el software oficial de servicio antes de reparaciones grandes.',aicGotIt:'Entendido',
 prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
@@ -5966,7 +5970,7 @@ function declineSvcReq(idx){
 
 function toggleAIKeyVis(){var i=document.getElementById('s-aikey');if(i)i.type=i.type==='password'?'text':'password';}
 function rSet(){
-  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Alert texts to (your cell, comma for more)</label><input id="salert" type="tel" value="'+esc(shop.alertPhone||'')+'" placeholder="760-555-1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
+  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Alert texts to (your cell, comma for more)</label><input id="salert" type="tel" value="'+esc(shop.alertPhone||'')+'" placeholder="760-555-1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"><button type="button" class="btn xs" style="margin-top:6px" onclick="smsTestFrom(\'salert\')"><i class="ti ti-message"></i> '+t('smsTestBtn')+'</button></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
     +(ROLE==='owner'?'<div class="card" style="border:1.5px solid #185FA5;margin-bottom:12px">'
     +'<div style="font-size:14px;font-weight:600;margin-bottom:4px;color:#0C447C"><i class="ti ti-database-export" style="font-size:16px;vertical-align:-2px"></i> Daily Backups</div>'
     +'<div style="font-size:12px;color:#888;margin-bottom:10px">A full snapshot of everything — invoices, customers, inventory, work orders, all of it — is taken automatically once a day and kept for 14 days, whether or not anyone has the app open. Download one anytime, or restore your data back to a specific day if something ever goes wrong.</div>'
@@ -6220,7 +6224,7 @@ function tpEditTech(i){
     '<div class="g2">'
     +'<div class="fg full"><label>Full Name</label><input id="et-n" value="'+esc(tc.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Portal PIN (4 digits)</label><input id="et-p" type="tel" maxlength="4" value="'+esc(tc.pin)+'" placeholder="1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
-    +'<div class="fg"><label>Cell Phone</label><input id="et-ph" type="tel" value="'+esc(tc.phone||'')+'" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Cell Phone</label><input id="et-ph" type="tel" value="'+esc(tc.phone||'')+'" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"><button type="button" class="btn xs" style="margin-top:6px" onclick="smsTestFrom(\'et-ph\','+JSON.stringify(tc.name||'').replace(/"/g,'&quot;')+')"><i class="ti ti-message"></i> '+t('smsTestBtn')+'</button></div>'
     +'<div class="fg"><label>Tech Cost ($/hr) — for Profit reports</label><input id="et-pay" type="number" value="'+(tc.pay||'')+'" placeholder="e.g. 35" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>'+t('techLangLbl')+'</label><select id="et-lang" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"><option value="en"'+((tc.lang||'')!=='es'?' selected':'')+'>English</option><option value="es"'+((tc.lang||'')==='es'?' selected':'')+'>Espa\u00F1ol</option></select></div>'
     +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#EEEDFE;border-radius:8px;padding:10px 12px"><input type="checkbox" id="et-isparts" '+(tc.isParts?'checked':'')+' style="width:18px;height:18px;accent-color:#534AB7;flex-shrink:0"><label for="et-isparts" style="font-size:13px;cursor:pointer">This is the <strong>Parts Guy</strong> — gets the Parts Portal instead of job tools when they log in.</label></div>'
@@ -9316,8 +9320,11 @@ function buildJobTimerCard(woId){
   var wait=jt_waitTotal(jt);
   var colors={idle:{bg:'#f5f5f7',c:'#888',border:'rgba(0,0,0,0.1)'},running:{bg:'#EAF3DE',c:'#27500A',border:'#3B6D11'},waiting:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},paused:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},done:{bg:'#E6F1FB',c:'#0C447C',border:'#185FA5'}};
   var col=colors[status]||colors.idle;
-  var lbl=status==='idle'?t('jtNotStarted'):status==='running'?t('jtWorking'):status==='waiting'?(jt.waitType==='approval'?t('jtWaitApproval'):t('jtWaitParts')):status==='paused'?t('jtPaused'):t('jtCompleted');
-  var btn='flex:1;padding:10px;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;';
+  var lastPause=null;if(status==='paused'){for(var li=jt.log.length-1;li>=0;li--){if(jt.log[li].action==='paused'){lastPause=jt.log[li];break;}}}
+  var pr=lastPause?lastPause.reason:'';
+  var prTxt=pr==='helping'?t('jtRsnHelping'):pr==='break'?t('jtRsnBreak'):pr==='other'?t('jtRsnOther'):pr==='lunch'?t('jtRsnLunch'):pr==='clockout'||pr==='forced'?t('jtRsnClockout'):pr==='switched'?t('jtRsnSwitched'):'';
+  var lbl=status==='idle'?t('jtNotStarted'):status==='running'?t('jtWorking'):status==='waiting'?(jt.waitType==='approval'?t('jtWaitApproval'):t('jtWaitParts')):status==='paused'?t('jtPaused')+(prTxt?' ('+prTxt+')':''):t('jtCompleted');
+  var btn='flex:1 1 30%;min-width:96px;padding:10px 6px;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;';
   var h='<div style="background:'+col.bg+';border:1.5px solid '+col.border+';border-radius:12px;padding:14px;margin-bottom:12px">'
     +'<div style="font-size:11px;font-weight:600;color:'+col.c+';text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px"><i class="ti ti-clock"></i> '+t('jtTitle')+' — '+lbl+'</div>';
   if(status!=='idle'){
@@ -9328,10 +9335,11 @@ function buildJobTimerCard(woId){
   } else {
     h+='<div style="font-size:12px;color:#888">'+t('jtHelp')+'</div>';
   }
-  h+='<div style="display:flex;gap:8px;margin-top:10px">';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">';
   if(status==='idle'){
     h+='<button onclick="jtStart('+woId+')" style="'+btn+'background:#3B6D11"><i class="ti ti-player-play"></i> '+t('jtStart')+'</button>';
   } else if(status==='running'){
+    h+='<button onclick="jtPauseAsk('+woId+')" style="'+btn+'background:#6B6B70"><i class="ti ti-player-pause"></i> '+t('jtPauseBtn')+'</button>';
     h+='<button onclick="jtWait('+woId+')" style="'+btn+'background:#BA7517"><i class="ti ti-package"></i> '+t('jtWaitBtn')+'</button>';
   } else if(status==='waiting'||status==='paused'){
     h+='<button onclick="jtResume('+woId+')" style="'+btn+'background:#3B6D11"><i class="ti ti-player-play"></i> '+t('jtResume')+'</button>';
@@ -9371,6 +9379,24 @@ function jtWait(woId,wtype){
   jt.log.push({action:'waiting_for_'+(wtype||'parts'),ts:Date.now(),tech:TP_USER?TP_USER.name:''});
   WO[woId].status=wtype==='approval'?'Waiting - Approval':'Waiting - Parts';
   saveAll();tpRenderWO();tpShowDash();
+}
+function jtPauseAsk(woId){
+  var b='display:block;width:100%;padding:16px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(0,0,0,0.12);background:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left';
+  oM(t('jtPauseTitle'),
+    '<div style="font-size:13px;color:#888;margin-bottom:12px">'+t('jtPauseHelp')+'</div>'
+    +'<button style="'+b+'" onclick="jtPause('+woId+',\'helping\')"><i class="ti ti-users"></i> '+t('jtRsnHelping')+'</button>'
+    +'<button style="'+b+'" onclick="jtPause('+woId+',\'break\')"><i class="ti ti-coffee"></i> '+t('jtRsnBreak')+'</button>'
+    +'<button style="'+b+'" onclick="jtPause('+woId+',\'other\')"><i class="ti ti-dots"></i> '+t('jtRsnOther')+'</button>'
+    +'<button style="'+b+';background:#FAEEDA;border-color:#BA7517;color:#633806" onclick="cM();jtWait('+woId+')"><i class="ti ti-package"></i> '+t('jtWaitBtn')+'</button>',
+    '<button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function jtPause(woId,reason){
+  var jt=getJobTimer(woId);if(!jt||jt.status!=='running'){cM();return;}
+  var now=Date.now();
+  jt.activeMs+=Math.max(0,now-jt.lastStartMs);
+  jt.status='paused';
+  jt.log.push({action:'paused',reason:reason||'other',ts:now,tech:TP_USER?TP_USER.name:''});
+  saveAll();cM();tpRenderWO();
 }
 function jtResume(woId){
   if(!jtCanRun())return;
@@ -9596,6 +9622,22 @@ function smsTo(phone,msg){
   fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
   return true;
 }
+// "Send test text" buttons: shows exactly what Twilio said, so a bad
+// number or a texting problem shows up right away instead of silently.
+function smsTestFrom(inputId,who){
+  var v=el(inputId)?el(inputId).value:'';
+  var first=String(v||'').split(/[,;]/)[0].trim();
+  var digits=first.replace(/\D/g,'');
+  var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
+  if(!tel){alert(t('smsTestBad'));return;}
+  var b=event&&event.target?event.target.closest('button'):null;if(b){b.disabled=true;b._o=b.innerHTML;b.innerHTML='...';}
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:'Test text from '+(shop.name||'the shop app')+(who?' for '+who:'')+'. Alerts are working.'})})
+    .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+    .then(function(x){if(b){b.disabled=false;b.innerHTML=b._o;}
+      if(x.ok&&x.d&&x.d.success)alert(t('smsTestOk').replace('{n}',first));
+      else alert(t('smsTestFail')+'\n\n'+((x.d&&(x.d.error||x.d.message))?(x.d.error||x.d.message):JSON.stringify(x.d)));})
+    .catch(function(e){if(b){b.disabled=false;b.innerHTML=b._o;}alert(t('smsTestFail')+'\n\n'+e.message);});
+}
 function ownerAlertPhones(){return String(shop.alertPhone||'').split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);}
 function ownerAlert(msg){var n=0;ownerAlertPhones().forEach(function(p){if(smsTo(p,msg))n++;});return n;}
 
@@ -9606,15 +9648,15 @@ function tpChime(){
   }catch(e){}
   try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}
 }
-function tpToast(msg,color){
+function tpToast(msg,color,silent){
   var bx=el('tp-toast');
   if(!bx){bx=document.createElement('div');bx.id='tp-toast';document.body.appendChild(bx);}
   bx.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2000;max-width:560px;margin:0 auto;background:'+(color||'#185FA5')+';color:#fff;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:flex-start;cursor:pointer';
   bx.innerHTML='<i class="ti ti-bell-ringing" style="font-size:22px"></i><div style="flex:1">'+msg+'</div><span style="font-size:22px;line-height:1">×</span>';
   bx.onclick=function(){bx.style.display='none';};
   bx.style.display='flex';
-  clearTimeout(window._tpToastT);window._tpToastT=setTimeout(function(){bx.style.display='none';},20000);
-  tpChime();
+  clearTimeout(window._tpToastT);window._tpToastT=setTimeout(function(){bx.style.display='none';},silent?5000:20000);
+  if(!silent)tpChime();
 }
 // snapshot of what matters to this user, to spot changes between polls
 function tpSnapshot(){
@@ -9929,13 +9971,17 @@ function prSaveArrived(id){
 }
 function prTextTech(r){
   var tc=getTechList().find(function(x){return x.name===r.techName;});
-  if(!tc||!tc.phone)return;
-  var digits=(tc.phone||'').replace(/\D/g,'');
+  var digits=((tc&&tc.phone)||'').replace(/\D/g,'');
   var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
-  if(!tel)return;
+  if(!tel){alert(t('prkNoPhone').replace('{n}',r.techName));return;}
   var es=tc.lang==='es';
   var msg=(es?'Llego tu parte: ':'Your part is here: ')+r.part+' x'+r.qty+(r.woTicket?(es?' (Orden #':' (SO #')+r.woTicket+')':'')+(r.location?(es?' — esta en: ':' — it\'s at: ')+r.location:'')+' — '+shop.name;
-  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})})
+    .then(function(x){return x.json().then(function(d){return{ok:x.ok,d:d};});})
+    .then(function(x){
+      if(x.ok&&x.d&&x.d.success){r.textedAt=Date.now();saveAll();tpToast(t('prkTexted').replace('{n}',esc(r.techName)),'#3B6D11',true);}
+      else alert(t('prkTextFail').replace('{n}',r.techName)+'\n\n'+((x.d&&(x.d.error||x.d.message))||''));
+    }).catch(function(e){alert(t('prkTextFail').replace('{n}',r.techName)+'\n\n'+e.message);});
 }
 function prPicked(id){
   var r=prGet(id);if(!r)return;
