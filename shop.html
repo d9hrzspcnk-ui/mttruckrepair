@@ -1094,7 +1094,7 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
-dviTab:'Inspect',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
+dviTab:'Inspect',dviPhotosCount:'photos/videos',dviOtherPhotos:'Notes and photos on items that passed',woPhTitle:'Tech photos',woPhBefore:'Before',woPhAfter:'After',woPhDiag:'Diagnostic screen',woPhFindings:'Additional findings',woPhNone:'No photos yet.',woPhLoading:'Loading photos...',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
 dviStInProg:'In progress',dviStDone:'Ready to send',dviStSent:'Sent to customer',dviStPartial:'Partially approved',dviStApproved:'Approved',dviStDeclined:'Declined',
 dviAddCanned:'Add write-up',dviAddItem:'Add item',dviAddNotePhoto:'Add note / photo',dviAddPart:'Part',dviAddToWO:'Add approved to work order',dviAddTpl:'Add template',dviAddedN:'item(s) added to the work order.',
 dviAllGood:'Everything passed - nothing to approve.',dviAllInsp:'All inspections',dviAllSections:'All sections',dviAllUnits:'All units',dviApproved:'Approved',dviBackToWO:'Back to work order',
@@ -1121,7 +1121,7 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
-dviTab:'Inspecci\u00f3n',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
+dviTab:'Inspecci\u00f3n',dviPhotosCount:'fotos/videos',dviOtherPhotos:'Notas y fotos en puntos que pasaron',woPhTitle:'Fotos del mec\u00e1nico',woPhBefore:'Antes',woPhAfter:'Despu\u00e9s',woPhDiag:'Pantalla de diagn\u00f3stico',woPhFindings:'Hallazgos adicionales',woPhNone:'A\u00fan no hay fotos.',woPhLoading:'Cargando fotos...',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
 dviStInProg:'En progreso',dviStDone:'Lista para enviar',dviStSent:'Enviada al cliente',dviStPartial:'Aprobada en parte',dviStApproved:'Aprobada',dviStDeclined:'Rechazada',
 dviAddCanned:'Agregar descripci\u00f3n',dviAddItem:'Agregar punto',dviAddNotePhoto:'Agregar nota / foto',dviAddPart:'Parte',dviAddToWO:'Agregar aprobados a la orden',dviAddTpl:'Agregar plantilla',dviAddedN:'punto(s) agregados a la orden de trabajo.',
 dviAllGood:'Todo pas\u00f3 - nada que aprobar.',dviAllInsp:'Todas las inspecciones',dviAllSections:'Todas las secciones',dviAllUnits:'Todas las unidades',dviApproved:'Aprobado',dviBackToWO:'Volver a la orden',
@@ -1947,6 +1947,7 @@ function vWO(id){
     +'<div class="fg" style="margin-bottom:0"><label>Status</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="woSetStatus('+id+',this.value)">'+sO+'</select></div>'
     +'<div class="fg" style="margin-bottom:0"><label>Tech</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="WO['+id+'].tech=this.value"><option value="">Unassigned</option>'+tO+'</select></div>'
     +'<div class="fg full" style="margin-bottom:0"><label>Notes (carries over when you create the invoice)</label><textarea style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7;width:100%;min-height:55px;resize:vertical" onchange="WO['+id+'].notes=this.value">'+esc(w.notes||w.complaint||'')+'</textarea></div></div>'
+    +'<div id="wop'+id+'" style="background:#f5f5f7;border-radius:8px;padding:12px;margin-bottom:12px"><div style="font-size:12px;color:#888"><i class="ti ti-camera"></i> '+t('woPhLoading')+'</div></div>'
     +'<div style="background:#f5f5f7;border-radius:8px;padding:12px"><div style="font-size:12px;font-weight:600;margin-bottom:8px">Cost Summary</div><div id="cs'+id+'"></div></div>';
   oM('Service Order #'+w.ticket,body,
     '<button class="btn gr" onclick="toInv('+id+')"><i class="ti ti-receipt"></i>Create Invoice</button>'
@@ -1960,6 +1961,7 @@ function vWO(id){
     +(ROLE==='owner'?'<button class="btn rd" onclick="softDeleteWO('+id+')"><i class="ti ti-trash"></i></button>':'')
     +'<button class="btn" onclick="cM()">Close</button>');
   rCS(id);
+  woPhotosFill(id);
   spSetup('vwo-cust',custPickerItems(),function(idx){wCust(id,idx);});
   spSetup('vwo-unit',unitPickerItems(w.custId!==undefined?CUST[w.custId]:null),function(idx){wUnit(id,idx);vWO(id);});
   setupWOPartPickers(id);
@@ -12003,8 +12005,49 @@ function dviFinish(){
   DVI_CUR=null;dviBack();
 }
 
+// Pull the latest inspections from the server before showing them on the
+// office side (a tech may have just added photos on another phone). If this
+// device has unsaved inspection edits, save first - saveAll() merges in
+// everyone else's changes record-by-record - otherwise just adopt the server copy.
+async function dviSync(){
+  try{
+    if(_loadState!=='ok')return;
+    if(_dviSaveT){clearTimeout(_dviSaveT);_dviSaveT=null;}
+    if(JSON.stringify(DVI)!==_LAST_SAVED['mttr-dvi']){await saveAll();return;}
+    var res=await dbL('mttr-dvi');if(!res.ok||!res.updatedAt||res.updatedAt===_LOAD_TS['mttr-dvi'])return;
+    if(JSON.stringify(DVI)!==_LAST_SAVED['mttr-dvi'])return;
+    DVI=JSON.parse(res.value||'[]');
+    _LOAD_TS['mttr-dvi']=res.updatedAt;_LAST_SAVED['mttr-dvi']=JSON.stringify(DVI);
+  }catch(e){}
+}
+// Every photo/video for one work order, read fresh from the server (read-only,
+// so it never disturbs unsaved edits on this screen): tech before/after/diag
+// photos, finding photos, and inspection photos/videos.
+async function woPhotosFill(woId){
+  var box=el('wop'+woId);if(!box)return;
+  var w=WO[woId];
+  try{var r=await dbL('mttr-wo');if(r.ok&&r.value){var arr=JSON.parse(r.value);var sw=arr.find(function(x){return x&&x.id===woId;});if(sw)w=sw;}}catch(e){}
+  await dviSync();
+  try{var rf=await dbL('mttr-tech-findings');if(rf.ok&&rf.value)TECH_FINDINGS=JSON.parse(rf.value);}catch(e){}
+  box=el('wop'+woId);if(!box||!w)return;
+  var groups=[];
+  var tp=w.tpPhotos||{};
+  [['before',t('woPhBefore')],['after',t('woPhAfter')],['diag',t('woPhDiag')]].forEach(function(g){
+    var it=(tp[g[0]]||[]).filter(function(u){return u&&u.indexOf('data:')!==0;}).map(function(u){return{url:u,type:'img'};});
+    if(it.length)groups.push({l:g[1],items:it});
+  });
+  var fi=[];TECH_FINDINGS.filter(function(f){return f.woId===woId;}).forEach(function(f){(f.photos||[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)fi.push({url:u,type:'img'});});});
+  if(fi.length)groups.push({l:t('woPhFindings'),items:fi});
+  dviForWO(woId).forEach(function(d){(d.items||[]).forEach(function(it){if(it.media&&it.media.length)groups.push({l:t('dviTitle')+': '+dviItemLabel(it),items:it.media});});});
+  var n=groups.reduce(function(s2,g){return s2+g.items.length;},0);
+  box.innerHTML='<div style="font-size:12px;font-weight:600;margin-bottom:6px"><i class="ti ti-camera"></i> '+t('woPhTitle')+' ('+n+')</div>'
+    +(n?groups.map(function(g){return'<div style="font-size:11px;color:#888;margin:6px 0 4px">'+esc(g.l)+'</div><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">'+g.items.map(function(m){return dviMediaThumb(m,null);}).join('')+'</div>';}).join('')
+      :'<div style="font-size:12px;color:#888">'+t('woPhNone')+'</div>');
+}
+
 // \u2500\u2500 Owner / office: inspections on a work order \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-function dviOwnerList(woId){
+function dviOwnerList(woId,synced){
+  if(!synced){dviSync().then(function(){if(el('MOD')&&el('MOD').style.display==='block'&&_dviModalWO===woId&&el('dvi-modal-host')&&!DVI_CUR)dviOwnerList(woId,true);});}
   _dviModalWO=woId;DVI_CUR=null;
   var w=WO[woId];if(!w)return;
   var list=dviForWO(woId);
@@ -12016,6 +12059,7 @@ function dviOwnerList(woId){
         +'<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">'+esc(d.tplName)+'</div>'+dviBadge(d.status)+'</div>'
         +'<div style="font-size:12px;color:#888;margin-top:2px">'+new Date(d.startedAt).toLocaleString()+(d.tech?' \u00b7 '+esc(d.tech):'')+(d.sentAt?' \u00b7 '+t('dviSentOn')+' '+new Date(d.sentAt).toLocaleDateString():'')+'</div>'
         +dviCountChips(c)
+        +(function(){var nm=(d.items||[]).reduce(function(s2,it){return s2+((it.media||[]).length);},0);return nm?'<div style="font-size:12px;color:#185FA5;margin-top:6px"><i class="ti ti-camera"></i> '+nm+' '+t('dviPhotosCount')+'</div>':'';})()
         +(fl.length?'<div style="font-size:13px;margin-top:8px">'+t('dviRecommended')+': <b>'+fm(tot)+'</b></div>':'')
         +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'
         +'<button class="btn bl xs" onclick="dviReview('+d.id+')"><i class="ti ti-file-search"></i>'+t('dviReviewSend')+'</button>'
@@ -12042,7 +12086,8 @@ function dviSoftDelete(id){
 }
 
 // Owner review: price each flagged item, then send to the customer
-function dviReview(id){
+function dviReview(id,synced){
+  if(!synced){dviSync().then(function(){dviReview(id,true);});}
   var d=dviGet(id);if(!d)return;
   _dviModalWO=d.woId;
   var fl=dviFlagged(d);
@@ -12063,6 +12108,11 @@ function dviReview(id){
       +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><button class="btn xs" style="background:#fff;border:1px dashed #BA7517;color:#8a5a00" onclick="dviAddP('+d.id+','+i+')"><i class="ti ti-plus"></i>'+t('dviAddPart')+'</button><div style="font-size:14px;font-weight:700">'+fm(dviItemPrice(it))+'</div></div>'
       +'</div>';
   });
+  var other=(d.items||[]).filter(function(it){return it.rating!=='r'&&it.rating!=='y'&&((it.media||[]).length||(it.note||'').trim());});
+  if(other.length){
+    h+='<div style="font-size:12px;font-weight:600;color:#27500A;margin:4px 0 6px">'+t('dviOtherPhotos')+'</div>';
+    other.forEach(function(it){h+='<div style="border:1px solid var(--bd);border-left:5px solid '+(it.rating==='g'?'#3B6D11':'#bbb')+';border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff"><div style="font-weight:600;font-size:13px">'+esc(it.en)+'</div>'+((it.note||'').trim()?'<div style="font-size:12px;color:#555;margin:3px 0">'+esc(it.note)+'</div>':'')+((it.media||[]).length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-top:4px">'+it.media.map(function(m){return dviMediaThumb(m,null);}).join('')+'</div>':'')+'</div>';});
+  }
   var total=fl.reduce(function(s,x){return s+dviItemPrice(x.it);},0);
   if(fl.length)h+='<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;padding:8px 4px 2px"><span>'+t('dviRecommended')+'</span><span>'+fm(total)+'</span></div><div style="font-size:11px;color:#888;padding:0 4px 10px">'+t('dviPlusTax')+'</div>';
   var declined=fl.filter(function(x){return x.it.resp==='declined';});
