@@ -9760,8 +9760,20 @@ function jtStart(woId){
   jtPauseFor(TP_USER.name,'switched',now);
   jt.status='running';jt.lastStartMs=now;
   if(!jt.startedAt)jt.startedAt=now;
+  var _first=!jt.startNotified;
   jt.log.push({action:'start',ts:now,tech:TP_USER.name});
+  if(_first){jt.startNotified=now;techStartNotify(WO[woId]);}
   saveAll();tpRenderWO();startJTTick(woId);
+}
+// Office (in-app + alert text) and the parts guy (text) hear when a tech
+// starts a service order - once per order, not on every resume.
+function techStartNotify(w){
+  if(!w)return;
+  var jobs=(w.jobs||[]).filter(function(j){return j&&j.desc&&jobApprEff(w,j)!=='declined';}).map(function(j){return j.desc;});
+  var msg=(TP_USER?TP_USER.name:'Tech')+' STARTED SO #'+w.ticket+' \u2014 '+(w.customer||'')+(w.vehicle?' \u00b7 '+w.vehicle:'')+(jobs.length?' \u00b7 Jobs: '+jobs.join(', '):(w.complaint?' \u00b7 '+w.complaint:''));
+  try{NOTIFS.unshift({id:'N-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),type:'start',icon:'ti-player-play',color:'#185FA5',bg:'#E6F1FB',msg:msg,read:false,ts:Date.now(),link:'w'});}catch(e){}
+  try{ownerAlert(msg);}catch(e){}
+  try{if(!(TP_USER&&TP_USER.isParts))notifyPartsGuy(msg);}catch(e){}
 }
 function jtWait(woId,wtype){
   var jt=getJobTimer(woId);
