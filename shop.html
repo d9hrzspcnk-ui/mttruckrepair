@@ -1141,6 +1141,7 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+trnToEs:'Espa\u00F1ol',trnToEn:'English',trnShowOrig:'Original',trnTranslated:'translated',trnWorking:'Translating\u2026',trnFail:'Could not translate right now. Try again.',trnFix:'Fix translation',trnOriginal:'Original',
 smsTestBtn:'Send test text',smsTestBad:'Enter a 10-digit cell number first.',smsTestOk:'Test text sent to {n}. If it doesn\'t show up in a minute, the number may be wrong or block short-code texts.',smsTestFail:'The text did NOT go out. Message from the texting service:',prkNoPhone:'{n} has no cell number in Settings \u2192 Technicians, so no text was sent. He\'ll still see it in the app.',prkTexted:'Texted {n} that the part is here \u2713',prkTextFail:'Could not text {n}.',
 jtPauseBtn:'Pause',jtPauseTitle:'Pause this job',jtPauseHelp:'The job clock stops until you tap Back to Work. You stay clocked in.',jtRsnHelping:'Helping another tech',jtRsnBreak:'Short break',jtRsnOther:'Other',jtRsnLunch:'lunch',jtRsnClockout:'clocked out',jtRsnSwitched:'switched jobs',
 tpnArrived:'Your part is here: {p}',tpnArrivedKey:'is here',tpnOrdered:'Ordered: {p}',tpnApproved:'Approved: {p}',tpnDenied:'Denied: {p}',tpnNewJob:'New job assigned to you: {n}',tpnNewReq:'{n} new parts request(s)',
@@ -1174,6 +1175,7 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+trnToEs:'Espa\u00F1ol',trnToEn:'English',trnShowOrig:'Original',trnTranslated:'traducido',trnWorking:'Traduciendo\u2026',trnFail:'No se pudo traducir ahorita. Intenta otra vez.',trnFix:'Corregir traduccion',trnOriginal:'Original',
 smsTestBtn:'Mandar texto de prueba',smsTestBad:'Primero pon un numero de 10 digitos.',smsTestOk:'Texto de prueba mandado a {n}. Si no llega en un minuto, el numero puede estar mal.',smsTestFail:'El texto NO salio. Mensaje del servicio de textos:',prkNoPhone:'{n} no tiene numero en Configuracion \u2192 Tecnicos, asi que no se mando texto. Igual lo vera en la app.',prkTexted:'Se le mando texto a {n} que llego la parte \u2713',prkTextFail:'No se pudo mandar texto a {n}.',
 jtPauseBtn:'Pausar',jtPauseTitle:'Pausar este trabajo',jtPauseHelp:'El reloj del trabajo se detiene hasta que toques Volver al trabajo. Sigues marcado de entrada.',jtRsnHelping:'Ayudando a otro mecanico',jtRsnBreak:'Descanso corto',jtRsnOther:'Otro',jtRsnLunch:'comida',jtRsnClockout:'salida',jtRsnSwitched:'cambio de trabajo',
 tpnArrived:'Ya llego tu parte: {p}',tpnArrivedKey:'llego',tpnOrdered:'Pedida: {p}',tpnApproved:'Aprobada: {p}',tpnDenied:'Negada: {p}',tpnNewJob:'Nuevo trabajo para ti: {n}',tpnNewReq:'{n} pedido(s) de partes nuevo(s)',
@@ -9199,6 +9201,68 @@ function svComplete(id){
 function tpPhotoClick(t){var inp=document.getElementById('tp-photo-inp');if(inp){inp.dataset.ptype=t;inp.click();}}
 function tpDiagClick(){var inp=document.getElementById('tp-diag-inp');if(inp)inp.click();}
 function tpSetTab(t){if(t==='dvi')DVI_CUR=null;TP_TAB=t;tpRenderWO();}
+// ── TRANSLATE COMPLAINT / OWNER NOTES (Tech Portal) ──────
+// The tech can flip the customer complaint (and the owner's notes) between
+// the original and his language. The AI translates once and the result is
+// saved on the service order; if the translation is off, the tech can fix
+// it by hand (pencil) and that fixed version is what everyone sees after.
+var TP_TR_SHOW={};
+function tpTrLang(){return APP_LANG==='es'?'es':'en';}
+function tpTrGet(w,field){
+  var src=String(w[field]||'');var L=tpTrLang();
+  var c=w.tr&&w.tr[field];
+  if(c&&c.src===src&&c[L])return c[L];
+  return null;
+}
+function tpTrBlockHTML(w,field,label,bg,color){
+  var src=String(w[field]||'');if(!src.trim())return'';
+  var k=w.id+':'+field,showTr=!!TP_TR_SHOW[k];
+  var tr=tpTrGet(w,field);
+  var txt=showTr&&tr?tr:src;
+  var L=tpTrLang();
+  var btnLbl=showTr&&tr?t('trnShowOrig'):(L==='es'?t('trnToEs'):t('trnToEn'));
+  var bb='display:inline-flex;align-items:center;gap:5px;border:0.5px solid rgba(24,95,165,0.4);background:#fff;color:#185FA5;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;min-height:34px!important';
+  return'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">'
+    +'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase">'+label+(showTr&&tr?' <span style="text-transform:none;font-weight:500;color:#185FA5">· '+t('trnTranslated')+'</span>':'')+'</div>'
+    +'<div style="display:flex;gap:6px">'
+    +(showTr&&tr?'<button style="'+bb+';padding:6px 10px" onclick="tpTrEdit('+w.id+',\''+field+'\')" title="'+esc(t('trnFix'))+'"><i class="ti ti-pencil"></i></button>':'')
+    +'<button id="trb-'+w.id+'-'+field+'" style="'+bb+'" onclick="tpTrToggle('+w.id+',\''+field+'\')"><i class="ti ti-language"></i> '+btnLbl+'</button></div></div>'
+    +'<div style="font-size:15px;line-height:1.45;padding:10px 12px;background:'+bg+';border-radius:8px;margin-bottom:10px;color:'+color+';white-space:pre-wrap">'+esc(txt)+'</div>';
+}
+async function tpTrToggle(woId,field){
+  var w=WO[woId];if(!w)return;var k=woId+':'+field;
+  if(TP_TR_SHOW[k]){TP_TR_SHOW[k]=false;tpRenderWO();return;}
+  if(tpTrGet(w,field)){TP_TR_SHOW[k]=true;tpRenderWO();return;}
+  var b=el('trb-'+woId+'-'+field);if(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader" style="animation:spin 1s linear infinite;display:inline-block"></i> '+t('trnWorking');}
+  var src=String(w[field]||''),L=tpTrLang();
+  var prompt='Translate this note from a heavy-duty truck repair shop into '+(L==='es'?'simple Latin-American Spanish, the way mechanics talk in US truck shops':'plain English')+'. Keep part names, brand names, numbers, codes and units as they are. If it is already in that language, return it unchanged. Reply with ONLY the translation, nothing else.\n\n'+src;
+  var out=await callClaude(prompt);
+  out=(out||'').trim();
+  if(!out||out.indexOf('⚠')===0){alert(t('trnFail'));tpRenderWO();return;}
+  if(!w.tr)w.tr={};
+  if(!w.tr[field]||w.tr[field].src!==src)w.tr[field]={src:src};
+  w.tr[field][L]=out;
+  TP_TR_SHOW[k]=true;
+  saveAll();tpRenderWO();
+}
+function tpTrEdit(woId,field){
+  var w=WO[woId];if(!w)return;var L=tpTrLang();var cur=tpTrGet(w,field)||'';
+  oM(t('trnFix'),
+    '<div style="font-size:12px;color:#888;margin-bottom:6px">'+t('trnOriginal')+':</div><div style="font-size:14px;background:#f5f5f7;border-radius:8px;padding:8px 10px;margin-bottom:12px;white-space:pre-wrap">'+esc(w[field]||'')+'</div>'
+    +'<textarea id="trn-edit" rows="4" style="width:100%;padding:10px;border-radius:8px;border:0.5px solid var(--bd);font-family:inherit">'+esc(cur)+'</textarea>',
+    '<button class="btn bl" onclick="tpTrSaveEdit('+woId+',\''+field+'\')"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function tpTrSaveEdit(woId,field){
+  var w=WO[woId];if(!w)return;var L=tpTrLang();var v=(el('trn-edit')?el('trn-edit').value:'').trim();
+  if(!v){cM();return;}
+  var src=String(w[field]||'');
+  if(!w.tr)w.tr={};
+  if(!w.tr[field]||w.tr[field].src!==src)w.tr[field]={src:src};
+  w.tr[field][L]=v;w.tr[field][L+'By']=TP_USER?TP_USER.name:'';
+  TP_TR_SHOW[woId+':'+field]=true;
+  saveAll();cM();tpRenderWO();
+}
+
 function tpRenderWO(){
   var w=WO[TP_WO_ID];if(!w){tpShowDash();return;}
   var wp={before:getWOPhotos(w.id,'before'),after:getWOPhotos(w.id,'after')};
@@ -9220,9 +9284,8 @@ function tpRenderWO(){
       +(w.priority&&w.priority!=='Normal'?'<span style="background:'+(w.priority==='High'?'#FCEBEB':'#FAEEDA')+';color:'+(w.priority==='High'?'#501313':'#633806')+';padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;margin-left:6px">'+w.priority+'</span>':'')
       +'<div style="font-weight:600;font-size:15px;margin:7px 0 2px">'+esc(w.customer)+'</div>'
       +'<div style="font-size:13px;color:#888;margin-bottom:8px">'+esc(w.vehicle)+'</div>'
-      +'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:4px">Customer Complaint</div>'
-      +'<div style="font-size:13px;padding:9px 11px;background:#f5f5f7;border-radius:8px;margin-bottom:10px">'+esc(w.complaint)+'</div>'
-      +(w.techNotes?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:4px">Owner Notes for You</div><div style="font-size:13px;padding:9px 11px;background:#FFF3CD;border-radius:8px;color:#664D03;margin-bottom:10px">'+esc(w.techNotes)+'</div>':'')
+      +tpTrBlockHTML(w,'complaint',t('tpComplaint'),'#f5f5f7','#1d1d1f')
+      +tpTrBlockHTML(w,'techNotes',t('tpOwnerNotes'),'#FFF3CD','#664D03')
       +'</div>';
     h+=buildJobTimerCard(w.id);
     h+='<button onclick="dviStartJobAndOpen('+w.id+',\'tp\')" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;margin-bottom:12px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-microphone"></i> '+t('djTabBtn')+'</button>';
