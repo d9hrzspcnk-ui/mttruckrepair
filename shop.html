@@ -244,6 +244,27 @@ tr:last-child td{border-bottom:none}
 </div>
 
 <!-- TECH PORTAL -->
+<style id="tp-mobile-css">
+/* Tech Portal: phone + tablet friendly */
+#tp-body{max-width:780px;margin:0 auto;box-sizing:border-box;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+#tp-hdr{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:10px!important}
+#tp-hdr button{min-height:40px;padding:6px 13px!important;font-size:14px!important;border-radius:10px!important}
+#tp-hdr-name{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw;text-align:center}
+#STK input,#STK textarea,#STK select,body.tp-on #MOD input,body.tp-on #MOD textarea,body.tp-on #MOD select{font-size:16px!important;min-width:0}
+#STK input,#STK select{min-height:44px}
+#STK textarea{min-height:88px}
+#tp-body button,body.tp-on #MOD button{min-height:44px;touch-action:manipulation}
+#tp-body label{touch-action:manipulation}
+#tp-body input[type=checkbox],body.tp-on #MOD input[type=checkbox]{width:24px!important;height:24px!important;min-height:0}
+.tp-back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);color:#185FA5;border-radius:22px;padding:8px 16px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;margin-bottom:12px}
+.tp-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;border:0.5px solid rgba(0,0,0,0.08)}
+.tp-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;border-radius:10px;cursor:pointer;color:#777;font-size:11px;line-height:1.1;text-align:center;-webkit-tap-highlight-color:transparent}
+.tp-tab i{font-size:22px}
+.tp-tab.on{background:#E6F1FB;color:#185FA5;font-weight:700}
+.tp-tab-l{word-break:break-word}
+.tp-tab-b{position:absolute;top:4px;right:6px;background:#185FA5;color:#fff;border-radius:9px;font-size:10px;font-weight:700;min-width:17px;height:17px;line-height:17px;padding:0 4px}
+@media (min-width:700px){.tp-tab{font-size:13px;min-height:62px}.tp-tab i{font-size:24px}#tp-body{padding:18px!important}}
+</style>
 <div id="STK" class="scr" style="padding-bottom:20px">
   <div id="tp-hdr" style="background:#185FA5;color:#fff;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20">
     <button onclick="tpSignOut();goHome()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px"><i class="ti ti-home" style="font-size:14px"></i><span id="tp-main-lbl">Main</span></button>
@@ -1094,6 +1115,10 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+tpnArrived:'Your part is here: {p}',tpnArrivedKey:'is here',tpnOrdered:'Ordered: {p}',tpnApproved:'Approved: {p}',tpnDenied:'Denied: {p}',tpnNewJob:'New job assigned to you: {n}',tpnNewReq:'{n} new parts request(s)',
+aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 always confirm in official service software before major repairs.',aicGotIt:'Got it',
+prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
+prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'In stock / ready',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
 dviTab:'Inspect',dviPhotosCount:'photos/videos',dviOtherPhotos:'Notes and photos on items that passed',woPhTitle:'Tech photos',woPhBefore:'Before',woPhAfter:'After',woPhDiag:'Diagnostic screen',woPhFindings:'Additional findings',woPhNone:'No photos yet.',woPhLoading:'Loading photos...',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
 dviStInProg:'In progress',dviStDone:'Ready to send',dviStSent:'Sent to customer',dviStPartial:'Partially approved',dviStApproved:'Approved',dviStDeclined:'Declined',
 dviAddCanned:'Add write-up',dviAddItem:'Add item',dviAddNotePhoto:'Add note / photo',dviAddPart:'Part',dviAddToWO:'Add approved to work order',dviAddTpl:'Add template',dviAddedN:'item(s) added to the work order.',
@@ -1121,6 +1146,10 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+tpnArrived:'Ya llego tu parte: {p}',tpnArrivedKey:'llego',tpnOrdered:'Pedida: {p}',tpnApproved:'Aprobada: {p}',tpnDenied:'Negada: {p}',tpnNewJob:'Nuevo trabajo para ti: {n}',tpnNewReq:'{n} pedido(s) de partes nuevo(s)',
+aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2014 siempre confirma en el software oficial de servicio antes de reparaciones grandes.',aicGotIt:'Entendido',
+prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
+prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'En inventario / lista',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
 dviTab:'Inspecci\u00f3n',dviPhotosCount:'fotos/videos',dviOtherPhotos:'Notas y fotos en puntos que pasaron',woPhTitle:'Fotos del mec\u00e1nico',woPhBefore:'Antes',woPhAfter:'Despu\u00e9s',woPhDiag:'Pantalla de diagn\u00f3stico',woPhFindings:'Hallazgos adicionales',woPhNone:'A\u00fan no hay fotos.',woPhLoading:'Cargando fotos...',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
 dviStInProg:'En progreso',dviStDone:'Lista para enviar',dviStSent:'Enviada al cliente',dviStPartial:'Aprobada en parte',dviStApproved:'Aprobada',dviStDeclined:'Rechazada',
 dviAddCanned:'Agregar descripci\u00f3n',dviAddItem:'Agregar punto',dviAddNotePhoto:'Agregar nota / foto',dviAddPart:'Parte',dviAddToWO:'Agregar aprobados a la orden',dviAddTpl:'Agregar plantilla',dviAddedN:'punto(s) agregados a la orden de trabajo.',
@@ -1148,6 +1177,10 @@ dviTplHelp:'Cada plantilla es una lista. Toque la flecha para editar sus puntos 
 dviVidTooBig:'Ese video es muy grande (m\u00e1s de 50 MB). Grabe un clip m\u00e1s corto (unos 30 segundos).',dviVoice:'Nota de voz',dviYellow:'pronto'
 });
 Object.assign(TR.en,{
+djFinish:'Finish job report',
+djTabBtn:'Job Report \u2014 talk, photos, codes',
+djStart:'Job Report \u2014 diagnose the complaint',djStartSub:'Talk, take photos and log codes for this job. The customer gets a report to approve.',djCodes:'Diagnostic codes',djCodePh:'Code, e.g. SPN 3251',djAdd:'Add',djPubTitle:'Diagnosis Report',
+techLangLbl:'Tech Portal language',
 jtTitle:'Job Timer',jtNotStarted:'Not Started',jtWorking:'Working',jtWaitParts:'Waiting \u2014 Parts',jtWaitApproval:'Waiting \u2014 Customer Approval',jtPaused:'Paused',jtCompleted:'Completed',jtWaitTime:'Wait time',jtStartedAt:'Started',jtRunningFor:'Running for',jtHelp:'Tap Start when you begin working on this truck. It pauses by itself when you clock out, go to lunch, or start another job.',jtStart:'Start Job',jtWaitBtn:'Waiting for Parts',jtResume:'Back to Work',jtFinish:'Finished',jtTotal:'Total',jtNeedClockIn:'Clock in first, then start the job timer.',jtNeedEndLunch:'End your lunch first, then start the job timer.',
 prTitle:'Tech Productivity',prLast4:'Last 4 wks',prTech:'Tech',prPaid:'Paid hrs',prJob:'Job hrs',prBilled:'Billed hrs',prProd:'Productivity',prEff:'Efficiency',prCost:'Labor cost',prBilledRev:'Billed labor',prCPB:'Cost / billed hr',prShopTotal:'Shop total',prNoData:'No clock-in or job timer data for this week yet.',
 prExplain:'<strong>Productivity</strong> = job hrs \u00F7 paid hrs (target {pt}%): how much of the paid day went to trucks. <strong>Efficiency</strong> = billed hrs \u00F7 job hrs (target {et}%): over 100% means the job was billed for more time than it took. Labor cost = paid hrs \u00D7 tech $/hr \u00D7 (1 + {b}% payroll taxes &amp; comp). Billed hrs come from invoices dated this week.',
@@ -1156,6 +1189,10 @@ prFlagTitle:'Jobs that took over 125% of billed time',prHrsWorked:'hrs worked',p
 prSetTitle:'Productivity Settings',prSetHelp:'Each tech\'s $/hr is set in Settings \u2192 Technicians. Burden covers payroll taxes and workers\' comp on top of wages.',prBurden:'Labor burden %',prProdTarget:'Productivity target %',prEffTarget:'Efficiency target %',prSave:'Save',prCancel:'Cancel'
 });
 Object.assign(TR.es,{
+djFinish:'Terminar reporte',
+djTabBtn:'Reporte del trabajo \u2014 voz, fotos, codigos',
+djStart:'Reporte del trabajo \u2014 diagnosticar la queja',djStartSub:'Habla, toma fotos y registra codigos de este trabajo. El cliente recibe un reporte para aprobar.',djCodes:'Codigos de diagnostico',djCodePh:'Codigo, ej. SPN 3251',djAdd:'Agregar',djPubTitle:'Reporte de Diagnostico',
+techLangLbl:'Idioma del Portal',
 jtTitle:'Cronometro del trabajo',jtNotStarted:'Sin iniciar',jtWorking:'Trabajando',jtWaitParts:'Esperando \u2014 Partes',jtWaitApproval:'Esperando \u2014 Aprobacion del cliente',jtPaused:'En pausa',jtCompleted:'Terminado',jtWaitTime:'Tiempo de espera',jtStartedAt:'Inicio',jtRunningFor:'Contando para',jtHelp:'Toca Iniciar cuando empieces a trabajar en este camion. Se pausa solo cuando marcas salida, vas a comer o empiezas otro trabajo.',jtStart:'Iniciar trabajo',jtWaitBtn:'Esperando partes',jtResume:'Volver al trabajo',jtFinish:'Terminado',jtTotal:'Total',jtNeedClockIn:'Marca tu entrada primero y luego inicia el cronometro.',jtNeedEndLunch:'Termina tu comida primero y luego inicia el cronometro.',
 prTitle:'Productividad de mecanicos',prLast4:'Ultimas 4 sem',prTech:'Mecanico',prPaid:'Hrs pagadas',prJob:'Hrs de trabajo',prBilled:'Hrs cobradas',prProd:'Productividad',prEff:'Eficiencia',prCost:'Costo de mano de obra',prBilledRev:'Mano de obra cobrada',prCPB:'Costo / hr cobrada',prShopTotal:'Total del taller',prNoData:'Todavia no hay entradas ni cronometro para esta semana.',
 prExplain:'<strong>Productividad</strong> = hrs de trabajo \u00F7 hrs pagadas (meta {pt}%): cuanto del dia pagado se fue en camiones. <strong>Eficiencia</strong> = hrs cobradas \u00F7 hrs de trabajo (meta {et}%): mas de 100% significa que se cobro mas tiempo del que tomo. Costo = hrs pagadas \u00D7 $/hr \u00D7 (1 + {b}% impuestos de nomina y seguro). Hrs cobradas salen de facturas de esta semana.',
@@ -1327,7 +1364,65 @@ function _currentCategoryJSON(){
 // splicing), so we can safely compare record-by-record: only a change to
 // the SAME record by someone else is a real conflict; a change to a
 // different record just gets merged in alongside ours.
-var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi'];
+var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi','mttr-tech-timelog','mttr-tech-reqs','mttr-tech-findings','mttr-tech-clocks','mttr-tech-codes'];
+// Tech Portal data changes from several phones at once all day (every
+// clock-in, lunch, parts request). These lists keep their order (newest
+// first) and can have records removed, so they use their own merge:
+var _ORDERED_LIST_KEYS=['tech-timelog','tech-reqs','tech-findings'];
+var _KEYED_OBJ_KEYS=['tech-clocks','tech-codes'];
+// Record-by-record merge for lists with string ids that keep their order
+// and may have records removed. Only the same record changed differently
+// on both sides is a real conflict.
+function _mergeOrderedById(baselineJSON,serverJSON,localJSON){
+  var baseline,server,local;
+  try{baseline=JSON.parse(baselineJSON||'[]');server=JSON.parse(serverJSON||'[]');local=JSON.parse(localJSON||'[]');}catch(e){return null;}
+  if(!Array.isArray(baseline)||!Array.isArray(server)||!Array.isArray(local))return null;
+  function byId(arr){var m={};arr.forEach(function(r){if(r&&r.id!=null)m[r.id]=r;});return m;}
+  if(local.some(function(r){return !r||r.id==null;})||server.some(function(r){return !r||r.id==null;}))return null;
+  var B=byId(baseline),S=byId(server),L=byId(local);
+  function js(x){return JSON.stringify(x);}
+  var conflict=[];
+  var out={};
+  // start from the server copy
+  Object.keys(S).forEach(function(id){out[id]=S[id];});
+  // our edits and additions
+  Object.keys(L).forEach(function(id){
+    if(js(L[id])===js(B[id]))return;            // we didn't touch it
+    if(js(L[id])===js(S[id]))return;            // same as server already
+    if(B[id]!==undefined&&js(S[id])!==js(B[id]))conflict.push(id); // both changed it differently (or they deleted it)
+    else out[id]=L[id];
+  });
+  // our deletions
+  Object.keys(B).forEach(function(id){
+    if(L[id]!==undefined)return;
+    if(S[id]!==undefined&&js(S[id])!==js(B[id]))conflict.push(id);
+    else delete out[id];
+  });
+  if(conflict.length)return{conflict:true,conflictIds:conflict};
+  // order: our new records first (as they appear locally), then the server order
+  var merged=[],seen={};
+  local.forEach(function(r){if(S[r.id]===undefined&&out[r.id]&&!seen[r.id]){merged.push(out[r.id]);seen[r.id]=1;}});
+  server.forEach(function(r){if(out[r.id]&&!seen[r.id]){merged.push(out[r.id]);seen[r.id]=1;}});
+  return{conflict:false,merged:merged};
+}
+// Key-by-key merge for objects like {techName: clock} or {woId: [codes]}.
+function _mergeKeyedObj(baselineJSON,serverJSON,localJSON){
+  var B,S,L;
+  try{B=JSON.parse(baselineJSON||'{}');S=JSON.parse(serverJSON||'{}');L=JSON.parse(localJSON||'{}');}catch(e){return null;}
+  if(!B||!S||!L||Array.isArray(S)||Array.isArray(L))return null;
+  function js(x){return JSON.stringify(x);}
+  var out=JSON.parse(JSON.stringify(S)),conflict=[];
+  var keys={};[B,S,L].forEach(function(o){Object.keys(o).forEach(function(k){keys[k]=1;});});
+  Object.keys(keys).forEach(function(k){
+    var ours=js(L[k])!==js(B[k]),theirs=js(S[k])!==js(B[k]);
+    if(!ours)return;
+    if(js(L[k])===js(S[k]))return;
+    if(theirs){conflict.push(k);return;}
+    if(L[k]===undefined)delete out[k];else out[k]=L[k];
+  });
+  if(conflict.length)return{conflict:true,conflictIds:conflict};
+  return{conflict:false,merged:out};
+}
 // ctrs (woc/invc/PIN/OPIN) changes on EVERY new work order, invoice, or
 // estimate created anywhere in the shop, so with several people/kiosks
 // open at once it was going stale constantly - blocking otherwise-unrelated
@@ -1365,7 +1460,7 @@ function _mergeArraysById(baselineJSON,serverJSON,localJSON){
   var changedByOthers={},changedByUs={};
   Object.keys(srvById).forEach(function(id){if(JSON.stringify(srvById[id])!==JSON.stringify(baseById[id]))changedByOthers[id]=true;});
   Object.keys(locById).forEach(function(id){if(JSON.stringify(locById[id])!==JSON.stringify(baseById[id]))changedByUs[id]=true;});
-  var conflictIds=Object.keys(changedByUs).filter(function(id){return changedByOthers[id];});
+  var conflictIds=Object.keys(changedByUs).filter(function(id){return changedByOthers[id]&&JSON.stringify(locById[id])!==JSON.stringify(srvById[id]);});
   if(conflictIds.length)return{conflict:true,conflictIds:conflictIds};
   var mergedById={};
   Object.keys(srvById).forEach(function(id){mergedById[id]=srvById[id];});
@@ -1378,6 +1473,11 @@ function _applyMergedCategory(shortKey,merged){
   else if(shortKey==='inv')INV=merged;
   else if(shortKey==='estimates')ESTIMATES=merged;
   else if(shortKey==='dvi')DVI=merged;
+  else if(shortKey==='tech-timelog')TECH_TIMELOG=merged;
+  else if(shortKey==='tech-reqs')TECH_REQS=merged;
+  else if(shortKey==='tech-findings')TECH_FINDINGS=merged;
+  else if(shortKey==='tech-clocks')TECH_CLOCKS=merged;
+  else if(shortKey==='tech-codes')TECH_CODES=merged;
   else if(shortKey==='ctrs'){if(merged.woc!=null)woc=merged.woc;if(merged.invc!=null)invc=merged.invc;if(merged.PIN)PIN=merged.PIN;if(merged.OPIN!=null)OPIN=merged.OPIN;}
 }
 async function checkForConflicts(keys){
@@ -1426,7 +1526,10 @@ async function saveAll(){
           if(_MERGEABLE_KEYS.indexOf(fullKey)===-1){trueConflicts.push(shortKey);continue;}
           var srvRes=await dbL(fullKey);
           if(!srvRes.ok){trueConflicts.push(shortKey);continue;}
-          var mergeResult=shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]):_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
+          var mergeResult=shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :_ORDERED_LIST_KEYS.indexOf(shortKey)!==-1?_mergeOrderedById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :_KEYED_OBJ_KEYS.indexOf(shortKey)!==-1?_mergeKeyedObj(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
           if(!mergeResult||mergeResult.conflict){trueConflicts.push(shortKey);continue;}
           // Safe to merge: someone else's changes were to different records
           // than ours, so combine both instead of blocking either side.
@@ -3305,7 +3408,8 @@ function tpQuickLookup(vehicle){
 }
 function aiDiagCode(code, vehicle, engine){
   var btn=event.target;
-  aiLoading(btn,'Looking up...');
+  var esL=(typeof TP_USER!=='undefined'&&TP_USER&&TP_USER.lang==='es')||APP_LANG==='es';
+  aiLoading(btn,t('aicLooking'));
   if(!engine){var es=el('tp-code-eng');if(es)engine=es.value;}
   var prompt='You are a master heavy-duty diesel technician at a truck and trailer repair shop. Look up fault code "'+code+'".\n'
     +'Vehicle: '+(vehicle||'heavy-duty diesel truck')+'\n'
@@ -3315,13 +3419,14 @@ function aiDiagCode(code, vehicle, engine){
     +'2. Only treat it as OBD-II if it literally starts with P, B, C, or U.\n'
     +'3. If you are NOT confident what this exact code means on this exact engine, say "NOT CONFIRMED — verify in official service software" at the top, give your best interpretation labeled as such, and do not present a guess as fact.\n\n'
     +'Return in this exact format:\n\nCODE SYSTEM:\n(Cummins proprietary / J1939 SPN-FMI / OBD-II / etc.)\n\nWHAT IT MEANS:\n(one or two sentences)\n\nCOMMON CAUSES:\n- cause 1\n- cause 2\n- cause 3\n\nRECOMMENDED FIX:\n(brief action)\n\nURGENCY: (Low/Medium/High/Critical)';
+  if(esL)prompt+='\n\nLANGUAGE: The mechanic reading this speaks Spanish. Write the WHOLE answer in simple, clear Latin-American shop Spanish (the words mechanics use in US truck shops). Use these headings instead of the English ones: SISTEMA DEL CODIGO, QUE SIGNIFICA, CAUSAS COMUNES, REPARACION RECOMENDADA, URGENCIA (Baja/Media/Alta/Critica). If not confirmed, start with "NO CONFIRMADO \u2014 verificar en el software oficial de servicio". Keep part names, code numbers and brand names as they are.';
   callClaude(prompt).then(function(result){
     aiDone(btn);
     if(!result)return;
-    oM('Fault Code: '+code+(engine?' — '+engine:''),
-      '<div style="background:#f5f5f7;border-radius:8px;padding:12px;font-size:13px;line-height:1.7;white-space:pre-wrap">'+result+'</div>'
-      +'<div style="font-size:11px;color:#888;margin-top:8px"><i class="ti ti-alert-triangle" style="vertical-align:-1px"></i> AI lookup — always confirm in official service software before major repairs.</div>',
-      '<button class="btn bl" onclick="cM()">Got it</button>'
+    oM(t('aicTitle')+': '+code+(engine?' — '+engine:''),
+      '<div style="background:#f5f5f7;border-radius:8px;padding:12px;font-size:14px;line-height:1.7;white-space:pre-wrap">'+esc(result)+'</div>'
+      +'<div style="font-size:12px;color:#888;margin-top:8px"><i class="ti ti-alert-triangle" style="vertical-align:-1px"></i> '+t('aicWarn')+'</div>',
+      '<button class="btn bl" onclick="cM()">'+t('aicGotIt')+'</button>'
     );
   });
 }
@@ -5861,7 +5966,7 @@ function declineSvcReq(idx){
 
 function toggleAIKeyVis(){var i=document.getElementById('s-aikey');if(i)i.type=i.type==='password'?'text':'password';}
 function rSet(){
-  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
+  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Alert texts to (your cell, comma for more)</label><input id="salert" type="tel" value="'+esc(shop.alertPhone||'')+'" placeholder="760-555-1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
     +(ROLE==='owner'?'<div class="card" style="border:1.5px solid #185FA5;margin-bottom:12px">'
     +'<div style="font-size:14px;font-weight:600;margin-bottom:4px;color:#0C447C"><i class="ti ti-database-export" style="font-size:16px;vertical-align:-2px"></i> Daily Backups</div>'
     +'<div style="font-size:12px;color:#888;margin-bottom:10px">A full snapshot of everything — invoices, customers, inventory, work orders, all of it — is taken automatically once a day and kept for 14 days, whether or not anyone has the app open. Download one anytime, or restore your data back to a specific day if something ever goes wrong.</div>'
@@ -6074,7 +6179,7 @@ function rTechs(){
   tl2.forEach(function(tc,i){
     var d=document.createElement('div');
     d.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--bd)';
-    d.innerHTML='<div><div style="font-size:14px;font-weight:500">'+esc(tc.name)+(tc.isParts?' <span style="color:#534AB7;font-size:11px;font-weight:600">· Parts Guy</span>':'')+'</div><div style="font-size:11px;color:#888">PIN: '+esc(tc.pin)+(tc.phone?' · '+esc(tc.phone):'')+'</div></div>';
+    d.innerHTML='<div><div style="font-size:14px;font-weight:500">'+esc(tc.name)+(tc.isParts?' <span style="color:#534AB7;font-size:11px;font-weight:600">· Parts Guy</span>':'')+(tc.lang==='es'?' <span style="color:#185FA5;font-size:11px;font-weight:600">\u00B7 Espa\u00F1ol</span>':'')+'</div><div style="font-size:11px;color:#888">PIN: '+esc(tc.pin)+(tc.phone?' · '+esc(tc.phone):'')+'</div></div>';
     var btns=document.createElement('div');btns.style.display='flex';btns.style.gap='6px';
     var eBtn=document.createElement('button');eBtn.className='btn xs';eBtn.textContent='Edit';
     eBtn.addEventListener('click',function(){tpEditTech(i);});
@@ -6091,6 +6196,7 @@ function addTech(){
     +'<div class="fg"><label>Cell Phone (for SMS alerts)</label><input id="at-ph" type="tel" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Role / Notes</label><input id="at-r" placeholder="e.g. Lead Tech" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Tech Cost ($/hr) — for Profit reports</label><input id="at-pay" type="number" placeholder="e.g. 35" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>'+t('techLangLbl')+'</label><select id="at-lang" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"><option value="en"'+(''!=='es'?' selected':'')+'>English</option><option value="es"'+(''==='es'?' selected':'')+'>Espa\u00F1ol</option></select></div>'
     +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#EEEDFE;border-radius:8px;padding:10px 12px"><input type="checkbox" id="at-isparts" style="width:18px;height:18px;accent-color:#534AB7;flex-shrink:0"><label for="at-isparts" style="font-size:13px;cursor:pointer">This is the <strong>Parts Guy</strong> — gets the Parts Portal (inventory, returns, requests, scan) instead of job tools when they log in.</label></div>'
     +'</div>'
     +'<div style="background:#E6F1FB;border-radius:8px;padding:10px;font-size:12px;color:#0C447C;margin-top:4px"><i class="ti ti-info-circle"></i> PIN is used to log into the Tech Portal. Phone enables SMS notifications when WOs are assigned.</div>',
@@ -6105,7 +6211,7 @@ function svAddTech(){
   if(!p||p.length!==4||!/^\d{4}$/.test(p)){alert(t('errPinMustBe4Digits'));return;}
   var exists=getTechList().find(function(tc){return tc.pin===p;});
   if(exists){alert(t('errPinAlreadyUsedPre')+p+t('errPinAlreadyUsedMid')+exists.name+t('errPinAlreadyUsedSuffix'));return;}
-  TECH.push({name:n,pin:p,phone:el('at-ph')?el('at-ph').value.trim():'',pay:parseFloat(el('at-pay')?el('at-pay').value:'')||0,isParts:el('at-isparts')?el('at-isparts').checked:false});
+  TECH.push({name:n,pin:p,phone:el('at-ph')?el('at-ph').value.trim():'',pay:parseFloat(el('at-pay')?el('at-pay').value:'')||0,isParts:el('at-isparts')?el('at-isparts').checked:false,lang:el('at-lang')?el('at-lang').value:'en'});
   saveAll();cM();rTechs();
 }
 function tpEditTech(i){
@@ -6116,6 +6222,7 @@ function tpEditTech(i){
     +'<div class="fg"><label>Portal PIN (4 digits)</label><input id="et-p" type="tel" maxlength="4" value="'+esc(tc.pin)+'" placeholder="1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Cell Phone</label><input id="et-ph" type="tel" value="'+esc(tc.phone||'')+'" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Tech Cost ($/hr) — for Profit reports</label><input id="et-pay" type="number" value="'+(tc.pay||'')+'" placeholder="e.g. 35" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>'+t('techLangLbl')+'</label><select id="et-lang" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"><option value="en"'+((tc.lang||'')!=='es'?' selected':'')+'>English</option><option value="es"'+((tc.lang||'')==='es'?' selected':'')+'>Espa\u00F1ol</option></select></div>'
     +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#EEEDFE;border-radius:8px;padding:10px 12px"><input type="checkbox" id="et-isparts" '+(tc.isParts?'checked':'')+' style="width:18px;height:18px;accent-color:#534AB7;flex-shrink:0"><label for="et-isparts" style="font-size:13px;cursor:pointer">This is the <strong>Parts Guy</strong> — gets the Parts Portal instead of job tools when they log in.</label></div>'
     +'</div>',
     ''
@@ -6130,7 +6237,7 @@ function tpEditTech(i){
       if(!n){alert(t('errEnterNameShort'));return;}
       if(p&&(p.length!==4||!/^\d{4}$/.test(p))){alert(t('errPinMustBe4Digits'));return;}
       var finalPin=p||tc.pin;
-      TECH[i]={name:n,pin:finalPin,phone:ph,pay:parseFloat(el('et-pay')?el('et-pay').value:'')||0,isParts:el('et-isparts')?el('et-isparts').checked:false};
+      TECH[i]=Object.assign({},(TECH[i]&&typeof TECH[i]==='object')?TECH[i]:{},{name:n,pin:finalPin,phone:ph,pay:parseFloat(el('et-pay')?el('et-pay').value:'')||0,isParts:el('et-isparts')?el('et-isparts').checked:false,lang:el('et-lang')?el('et-lang').value:'en'});
       saveAll();cM();rTechs();
     });
     var cn=document.createElement('button');cn.className='btn';cn.textContent='Cancel';
@@ -6331,7 +6438,7 @@ function sendAllLowAlerts(){
     '<button class="btn" onclick="cM()">Close</button>'
   );
 }
-function saveSet(){shop.name=gv('sn')||shop.name;shop.phone=gv('sp');shop.email=gv('se');shop.addr=gv('sa');shop.laborRate=parseFloat(el('slr').value)||125;shop.markup=parseFloat(el('smk').value)||45;shop.suppliesRate=parseFloat(el('ssu').value)||7.4;shop.taxRate=parseFloat(el('stx').value)||8;shop.terms=el('ster').value;if(el('swar'))shop.warranty=el('swar').value;
+function saveSet(){shop.name=gv('sn')||shop.name;shop.phone=gv('sp');if(el('salert'))shop.alertPhone=gv('salert').trim();shop.email=gv('se');shop.addr=gv('sa');shop.laborRate=parseFloat(el('slr').value)||125;shop.markup=parseFloat(el('smk').value)||45;shop.suppliesRate=parseFloat(el('ssu').value)||7.4;shop.taxRate=parseFloat(el('stx').value)||8;shop.terms=el('ster').value;if(el('swar'))shop.warranty=el('swar').value;
   var scl=el('s-clover');if(scl)shop.clover=scl.value.trim().replace(/^https?:\/\//,'');
   var sv=el('s-venmo');if(sv)shop.venmo=sv.value.trim();
   var sz=el('s-zelle');if(sz)shop.zelle=sz.value.trim();
@@ -8530,6 +8637,122 @@ function goTechPortal(){
   el('tp-body').innerHTML=tpLoginHTML();
 }
 
+// ── TECH PORTAL LANGUAGE ──────────────────────────────────
+// Each tech can be set to English or Spanish (Settings -> Technicians).
+// When that tech signs in, the Tech Portal switches to their language, and it
+// goes back to whatever the device was on when they sign out. Screens built
+// with t() switch on their own; the older Tech Portal screens have their
+// English text swapped from this list as they appear.
+var TP_ES={
+'Got Parts — snap receipt':'Traje partes — foto del recibo',
+'For a parts run that’s not tied to one of your own jobs — snap it here and the owner will route each item to the right customer.':'Para partes que no son de uno de tus trabajos — toma la foto aqui y el dueno manda cada parte al cliente correcto.',
+'No open orders assigned to you':'No tienes ordenes abiertas',
+'On Lunch Break':'En hora de comida',
+'You have a job on hold. Pick up one of these while you wait:':'Tienes un trabajo en espera. Toma uno de estos mientras esperas:',
+'Grab It':'Tomarlo',
+'Parts Requests':'Pedidos de partes',
+'Parts receipt sent':'Recibo de partes enviado',
+'✓ Approved — go ahead and order':'✓ Aprobado — puedes pedirla',
+'✗ Denied by owner':'✗ Negado por el dueno',
+'Back to My Orders':'Volver a mis ordenes',
+'Job':'Trabajo','Inspect':'Inspeccion','Photos':'Fotos','Diag Codes':'Codigos','Parts':'Partes','Assistant':'Asistente',
+'Customer Complaint':'Queja del cliente',
+'Owner Notes for You':'Notas del dueno para ti',
+'Tech Findings / Notes':'Hallazgos / notas del mecanico',
+'Save Notes':'Guardar notas',
+'Additional Findings':'Hallazgos adicionales',
+'Found something else? Document it here — photos, description, and severity. Owner reviews and notifies customer.':'¿Encontraste algo mas? Documentalo aqui — fotos, descripcion y gravedad. El dueno lo revisa y avisa al cliente.',
+'Found something else? Document it with photos and description. Owner reviews and notifies customer — all saved for your records.':'¿Encontraste algo mas? Documentalo con fotos y descripcion. El dueno lo revisa y avisa al cliente — todo queda guardado.',
+'Minor Issue':'Problema menor','Major Issue':'Problema mayor','Safety Issue — Must Fix':'Problema de seguridad — hay que arreglarlo',
+'Minor':'Menor','Major':'Mayor','Safety':'Seguridad',
+'Add Photos':'Agregar fotos',
+'Report to Owner':'Reportar al dueno',
+'Mark Job Complete':'Marcar trabajo terminado',
+'Job Completed':'Trabajo terminado',
+'+ Photo':'+ Foto',
+'Log Diagnostic Code':'Registrar codigo de diagnostico',
+'Unknown engine':'Motor desconocido',
+'Lookup':'Buscar','Add':'Agregar',
+'Cummins QuickServe — Official Codes':'Cummins QuickServe — Codigos oficiales',
+'Photo of Diagnostic Screen':'Foto de la pantalla de diagnostico',
+'No codes logged yet':'Todavia no hay codigos',
+'I Got Parts — snap receipt':'Traje partes — foto del recibo',
+'Snap the receipt for parts you picked up — it goes to the owner to log. No prices needed.':'Toma foto del recibo de las partes que recogiste — le llega al dueno. No hace falta poner precios.',
+'Request Parts / Report Issue':'Pedir partes / reportar problema',
+'Normal':'Normal','High':'Alta','Urgent':'Urgente',
+'Send to Owner for Approval':'Mandar al dueno para aprobar',
+'Owner reviews → approves or denies → can forward to customer for approval if needed':'El dueno revisa → aprueba o niega → puede mandarlo al cliente si hace falta',
+'Pending':'Pendiente','Approved':'Aprobado','Denied':'Negado','Logged':'Registrado','Routed':'Registrado',
+'Pending owner review':'Esperando revision del dueno','Notified':'Avisado','Customer notified':'Cliente avisado',
+'Open':'Abierta','In Progress':'En proceso','Waiting - Parts':'Esperando partes','Waiting - Approval':'Esperando aprobacion','Completed':'Terminada',
+'Completion Checklist':'Lista para terminar',
+'Customer complaint addressed':'Se atendio la queja del cliente',
+'All parts installed correctly':'Todas las partes bien instaladas',
+'System tested and verified':'Sistema probado y verificado',
+'Area cleaned up':'Area limpia',
+'Tech notes / findings saved':'Notas / hallazgos guardados',
+'Customer notified of completion':'Cliente avisado que esta listo',
+'Tech Signature':'Firma del mecanico',
+'Clear signature':'Borrar firma',
+'Sign & Mark Complete':'Firmar y marcar terminado',
+'Cancel':'Cancelar','Save':'Guardar','Close':'Cerrar',
+'Who are these parts for?':'¿Para quien son estas partes?',
+'Send to Owner':'Mandar al dueno','Item':'Parte','Qty':'Cant',
+'PH:Describe what you found, what was done, any issues noticed...':'Describe lo que encontraste, lo que se hizo y cualquier problema...',
+'PH:Describe what you found in detail...':'Describe con detalle lo que encontraste...',
+'PH:Describe what you found in detail — be specific for the customer record...':'Describe con detalle lo que encontraste — se especifico para el registro del cliente...',
+'PH:e.g. 272, SPN 3251, P0401...':'ej. 272, SPN 3251, P0401...',
+'PH:Note — what did you observe? (optional)':'Nota — ¿que observaste? (opcional)',
+'PH:Part name...':'Nombre de la parte...',
+'PH:Reason / what did you find?':'Razon / ¿que encontraste?'
+};
+var TP_ES_RX=[
+[/^My Work Orders \((\d+)\)$/,'Mis ordenes ($1)'],
+[/^While You Wait — Available Jobs \((\d+)\)$/,'Mientras esperas — trabajos disponibles ($1)'],
+[/^\+(\d+) more available$/,'+$1 mas disponibles'],
+[/^(\d+) photos$/,'$1 fotos'],
+[/^(\d+) diag$/,'$1 diag'],
+[/^(\d+) parts req$/,'$1 pedidos de partes'],
+[/^before Photos \((\d+)\)$/,'Fotos de antes ($1)'],
+[/^after Photos \((\d+)\)$/,'Fotos de despues ($1)'],
+[/^No before photos yet — tap to add$/,'Todavia no hay fotos de antes — toca para agregar'],
+[/^No after photos yet — tap to add$/,'Todavia no hay fotos de despues — toca para agregar'],
+[/^Submitted \((\d+)\)$/,'Enviados ($1)'],
+[/^Complete Job — SO #(.+)$/,'Terminar trabajo — Orden #$1'],
+[/^WO #(.+)$/,'Orden #$1'],
+[/^In: (.+)$/,'Entrada: $1']
+];
+function tpEsText(s){
+  var k=s.trim();if(!k)return null;
+  if(Object.prototype.hasOwnProperty.call(TP_ES,k))return s.replace(k,TP_ES[k]);
+  for(var i=0;i<TP_ES_RX.length;i++){if(TP_ES_RX[i][0].test(k))return s.replace(k,k.replace(TP_ES_RX[i][0],TP_ES_RX[i][1]));}
+  return null;
+}
+function tpLocalize(root){
+  if(APP_LANG!=='es'||!root||!TP_USER)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,r;
+  while((n=w.nextNode())){r=tpEsText(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r;}
+  root.querySelectorAll('[placeholder]').forEach(function(e){var k='PH:'+e.getAttribute('placeholder');if(TP_ES[k])e.setAttribute('placeholder',TP_ES[k]);});
+}
+var _tpLocObs=null,_tpPrevLang=null;
+function tpLangStart(user){
+  _tpPrevLang=APP_LANG;
+  try{document.body.classList.add('tp-on');}catch(e){}
+  if(user&&(user.lang==='es'||user.lang==='en')&&user.lang!==APP_LANG)setLang(user.lang);
+  if(!_tpLocObs&&typeof MutationObserver!=='undefined'){
+    _tpLocObs=new MutationObserver(function(muts){
+      if(APP_LANG!=='es'||!TP_USER)return;
+      var seen=[];
+      muts.forEach(function(m){var tg=m.target.nodeType===1?m.target:m.target.parentNode;if(tg&&seen.indexOf(tg)===-1){seen.push(tg);tpLocalize(tg);}});
+    });
+    ['tp-body','MOD'].forEach(function(id){var e=el(id);if(e)_tpLocObs.observe(e,{childList:true,subtree:true});});
+  }
+}
+function tpLangEnd(){
+  try{document.body.classList.remove('tp-on');}catch(e){}
+  if(_tpPrevLang&&_tpPrevLang!==APP_LANG)setLang(_tpPrevLang);
+  _tpPrevLang=null;
+}
 function tpLoginHTML(){
   return '<div style="min-height:460px;background:#185FA5;margin:-14px;padding:30px 20px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">'
     +'<i class="ti ti-truck" style="font-size:42px;color:rgba(255,255,255,0.9);display:block;margin-bottom:8px"></i>'
@@ -8556,7 +8779,7 @@ function tpPk(n){
   if(TP_PIN.length===4){
     var techs=getTechList();
     var found=techs.find(function(t){return t.pin===TP_PIN;});
-    if(found){TP_USER=found;TP_PIN='';if(found.isParts){ppShowDash();}else{tpShowDash();}}
+    if(found){TP_USER=found;TP_PIN='';tpLangStart(found);tpStartPoll();if(found.isParts){ppShowDash();}else{tpShowDash();}}
     else{var e=el('tp-err');if(e)e.style.display='block';setTimeout(function(){TP_PIN='';tpUpdD();var e2=el('tp-err');if(e2)e2.style.display='none';},800);}
   }
 }
@@ -8588,7 +8811,7 @@ function tpRenderDash(){
   var myWOs=activeWO().filter(function(w){return getTN(w.tech||'')===TP_USER.name&&w.status!=='Completed';});
   var myReqs=TECH_REQS.filter(function(r){return r.techName===TP_USER.name;});
   var clkd=!!TECH_CLOCKS[TP_USER.name];
-  var secs=clkd?Math.floor((Date.now()-TECH_CLOCKS[TP_USER.name])/1000):0;
+  var secs=clkd?Math.floor((Date.now()-getClkTs(TECH_CLOCKS[TP_USER.name]))/1000):0;
   var h='';
   var clkObj=TECH_CLOCKS[TP_USER.name];
   var onLunch=isOnLunch(clkObj);
@@ -8669,8 +8892,9 @@ function tpRenderDash(){
         +'<div style="font-size:11px;color:#888">'+(r.woTicket?'WO #'+r.woTicket+' · ':'')+r.time+'</div></div>'
         +'<span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span>'
         +'</div>'
-        +(r.status==='Approved'?'<div style="font-size:11px;color:#27500A;margin-top:4px">✓ Approved — go ahead and order</div>':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:4px">✗ Denied by owner</div>':'')
+        +(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:4px">✗ Denied by owner</div>':'')
         +'</div>';
+      h+=prTrackHTML(r,'tech');
     });
   }
   h+='<div style="height:20px"></div>';
@@ -8840,13 +9064,13 @@ function tpRenderWO(){
   var wCodes=TECH_CODES[w.id]||[];
   var wReqs=TECH_REQS.filter(function(r){return r.woId===w.id&&r.techName===TP_USER.name;});
   var badges={dvi:dviForWO(w.id).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
-  var h='<div onclick="tpShowDash()" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:10px;padding:2px 0"><i class="ti ti-arrow-left"></i>Back to My Orders</div>';
-  h+='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
-  [{k:'job',l:t('tpJob')},{k:'dvi',l:t('dviTab')},{k:'photos',l:t('tpPhotos')},{k:'codes',l:t('tpCodes')},{k:'parts',l:t('tpParts')},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant')}].forEach(function(tab){
+  var h='<button onclick="tpShowDash()" class="tp-back"><i class="ti ti-arrow-left"></i>Back to My Orders</button>';
+  h+='<div class="tp-tabs">';
+  [{k:'job',l:t('tpJob'),ic:'ti-tool'},{k:'dvi',l:t('dviTab'),ic:'ti-clipboard-check'},{k:'photos',l:t('tpPhotos'),ic:'ti-camera'},{k:'codes',l:t('tpCodes'),ic:'ti-code'},{k:'parts',l:t('tpParts'),ic:'ti-package'},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant'),ic:'ti-sparkles'}].forEach(function(tab){
     var active=TP_TAB===tab.k;
     var badge=badges[tab.k];
-    h+='<div onclick="tpSetTab(this.dataset.tab)" data-tab="'+tab.k+'" style="flex:0 0 auto;padding:8px 14px;font-size:12px;cursor:pointer;color:'+(active?'#185FA5':'#888')+';border-bottom:2px solid '+(active?'#185FA5':'transparent')+';font-weight:'+(active?'600':'400')+';display:flex;align-items:center;gap:4px">'
-      +tab.l+(badge>0?'<span style="background:'+(active?'#E6F1FB':'#f5f5f7')+';color:'+(active?'#0C447C':'#888')+';border-radius:10px;padding:1px 6px;font-size:10px">'+badge+'</span>':'')+'</div>';
+    h+='<div onclick="tpSetTab(this.dataset.tab)" data-tab="'+tab.k+'" class="tp-tab'+(active?' on':'')+'">'
+      +'<i class="ti '+tab.ic+'"></i><span class="tp-tab-l">'+tab.l+'</span>'+(badge>0?'<span class="tp-tab-b">'+badge+'</span>':'')+'</div>';
   });
   h+='</div>';
   if(TP_TAB==='job'){
@@ -8860,45 +9084,12 @@ function tpRenderWO(){
       +(w.techNotes?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:4px">Owner Notes for You</div><div style="font-size:13px;padding:9px 11px;background:#FFF3CD;border-radius:8px;color:#664D03;margin-bottom:10px">'+esc(w.techNotes)+'</div>':'')
       +'</div>';
     h+=buildJobTimerCard(w.id);
+    h+='<button onclick="dviStartJobAndOpen('+w.id+',\'tp\')" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;margin-bottom:12px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-microphone"></i> '+t('djTabBtn')+'</button>';
     h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
       +'<div style="font-size:13px;font-weight:600;margin-bottom:8px">Tech Findings / Notes</div>'
       +'<textarea id="tp-tech-notes" placeholder="Describe what you found, what was done, any issues noticed..." rows="4" style="width:100%;padding:9px 11px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;resize:none;margin-bottom:8px">'+esc(w.techFindings||'')+'</textarea>'
       +'<button onclick="tpSaveFindings('+w.id+')" style="background:#185FA5;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px"><i class="ti ti-device-floppy"></i>Save Notes</button>'
       +'</div>';
-    // Additional Findings section
-    var woFindings=TECH_FINDINGS.filter(function(f){return f.woId===w.id;});
-    h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
-      +'<div style="font-size:13px;font-weight:600;margin-bottom:4px">Additional Findings</div>'
-      +'<div style="font-size:12px;color:#888;margin-bottom:8px">Found something else? Document it here — photos, description, and severity. Owner reviews and notifies customer.</div>'
-      +'<select id="tp-find-sev" style="width:100%;padding:8px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;margin-bottom:8px">'
-      +'<option value="Minor">Minor Issue</option><option value="Major">Major Issue</option><option value="Safety">Safety Issue — Must Fix</option>'
-      +'</select>'
-      +'<textarea id="tp-find-desc" placeholder="Describe what you found in detail..." rows="3" style="width:100%;padding:9px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;resize:none;margin-bottom:8px"></textarea>'
-      +'<div style="display:flex;gap:8px;margin-bottom:10px">'
-      +'<input id="tp-find-photo" type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="tpAddFindingPhoto(this)">'
-      +'<button onclick="tpFindPhotoClick()" style="flex:1;padding:9px;background:#f5f5f7;border:0.5px solid rgba(0,0,0,0.15);border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px"><i class="ti ti-camera"></i>Add Photos</button>'
-      +'</div>'
-      +'<div id="tp-find-preview" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px"></div>'
-      +'<button onclick="tpSubmitFinding('+w.id+')" style="background:#185FA5;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;width:100%;font-family:inherit"><i class="ti ti-send"></i>Report to Owner</button>'
-      +'</div>';
-    // Show existing findings
-    if(woFindings.length){
-      h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:4px 0 7px">Reported Findings ('+woFindings.length+')</div>';
-      woFindings.forEach(function(f){
-        var sevColor=f.severity==='Safety'?{bg:'#FCEBEB',c:'#501313'}:f.severity==='Major'?{bg:'#FAEEDA',c:'#633806'}:{bg:'#E6F1FB',c:'#0C447C'};
-        h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'
-          +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'
-          +'<span style="background:'+sevColor.bg+';color:'+sevColor.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600">'+f.severity+'</span>'
-          +'<span style="font-size:11px;color:#888">'+f.submittedAt+'</span>'
-          +'</div>'
-          +'<div style="font-size:13px;margin-bottom:6px">'+esc(f.description)+'</div>'
-          +(f.photos&&f.photos.length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:6px">'+f.photos.map(function(src){return'<img src="'+esc(src)+'" style="width:70px;height:70px;object-fit:cover;border-radius:6px;flex-shrink:0">';}).join('')+'</div>':'')
-          +'<div style="font-size:11px;padding:5px 8px;border-radius:6px;background:'+(f.customerResponse==='Denied'?'#FCEBEB':f.customerResponse==='Approved'?'#EAF3DE':f.customerNotified?'#FAEEDA':'#f5f5f7')+';color:'+(f.customerResponse==='Denied'?'#501313':f.customerResponse==='Approved'?'#27500A':f.customerNotified?'#633806':'#888')+'">'
-          +(f.customerResponse?'Customer '+f.customerResponse+' on '+f.customerResponseAt:f.customerNotified?'Customer notified '+f.customerNotifiedAt+' — awaiting response':'Pending owner review')
-          +'</div>'
-          +'</div>';
-      });
-    }
     // Additional Findings section
     var woFindings=TECH_FINDINGS.filter(function(f){return f.woId===w.id;});
     h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
@@ -8970,18 +9161,10 @@ function tpRenderWO(){
   if(TP_TAB==='parts'){
     h+='<label style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#534AB7;color:#fff;border-radius:12px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:6px"><i class="ti ti-camera-ai" style="font-size:18px"></i>I Got Parts \u2014 snap receipt<input type="file" accept="image/*" capture="environment" style="display:none" onchange="tpGotParts(this,'+w.id+')"></label>';
     h+='<div style="font-size:11px;color:#888;text-align:center;margin-bottom:14px">Snap the receipt for parts you picked up \u2014 it goes to the owner to log. No prices needed.</div>';
-    h+='<div style="background:#E6F1FB;border:0.5px solid #185FA5;border-radius:12px;padding:12px 14px;margin-bottom:12px">'
-      +'<div style="font-size:13px;font-weight:600;color:#0C447C;margin-bottom:8px">Request Parts / Report Issue</div>'
-      +'<div style="display:flex;gap:8px;margin-bottom:8px"><input id="tp-pname" placeholder="Part name..." style="flex:1;padding:9px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#fff;font-family:inherit"><input id="tp-pqty" type="number" min="1" value="1" style="width:56px;padding:9px 8px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#fff;text-align:center;font-family:inherit"></div>'
-      +((w.jobs&&w.jobs.length)?('<select id="tp-pjob" style="width:100%;padding:9px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#fff;font-family:inherit;margin-bottom:8px"><option value="">'+t('jbNoJobSelect')+'</option>'+w.jobs.map(function(j,ji){return'<option value="'+ji+'">'+(j.desc||t('jbJob'))+'</option>';}).join('')+'</select>'):'')
-      +'<textarea id="tp-preason" placeholder="Reason / what did you find?" rows="2" style="width:100%;padding:9px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#fff;font-family:inherit;resize:none;margin-bottom:8px"></textarea>'
-      +'<div style="display:flex;gap:6px;margin-bottom:10px">';
-    [['Normal','#E6F1FB','#0C447C','#185FA5'],['High','#FAEEDA','#633806','#BA7517'],['Urgent','#FCEBEB','#501313','#A32D2D']].forEach(function(p){h+='<button onclick="tpSelPrio(this.dataset.prio,this)" data-prio="'+p[0]+'" style="flex:1;padding:7px 0;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;background:'+(p[0]==='Normal'?p[1]:'#fff')+';color:'+(p[0]==='Normal'?p[2]:'#888')+';border:'+(p[0]==='Normal'?'1.5px solid '+p[3]:'0.5px solid rgba(0,0,0,0.12)')+';font-family:inherit">'+p[0]+'</button>';});
-    h+='</div><button onclick="tpSubmitParts('+w.id+')" style="background:#185FA5;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;width:100%;font-family:inherit"><i class="ti ti-send"></i>Send to Owner for Approval</button>'
-      +'<div style="font-size:11px;color:#0C447C;text-align:center;margin-top:5px;line-height:1.5">Owner reviews → approves or denies → can forward to customer for approval if needed</div></div>';
+    h+=prfFormHTML(w);
     if(wReqs.length){
       h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:4px 0 7px">Submitted ('+wReqs.length+')</div>';
-      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+r.reason+'</div>':'')+(r.status==='Approved'?'<div style="font-size:11px;color:#27500A;margin-top:3px">✓ Approved — go ahead and order</div>':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';});
+      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+r.reason+'</div>':'')+(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';h+=prTrackHTML(r,'tech');});
     }
   }
   if(TP_TAB==='ai'){h+=tpAIPanelHTML(w);}
@@ -9401,6 +9584,383 @@ function tpSubmitParts(woId){
   notifyPartsGuy('Parts needed: '+req.part+' x'+req.qty+' — '+TP_USER.name+', WO #'+(w?w.ticket:woId)+' ('+req.priority+'). Open the Parts Portal to handle it.');
   tpRenderWO();
 }
+// ── LIVE UPDATES + ALERTS ─────────────────────────────────
+// Texts to the owner (Settings > Shop Info > "Alert texts to") and a live
+// refresh of the Tech Portal every 15 seconds, with a pop-up + sound when
+// something changes for the signed-in tech (part approved / ordered /
+// arrived, new job assigned) or, for the parts guy, a new request.
+function smsTo(phone,msg){
+  var digits=String(phone||'').replace(/\D/g,'');
+  var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
+  if(!tel)return false;
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
+  return true;
+}
+function ownerAlertPhones(){return String(shop.alertPhone||'').split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);}
+function ownerAlert(msg){var n=0;ownerAlertPhones().forEach(function(p){if(smsTo(p,msg))n++;});return n;}
+
+var _tpPollT=null,_tpSeen=null;
+function tpChime(){
+  try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=window._tpAC||(window._tpAC=new C());
+    [0,0.18].forEach(function(d,i){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=i?1175:880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.0001,ctx.currentTime+d);g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+d+0.25);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.3);});
+  }catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}
+}
+function tpToast(msg,color){
+  var bx=el('tp-toast');
+  if(!bx){bx=document.createElement('div');bx.id='tp-toast';document.body.appendChild(bx);}
+  bx.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2000;max-width:560px;margin:0 auto;background:'+(color||'#185FA5')+';color:#fff;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:flex-start;cursor:pointer';
+  bx.innerHTML='<i class="ti ti-bell-ringing" style="font-size:22px"></i><div style="flex:1">'+msg+'</div><span style="font-size:22px;line-height:1">×</span>';
+  bx.onclick=function(){bx.style.display='none';};
+  bx.style.display='flex';
+  clearTimeout(window._tpToastT);window._tpToastT=setTimeout(function(){bx.style.display='none';},20000);
+  tpChime();
+}
+// snapshot of what matters to this user, to spot changes between polls
+function tpSnapshot(){
+  var me=TP_USER?TP_USER.name:'';var snap={reqs:{},wos:{},pend:{}};
+  TECH_REQS.forEach(function(r){
+    if(r.type==='got')return;
+    if(r.techName===me)snap.reqs[r.id]=r.status+'|'+(prStage(r)||'');
+    if(r.status==='Pending')snap.pend[r.id]=1;
+  });
+  WO.forEach(function(w){if(w&&!w.deleted&&getTN(w.tech||'')===me)snap.wos[w.id]=1;});
+  return snap;
+}
+function tpBusy(){
+  var a=document.activeElement;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT')&&el('STK')&&el('STK').contains(a))return true;
+  if(el('MOD')&&el('MOD').style.display==='block')return true;
+  if(_dviRec||_prfRec)return true;
+  if(PRF&&(PRF.photos.length||(PRF.note||'').trim()||PRF.lines.some(function(l){return (l.part||'').trim();})))return true;
+  return false;
+}
+async function tpAdopt(key,cur){
+  var res=await dbL(key);if(!res.ok||!res.updatedAt||res.updatedAt===_LOAD_TS[key])return null;
+  if(JSON.stringify(cur)!==_LAST_SAVED[key])return null; // unsaved changes here - the next save merges
+  var v;try{v=JSON.parse(res.value);}catch(e){return null;}
+  _LOAD_TS[key]=res.updatedAt;_LAST_SAVED[key]=res.value;
+  return v;
+}
+async function tpPoll(){
+  if(!TP_USER||_loadState!=='ok'||document.hidden)return;
+  try{
+    var before=_tpSeen||tpSnapshot();var changed=false;
+    var nr=await tpAdopt('mttr-tech-reqs',TECH_REQS);if(nr){TECH_REQS=nr;changed=true;}
+    var nw=await tpAdopt('mttr-wo',WO);if(nw){WO=nw;changed=true;}
+    var nc=await tpAdopt('mttr-tech-clocks',TECH_CLOCKS);if(nc){TECH_CLOCKS=nc;changed=true;}
+    var nt=await tpAdopt('mttr-tech-timelog',TECH_TIMELOG);if(nt){TECH_TIMELOG=nt;changed=true;}
+    var after=tpSnapshot();_tpSeen=after;
+    if(!changed)return;
+    var msgs=[];
+    Object.keys(after.reqs).forEach(function(id){
+      if(before.reqs[id]===after.reqs[id])return;
+      var r=prGet(id);if(!r)return;
+      var st=prStage(r);
+      var name='<strong>'+esc(r.part)+'</strong>';
+      if(st==='arrived')msgs.push(t('tpnArrived').replace('{p}',name)+(r.location?' — '+t('prkWhere')+': '+esc(r.location):''));
+      else if(st==='ordered')msgs.push(t('tpnOrdered').replace('{p}',name)+(r.eta?' — '+t('prkEta')+' '+prFmtDate(r.eta):''));
+      else if(r.status==='Approved'&&st==='approved')msgs.push(t('tpnApproved').replace('{p}',name));
+      else if(r.status==='Denied')msgs.push(t('tpnDenied').replace('{p}',name));
+    });
+    Object.keys(after.wos).forEach(function(id){if(!before.wos[id]&&WO[id])msgs.push(t('tpnNewJob').replace('{n}','#'+esc(String(WO[id].ticket)))+' — '+esc(WO[id].customer||''));});
+    if(TP_USER.isParts){
+      var nNew=Object.keys(after.pend).filter(function(id){return !before.pend[id];}).length;
+      if(nNew)msgs.push(t('tpnNewReq').replace('{n}',nNew));
+    }
+    if(msgs.length)tpToast(msgs.join('<br>'),msgs.some(function(m){return m.indexOf(t('tpnArrivedKey'))>-1;})?'#3B6D11':'#185FA5');
+    if(!tpBusy()){
+      if(TP_USER.isParts)ppRender();
+      else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&WO[TP_WO_ID])tpRenderWO();
+      else tpShowDash();
+    }
+  }catch(e){}
+}
+function tpStartPoll(){
+  if(_tpPollT)clearInterval(_tpPollT);
+  _tpSeen=tpSnapshot();
+  _tpPollT=setInterval(tpPoll,15000);
+}
+function tpStopPoll(){if(_tpPollT){clearInterval(_tpPollT);_tpPollT=null;}_tpSeen=null;}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&_tpPollT)tpPoll();});
+
+// ── PARTS REQUEST FORM (photos + voice + AI) ──────────────
+// The tech snaps the old part / its tag, says what he needs, and the AI
+// fills in the part lines (name, qty, part # it can read). He checks the
+// lines and sends; each line becomes its own request (so each one gets
+// approved and tracked on its own), all sharing the same photos and note.
+var PRF=null,_prfRec=null;
+function prfGet(woId){
+  if(!PRF||PRF.woId!==woId)PRF={woId:woId,photos:[],lines:[{part:'',qty:1,partNum:''}],note:'',prio:'Normal',jobIdx:'',busy:0,ai:false};
+  return PRF;
+}
+function prfFormHTML(w){
+  var F=prfGet(w.id);
+  var inp='padding:10px 11px;border-radius:9px;border:0.5px solid rgba(0,0,0,0.15);background:#fff;font-family:inherit';
+  var h='<div id="prf-box" style="background:#E6F1FB;border:0.5px solid #185FA5;border-radius:12px;padding:12px 14px;margin-bottom:12px">'
+    +'<div style="font-size:14px;font-weight:700;color:#0C447C;margin-bottom:10px"><i class="ti ti-package"></i> '+t('prfTitle')+'</div>';
+  // 1. photos
+  h+='<div style="font-size:12px;font-weight:600;color:#0C447C;margin-bottom:6px">1. '+t('prfStep1')+'</div>'
+    +'<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px">'
+    +'<label style="width:84px;height:84px;flex-shrink:0;border-radius:10px;background:#185FA5;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:12px;font-weight:600"><i class="ti ti-camera" style="font-size:24px"></i>'+t('prfPhoto')+'<input type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="prfAddPhotos(this)"></label>';
+  F.photos.forEach(function(p,i){
+    h+='<div style="position:relative;width:84px;height:84px;flex-shrink:0"><img src="'+esc(p.url||p.small)+'" style="width:84px;height:84px;object-fit:cover;border-radius:10px;opacity:'+(p.url?'1':'.5')+'">'
+      +(p.url?'':'<i class="ti ti-loader" style="position:absolute;top:30px;left:30px;font-size:22px;animation:spin 1s linear infinite"></i>')
+      +'<span onclick="prfDelPhoto('+i+')" style="position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#A32D2D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer">×</span></div>';
+  });
+  h+='</div>';
+  // 2. voice / text
+  var rec=!!_prfRec;
+  h+='<div style="font-size:12px;font-weight:600;color:#0C447C;margin-bottom:6px">2. '+t('prfStep2')+'</div>'
+    +'<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px">'
+    +'<textarea id="prf-note" rows="3" oninput="prfGet('+w.id+').note=this.value" placeholder="'+esc(t('prfNotePh'))+'" style="flex:1;'+inp+';resize:vertical">'+esc(F.note)+'</textarea>'
+    +'<button onclick="prfMic()" style="width:56px;height:56px;flex-shrink:0;border-radius:50%;border:none;background:'+(rec?'#A32D2D':'#185FA5')+';color:#fff;font-size:24px;cursor:pointer"><i class="ti '+(rec?'ti-player-stop':'ti-microphone')+'"></i></button></div>';
+  // 3. AI fill
+  h+='<button id="prf-ai" onclick="prfAI()" style="width:100%;padding:11px;margin-bottom:12px;border-radius:10px;border:1px solid #534AB7;background:#EEEDFE;color:#3C3489;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-sparkles"></i> '+t('prfAI')+'</button>';
+  // 4. lines
+  h+='<div style="font-size:12px;font-weight:600;color:#0C447C;margin-bottom:6px">3. '+t('prfStep3')+'</div>';
+  F.lines.forEach(function(l,i){
+    h+='<div style="background:#fff;border-radius:10px;padding:8px;margin-bottom:8px;border:0.5px solid rgba(0,0,0,0.1)">'
+      +'<div style="display:flex;gap:6px;margin-bottom:6px"><input value="'+esc(l.part)+'" oninput="PRF.lines['+i+'].part=this.value" placeholder="'+esc(t('prfPartPh'))+'" style="flex:1;'+inp+'">'
+      +'<input type="number" min="1" value="'+esc(String(l.qty||1))+'" oninput="PRF.lines['+i+'].qty=this.value" style="width:64px;'+inp+';text-align:center"></div>'
+      +'<div style="display:flex;gap:6px"><input value="'+esc(l.partNum||'')+'" oninput="PRF.lines['+i+'].partNum=this.value" placeholder="'+esc(t('prfPartNumPh'))+'" style="flex:1;'+inp+'">'
+      +(F.lines.length>1?'<button onclick="prfDelLine('+i+')" style="width:44px;border-radius:9px;border:0.5px solid #A32D2D;background:#fff;color:#A32D2D;font-size:18px;cursor:pointer">×</button>':'')+'</div></div>';
+  });
+  h+='<button onclick="prfAddLine()" style="width:100%;padding:9px;margin-bottom:10px;border-radius:10px;border:1px dashed #185FA5;background:transparent;color:#185FA5;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">+ '+t('prfAddLine')+'</button>';
+  if(w.jobs&&w.jobs.length){
+    h+='<select onchange="PRF.jobIdx=this.value" style="width:100%;'+inp+';margin-bottom:10px"><option value="">'+t('jbNoJobSelect')+'</option>'
+      +w.jobs.map(function(j,ji){return'<option value="'+ji+'"'+(String(F.jobIdx)===String(ji)?' selected':'')+'>'+esc(j.desc||('Job '+(ji+1)))+'</option>';}).join('')+'</select>';
+  }
+  h+='<div style="display:flex;gap:6px;margin-bottom:10px">';
+  [['Normal','#E6F1FB','#0C447C','#185FA5'],['High','#FAEEDA','#633806','#BA7517'],['Urgent','#FCEBEB','#501313','#A32D2D']].forEach(function(p){
+    var on=F.prio===p[0];
+    h+='<button onclick="PRF.prio=\''+p[0]+'\';prfRender()" style="flex:1;padding:8px 0;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;background:'+(on?p[3]:'#fff')+';color:'+(on?'#fff':p[2])+';border:1px solid '+p[3]+'">'+(p[0]==='Normal'?t('prfNormal'):p[0]==='High'?t('prfHigh'):t('prfUrgent'))+'</button>';
+  });
+  h+='</div>';
+  h+='<button onclick="prfSubmit('+w.id+')" style="background:#185FA5;color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:inherit"><i class="ti ti-send"></i> '+t('prfSend')+'</button>';
+  return h+'</div>';
+}
+function prfRender(){var b=el('prf-box');var w=WO[PRF&&PRF.woId];if(b&&w)b.outerHTML=prfFormHTML(w);}
+function prfAddLine(){PRF.lines.push({part:'',qty:1,partNum:''});prfRender();}
+function prfDelLine(i){PRF.lines.splice(i,1);prfRender();}
+function prfDelPhoto(i){PRF.photos.splice(i,1);prfRender();}
+async function prfAddPhotos(inp){
+  var F=PRF;if(!F)return;var files=Array.prototype.slice.call(inp.files||[]);inp.value='';
+  for(var k=0;k<files.length;k++){
+    var f=files[k];
+    try{
+      var orig=await new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(e){res(e.target.result);};rd.onerror=rej;rd.readAsDataURL(f);});
+      var small=await _rcResize(orig,1400,0.72);
+      var p={small:small,url:''};F.photos.push(p);prfRender();
+      var w=WO[F.woId];
+      var path='parts-req/'+(w?w.ticket:'x')+'/'+Date.now()+'-'+Math.floor(Math.random()*1e4)+'.jpg';
+      var url=await uploadToStorage(small,path);
+      if(url){p.url=url;}else{F.photos.splice(F.photos.indexOf(p),1);alert(t('prfUploadFail'));}
+      prfRender();
+    }catch(e){alert(t('errCouldNotReadPhoto'));}
+  }
+}
+function prfMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(_prfRec){try{_prfRec.stop();}catch(e){}_prfRec=null;prfRender();return;}
+  if(!SR){alert(t('dviNoMic'));var ta=el('prf-note');if(ta)ta.focus();return;}
+  var F=PRF;var rec=new SR();rec.lang=APP_LANG==='es'?'es-US':'en-US';rec.interimResults=true;rec.continuous=true;
+  var base=F.note?F.note.replace(/\s+$/,'')+' ':'';
+  rec.onresult=function(ev){var fin='',interim='';for(var k=0;k<ev.results.length;k++){if(ev.results[k].isFinal)fin+=ev.results[k][0].transcript;else interim+=ev.results[k][0].transcript;}
+    var ta=el('prf-note');if(ta)ta.value=(base+fin+interim).replace(/\s+/g,' ');F.note=(base+fin).trim();};
+  rec.onerror=function(e){if(e&&e.error==='not-allowed')alert(t('dviMicBlocked'));};
+  rec.onend=function(){if(_prfRec===rec){_prfRec=null;prfRender();}};
+  _prfRec=rec;try{rec.start();}catch(e){_prfRec=null;alert(t('dviNoMic'));}
+  prfRender();
+}
+async function prfAI(){
+  var F=PRF;if(!F)return;
+  if(_prfRec){try{_prfRec.stop();}catch(e){}_prfRec=null;}
+  var ta=el('prf-note');if(ta)F.note=ta.value;
+  var imgs=F.photos.filter(function(p){return p.small;}).slice(0,3);
+  if(!imgs.length&&!(F.note||'').trim()){alert(t('prfAINeed'));return;}
+  var b=el('prf-ai');if(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader" style="animation:spin 1s linear infinite;display:inline-block"></i> '+t('prfAIWorking');}
+  var w=WO[F.woId]||{};
+  var prompt='You help a heavy-duty truck mechanic request parts. Truck: '+(w.vehicle||'unknown')+(w.unit&&w.unit.vin?' VIN '+w.unit.vin:'')+'. Customer complaint: '+(w.complaint||'')+'. '
+    +'Mechanic said (may be Spanish, English or Spanglish, from speech-to-text): "'+(F.note||'').replace(/"/g,"'")+'". '
+    +(imgs.length?'The photos show the part(s) or their tags/labels. Read any part number, brand or casting number you can clearly see. ':'')
+    +'List the parts he needs with standard English heavy-duty part names (include position like left/right/front/rear/steer/drive when known). Never invent a part number you cannot read; leave it empty. '
+    +'Reply ONLY with JSON: {"parts":[{"part":"name","qty":1,"partNum":""}]}';
+  var content=imgs.map(function(p){return{type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.small.split(',')[1]}};});
+  content.push({type:'text',text:prompt});
+  var out=null;
+  try{
+    var res=await fetch(AIPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,max_tokens:800,messages:[{role:'user',content:content}]})});
+    var data=await res.json();out=data.content?data.content.map(function(x){return x.text||'';}).join(''):null;
+  }catch(e){out=null;}
+  var parts=null;
+  try{var m=(out||'').match(/\{[\s\S]*\}/);parts=JSON.parse(m?m[0]:out).parts;}catch(e){parts=null;}
+  if(!parts||!parts.length){alert(t('prfAIFail'));prfRender();return;}
+  var keep=F.lines.filter(function(l){return (l.part||'').trim();});
+  F.lines=keep.concat(parts.map(function(p){return{part:String(p.part||'').trim(),qty:parseInt(p.qty,10)||1,partNum:String(p.partNum||'').trim()};}).filter(function(l){return l.part;}));
+  if(!F.lines.length)F.lines=[{part:'',qty:1,partNum:''}];
+  F.ai=true;prfRender();
+}
+function prfSubmit(woId){
+  var F=PRF;if(!F||F.woId!==woId)return;
+  if(_prfRec){try{_prfRec.stop();}catch(e){}_prfRec=null;}
+  var ta=el('prf-note');if(ta)F.note=ta.value;
+  if(F.photos.some(function(p){return !p.url;})){alert(t('prfWaitUpload'));return;}
+  var lines=F.lines.filter(function(l){return (l.part||'').trim();});
+  if(!lines.length){alert(t('errEnterPartNameTP'));return;}
+  var w=WO[woId];var gid='PG-'+Date.now();var photos=F.photos.map(function(p){return p.url;});
+  var ji=F.jobIdx!==''?parseInt(F.jobIdx,10):null;
+  lines.slice().reverse().forEach(function(l,k){
+    var req={id:'PR-'+Date.now()+'-'+k,groupId:gid,part:l.part.trim(),qty:String(l.qty||1),partNum:(l.partNum||'').trim(),reason:(F.note||'').trim(),priority:F.prio,techName:TP_USER.name,woId:woId,woTicket:w?w.ticket:'',status:'Pending',time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),photos:photos,aiFilled:!!F.ai};
+    if(ji!==null&&!isNaN(ji)){req.jobIdx=ji;req.jobDesc=(w.jobs&&w.jobs[ji])?w.jobs[ji].desc:'';}
+    TECH_REQS.unshift(req);
+  });
+  saveAll();updTechBadge();
+  var summary=lines.map(function(l){return l.part.trim()+' x'+(l.qty||1);}).join(', ');
+  var msg='Parts needed: '+summary+' — '+TP_USER.name+', WO #'+(w?w.ticket:woId)+' ('+F.prio+')'+(photos.length?' · '+photos.length+' photo(s)':'');
+  notifyPartsGuy(msg+'. Open the Parts Portal to handle it.');
+  if(!ownerAlert(msg+'. Open the app (Techs > Parts) to approve.')&&shop.phone){try{window.open('sms:'+shop.phone.replace(/\D/g,'')+'?body='+encodeURIComponent(msg+'. Open app Techs tab to approve.'));}catch(e){}}
+  PRF=null;tpRenderWO();
+}
+// Photos + part # shown to the office / parts guy on a request
+function prReqExtraHTML(r){
+  var h='';
+  if(r.partNum)h+='<div style="font-size:12px;color:#333;margin-top:3px">'+t('prfPartNum')+': <strong>'+esc(r.partNum)+'</strong></div>';
+  if(r.photos&&r.photos.length)h+='<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">'+r.photos.map(function(u){return'<img src="'+esc(u)+'" onclick="window.open(this.src,\'_blank\')" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0">';}).join('')+'</div>';
+  return h;
+}
+
+// ── PARTS REQUEST TRACKING ────────────────────────────────
+// After a request is approved it moves through:
+//   Approved -> Ordered (vendor + ETA) -> Arrived (where it is) -> Picked up
+// The office / owner and the parts guy move it along; the tech taps "Got it"
+// when he grabs it. The tech gets a text when his part arrives.
+var PR_STAGES=['approved','ordered','arrived','picked'];
+function prStage(r){if(!r||r.type==='got'||r.status!=='Approved')return null;return r.stage||'approved';}
+function prLog(r,stage,note){
+  if(!r.trackLog)r.trackLog=[];
+  r.trackLog.push({stage:stage,at:Date.now(),by:TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner'),note:note||''});
+  r.stage=stage;r.stageAt=Date.now();
+}
+function prOverdue(r){
+  if(prStage(r)!=='ordered'||!r.eta)return false;
+  var d=new Date(r.eta+'T23:59:59');return !isNaN(d)&&d.getTime()<Date.now();
+}
+function prFmtDate(s){if(!s)return'';var d=new Date(s+'T12:00:00');return isNaN(d)?s:(d.getMonth()+1)+'/'+d.getDate();}
+function prRefresh(){
+  try{if(typeof TP_USER!=='undefined'&&TP_USER){if(TP_USER.isParts)ppRender();else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&el('tp-body')&&TP_TAB==='parts')tpRenderWO();else tpShowDash();}else if(typeof curP!=='undefined'&&curP==='t'&&typeof rTechAll==='function'){rTechAll();}else if(typeof goP==='function'&&typeof curP!=='undefined'){goP(curP);}}catch(e){}
+}
+// mode: 'tech' (can only tap Got it) or 'office' (owner/office/parts guy)
+function prTrackHTML(r,mode){
+  var st=prStage(r);if(!st)return'';
+  var idx=PR_STAGES.indexOf(st);
+  var lbl={approved:t('prkApproved'),ordered:t('prkOrdered'),arrived:t('prkArrived'),picked:t('prkPicked')};
+  var over=prOverdue(r);
+  var h='<div style="background:'+(over?'#FCEBEB':'#f7f9fc')+';border:0.5px solid '+(over?'#A32D2D':'rgba(24,95,165,0.25)')+';border-radius:10px;padding:10px 12px;margin:-2px 0 10px">';
+  h+='<div style="display:flex;align-items:center;gap:0">';
+  PR_STAGES.forEach(function(s,i){
+    var done=i<=idx,cur=i===idx;
+    h+='<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0">'
+      +'<div style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:'+(done?(over&&cur?'#A32D2D':'#185FA5'):'#e3e3e8')+';color:'+(done?'#fff':'#999')+'">'+(done?'✓':(i+1))+'</div>'
+      +'<div style="font-size:10.5px;line-height:1.1;text-align:center;color:'+(cur?'#0C447C':done?'#555':'#999')+';font-weight:'+(cur?'700':'500')+'">'+lbl[s]+'</div></div>';
+    if(i<PR_STAGES.length-1)h+='<div style="flex:0 0 14px;height:2px;margin-bottom:16px;background:'+(i<idx?'#185FA5':'#e3e3e8')+'"></div>';
+  });
+  h+='</div>';
+  var info=[];
+  if(r.vendor)info.push(t('prkVendor')+': <strong>'+esc(r.vendor)+'</strong>');
+  if(r.eta&&(st==='ordered'))info.push(t('prkEta')+': <strong style="color:'+(over?'#A32D2D':'inherit')+'">'+prFmtDate(r.eta)+(over?' — '+t('prkLate'):'')+'</strong>');
+  if(r.location&&(st==='arrived'||st==='picked'))info.push(t('prkWhere')+': <strong>'+esc(r.location)+'</strong>');
+  if(st==='picked'&&r.pickedBy)info.push(t('prkPickedBy')+' '+esc(r.pickedBy));
+  if(r.trackNote)info.push(esc(r.trackNote));
+  if(info.length)h+='<div style="font-size:12px;color:#333;margin-top:8px;line-height:1.5">'+info.join(' · ')+'</div>';
+  var btn='flex:1;min-height:40px;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;';
+  var b='';
+  if(mode==='office'){
+    if(st==='approved'){
+      b+='<button onclick="prOrderedModal(\''+r.id+'\')" style="'+btn+'background:#185FA5;color:#fff;border:none">'+t('prkMarkOrdered')+'</button>';
+      b+='<button onclick="prArrivedModal(\''+r.id+'\')" style="'+btn+'background:#fff;color:#185FA5;border:1px solid #185FA5">'+t('prkInStock')+'</button>';
+    } else if(st==='ordered'){
+      b+='<button onclick="prArrivedModal(\''+r.id+'\')" style="'+btn+'background:#3B6D11;color:#fff;border:none">'+t('prkMarkArrived')+'</button>';
+      b+='<button onclick="prOrderedModal(\''+r.id+'\')" style="'+btn+'background:#fff;color:#555;border:0.5px solid rgba(0,0,0,0.2)">'+t('prkEdit')+'</button>';
+    } else if(st==='arrived'){
+      b+='<button onclick="prPicked(\''+r.id+'\')" style="'+btn+'background:#fff;color:#3B6D11;border:1px solid #3B6D11">'+t('prkMarkPicked')+'</button>';
+    }
+  } else if(mode==='tech'&&st==='arrived'){
+    b+='<button onclick="prPicked(\''+r.id+'\')" style="'+btn+'background:#3B6D11;color:#fff;border:none">✓ '+t('prkGotIt')+'</button>';
+  }
+  if(b)h+='<div style="display:flex;gap:8px;margin-top:10px">'+b+'</div>';
+  return h+'</div>';
+}
+function prGet(id){return TECH_REQS.find(function(x){return x.id===id;});}
+function prOrderedModal(id){
+  var r=prGet(id);if(!r)return;
+  var inp='padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit';
+  oM(t('prkOrderedTitle')+' — '+r.part,
+    '<div class="fg"><label>'+t('prkVendor')+'</label><input id="prk-vendor" value="'+esc(r.vendor||'')+'" placeholder="FleetPride, TruckPro, dealer..." style="'+inp+'"></div>'
+    +'<div class="fg"><label>'+t('prkEta')+'</label><input id="prk-eta" type="date" value="'+esc(r.eta||'')+'" style="'+inp+'"></div>'
+    +'<div class="fg"><label>'+t('prkNote')+'</label><input id="prk-note" value="'+esc(r.trackNote||'')+'" placeholder="PO #, order #..." style="'+inp+'"></div>',
+    '<button class="btn bl" onclick="prSaveOrdered(\''+id+'\')"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function prSaveOrdered(id){
+  var r=prGet(id);if(!r)return;
+  r.vendor=gv('prk-vendor').trim();r.eta=gv('prk-eta');r.trackNote=gv('prk-note').trim();
+  if(prStage(r)!=='ordered')prLog(r,'ordered',r.vendor);
+  saveAll();cM();prRefresh();
+}
+function prArrivedModal(id){
+  var r=prGet(id);if(!r)return;
+  var inp='padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit';
+  var spots=['Parts shelf','Front counter','Tech bench','Parts room'];
+  oM(t('prkArrivedTitle')+' — '+r.part,
+    '<div class="fg"><label>'+t('prkWhere')+'</label><input id="prk-loc" value="'+esc(r.location||'')+'" placeholder="Parts shelf, bin #..." style="'+inp+'"></div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px">'+spots.map(function(s){return'<button type="button" class="btn xs" onclick="el(\'prk-loc\').value=this.textContent">'+s+'</button>';}).join('')+'</div>'
+    +'<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="prk-sms" type="checkbox" checked style="width:20px;height:20px">'+t('prkTextTech')+'</label>',
+    '<button class="btn bl" onclick="prSaveArrived(\''+id+'\')"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function prSaveArrived(id){
+  var r=prGet(id);if(!r)return;
+  r.location=gv('prk-loc').trim();
+  var txt=el('prk-sms')?el('prk-sms').checked:false;
+  prLog(r,'arrived',r.location);
+  saveAll();cM();
+  if(txt)prTextTech(r);
+  if(TP_USER)ownerAlert('Part arrived: '+r.part+' x'+r.qty+(r.woTicket?' (SO #'+r.woTicket+')':'')+' for '+r.techName+(r.location?' \u2014 '+r.location:'')+' \u2014 marked by '+TP_USER.name);
+  prRefresh();
+}
+function prTextTech(r){
+  var tc=getTechList().find(function(x){return x.name===r.techName;});
+  if(!tc||!tc.phone)return;
+  var digits=(tc.phone||'').replace(/\D/g,'');
+  var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
+  if(!tel)return;
+  var es=tc.lang==='es';
+  var msg=(es?'Llego tu parte: ':'Your part is here: ')+r.part+' x'+r.qty+(r.woTicket?(es?' (Orden #':' (SO #')+r.woTicket+')':'')+(r.location?(es?' — esta en: ':' — it\'s at: ')+r.location:'')+' — '+shop.name;
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
+}
+function prPicked(id){
+  var r=prGet(id);if(!r)return;
+  r.pickedBy=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  prLog(r,'picked','');
+  saveAll();prRefresh();
+}
+// Parts-guy / office list of everything approved but not picked up yet
+function prOpenList(){
+  return TECH_REQS.filter(function(r){var s=prStage(r);return s&&s!=='picked';})
+    .sort(function(a,b){var o={ordered:0,approved:1,arrived:2};var x=(prOverdue(b)?1:0)-(prOverdue(a)?1:0);return x||(o[prStage(a)]-o[prStage(b)]);});
+}
+function prOpenListHTML(){
+  var list=prOpenList();
+  var h='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">'+t('prkTrackTitle')+' ('+list.length+')</div>';
+  if(!list.length)return h+'<div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;color:#888;margin-bottom:10px">'+t('prkNone')+'</div>';
+  list.forEach(function(r){
+    h+='<div style="background:#fff;border-radius:10px 10px 0 0;padding:10px 12px 8px;border:0.5px solid rgba(0,0,0,0.08);border-bottom:none">'
+      +'<div style="font-size:14px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div>'
+      +'<div style="font-size:11px;color:#888">'+esc(r.techName)+(r.woTicket?' · SO #'+r.woTicket:'')+(r.jobDesc?' · '+esc(r.jobDesc):'')+'</div>'+prReqExtraHTML(r)+'</div>'
+      +prTrackHTML(r,'office').replace('border-radius:10px;padding:10px 12px;margin:-2px 0 10px','border-radius:0 0 10px 10px;padding:10px 12px;margin:0 0 10px');
+  });
+  return h;
+}
+
 // Fires a real (no-tap-needed) text to whichever tech is flagged isParts, so
 // the parts guy hears about a need the moment it's logged instead of only
 // finding it next time he opens the app. Silent no-op if no parts guy is
@@ -9416,6 +9976,8 @@ function notifyPartsGuy(msg){
 function tpSignOut(){
   if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
   TP_USER=null;TP_WO_ID=null;TP_TAB='job';TP_PIN='';
+  tpStopPoll();
+  tpLangEnd();
   el('tp-hdr-name').textContent='Tech Portal';
   el('tp-hdr-btn').style.display='none';
   el('tp-body').innerHTML=tpLoginHTML();
@@ -9444,7 +10006,7 @@ function ppRender(){
   var pendingReq=TECH_REQS.filter(function(r){return r.status==='Pending'&&r.type!=='got';});
   var pendingGot=TECH_REQS.filter(function(r){return r.status==='Pending'&&r.type==='got';});
   var openReturns=RETURNS.filter(function(r){return r.status!=='Returned';});
-  var badges={needed:pendingReq.length+pendingGot.length,returns:openReturns.length,inventory:0,scan:0,insights:0};
+  var badges={needed:pendingReq.length+pendingGot.length+TECH_REQS.filter(function(r){return prStage(r)==='approved'||prOverdue(r);}).length,returns:openReturns.length,inventory:0,scan:0,insights:0};
   var tabs=[{k:'needed',l:'Needed'},{k:'returns',l:'Returns'},{k:'inventory',l:'Inventory'},{k:'scan',l:'Scan'},{k:'insights',l:'Insights'}];
   var h='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
   tabs.forEach(function(tab){
@@ -9481,10 +10043,12 @@ function ppNeededHTML(reqs,gots){
       +'<div style="font-size:14px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div>'
       +'<div style="font-size:11px;color:#888;margin-top:1px">'+esc(r.techName)+(r.woTicket?' · SO #'+r.woTicket:'')+(r.jobDesc?' · '+esc(r.jobDesc):'')+' · '+r.time+'</div>'
       +(r.reason?'<div style="font-size:12px;color:#555;margin-top:4px">'+esc(r.reason)+'</div>':'')
+      +prReqExtraHTML(r)
       +'</div><span style="background:'+bc.bg+';color:'+bc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap">'+r.priority+'</span></div>'
       +'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn xs bl" onclick="tpDecideYes(\''+r.id+'\')"><i class="ti ti-check"></i>Approve</button><button class="btn xs rd" onclick="tpDecideNo(\''+r.id+'\')"><i class="ti ti-x"></i>Deny</button></div>'
       +'</div>';
   });
+  h+=prOpenListHTML();
   h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">Receipts To Log ('+gots.length+')</div>';
   if(!gots.length)h+='<div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;color:#888">No parts receipts waiting.</div>';
   gots.forEach(function(r){
@@ -10122,8 +10686,10 @@ function rOwnerTechs(tab){
         +'<div style="font-size:11px;color:#888">'+esc(r.techName)+' · WO #'+r.woTicket+' · '+r.time+'</div></div>'
         +'<div style="display:flex;gap:4px"><span style="background:'+pc.bg+';color:'+pc.c+';border-radius:6px;padding:2px 6px;font-size:10px;font-weight:500">'+r.priority+'</span><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div></div>'
         +(r.reason?'<div style="font-size:12px;color:#888;margin-bottom:'+(r.status==='Pending'?'8':'0')+'px">'+esc(r.reason)+'</div>':'')
+        +(r.partNum||(r.photos&&r.photos.length)?'<div style="margin-bottom:8px">'+prReqExtraHTML(r)+'</div>':'')
         +(r.status==='Pending'?'<div style="display:flex;gap:8px"><button onclick="tpDecideYes(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✓ Approve</button><button onclick="tpDecideNo(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✗ Deny</button></div>':'')
         +'</div>';
+      h+=prTrackHTML(r,'office');
     });
   }
   if(_ownerTechsTab==='codes'){
@@ -10312,6 +10878,8 @@ function tpDecide(id,ok){
       '<div style="background:#EAF3DE;border-radius:8px;padding:10px 12px;margin-bottom:12px">'
       +'<div style="font-size:14px;font-weight:600">'+r.part+' x'+r.qty+'</div>'
       +'<div style="font-size:12px;color:#27500A;margin-top:2px">Requested by '+r.techName+(w?' · SO #'+w.ticket:'')+(r.jobDesc?' · Job: '+r.jobDesc:'')+'</div>'
+      +(r.reason?'<div style="font-size:12px;color:#333;margin-top:4px">'+esc(r.reason)+'</div>':'')
+      +prReqExtraHTML(r)
       +'</div>'
       +'<div class="g2"><div class="fg"><label>Cost $ (fill in to add to the job now)</label>'
       +'<input id="pr-cost" type="number" placeholder="0.00" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
@@ -11804,7 +12372,8 @@ var DVI_SEC={
   coupling:['5th Wheel & Coupling','Quinta Rueda y Enganche'],
   frame:['Frame, Body & Cab','Chasis, Carrocer\u00eda y Cabina'],
   trailer:['Trailer Body','Caja del Remolque'],
-  docs:['Safety Equipment','Equipo de Seguridad']
+  docs:['Safety Equipment','Equipo de Seguridad'],
+  job:['Customer Complaint','Queja del Cliente']
 };
 var DVI_SEC_ORDER=['brakes','air','tires','steer','lights','engine','coupling','frame','trailer','docs'];
 
@@ -11987,8 +12556,85 @@ function dviStart(woId,tplIdx,by){
   DVI.push(d);
   return d;
 }
+// ── JOB REPORT (one-job diagnosis, same tools as an inspection) ──
+// For a truck that came in for one thing (turbo, no-start, leak...): the
+// tech gets one card per customer complaint with OK / Soon / Now, voice
+// notes, AI write-up, photos/video and diagnostic codes. It's saved as an
+// inspection record (kind:'job'), so sending it, the customer report link,
+// and approve/decline all work exactly like a PM inspection.
+function dviJobComplaints(w){
+  var out=[];
+  (w.jobs||[]).forEach(function(j){var s=(j.desc||'').trim();if(s&&s!=='Parts'&&out.indexOf(s)===-1)out.push(s);});
+  if(!out.length&&(w.complaint||'').trim())out.push(w.complaint.trim());
+  if(!out.length)out.push('Diagnosis');
+  return out;
+}
+function dviStartJob(woId,by){
+  var w=WO[woId];if(!w)return null;
+  var cx=(w.custId!==undefined&&CUST[w.custId])?CUST[w.custId]:CUST.find(function(c){return c.name===w.customer;});
+  var d={id:dviNewId(),woId:woId,ticket:w.ticket,customer:w.customer||'',vehicle:w.vehicle||'',
+    unitVin:(w.unit&&w.unit.vin)||'',unitNum:(w.unit&&w.unit.num)||'',custLang:(cx&&cx.lang)||'en',
+    kind:'job',tplId:'job',tplName:'Job Report',tplNameEs:'Reporte del Trabajo',tech:by||'',startedAt:new Date().toISOString(),status:'In progress',
+    code:fpGenCode()+fpGenCode(),codes:(TECH_CODES[woId]||[]).map(function(c){return{code:c.code,note:c.note||''};}),
+    items:dviJobComplaints(w).map(function(s){return{sec:'job',en:s,es:s,rating:'',note:'',media:[],hrs:0,parts:[]};})};
+  DVI.push(d);
+  return d;
+}
+function dviStartJobAndOpen(woId,host){
+  var open=dviForWO(woId).find(function(x){return x.kind==='job'&&x.status==='In progress';});
+  var by=(host==='tp'&&TP_USER)?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  var d=open||dviStartJob(woId,by);if(!d)return;
+  DVI_CUR=d.id;DVI_OPEN={};
+  saveAll();
+  if(host==='tp'){TP_TAB='dvi';tpRenderWO();}else{dviOpenModal(d.id);}
+}
+function dviJobPickHTML(woId,host){
+  var w=WO[woId];if(!w)return'';
+  var c=dviJobComplaints(w);
+  return'<button onclick="dviStartJobAndOpen('+woId+',\''+host+'\')" style="display:block;width:100%;padding:14px 16px;margin-bottom:12px;background:#E6F1FB;border:1.5px solid #185FA5;border-radius:12px;cursor:pointer;font-family:inherit;text-align:left">'
+    +'<div style="font-size:15px;font-weight:700;color:#0C447C"><i class="ti ti-microphone"></i> '+t('djStart')+'</div>'
+    +'<div style="font-size:12px;color:#0C447C;margin-top:3px">'+t('djStartSub')+'</div>'
+    +'<div style="font-size:12px;color:#555;margin-top:6px">'+c.map(function(s){return'• '+esc(s);}).join('<br>')+'</div></button>';
+}
+function dviJobCodesHTML(d,i,locked){
+  var codes=d.codes||[];
+  var h='<div id="dj-codes" style="background:#fff;border-radius:12px;padding:12px;margin-bottom:8px">'
+    +'<div style="font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px"><i class="ti ti-code"></i> '+t('djCodes')+'</div>';
+  if(codes.length){
+    h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:'+(locked?'0':'10px')+'">'+codes.map(function(c,ci){
+      return'<span style="display:inline-flex;align-items:center;gap:6px;background:#f5f5f7;border:0.5px solid rgba(0,0,0,0.15);border-radius:18px;padding:7px 12px;font-size:14px;font-weight:700">'+esc(c.code)+(c.note?' <span style="font-weight:400;color:#666">'+esc(c.note)+'</span>':'')
+        +(locked?'':' <i class="ti ti-x" onclick="dviJobDelCode('+ci+')" style="cursor:pointer;color:#A32D2D;font-size:18px;padding:2px"></i>')+'</span>';
+    }).join('')+'</div>';
+  } else if(locked){h+='<div style="font-size:13px;color:#888">—</div>';}
+  if(!locked){
+    h+='<div style="display:flex;gap:8px"><input id="dj-code" placeholder="'+esc(t('djCodePh'))+'" onkeydown="if(event.key===\'Enter\')dviJobAddCode()" style="flex:1;min-width:0;padding:11px 12px;border:0.5px solid rgba(0,0,0,0.15);border-radius:10px;background:#f5f5f7;font-family:inherit;text-transform:uppercase">'
+      +'<button onclick="dviJobAddCode()" style="padding:0 18px;background:#185FA5;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit">'+t('djAdd')+'</button></div>';
+  }
+  return h+'</div>';
+}
+function dviJobRefreshCodes(d){var box=el('dj-codes');if(box)box.outerHTML=dviJobCodesHTML(d,0,false);}
+function dviJobAddCode(){
+  var d=dviGet(DVI_CUR);if(!d)return;
+  var inp=el('dj-code');var v=inp?inp.value.trim().toUpperCase():'';
+  if(!v){if(inp)inp.focus();return;}
+  if(!d.codes)d.codes=[];
+  d.codes.push({code:v,note:''});
+  // also log it on the work order's Diag Codes tab
+  if(!TECH_CODES[d.woId])TECH_CODES[d.woId]=[];
+  TECH_CODES[d.woId].push({code:v,note:'',time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),tech:TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner')});
+  saveAll();dviJobRefreshCodes(d);
+}
+function dviJobDelCode(ci){
+  var d=dviGet(DVI_CUR);if(!d||!d.codes)return;
+  d.codes.splice(ci,1);dviQueueSave();dviJobRefreshCodes(d);
+}
+function dviJobCodesPubHTML(d,T){
+  if(d.kind!=='job'||!(d.codes&&d.codes.length))return'';
+  return'<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px"><div style="font-size:13px;font-weight:700;margin-bottom:6px">'+T('djCodes')+'</div>'
+    +d.codes.map(function(c){return'<div style="font-size:13px;padding:3px 0"><strong>'+esc(c.code)+'</strong>'+(c.note?' — '+esc(c.note):'')+'</div>';}).join('')+'</div>';
+}
 function dviPickTemplate(woId,host){
-  var h='<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
+  var h=dviJobPickHTML(woId,host)+'<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
   dviTpls().forEach(function(tp,i){
     h+='<button onclick="dviStartAndOpen('+woId+','+i+',\''+host+'\')" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;margin-bottom:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left"><span>'+esc(APP_LANG==='es'?(tp.es||tp.en):tp.en)+'</span><span style="font-size:12px;color:#888;font-weight:400">'+tp.items.length+' '+t('dviItems')+' \u203a</span></button>';
   });
@@ -12045,8 +12691,9 @@ function dviChecklistHTML(d){
     if(it.sec!==lastSec){lastSec=it.sec;h+='<div style="font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin:14px 2px 6px">'+esc(dviSecName(it.sec))+'</div>';}
     h+='<div id="dvi-it-'+i+'">'+dviItemHTML(d,it,i,locked)+'</div>';
   });
+  if(d.kind==='job')h+=dviJobCodesHTML(d,0,locked);
   h+='<div style="height:10px"></div>';
-  if(!locked)h+='<button onclick="dviFinish()" style="width:100%;padding:16px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-circle-check"></i> '+(d.status==='Done'?t('dviSaveDone'):t('dviFinish'))+'</button>';
+  if(!locked)h+='<button onclick="dviFinish()" style="width:100%;padding:16px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-circle-check"></i> '+(d.status==='Done'?t('dviSaveDone'):(d.kind==='job'?t('djFinish'):t('dviFinish')))+'</button>';
   h+='<div style="height:30px"></div>';
   return h;
 }
@@ -12063,7 +12710,7 @@ function dviItemHTML(d,it,i,locked){
     h+='<button '+(locked?'disabled ':'')+'onclick="dviRate('+i+',\''+b[0]+'\')" style="height:58px;border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.05;border:2px solid '+(on?b[1]:'#e3e3e8')+';background:'+(on?b[1]:b[2])+';color:'+(on?'#fff':b[1])+'">'+(b[3]?'<i class="ti '+b[3]+'"></i><span style="display:block;font-size:12px;font-weight:700">'+lbl+'</span>':lbl)+'</button>';
   });
   h+='</div>';
-  var open=(it.rating==='y'||it.rating==='r')||DVI_OPEN[i];
+  var open=(it.rating==='y'||it.rating==='r')||DVI_OPEN[i]||d.kind==='job';
   if(!open&&!locked){h+='<button onclick="DVI_OPEN['+i+']=1;dviRefreshItem('+i+')" style="margin-top:8px;background:none;border:none;color:#185FA5;font-size:13px;cursor:pointer;font-family:inherit;padding:4px 0"><i class="ti ti-camera"></i> '+t('dviAddNotePhoto')+'</button>';}
   if(open){h+=dviDetailHTML(d,it,i,locked);}
   else if(it.note){h+='<div style="font-size:13px;color:#555;margin-top:8px;white-space:pre-wrap">'+esc(it.note)+'</div>';}
@@ -12194,7 +12841,14 @@ async function dviClean(i){
   var raw=(it.note||'').trim();
   if(!raw){alert(t('dviCleanEmpty'));return;}
   var b=el('dvi-clean-'+i);if(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader" style="animation:spin 1s linear infinite;display:inline-block"></i> '+t('dviCleaning');}
-  var sys='You rewrite a heavy-duty truck mechanic\'s rough inspection note (it may be in Spanish, English or Spanglish, and may come from speech-to-text) into a short, clear, professional note for the truck owner / fleet manager. '
+  var codesTxt=(d.codes||[]).map(function(c){return c.code+(c.note?' ('+c.note+')':'');}).join(', ');
+  var sys=d.kind==='job'
+    ?'You rewrite a heavy-duty truck mechanic\'s rough diagnosis note (it may be in Spanish, English or Spanglish, and may come from speech-to-text) into a short, clear, professional explanation for the truck owner / fleet manager. '
+    +'Customer complaint: "'+(it.en||'')+'". '+(codesTxt?'Diagnostic codes found: '+codesTxt+'. ':'')
+    +'Mechanic\'s rating: '+(it.rating==='r'?'needs repair now':it.rating==='y'?'needs attention soon':it.rating==='g'?'checked OK / no repair needed':'not rated yet')+'. '
+    +'Explain what was checked, what was found (the cause) and what repair is recommended. Keep every fact the mechanic gave (codes, measurements, part names, readings). Do not invent facts, prices, or specs. 2-4 sentences. '
+    +'Reply ONLY with JSON: {"en":"English version","es":"Spanish version"} - no other text.'
+    :'You rewrite a heavy-duty truck mechanic\'s rough inspection note (it may be in Spanish, English or Spanglish, and may come from speech-to-text) into a short, clear, professional note for the truck owner / fleet manager. '
     +'Inspection item: "'+(it.en||'')+'". Condition: '+(it.rating==='r'?'needs repair now':'needs attention soon')+'. '
     +'Keep every fact the mechanic gave (measurements, side/axle/position, part names). Do not invent facts, prices, or specs. 1-3 sentences. Say what was found and what is recommended. '
     +'Reply ONLY with JSON: {"en":"English version","es":"Spanish version"} - no other text.';
@@ -12617,7 +13271,7 @@ function showDviPage(param){
   var h='<div style="background:#185FA5;padding:20px 16px 22px;color:#fff">'
     +'<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:19px;font-weight:800">'+esc(shop.name)+'</div>'
     +'<div style="display:flex;gap:4px">'+['en','es'].map(function(l){return'<button onclick="DVI_PL=\''+l+'\';showDviPage(\''+esc(param)+'\')" style="padding:4px 10px;border-radius:12px;border:1px solid rgba(255,255,255,0.6);background:'+(DVI_PL===l?'#fff':'transparent')+';color:'+(DVI_PL===l?'#185FA5':'#fff')+';font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">'+l.toUpperCase()+'</button>';}).join('')+'</div></div>'
-    +'<div style="font-size:14px;opacity:.85;margin-top:2px">'+dvT('dviPubTitle')+'</div></div>';
+    +'<div style="font-size:14px;opacity:.85;margin-top:2px">'+(d.kind==='job'?dvT('djPubTitle'):dvT('dviPubTitle'))+'</div></div>';
   h+='<div style="padding:14px;max-width:640px;margin:0 auto">';
   h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">'+esc(d.vehicle||'')+(d.unitNum?' \u00b7 '+dvT('dviUnit')+' '+esc(d.unitNum):'')+'</div>'
     +'<div style="font-size:12px;color:#888">'+esc(d.customer)+' \u00b7 SO #'+esc(String(d.ticket))+' \u00b7 '+new Date(d.doneAt||d.startedAt).toLocaleDateString()+(d.tech?' \u00b7 '+dvT('dviTech')+': '+esc(d.tech):'')+'</div>'
@@ -12625,6 +13279,7 @@ function showDviPage(param){
     +'<span style="background:#FCEBEB;color:#A32D2D;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700">'+c.r+' '+dvT('dviPubRed')+'</span>'
     +'<span style="background:#FFF3CD;color:#8a5a00;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700">'+c.y+' '+dvT('dviPubYellow')+'</span>'
     +'<span style="background:#EAF3DE;color:#27500A;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700">'+c.g+' '+dvT('dviPubGreen')+'</span></div></div>';
+  h+=dviJobCodesPubHTML(d,dvT);
   if(answered)h+='<div style="background:#EAF3DE;color:#27500A;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;font-weight:600">\u2713 '+dvT('dviPubAlready')+' '+esc(d.custResp.name||'')+' \u00b7 '+new Date(d.custResp.at).toLocaleString()+'</div>';
   fl.forEach(function(x){
     var it=x.it,i=x.i,red=it.rating==='r';var r=_dviPubResp[i];
