@@ -1394,7 +1394,7 @@ function _currentCategoryJSON(){
 // splicing), so we can safely compare record-by-record: only a change to
 // the SAME record by someone else is a real conflict; a change to a
 // different record just gets merged in alongside ours.
-var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi','mttr-tech-timelog','mttr-tech-reqs','mttr-tech-findings','mttr-tech-clocks','mttr-tech-codes'];
+var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi','mttr-tech-timelog','mttr-tech-reqs','mttr-tech-findings','mttr-tech-clocks','mttr-tech-codes','mttr-notifs'];
 // Tech Portal data changes from several phones at once all day (every
 // clock-in, lunch, parts request). These lists keep their order (newest
 // first) and can have records removed, so they use their own merge:
@@ -1508,6 +1508,7 @@ function _applyMergedCategory(shortKey,merged){
   else if(shortKey==='tech-findings')TECH_FINDINGS=merged;
   else if(shortKey==='tech-clocks')TECH_CLOCKS=merged;
   else if(shortKey==='tech-codes')TECH_CODES=merged;
+  else if(shortKey==='notifs')NOTIFS=merged;
   else if(shortKey==='ctrs'){if(merged.woc!=null)woc=merged.woc;if(merged.invc!=null)invc=merged.invc;if(merged.PIN)PIN=merged.PIN;if(merged.OPIN!=null)OPIN=merged.OPIN;}
 }
 async function checkForConflicts(keys){
