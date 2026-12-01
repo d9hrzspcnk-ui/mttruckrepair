@@ -312,7 +312,7 @@ tr:last-child td{border-bottom:none}
 
 <script>
 var SB='https://hkiydqsvvorhvazpmkwb.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhraXlkcXN2dm9yaHZhenBta3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNTM5NjAsImV4cCI6MjA5NDcyOTk2MH0.LKEcb5SlZqT2RYQRx9Pr3gW6H3pVCboIXGrSjqq5f_0';
-var ES='service_72vdqgv',ET='template_eia8k4h',EK='QC4JaQRWi_9mkE1ze';
+var ES='service_72vdqgv',ET='template_eia8k4h',EK='QC4JaQRWi_9mkE1ze',ET_DVI='template_rcc5mlc';
 var PIN='1234',OPIN='',ROLE='owner',pe='',APP_LANG='en';
 var WO=[],INV=[],CUST=[],PARTS=[],TECH=['Guillermo'],PMS=[],APPTS=[],VENDORS=[],KITS=[],ESTIMATES=[],EXPENSES=[],SVCREQ=[],RETURNS=[],ENGINE_REF=[];
 // Soft-delete: records are never spliced out (their array index is their .id,
@@ -11948,6 +11948,32 @@ function dviStatusColors(s){
   return{bg:'#f5f5f7',c:'#555'};
 }
 function dviBadge(s){var c=dviStatusColors(s);return'<span style="background:'+c.bg+';color:'+c.c+';padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600">'+dviStatusLabel(s)+'</span>';}
+// Builds the itemized inspection list (status + tech notes + photo
+// thumbnails) for the Inspection Report email template. Photos link to
+// their real Supabase Storage URL, so they load directly in the email
+// without this app needing to attach/host anything itself.
+function dviRatingLabel(rating,es){
+  if(rating==='r')return es?'Reparar ahora':'Needs Repair';
+  if(rating==='y')return es?'Pronto':'Attention Soon';
+  if(rating==='g')return es?'Bien':'OK';
+  return es?'No revisado':'Not Checked';
+}
+function dviRatingColors(rating){
+  if(rating==='r')return{bg:'#FCEBEB',c:'#A32D2D'};
+  if(rating==='y')return{bg:'#FAEEDA',c:'#BA7517'};
+  if(rating==='g')return{bg:'#EAF3DE',c:'#3B6D11'};
+  return{bg:'#f5f5f7',c:'#888'};
+}
+function dviEmailItemsHTML(d,es){
+  return(d.items||[]).map(function(it){
+    var label=dviItemLabel(it,es?'es':'en');
+    if(!label)return'';
+    var rc=dviRatingColors(it.rating);
+    var photosHtml=(it.media&&it.media.length)?('<div style="margin-top:8px">'+it.media.map(function(m){return'<img src="'+m.url+'" width="90" height="90" style="border-radius:8px;object-fit:cover;border:1px solid #ddd;margin-right:6px">';}).join('')+'</div>'):'';
+    var noteHtml=it.note?'<div style="font-size:13px;color:#555;margin-top:6px;white-space:pre-wrap">'+esc(it.note)+'</div>':'';
+    return'<div style="padding:10px 0;border-bottom:1px solid #eee"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:14px;font-weight:600;color:#333">'+esc(label)+'</div><span style="background:'+rc.bg+';color:'+rc.c+';padding:2px 10px;border-radius:12px;font-size:11px;font-weight:700;white-space:nowrap">'+dviRatingLabel(it.rating,es)+'</span></div>'+noteHtml+photosHtml+'</div>';
+  }).join('');
+}
 
 // \u2500\u2500 Start an inspection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 function dviStart(woId,tplIdx,by){
@@ -12395,10 +12421,14 @@ async function dviSend(id){
     if(!sentSms)window.open('sms:'+tel+'?body='+encodeURIComponent(msg));
   }
   if(email&&typeof emailjs!=='undefined'){
+    var intro=es
+      ?('Inspecci\u00f3n de su '+(d.vehicle||'unidad')+' (SO #'+d.ticket+') lista. '+nR+' urgente(s), '+nY+' para pronto.')
+      :('Inspection report for your '+(d.vehicle||'unit')+' (SO #'+d.ticket+') is ready. '+nR+' need repair now, '+nY+' need attention soon.');
     try{
-      await emailjs.send(ES,ET,{email:email,to_email:email,to_name:d.customer,from_name:shop.name,
+      await emailjs.send(ES,ET_DVI,{email:email,to_email:email,to_name:d.customer,from_name:shop.name,
         subject:(es?'Reporte de inspecci\u00f3n':'Inspection report')+' \u2014 SO #'+d.ticket,
-        message:msg.replace(link,'<a href="'+link+'">'+link+'</a>'),shop_phone:shop.phone,shop_addr:shop.addr});
+        intro:intro,items_html:dviEmailItemsHTML(d,es),link:link,
+        shop_phone:shop.phone,shop_addr:shop.addr});
       sentEmail=true;
     }catch(e){}
   }
