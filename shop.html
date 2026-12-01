@@ -11410,15 +11410,13 @@ function svApprove(id,notifyCustomer){
       // Job-based WO with no job picked: one job -> use it; otherwise a "Parts" job
       if(w2.jobs&&(r.jobIdx==null||!w2.jobs[r.jobIdx])){
         if(w2.jobs.length===1)r.jobIdx=0;
-        else{var _pj=w2.jobs.findIndex(function(x){return x&&x.desc==='Parts (tech requests)';});
-          if(_pj===-1){w2.jobs.push({desc:'Parts (tech requests)',hrs:0,rate:0,tax:true,parts:[],laborSubtotal:0,subtotal:0});_pj=w2.jobs.length-1;}
-          r.jobIdx=_pj;}
+        else{w2.jobs.push({desc:r.part,hrs:0,rate:0,tax:true,parts:[],laborSubtotal:0,subtotal:0,fromReq:r.id});r.jobIdx=w2.jobs.length-1;}
         r.jobDesc=w2.jobs[r.jobIdx].desc;
       }
       if(w2.jobs&&r.jobIdx!=null&&w2.jobs[r.jobIdx]){
         var j=w2.jobs[r.jobIdx];
         if(!j.parts)j.parts=[];
-        j.parts.push({partNum:'',desc:r.part,qty:qty,cost:costVal,markup:mk,sell:sell,tax:true,subtotal:+(qty*sell).toFixed(2)});
+        j.parts.push({partNum:r.partNum||'',desc:r.part,qty:qty,cost:costVal,markup:mk,sell:sell,tax:true,subtotal:+(qty*sell).toFixed(2),reqId:r.id,photos:(r.photos||[]).slice()});
         jobRecalc(w2.id,r.jobIdx);
       }else if(!w2.jobs){
         if(!w2.lines)w2.lines=[];
@@ -13745,8 +13743,36 @@ function apprJobNote(j,es){
   if(parts.length)s+=(s?' · ':'')+(es?'Partes: ':'Parts: ')+parts.join(', ');
   return s;
 }
+// A job that holds several separate tech-requested parts (old "Parts (tech
+// requests)" job) is split into one job per part so the customer can approve
+// or decline each part on its own.
+function apprSplitLumped(wid){
+  var w=WO[wid];if(!w||!w.jobs)return;
+  for(var ji=w.jobs.length-1;ji>=0;ji--){
+    var j=w.jobs[ji];
+    if(!j||j.desc!=='Parts (tech requests)'||(j.parts||[]).length<2||(parseFloat(j.hrs)||0)>0)continue;
+    var st=jobApprEff(w,j);if(st==='approved'||st==='declined')continue;
+    var nj=j.parts.map(function(p){return{desc:p.desc||'Part',hrs:0,rate:0,tax:true,parts:[p],laborSubtotal:0,subtotal:0,fromReq:p.reqId};});
+    w.jobs.splice.apply(w.jobs,[ji,1].concat(nj));
+    // keep tech requests pointing at the right job
+    TECH_REQS.forEach(function(r){if(r.woId===wid&&r.jobIdx!=null){
+      var k=nj.findIndex(function(x){return x.parts[0].reqId===r.id||(x.desc||'').toLowerCase()===(r.part||'').toLowerCase();});
+      if(r.jobIdx===ji&&k!==-1){r.jobIdx=ji+k;r.jobDesc=nj[k].desc;}else if(r.jobIdx>ji)r.jobIdx+=nj.length-1;}});
+  }
+  w.jobs.forEach(function(x,i){jobRecalc(wid,i);});
+}
+function apprJobPhotos(w,j){
+  var urls=[];
+  function add(u){if(u&&urls.indexOf(u)===-1)urls.push(u);}
+  (j.parts||[]).forEach(function(p){(p.photos||[]).forEach(add);
+    TECH_REQS.forEach(function(r){if(r.woId===w.id&&(r.id===p.reqId||((r.part||'').trim().toLowerCase()===(p.desc||'').trim().toLowerCase())))(r.photos||[]).forEach(add);});});
+  TECH_REQS.forEach(function(r){if(r.woId===w.id&&r.jobDesc&&r.jobDesc===j.desc)(r.photos||[]).forEach(add);});
+  if(j.fromDvi){var dd=dviGet(j.fromDvi);if(dd)(dd.items||[]).forEach(function(it){if(it.resp==='approved'&&(j.desc||'').indexOf(it.en)!==-1)(it.media||[]).forEach(function(m){add(m.url);});});}
+  return urls;
+}
 function apprSendModal(wid){
   var w=WO[wid];if(!w)return;
+  apprSplitLumped(wid);
   var jobs=w.jobs||[];
   if(!jobs.length){alert(t('apNoJobs'));return;}
   var cx=(w.custId!==undefined&&CUST[w.custId])?CUST[w.custId]:CUST.find(function(c){return c.name===w.customer;});
@@ -13757,7 +13783,9 @@ function apprSendModal(wid){
     h+='<label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:7px;cursor:pointer">'
       +'<input type="checkbox" id="ap-ck-'+ji+'"'+(chk?' checked':'')+' style="width:20px;height:20px;flex-shrink:0">'
       +'<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">'+esc(j.desc||(t('jbJob')+' '+(ji+1)))+'</div>'
-      +'<div style="font-size:11px;color:#888">'+esc(apprJobNote(j,false))+'</div></div>'
+      +'<div style="font-size:11px;color:#888">'+esc(apprJobNote(j,false))+'</div>'
+      +(function(){var ph=apprJobPhotos(w,j);return ph.length?'<div style="display:flex;gap:4px;margin-top:4px">'+ph.slice(0,4).map(function(u){return'<img src="'+esc(u)+'" style="width:34px;height:34px;object-fit:cover;border-radius:6px">';}).join('')+'</div>':'';})()
+      +'</div>'
       +'<div style="text-align:right"><div style="font-weight:700;font-size:13px">'+fm(j.subtotal||0)+'</div>'+apprChip(s)+'</div></label>';
   });
   h+='<div class="g2" style="margin-top:10px">'
@@ -13785,7 +13813,7 @@ async function apprDoSend(wid){
   sel.forEach(function(ji){
     var j=w.jobs[ji];jobJid(j);
     d.items.push({jid:j.jid,en:j.desc||('Job '+(ji+1)),es:j.desc||('Trabajo '+(ji+1)),rating:'r',
-      custEn:apprJobNote(j,false),custEs:apprJobNote(j,true),price:+(parseFloat(j.subtotal)||0).toFixed(2),media:[],parts:[]});
+      custEn:apprJobNote(j,false),custEs:apprJobNote(j,true),price:+(parseFloat(j.subtotal)||0).toFixed(2),media:apprJobPhotos(w,j).map(function(u){return{url:u,type:'image'};}),parts:[]});
     j.appr='pending';j.apprReq=d.id;delete j.apprBy;delete j.apprAt;delete j.apprVia;
   });
   DVI.push(d);
