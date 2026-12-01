@@ -2643,6 +2643,7 @@ function toInv(wid){
     var _dec=(w.jobs||[]).filter(function(j){return jobApprEff(w,j)==='declined';});
     if(_dec.length){ni.declinedJobs=_dec.map(function(j){return{desc:j.desc||'',subtotal:j.subtotal||0,by:j.apprBy||'',at:j.apprAt||''};});ni.notes=(ni.notes?ni.notes+'\n':'')+t('apDeclinedNote')+' '+_dec.map(function(j){return j.desc||'';}).join('; ');}}
   else{ni.lines=JSON.parse(JSON.stringify(w.lines||[]));}
+  ni.woId=wid;
   INV.push(ni);
   w.status='Completed';var cx=CUST.find(function(c){return c.name===w.customer;});if(cx)cx.jobs=(cx.jobs||0)+1;
   saveAll();cM();goP('i');
@@ -4493,7 +4494,7 @@ if(i.jobs){
   ll=(i.lines||[]).filter(function(l){return l.type==='labor';}).map(function(l){return'<tr><td style="padding:6px 9px">'+esc(l.desc||'')+'</td><td style="padding:6px 9px">'+l.hrs+'hrs @ $'+l.rate+'</td><td style="padding:6px 9px;font-weight:600">'+fm(l.subtotal)+'</td></tr>';}).join('');
   pl=(i.lines||[]).filter(function(l){return l.type==='part';}).map(function(l){return'<tr><td style="padding:6px 9px">'+(l.partNum?esc(l.partNum)+': ':'')+esc(l.desc)+'</td><td style="padding:6px 9px">'+l.qty+' x '+fm(l.sell)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(l.subtotal)+'</td></tr>';}).join('');
 }
-oM('Invoice #'+i.num,'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:0.5px solid var(--bd)"><div><strong>'+shop.name+'</strong><br>'+shop.phone+'<br>'+shop.addr+'</div><div style="text-align:right">Invoice #'+i.num+'<br>'+i.date+'<br>'+bdg(i.status)+'</div></div>'+(i.notReady?'<div style="background:#FFF3CD;border:1px solid #BA7517;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#633806"><i class="ti ti-clock-pause"></i> Still being worked on — paused from auto-send and payment reminders.</div>':'')+'<div style="background:#f5f5f7;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px"><strong>Bill To:</strong> '+esc(i.customer)+' | '+esc(i.vehicle||'—')+(invVIN(i)?'<br><strong>VIN:</strong> '+invVIN(i):'')+'</div>'+(ll?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:5px">Labor</div><div class="tbl"><table><thead><tr><th>Description</th><th>Detail</th><th>Total</th></tr></thead><tbody>'+ll+'</tbody></table></div>':'')+(pl?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:8px 0 5px">Parts</div><div class="tbl"><table><thead><tr><th>Part</th><th>Qty/Price</th><th>Total</th></tr></thead><tbody>'+pl+'</tbody></table></div>':'')+'<div style="text-align:right;padding-top:8px;border-top:0.5px solid var(--bd);margin-top:8px"><div style="font-size:13px;color:#888">Labor: '+fm(parseFloat(i.labor)||0)+' | Parts: '+fm(parseFloat(i.parts)||0)+(parseFloat(i.supplies)>0?' | Supplies: '+fm(parseFloat(i.supplies)):'')+(parseFloat(i.discountAmt)>0?' | Discount: −'+fm(parseFloat(i.discountAmt)):'')+' | Tax: '+fm(parseFloat(i.tax)||0)+'</div><div style="font-size:18px;font-weight:700;color:#185FA5;margin-top:3px">Total: '+fm(parseFloat(i.total)||0)+'</div>'+(invPaidAmt(i)>0.005?'<div style="font-size:13px;color:#27500A;margin-top:2px">Paid: '+fm(invPaidAmt(i))+'</div>':'')+(invBal(i)>0.005?'<div style="font-size:15px;font-weight:700;color:#A32D2D;margin-top:1px">Balance Due: '+fm(invBal(i))+'</div>':(invPaidAmt(i)>0.005?'<div style="font-size:12px;font-weight:600;color:#27500A;margin-top:1px">\u2713 Paid in full</div>':''))+'</div>'+histHtml,'<button class="btn" onclick="cM();eInv('+id+')"><i class="ti ti-edit"></i>Edit</button><button class="btn gr" onclick="prtInv('+id+')"><i class="ti ti-printer"></i>Print</button><button class="btn bl" onclick="txtInv('+id+')"><i class="ti ti-message"></i>Text Invoice</button><button class="btn bl" onclick="sndInv('+id+')"><i class="ti ti-send"></i>Send</button><button class="btn'+(i.status==='Paid'?'':' bl')+'" onclick="cM();payInv('+id+')"><i class="ti ti-cash"></i>Payments</button>'+(i.status!=='Paid'&&i.status!=='Written Off'?'<button class="btn" onclick="toggleInvNotReady('+id+')"><i class="ti ti-clock-pause"></i>'+(i.notReady?'Mark Ready to Send':'Pause — Still Working')+'</button>':'')+(ROLE==='owner'?(i.status==='Written Off'?'<button class="btn" onclick="restoreWrittenOffInv('+id+')"><i class="ti ti-rotate"></i>Restore to Unpaid</button>':(i.status!=='Paid'?'<button class="btn" onclick="writeOffInv('+id+')"><i class="ti ti-file-off"></i>Write Off</button>':''))+'<button class="btn rd" onclick="softDeleteInv('+id+')"><i class="ti ti-trash"></i></button>':'')+'<button class="btn" onclick="cM()">Close</button>');}
+oM('Invoice #'+i.num,invRecBtn(i)+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:0.5px solid var(--bd)"><div><strong>'+shop.name+'</strong><br>'+shop.phone+'<br>'+shop.addr+'</div><div style="text-align:right">Invoice #'+i.num+'<br>'+i.date+'<br>'+bdg(i.status)+'</div></div>'+(i.notReady?'<div style="background:#FFF3CD;border:1px solid #BA7517;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#633806"><i class="ti ti-clock-pause"></i> Still being worked on — paused from auto-send and payment reminders.</div>':'')+'<div style="background:#f5f5f7;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px"><strong>Bill To:</strong> '+esc(i.customer)+' | '+esc(i.vehicle||'—')+(invVIN(i)?'<br><strong>VIN:</strong> '+invVIN(i):'')+'</div>'+(ll?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:5px">Labor</div><div class="tbl"><table><thead><tr><th>Description</th><th>Detail</th><th>Total</th></tr></thead><tbody>'+ll+'</tbody></table></div>':'')+(pl?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:8px 0 5px">Parts</div><div class="tbl"><table><thead><tr><th>Part</th><th>Qty/Price</th><th>Total</th></tr></thead><tbody>'+pl+'</tbody></table></div>':'')+'<div style="text-align:right;padding-top:8px;border-top:0.5px solid var(--bd);margin-top:8px"><div style="font-size:13px;color:#888">Labor: '+fm(parseFloat(i.labor)||0)+' | Parts: '+fm(parseFloat(i.parts)||0)+(parseFloat(i.supplies)>0?' | Supplies: '+fm(parseFloat(i.supplies)):'')+(parseFloat(i.discountAmt)>0?' | Discount: −'+fm(parseFloat(i.discountAmt)):'')+' | Tax: '+fm(parseFloat(i.tax)||0)+'</div><div style="font-size:18px;font-weight:700;color:#185FA5;margin-top:3px">Total: '+fm(parseFloat(i.total)||0)+'</div>'+(invPaidAmt(i)>0.005?'<div style="font-size:13px;color:#27500A;margin-top:2px">Paid: '+fm(invPaidAmt(i))+'</div>':'')+(invBal(i)>0.005?'<div style="font-size:15px;font-weight:700;color:#A32D2D;margin-top:1px">Balance Due: '+fm(invBal(i))+'</div>':(invPaidAmt(i)>0.005?'<div style="font-size:12px;font-weight:600;color:#27500A;margin-top:1px">\u2713 Paid in full</div>':''))+'</div>'+histHtml,'<button class="btn" onclick="cM();eInv('+id+')"><i class="ti ti-edit"></i>Edit</button><button class="btn gr" onclick="prtInv('+id+')"><i class="ti ti-printer"></i>Print</button><button class="btn bl" onclick="txtInv('+id+')"><i class="ti ti-message"></i>Text Invoice</button><button class="btn bl" onclick="sndInv('+id+')"><i class="ti ti-send"></i>Send</button><button class="btn'+(i.status==='Paid'?'':' bl')+'" onclick="cM();payInv('+id+')"><i class="ti ti-cash"></i>Payments</button>'+(i.status!=='Paid'&&i.status!=='Written Off'?'<button class="btn" onclick="toggleInvNotReady('+id+')"><i class="ti ti-clock-pause"></i>'+(i.notReady?'Mark Ready to Send':'Pause — Still Working')+'</button>':'')+(ROLE==='owner'?(i.status==='Written Off'?'<button class="btn" onclick="restoreWrittenOffInv('+id+')"><i class="ti ti-rotate"></i>Restore to Unpaid</button>':(i.status!=='Paid'?'<button class="btn" onclick="writeOffInv('+id+')"><i class="ti ti-file-off"></i>Write Off</button>':''))+'<button class="btn rd" onclick="softDeleteInv('+id+')"><i class="ti ti-trash"></i></button>':'')+'<button class="btn" onclick="cM()">Close</button>');}
 function toggleInvNotReady(id,fromList){
   var i=INV[id];if(!i)return;
   i.notReady=!i.notReady;
@@ -9349,6 +9350,7 @@ function svComplete(id){
   WO[id].completedTs=Date.now();
   WO[id].completionChecklist=checklist;
   WO[id].techSignature=canvas?canvas.toDataURL():'';
+  techDoneNotify(WO[id],(WO[id].completedBy||'Tech')+' signed off SO #'+WO[id].ticket+' as complete \u2014 '+(WO[id].customer||'')+(WO[id].vehicle?' \u00b7 '+WO[id].vehicle:'')+' ('+checklist.filter(function(c){return c.done;}).length+'/'+checklist.length+' checklist). Ready to invoice.');
   saveAll();cM();tpShowDash();autoNotify('truck_ready',{customer:WO[id].customer,phone:WO[id].phone,vehicle:WO[id].vehicle,ticket:WO[id].ticket});
 }
 function tpPhotoClick(t){var inp=document.getElementById('tp-photo-inp');if(inp){inp.dataset.ptype=t;inp.click();}}
@@ -9770,6 +9772,8 @@ function jtFinish(woId){
   jt.status='done';jt.completedAt=Date.now();
   jt.log.push({action:'finished',ts:Date.now(),tech:TP_USER?TP_USER.name:''});
   WO[woId].jobTimerHrs=+(jt.activeMs/3600000).toFixed(2);
+  var _w=WO[woId];techDoneMark(_w);
+  techDoneNotify(_w,(TP_USER?TP_USER.name:'Tech')+' finished SO #'+_w.ticket+' \u2014 '+(_w.customer||'')+(_w.vehicle?' \u00b7 '+_w.vehicle:'')+' \u00b7 '+_w.jobTimerHrs+' hrs on job. Ready to invoice.');
   saveAll();tpRenderWO();
 }
 var _jtTick=null;
@@ -11186,7 +11190,9 @@ function rOwnerTechs(tab){
           +'<div style="font-size:11px;color:#888">'+w.completedAt+'</div></div>'
           +'</div>'
           +'<div style="font-size:12px;color:#888;margin-top:3px">'+esc(w.complaint)+'</div>'
+          +(w.jobTimerHrs?'<div style="font-size:11px;color:#185FA5;margin-top:3px"><i class="ti ti-clock"></i> '+w.jobTimerHrs+' hrs on job</div>':'')
           +(allDone?'<div style="font-size:11px;color:#185FA5;margin-top:3px">Checklist: '+allDone+' items complete</div>':'')
+          +(function(){var iv=INV.find(function(x){return x&&!x.deleted&&String(x.woTicket)===String(w.ticket);});return iv?'<button class="btn xs" style="margin-top:5px" onclick="invRecord('+iv.id+')"><i class="ti ti-file-text"></i>Job record \u00b7 Invoice #'+iv.num+'</button>':'';})()
           +(w.techFindings?'<div style="font-size:12px;color:#555;margin-top:3px;padding:6px 8px;background:#f5f5f7;border-radius:6px">'+esc(w.techFindings)+'</div>':'')
           +(w.techSignature?'<div style="margin-top:6px"><img src="'+esc(w.techSignature)+'" style="max-height:40px;border:0.5px solid #ddd;border-radius:4px"></div>':'')
           +'</div>';
@@ -13964,6 +13970,133 @@ async function apprPrint(wid){
   if(!(rows||[]).length&&!reqs.length)body+='<div class="note">No approvals on file for this work order.</div>';
   body+='<div class="note" style="margin-top:12px">By signing, the customer authorized '+esc(shop.name)+' to perform the approved work at the prices shown (plus tax and shop supplies). Declined work was not performed.</div>';
   prtOpen('Approval Record — SO #'+w.ticket,body);
+}
+
+
+// ── TECH FINISHED A JOB: tell the office + put it in his job history ──
+function techDoneNotify(w,msg){
+  try{NOTIFS.unshift({id:'N-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),type:'done',icon:'ti-circle-check',color:'#27500A',bg:'#EAF3DE',msg:msg,read:false,ts:Date.now(),link:'w'});if(typeof updNotifBell==='function')updNotifBell();}catch(e){}
+  try{ownerAlert(msg);}catch(e){}
+}
+function techDoneMark(w){
+  if(!w.completedBy){w.completedBy=TP_USER?TP_USER.name:'';w.completedAt=new Date().toLocaleString();w.completedTs=Date.now();}
+}
+
+// ── FULL JOB RECORD (opened from the invoice) ────────────────
+// Everything about the job in one place, read from the work order the
+// invoice came from: customer approvals + signatures, tech time, notes,
+// findings, codes, parts requests, photos, inspections and office notes.
+// Works for paid and unpaid invoices; nothing is copied or deleted.
+function invFindWO(i){
+  if(!i)return null;
+  if(i.woId!=null&&WO[i.woId]&&String(WO[i.woId].ticket)===String(i.woTicket))return WO[i.woId];
+  if(i.woTicket==null||i.woTicket==='')return null;
+  return WO.find(function(w){return w&&String(w.ticket)===String(i.woTicket);})||null;
+}
+function recDT(v){if(!v)return'';var d=typeof v==='number'?new Date(v):new Date(v);return isNaN(d)?String(v):d.toLocaleString([],{month:'numeric',day:'numeric',year:'2-digit',hour:'numeric',minute:'2-digit'});}
+function recHrs(ms){return ms?(ms/3600000).toFixed(2)+' hrs':'0 hrs';}
+function invRecordHTML(i,w,forPrint){
+  var S='font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 6px;border-bottom:1px solid #E6F1FB;padding-bottom:4px';
+  var R='font-size:13px;padding:4px 0;line-height:1.45';
+  var M='color:#888;font-size:12px';
+  function img(u,sz){return'<img src="'+esc(u)+'" '+(forPrint?'':'onclick="window.open(this.src,\'_blank\')" ')+'style="width:'+(sz||70)+'px;height:'+(sz||70)+'px;object-fit:cover;border-radius:8px;border:0.5px solid #ddd;cursor:pointer;flex-shrink:0">';}
+  function strip(urls){urls=(urls||[]).filter(function(u){return u&&String(u).indexOf('data:')!==0;});return urls.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">'+urls.map(function(u){return img(u);}).join('')+'</div>':'';}
+  var h='';
+  h+='<div style="background:#f5f5f7;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5">'
+    +'<b>Invoice #'+esc(String(i.num))+'</b> · '+bdg(i.status)+(i.payment?' · '+esc(i.payment):'')+'<br>'
+    +'<b>SO #'+esc(String(i.woTicket||''))+'</b> · '+esc(i.customer||'')+' · '+esc(i.vehicle||'')+(i.vin?' · VIN '+esc(i.vin):'')+'<br>'
+    +'<span style="'+M+'">'+(w&&w.date?'Opened '+esc(w.date)+' · ':'')+(w&&w.completedAt?'Completed '+esc(w.completedAt)+' · ':'')+'Invoiced '+esc(i.date||'')+'</span></div>';
+  if(!w)return h+'<div style="'+R+';color:#A32D2D;margin-top:10px">The work order for this invoice was not found, so only the invoice itself is on file.</div>';
+
+  // CUSTOMER
+  h+='<div style="'+S+'"><i class="ti ti-user"></i> Customer</div>';
+  h+='<div style="'+R+'"><b>Complaint:</b> '+esc(w.complaint||'—')+'</div>';
+  if(w.authorizer)h+='<div style="'+R+'"><b>Authorized by:</b> '+esc(w.authorizer)+'</div>';
+  if(w.jobs&&w.jobs.length){
+    h+='<div style="'+R+'"><b>Job approvals:</b></div>';
+    w.jobs.forEach(function(j){var s=jobApprEff(w,j);
+      h+='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 8px;border:0.5px solid #eee;border-radius:8px;margin-bottom:4px'+(s==='declined'?';background:#FBF6F6':'')+'"><div style="font-size:13px">'+esc(j.desc||'')+' <span style="'+M+'">'+fm(j.subtotal||0)+'</span>'+(j.apprBy||j.apprAt?'<div style="'+M+'">'+[j.apprBy?esc(j.apprBy):'',recDT(j.apprAt),j.apprVia?esc(j.apprVia==='link'?'signed online':j.apprVia==='manual'?'recorded by shop':j.apprVia==='insp'?'from inspection':j.apprVia):''].filter(Boolean).join(' · ')+'</div>':'')+'</div>'+(apprChip(s)||'<span style="'+M+'">original work</span>')+'</div>';});
+  }
+  apprForWO(w.id).forEach(function(d){
+    h+='<div style="'+R+'"><b>Approval request</b> sent '+recDT(d.sentAt||d.startedAt)+(d.sentTo?' to '+esc(d.sentTo):'')+' · '+dviBadge(d.status)
+      +(d.custResp?'<br>Answered by <b>'+esc(d.custResp.name||'')+'</b> '+recDT(d.custResp.at)+': '+(d.items||[]).map(function(it){return esc(it.en)+' '+(it.resp==='approved'?'✓':it.resp==='declined'?'✗':'?');}).join(', ')
+        +(d.custResp.sig?'<br><img src="'+esc(d.custResp.sig)+'" style="height:50px;max-width:200px;object-fit:contain;background:#fff;border-bottom:1px solid #999">':''):'')+'</div>';
+  });
+  h+='<div id="irec-lock-'+w.id+'" style="'+M+'"></div>';
+
+  // TECHNICIAN
+  h+='<div style="'+S+'"><i class="ti ti-tool"></i> Technician</div>';
+  h+='<div style="'+R+'"><b>Tech:</b> '+esc(w.tech?getTN(w.tech):'—')+(w.completedBy?' · <b>Finished by</b> '+esc(w.completedBy)+(w.completedAt?' '+esc(w.completedAt):''):'')+'</div>';
+  var jt=w.jobTimer;
+  if(jt){
+    h+='<div style="'+R+'"><b>Time on job:</b> '+recHrs(jt.activeMs)+(jt.partsMs?' · waiting on parts '+recHrs(jt.partsMs):'')+(jt.status?' · '+esc(jt.status):'')+'</div>';
+    if(jt.log&&jt.log.length)h+='<div style="'+M+';margin-bottom:4px">'+jt.log.map(function(l){return recDT(l.ts)+' '+esc(l.action||'')+(l.reason?' ('+esc(l.reason)+')':'')+(l.tech?' — '+esc(l.tech):'');}).join('<br>')+'</div>';
+  }
+  if(w.techNotes)h+='<div style="'+R+'"><b>Tech notes:</b> '+esc(w.techNotes)+'</div>';
+  if(w.techFindings)h+='<div style="'+R+'"><b>Findings:</b> '+esc(w.techFindings)+'</div>';
+  if(w.completionChecklist&&w.completionChecklist.length)h+='<div style="'+R+'"><b>Completion checklist:</b><br>'+w.completionChecklist.map(function(c){return(c.done?'✓ ':'✗ ')+esc(c.item);}).join('<br>')+'</div>';
+  if(w.techSignature)h+='<div style="'+R+'"><b>Tech signature:</b><br><img src="'+esc(w.techSignature)+'" style="height:50px;max-width:200px;object-fit:contain;border-bottom:1px solid #999"></div>';
+  var codes=TECH_CODES[w.id]||[];
+  if(codes.length)h+='<div style="'+R+'"><b>Diagnostic codes:</b> '+codes.map(function(c){return esc(c.code)+(c.note?' ('+esc(c.note)+')':'')+(c.tech?' — '+esc(c.tech):'');}).join(', ')+'</div>';
+  var finds=TECH_FINDINGS.filter(function(f){return f.woId===w.id||String(f.woTicket)===String(w.ticket);});
+  finds.forEach(function(f){h+='<div style="'+R+';border-left:3px solid #BA7517;padding-left:8px;margin:4px 0"><b>'+esc(f.severity||'Finding')+':</b> '+esc(f.description||'')+'<div style="'+M+'">'+esc(f.techName||'')+(f.customerResponse?' · customer '+esc(f.customerResponse):'')+'</div>'+strip(f.photos)+'</div>';});
+  var tp=w.tpPhotos||{};
+  [['before','Before photos'],['after','After photos'],['diag','Diagnostic photos']].forEach(function(g){if((tp[g[0]]||[]).length)h+='<div style="'+R+'"><b>'+g[1]+':</b>'+strip(tp[g[0]])+'</div>';});
+
+  // PARTS
+  var reqs=TECH_REQS.filter(function(r){return r.type!=='got'&&(r.woId===w.id||String(r.woTicket)===String(w.ticket));});
+  if(reqs.length){
+    h+='<div style="'+S+'"><i class="ti ti-package"></i> Parts requests</div>';
+    reqs.forEach(function(r){
+      var st=prStage(r);
+      h+='<div style="'+R+';border:0.5px solid #eee;border-radius:8px;padding:7px 9px;margin-bottom:6px">'
+        +'<b>'+esc(r.part)+'</b> x'+esc(String(r.qty))+(r.partNum?' #'+esc(r.partNum):'')+(r.jobDesc?' <span style="'+M+'">for '+esc(r.jobDesc)+'</span>':'')
+        +'<div style="'+M+'">Requested by '+esc(r.techName||'')+(r.time?' '+esc(r.time):'')+' · '+esc(r.status)+(st?' → '+esc(st):'')+(r.decidedBy?' · decided by '+esc(r.decidedBy)+' '+recDT(r.decidedAt):'')+'</div>'
+        +(r.reason?'<div style="font-size:12px">'+esc(r.reason)+'</div>':'')
+        +((r.estimatedCost||r.sellTotal)?'<div style="font-size:12px">Cost $'+esc(String(r.estimatedCost||''))+(r.sellTotal?' · customer price '+fm(r.sellTotal):'')+'</div>':'')
+        +(r.vendor||r.eta?'<div style="font-size:12px">Ordered'+(r.vendor?' from '+esc(r.vendor):'')+(r.eta?' · ETA '+prFmtDate(r.eta):'')+'</div>':'')
+        +(r.location?'<div style="font-size:12px">Arrived — '+esc(r.location)+'</div>':'')
+        +(r.pickedBy?'<div style="font-size:12px">Picked up by '+esc(r.pickedBy)+'</div>':'')
+        +(r.custTextMsg?'<div style="font-size:12px;color:#0C447C">Customer texted '+recDT(r.custTextedAt)+': '+esc(r.custTextMsg)+'</div>':'')
+        +(r.denyReason?'<div style="font-size:12px;color:#A32D2D">Denied: '+esc(r.denyReason)+'</div>':'')
+        +strip(r.photos)+'</div>';
+    });
+  }
+  // INSPECTIONS
+  var dvis=dviForWO(w.id);
+  if(dvis.length){
+    h+='<div style="'+S+'"><i class="ti ti-clipboard-check"></i> Inspections</div>';
+    dvis.forEach(function(d){
+      var c=dviCounts(d);
+      h+='<div style="'+R+'"><b>'+esc(d.tplName||'Inspection')+'</b> by '+esc(d.tech||'')+' '+recDT(d.doneAt||d.startedAt)+' · '+dviBadge(d.status)
+        +'<div style="'+M+'">'+c.r+' needs repair now · '+c.y+' soon · '+c.g+' OK'+(d.custResp?' · answered by '+esc(d.custResp.name||'')+' '+recDT(d.custResp.at):'')+'</div>'
+        +(forPrint?'':'<button class="btn xs" style="margin-top:4px" onclick="window.open(\''+dviLink(d)+'\',\'_blank\')"><i class="ti ti-eye"></i>Open report</button>')+'</div>';
+    });
+  }
+  // OFFICE
+  h+='<div style="'+S+'"><i class="ti ti-building-store"></i> Office</div>';
+  if(w.notes)h+='<div style="'+R+'"><b>Work order notes:</b> '+esc(w.notes)+'</div>';
+  if(i.notes)h+='<div style="'+R+'"><b>Invoice notes:</b> '+esc(i.notes)+'</div>';
+  if(i.declinedJobs&&i.declinedJobs.length)h+='<div style="'+R+';color:#A32D2D"><b>Customer declined (not billed):</b> '+i.declinedJobs.map(function(j){return esc(j.desc)+' '+fm(j.subtotal||0)+(j.by?' ('+esc(j.by)+')':'');}).join('; ')+'</div>';
+  var hist=i.history||[];
+  if(hist.length)h+='<div style="'+R+'"><b>Sent to customer:</b><br>'+hist.map(function(x){return recDT(x.ts||x.at||x.date)+' — '+esc(x.type||'')+(x.to?' to '+esc(x.to):'')+' · '+esc(x.status||'');}).join('<br>')+'</div>';
+  h+='<div style="'+R+'"><b>Totals:</b> labor '+fm(i.labor||0)+' · parts '+fm(i.parts||0)+' · tax '+fm(i.tax||0)+' · <b>total '+fm(i.total||0)+'</b> · '+esc(i.status||'')+'</div>';
+  return h;
+}
+function invRecord(id){
+  var i=INV[id];if(!i)return;
+  var w=invFindWO(i);
+  oM('Job Record — Invoice #'+i.num,invRecordHTML(i,w,false),
+    '<button class="btn bl" onclick="invRecordPrint('+id+')"><i class="ti ti-printer"></i>Print / PDF</button>'
+    +'<button class="btn" onclick="vInv('+id+')"><i class="ti ti-arrow-left"></i>Back to invoice</button>');
+  if(w)apprLockedFor(w.id).then(function(rows){var b=el('irec-lock-'+w.id);if(b&&rows&&rows.length)b.innerHTML='🔒 '+rows.length+' locked approval record'+(rows.length>1?'s':'')+' on file: '+rows.map(function(r){return esc(r.signer_name||'')+' '+recDT(r.created_at)+' ('+esc(r.kind)+')';}).join(', ');});
+}
+function invRecordPrint(id){
+  var i=INV[id];if(!i)return;var w=invFindWO(i);
+  prtOpen('Job Record — Invoice #'+i.num,prtHdr('JOB RECORD',i.woTicket||'','Invoice #'+i.num+' · Printed '+new Date().toLocaleString(),'','')+invRecordHTML(i,w,true));
+}
+function invRecBtn(i){
+  return'<button class="btn bl" style="width:100%;justify-content:center;margin-bottom:10px" onclick="invRecord('+i.id+')"><i class="ti ti-file-text"></i>Full job record — customer, tech, parts, photos, approvals</button>';
 }
 
 // Tech Portal: the jobs on this truck and whether each one is OK to do.
