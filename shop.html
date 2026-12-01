@@ -4757,7 +4757,7 @@ function sndInvEmail(id){
     subject:subject,message:body.replace(/\n/g,'<br>'),
     shop_name:shop.name,shop_phone:shop.phone,shop_addr:shop.addr,
     invoice_num:inv.num,customer_name:inv.customer,vehicle:inv.vehicle||'',date:inv.date,status:inv.status,
-    wo_ticket:inv.woTicket||'\u2014',invoice_rows:invRows,labor:'$'+inv.labor,parts:'$'+inv.parts,
+    wo_ticket:inv.woTicket||'\u2014',invoice_details:invRows,labor:'$'+inv.labor,parts:'$'+inv.parts,
     supplies:'$'+(inv.supplies||'0.00'),tax:'$'+inv.tax,total:'$'+total,invoice_link:invLink,
     terms:shop.terms||'Payment due upon receipt.'
   }).then(function(){
@@ -4903,7 +4903,7 @@ function emInv(id,em){
     });
   }
   if(!rows)rows='<tr><td colspan="4" style="padding:10px;color:#888">Service on '+(i.vehicle||'vehicle')+'</td></tr>';
-  var params={email:em,invoice_num:i.num,customer_name:i.customer,vehicle:i.vehicle||'',date:i.date,status:i.status,wo_ticket:i.woTicket||'—',invoice_rows:rows,labor:'$'+i.labor,parts:'$'+i.parts,supplies:'$'+(i.supplies||'0.00'),tax:'$'+i.tax,total:'$'+i.total,shop_phone:shop.phone,shop_addr:shop.addr,terms:shop.terms||'Payment due upon receipt.'};
+  var params={email:em,invoice_num:i.num,customer_name:i.customer,vehicle:i.vehicle||'',date:i.date,status:i.status,wo_ticket:i.woTicket||'—',invoice_details:rows,labor:'$'+i.labor,parts:'$'+i.parts,supplies:'$'+(i.supplies||'0.00'),tax:'$'+i.tax,total:'$'+i.total,shop_phone:shop.phone,shop_addr:shop.addr,terms:shop.terms||'Payment due upon receipt.'};
   if(typeof emailjs!=='undefined'){emailjs.send(ES,ET,params).then(function(){
     if(!i.history)i.history=[];
     i.history.push({type:'email-invoice',at:new Date().toLocaleString(),to:em,status:'sent'});
