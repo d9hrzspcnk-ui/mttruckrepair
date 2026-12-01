@@ -9462,7 +9462,7 @@ function tpRenderWO(){
   var wp={before:getWOPhotos(w.id,'before'),after:getWOPhotos(w.id,'after')};
   var wCodes=TECH_CODES[w.id]||[];
   var wReqs=TECH_REQS.filter(function(r){return r.woId===w.id&&r.techName===TP_USER.name;});
-  var badges={dvi:dviForWO(w.id).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
+  var badges={dvi:dviForWO(w.id).filter(function(d){return d.kind!=='job';}).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
   var h='<button onclick="tpShowDash()" class="tp-back"><i class="ti ti-arrow-left"></i>Back to My Orders</button>';
   h+='<div class="tp-tabs">';
   [{k:'job',l:t('tpJob'),ic:'ti-tool'},{k:'dvi',l:t('dviTab'),ic:'ti-clipboard-check'},{k:'photos',l:t('tpPhotos'),ic:'ti-camera'},{k:'codes',l:t('tpCodes'),ic:'ti-code'},{k:'parts',l:t('tpParts'),ic:'ti-package'},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant'),ic:'ti-sparkles'}].forEach(function(tab){
@@ -13251,7 +13251,7 @@ function dviJobCodesPubHTML(d,T){
     +d.codes.map(function(c){return'<div style="font-size:13px;padding:3px 0"><strong>'+esc(c.code)+'</strong>'+(c.note?' — '+esc(c.note):'')+'</div>';}).join('')+'</div>';
 }
 function dviPickTemplate(woId,host){
-  var h=dviJobPickHTML(woId,host)+'<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
+  var h='<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
   dviTpls().forEach(function(tp,i){
     h+='<button onclick="dviStartAndOpen('+woId+','+i+',\''+host+'\')" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;margin-bottom:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left"><span>'+esc(APP_LANG==='es'?(tp.es||tp.en):tp.en)+'</span><span style="font-size:12px;color:#888;font-weight:400">'+tp.items.length+' '+t('dviItems')+' \u203a</span></button>';
   });
@@ -13271,6 +13271,8 @@ function dviTabHTML(w){
   if(DVI_CUR&&!list.some(function(d){return d.id===DVI_CUR;}))DVI_CUR=null;
   if(DVI_CUR)return'<div id="dvi-host">'+dviChecklistHTML(dviGet(DVI_CUR))+'</div>';
   var h='<div id="dvi-host">';
+  // Inspection tab = inspections only. Job reports (the complaint) live on the Job tab.
+  list=list.filter(function(d){return d.kind!=='job';});
   if(list.length){
     h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:2px 0 7px">'+t('dviThisWO')+'</div>';
     list.forEach(function(d){
@@ -13297,7 +13299,7 @@ function dviProgressHTML(d){
 function dviChecklistHTML(d){
   if(!d)return'';
   var locked=d.status==='Sent'||d.status==='Approved'||d.status==='Declined'||d.status==='Partially approved';
-  var h='<div onclick="DVI_CUR=null;dviBack()" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:8px"><i class="ti ti-arrow-left"></i>'+t('dviAllInsp')+'</div>';
+  var h='<div onclick="DVI_CUR=null;'+(d.kind==='job'?'if(TP_USER){TP_TAB=\'job\';tpRenderWO();}else dviBack()':'dviBack()')+'" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:8px"><i class="ti ti-arrow-left"></i>'+t('dviAllInsp')+'</div>';
   h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:15px">'+esc(APP_LANG==='es'?(d.tplNameEs||d.tplName):d.tplName)+'</div>'+dviBadge(d.status)+'</div>'
     +'<div style="font-size:12px;color:#888;margin-top:2px">SO #'+esc(String(d.ticket||''))+' \u00b7 '+esc(d.vehicle||'')+'</div>'
     +(locked?'<div style="font-size:12px;color:#633806;background:#FAEEDA;border-radius:8px;padding:7px 9px;margin-top:8px">'+t('dviLockedNote')+'</div>':'')
