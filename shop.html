@@ -244,6 +244,27 @@ tr:last-child td{border-bottom:none}
 </div>
 
 <!-- TECH PORTAL -->
+<style id="tp-mobile-css">
+/* Tech Portal: phone + tablet friendly */
+#tp-body{max-width:780px;margin:0 auto;box-sizing:border-box;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+#tp-hdr{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:10px!important}
+#tp-hdr button{min-height:40px;padding:6px 13px!important;font-size:14px!important;border-radius:10px!important}
+#tp-hdr-name{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw;text-align:center}
+#STK input,#STK textarea,#STK select,body.tp-on #MOD input,body.tp-on #MOD textarea,body.tp-on #MOD select{font-size:16px!important;min-width:0}
+#STK input,#STK select{min-height:44px}
+#STK textarea{min-height:88px}
+#tp-body button,body.tp-on #MOD button{min-height:44px;touch-action:manipulation}
+#tp-body label{touch-action:manipulation}
+#tp-body input[type=checkbox],body.tp-on #MOD input[type=checkbox]{width:24px!important;height:24px!important;min-height:0}
+.tp-back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);color:#185FA5;border-radius:22px;padding:8px 16px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;margin-bottom:12px}
+.tp-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fff;border-radius:14px;padding:4px;margin-bottom:12px;border:0.5px solid rgba(0,0,0,0.08)}
+.tp-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;border-radius:10px;cursor:pointer;color:#777;font-size:11px;line-height:1.1;text-align:center;-webkit-tap-highlight-color:transparent}
+.tp-tab i{font-size:22px}
+.tp-tab.on{background:#E6F1FB;color:#185FA5;font-weight:700}
+.tp-tab-l{word-break:break-word}
+.tp-tab-b{position:absolute;top:4px;right:6px;background:#185FA5;color:#fff;border-radius:9px;font-size:10px;font-weight:700;min-width:17px;height:17px;line-height:17px;padding:0 4px}
+@media (min-width:700px){.tp-tab{font-size:13px;min-height:62px}.tp-tab i{font-size:24px}#tp-body{padding:18px!important}}
+</style>
 <div id="STK" class="scr" style="padding-bottom:20px">
   <div id="tp-hdr" style="background:#185FA5;color:#fff;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20">
     <button onclick="tpSignOut();goHome()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px"><i class="ti ti-home" style="font-size:14px"></i><span id="tp-main-lbl">Main</span></button>
@@ -8640,6 +8661,7 @@ function tpLocalize(root){
 var _tpLocObs=null,_tpPrevLang=null;
 function tpLangStart(user){
   _tpPrevLang=APP_LANG;
+  try{document.body.classList.add('tp-on');}catch(e){}
   if(user&&(user.lang==='es'||user.lang==='en')&&user.lang!==APP_LANG)setLang(user.lang);
   if(!_tpLocObs&&typeof MutationObserver!=='undefined'){
     _tpLocObs=new MutationObserver(function(muts){
@@ -8651,6 +8673,7 @@ function tpLangStart(user){
   }
 }
 function tpLangEnd(){
+  try{document.body.classList.remove('tp-on');}catch(e){}
   if(_tpPrevLang&&_tpPrevLang!==APP_LANG)setLang(_tpPrevLang);
   _tpPrevLang=null;
 }
@@ -8964,13 +8987,13 @@ function tpRenderWO(){
   var wCodes=TECH_CODES[w.id]||[];
   var wReqs=TECH_REQS.filter(function(r){return r.woId===w.id&&r.techName===TP_USER.name;});
   var badges={dvi:dviForWO(w.id).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
-  var h='<div onclick="tpShowDash()" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:10px;padding:2px 0"><i class="ti ti-arrow-left"></i>Back to My Orders</div>';
-  h+='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
-  [{k:'job',l:t('tpJob')},{k:'dvi',l:t('dviTab')},{k:'photos',l:t('tpPhotos')},{k:'codes',l:t('tpCodes')},{k:'parts',l:t('tpParts')},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant')}].forEach(function(tab){
+  var h='<button onclick="tpShowDash()" class="tp-back"><i class="ti ti-arrow-left"></i>Back to My Orders</button>';
+  h+='<div class="tp-tabs">';
+  [{k:'job',l:t('tpJob'),ic:'ti-tool'},{k:'dvi',l:t('dviTab'),ic:'ti-clipboard-check'},{k:'photos',l:t('tpPhotos'),ic:'ti-camera'},{k:'codes',l:t('tpCodes'),ic:'ti-code'},{k:'parts',l:t('tpParts'),ic:'ti-package'},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant'),ic:'ti-sparkles'}].forEach(function(tab){
     var active=TP_TAB===tab.k;
     var badge=badges[tab.k];
-    h+='<div onclick="tpSetTab(this.dataset.tab)" data-tab="'+tab.k+'" style="flex:0 0 auto;padding:8px 14px;font-size:12px;cursor:pointer;color:'+(active?'#185FA5':'#888')+';border-bottom:2px solid '+(active?'#185FA5':'transparent')+';font-weight:'+(active?'600':'400')+';display:flex;align-items:center;gap:4px">'
-      +tab.l+(badge>0?'<span style="background:'+(active?'#E6F1FB':'#f5f5f7')+';color:'+(active?'#0C447C':'#888')+';border-radius:10px;padding:1px 6px;font-size:10px">'+badge+'</span>':'')+'</div>';
+    h+='<div onclick="tpSetTab(this.dataset.tab)" data-tab="'+tab.k+'" class="tp-tab'+(active?' on':'')+'">'
+      +'<i class="ti '+tab.ic+'"></i><span class="tp-tab-l">'+tab.l+'</span>'+(badge>0?'<span class="tp-tab-b">'+badge+'</span>':'')+'</div>';
   });
   h+='</div>';
   if(TP_TAB==='job'){
@@ -8990,40 +9013,6 @@ function tpRenderWO(){
       +'<textarea id="tp-tech-notes" placeholder="Describe what you found, what was done, any issues noticed..." rows="4" style="width:100%;padding:9px 11px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;resize:none;margin-bottom:8px">'+esc(w.techFindings||'')+'</textarea>'
       +'<button onclick="tpSaveFindings('+w.id+')" style="background:#185FA5;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px"><i class="ti ti-device-floppy"></i>Save Notes</button>'
       +'</div>';
-    // Additional Findings section
-    var woFindings=TECH_FINDINGS.filter(function(f){return f.woId===w.id;});
-    h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
-      +'<div style="font-size:13px;font-weight:600;margin-bottom:4px">Additional Findings</div>'
-      +'<div style="font-size:12px;color:#888;margin-bottom:8px">Found something else? Document it here — photos, description, and severity. Owner reviews and notifies customer.</div>'
-      +'<select id="tp-find-sev" style="width:100%;padding:8px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;margin-bottom:8px">'
-      +'<option value="Minor">Minor Issue</option><option value="Major">Major Issue</option><option value="Safety">Safety Issue — Must Fix</option>'
-      +'</select>'
-      +'<textarea id="tp-find-desc" placeholder="Describe what you found in detail..." rows="3" style="width:100%;padding:9px 10px;font-size:13px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit;resize:none;margin-bottom:8px"></textarea>'
-      +'<div style="display:flex;gap:8px;margin-bottom:10px">'
-      +'<input id="tp-find-photo" type="file" accept="image/*" capture="environment" multiple style="display:none" onchange="tpAddFindingPhoto(this)">'
-      +'<button onclick="tpFindPhotoClick()" style="flex:1;padding:9px;background:#f5f5f7;border:0.5px solid rgba(0,0,0,0.15);border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px"><i class="ti ti-camera"></i>Add Photos</button>'
-      +'</div>'
-      +'<div id="tp-find-preview" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px"></div>'
-      +'<button onclick="tpSubmitFinding('+w.id+')" style="background:#185FA5;color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;width:100%;font-family:inherit"><i class="ti ti-send"></i>Report to Owner</button>'
-      +'</div>';
-    // Show existing findings
-    if(woFindings.length){
-      h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:4px 0 7px">Reported Findings ('+woFindings.length+')</div>';
-      woFindings.forEach(function(f){
-        var sevColor=f.severity==='Safety'?{bg:'#FCEBEB',c:'#501313'}:f.severity==='Major'?{bg:'#FAEEDA',c:'#633806'}:{bg:'#E6F1FB',c:'#0C447C'};
-        h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'
-          +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'
-          +'<span style="background:'+sevColor.bg+';color:'+sevColor.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600">'+f.severity+'</span>'
-          +'<span style="font-size:11px;color:#888">'+f.submittedAt+'</span>'
-          +'</div>'
-          +'<div style="font-size:13px;margin-bottom:6px">'+esc(f.description)+'</div>'
-          +(f.photos&&f.photos.length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:6px">'+f.photos.map(function(src){return'<img src="'+esc(src)+'" style="width:70px;height:70px;object-fit:cover;border-radius:6px;flex-shrink:0">';}).join('')+'</div>':'')
-          +'<div style="font-size:11px;padding:5px 8px;border-radius:6px;background:'+(f.customerResponse==='Denied'?'#FCEBEB':f.customerResponse==='Approved'?'#EAF3DE':f.customerNotified?'#FAEEDA':'#f5f5f7')+';color:'+(f.customerResponse==='Denied'?'#501313':f.customerResponse==='Approved'?'#27500A':f.customerNotified?'#633806':'#888')+'">'
-          +(f.customerResponse?'Customer '+f.customerResponse+' on '+f.customerResponseAt:f.customerNotified?'Customer notified '+f.customerNotifiedAt+' — awaiting response':'Pending owner review')
-          +'</div>'
-          +'</div>';
-      });
-    }
     // Additional Findings section
     var woFindings=TECH_FINDINGS.filter(function(f){return f.woId===w.id;});
     h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
@@ -12130,35 +12119,35 @@ function dviJobPickHTML(woId,host){
 }
 function dviJobCodesHTML(d,i,locked){
   var codes=d.codes||[];
-  var h='<div style="background:#f5f5f7;border-radius:10px;padding:10px;margin-top:10px">'
-    +'<div style="font-size:11px;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:6px"><i class="ti ti-code"></i> '+t('djCodes')+'</div>';
+  var h='<div id="dj-codes" style="background:#fff;border-radius:12px;padding:12px;margin-bottom:8px">'
+    +'<div style="font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px"><i class="ti ti-code"></i> '+t('djCodes')+'</div>';
   if(codes.length){
-    h+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:'+(locked?'0':'8px')+'">'+codes.map(function(c,ci){
-      return'<span style="display:inline-flex;align-items:center;gap:5px;background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700">'+esc(c.code)+(c.note?' <span style="font-weight:400;color:#666">'+esc(c.note)+'</span>':'')
-        +(locked?'':' <i class="ti ti-x" onclick="dviJobDelCode('+ci+')" style="cursor:pointer;color:#A32D2D"></i>')+'</span>';
+    h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:'+(locked?'0':'10px')+'">'+codes.map(function(c,ci){
+      return'<span style="display:inline-flex;align-items:center;gap:6px;background:#f5f5f7;border:0.5px solid rgba(0,0,0,0.15);border-radius:18px;padding:7px 12px;font-size:14px;font-weight:700">'+esc(c.code)+(c.note?' <span style="font-weight:400;color:#666">'+esc(c.note)+'</span>':'')
+        +(locked?'':' <i class="ti ti-x" onclick="dviJobDelCode('+ci+')" style="cursor:pointer;color:#A32D2D;font-size:18px;padding:2px"></i>')+'</span>';
     }).join('')+'</div>';
-  } else if(locked){h+='<div style="font-size:12px;color:#888">—</div>';}
+  } else if(locked){h+='<div style="font-size:13px;color:#888">—</div>';}
   if(!locked){
-    h+='<div style="display:flex;gap:6px"><input id="dj-code-'+i+'" placeholder="'+esc(t('djCodePh'))+'" style="flex:1;min-width:0;padding:9px 10px;font-size:14px;border:0.5px solid rgba(0,0,0,0.15);border-radius:8px;background:#fff;font-family:inherit;text-transform:uppercase">'
-      +'<button onclick="dviJobAddCode('+i+')" style="padding:9px 14px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">'+t('djAdd')+'</button></div>';
+    h+='<div style="display:flex;gap:8px"><input id="dj-code" placeholder="'+esc(t('djCodePh'))+'" onkeydown="if(event.key===\'Enter\')dviJobAddCode()" style="flex:1;min-width:0;padding:11px 12px;border:0.5px solid rgba(0,0,0,0.15);border-radius:10px;background:#f5f5f7;font-family:inherit;text-transform:uppercase">'
+      +'<button onclick="dviJobAddCode()" style="padding:0 18px;background:#185FA5;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit">'+t('djAdd')+'</button></div>';
   }
   return h+'</div>';
 }
-function dviJobAddCode(i){
+function dviJobRefreshCodes(d){var box=el('dj-codes');if(box)box.outerHTML=dviJobCodesHTML(d,0,false);}
+function dviJobAddCode(){
   var d=dviGet(DVI_CUR);if(!d)return;
-  var inp=el('dj-code-'+i);var v=inp?inp.value.trim().toUpperCase():'';
+  var inp=el('dj-code');var v=inp?inp.value.trim().toUpperCase():'';
   if(!v){if(inp)inp.focus();return;}
   if(!d.codes)d.codes=[];
   d.codes.push({code:v,note:''});
   // also log it on the work order's Diag Codes tab
   if(!TECH_CODES[d.woId])TECH_CODES[d.woId]=[];
   TECH_CODES[d.woId].push({code:v,note:'',time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),tech:TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner')});
-  saveAll();dviRefreshItem(i);
+  saveAll();dviJobRefreshCodes(d);
 }
 function dviJobDelCode(ci){
   var d=dviGet(DVI_CUR);if(!d||!d.codes)return;
-  d.codes.splice(ci,1);dviQueueSave();
-  (d.items||[]).forEach(function(x,i){if(el('dvi-it-'+i))dviRefreshItem(i);});
+  d.codes.splice(ci,1);dviQueueSave();dviJobRefreshCodes(d);
 }
 function dviJobCodesPubHTML(d,T){
   if(d.kind!=='job'||!(d.codes&&d.codes.length))return'';
@@ -12223,6 +12212,7 @@ function dviChecklistHTML(d){
     if(it.sec!==lastSec){lastSec=it.sec;h+='<div style="font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin:14px 2px 6px">'+esc(dviSecName(it.sec))+'</div>';}
     h+='<div id="dvi-it-'+i+'">'+dviItemHTML(d,it,i,locked)+'</div>';
   });
+  if(d.kind==='job')h+=dviJobCodesHTML(d,0,locked);
   h+='<div style="height:10px"></div>';
   if(!locked)h+='<button onclick="dviFinish()" style="width:100%;padding:16px;background:#185FA5;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit"><i class="ti ti-circle-check"></i> '+(d.status==='Done'?t('dviSaveDone'):(d.kind==='job'?t('djFinish'):t('dviFinish')))+'</button>';
   h+='<div style="height:30px"></div>';
@@ -12243,7 +12233,7 @@ function dviItemHTML(d,it,i,locked){
   h+='</div>';
   var open=(it.rating==='y'||it.rating==='r')||DVI_OPEN[i]||d.kind==='job';
   if(!open&&!locked){h+='<button onclick="DVI_OPEN['+i+']=1;dviRefreshItem('+i+')" style="margin-top:8px;background:none;border:none;color:#185FA5;font-size:13px;cursor:pointer;font-family:inherit;padding:4px 0"><i class="ti ti-camera"></i> '+t('dviAddNotePhoto')+'</button>';}
-  if(open){h+=dviDetailHTML(d,it,i,locked);if(d.kind==='job')h+=dviJobCodesHTML(d,i,locked);}
+  if(open){h+=dviDetailHTML(d,it,i,locked);}
   else if(it.note){h+='<div style="font-size:13px;color:#555;margin-top:8px;white-space:pre-wrap">'+esc(it.note)+'</div>';}
   h+='</div>';
   return h;
