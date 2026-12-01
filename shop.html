@@ -1945,6 +1945,30 @@ function calcSJobs(wo){
 }
 
 
+// Text the tech (real SMS through Twilio, in his language) when a service
+// order is assigned to him. Only once per tech per order. He also gets a
+// pop-up in the Tech Portal (tpPoll) if he has it open.
+function techAssignNotify(id,techName){
+  var w=WO[id];if(!w||!techName)return;
+  if(w.techNotifiedFor===techName)return;
+  var tc=getTechList().find(function(x){return x.name===techName;});
+  var digits=((tc&&tc.phone)||'').replace(/\D/g,'');
+  var tel=digits.length===10?'+1'+digits:(digits.length===11&&digits.charAt(0)==='1'?'+'+digits:'');
+  w.techNotifiedFor=techName;w.techNotifiedAt=Date.now();
+  if(!tel){try{tpToast(techName+' has no phone number on file \u2014 add it in Settings > Techs so he gets texts.','#BA7517',true);}catch(e){alert(techName+' has no phone number on file. Add it in Settings so he gets texts.');}saveAll();return;}
+  var es=tc&&tc.lang==='es';
+  var jobs=(w.jobs||[]).filter(function(j){return j&&j.desc&&jobApprEff(w,j)!=='declined';}).map(function(j){return j.desc;});
+  var link=location.origin+location.pathname;
+  var msg=es
+    ?(shop.name+': Nuevo trabajo para ti \u2014 SO #'+w.ticket+' \u00b7 '+(w.customer||'')+' \u00b7 '+(w.vehicle||'')+(w.complaint?'. Queja: '+w.complaint:'')+(jobs.length?'. Trabajos: '+jobs.join(', '):'')+(w.techNotes?'. Notas: '+w.techNotes:'')+(w.priority&&w.priority!=='Normal'?' ('+w.priority+')':'')+'. Abre el Tech Portal: '+link)
+    :(shop.name+': New job for you \u2014 SO #'+w.ticket+' \u00b7 '+(w.customer||'')+' \u00b7 '+(w.vehicle||'')+(w.complaint?'. Complaint: '+w.complaint:'')+(jobs.length?'. Jobs: '+jobs.join(', '):'')+(w.techNotes?'. Notes: '+w.techNotes:'')+(w.priority&&w.priority!=='Normal'?' ('+w.priority+')':'')+'. Open the Tech Portal: '+link);
+  if(msg.length>600)msg=msg.slice(0,597)+'\u2026';
+  saveAll();
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})})
+    .then(function(x){return x.json().then(function(d){return{ok:x.ok,d:d};});})
+    .then(function(x){if(x.ok&&x.d&&x.d.success!==false){try{tpToast('Texted '+esc(techName)+' about SO #'+w.ticket,'#3B6D11',true);}catch(e){}}else{w.techNotifiedFor='';saveAll();alert('Could not text '+techName+'. '+((x.d&&(x.d.error||x.d.message))||''));}})
+    .catch(function(e){w.techNotifiedFor='';saveAll();alert('Could not text '+techName+'. '+e.message);});
+}
 function assignTech(id){
   var w=WO[id];
   var techs=getTechList();
@@ -1982,14 +2006,7 @@ function svAssignTech(id){
     // Find tech phone if available
     var techObj=getTechList().find(function(t){return t.name===techName;});
     var techPhone=techObj?techObj.phone||'':'';
-    var w=WO[id];
-    var msg='New work order assigned to you: SO #'+w.ticket+' — '+w.customer+', '+w.vehicle+'. Complaint: '+w.complaint+(w.techNotes?' | Notes: '+w.techNotes:'')+'. Open the Tech Portal to view.';
-    if(techPhone){
-      window.open('sms:'+techPhone.replace(/[^0-9]/g,'')+'?body='+encodeURIComponent(msg));
-    } else {
-      // Notify owner to relay — show confirmation
-      alert('✅ '+techName+t('okTechAssigned')+w.ticket+t('okTechAssignedSuffix'));
-    }
+    techAssignNotify(id,techName);
   }
   rWO();
 }
@@ -2353,7 +2370,7 @@ function vWO(id){
     +lineItemsHtml
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'
     +'<div class="fg" style="margin-bottom:0"><label>Status</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="woSetStatus('+id+',this.value)">'+sO+'</select></div>'
-    +'<div class="fg" style="margin-bottom:0"><label>Tech</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="WO['+id+'].tech=this.value"><option value="">Unassigned</option>'+tO+'</select></div>'
+    +'<div class="fg" style="margin-bottom:0"><label>Tech</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="WO['+id+'].tech=this.value;saveAll();techAssignNotify('+id+',this.value)"><option value="">Unassigned</option>'+tO+'</select></div>'
     +'<div class="fg full" style="margin-bottom:0"><label>Notes (carries over when you create the invoice)</label><textarea style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7;width:100%;min-height:55px;resize:vertical" onchange="WO['+id+'].notes=this.value">'+esc(w.notes||w.complaint||'')+'</textarea></div></div>'
     +'<div id="wop'+id+'" style="background:#f5f5f7;border-radius:8px;padding:12px;margin-bottom:12px"><div style="font-size:12px;color:#888"><i class="ti ti-camera"></i> '+t('woPhLoading')+'</div></div>'
     +'<div style="background:#f5f5f7;border-radius:8px;padding:12px"><div style="font-size:12px;font-weight:600;margin-bottom:8px">Cost Summary</div><div id="cs'+id+'"></div></div>';
@@ -2740,6 +2757,7 @@ async function svNWO(){
   WO.push({id:WO.length,ticket:woc++,custId:ci,customer:cn,phone:phone,vehicle:veh,unit:unit||{},complaint:cp,status:'Open',tech:gv('nw2-tech')||'',date:td(),notes:'',jobs:[],extras:[],isNew:false,authorizer:auth,poNum:gv('nw2-po')||'',custPO:''});
   CUST[ci].lastVisit=td();
   var _newWO=WO[WO.length-1];
+  if(_newWO.tech)setTimeout(function(){techAssignNotify(_newWO.id,_newWO.tech);},1500);
   var btn=document.querySelector('#MOD .btn.bl[onclick^="svNWO("]');
   if(btn){btn.disabled=true;btn.textContent='Saving...';}
   saveAll().then(function(ok){
