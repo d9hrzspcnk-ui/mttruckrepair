@@ -244,6 +244,32 @@ tr:last-child td{border-bottom:none}
 </div>
 
 <!-- TECH PORTAL -->
+<style id="ot-css">
+.ot-chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.ot-chip{border:0.5px solid rgba(0,0,0,0.15);background:#fff;color:#444;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.ot-chip.on{background:#185FA5;color:#fff;border-color:#185FA5}
+.ot-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:rgba(0,0,0,0.08);font-size:11px;margin-left:3px}
+.ot-chip.on .ot-n{background:rgba(255,255,255,0.25)}
+.ot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+@media (max-width:600px){.ot-grid{grid-template-columns:1fr}}
+.ot-card{background:#fff;border-radius:12px;padding:12px 14px;border:0.5px solid rgba(0,0,0,0.1);box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.ot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.ot-title{font-size:15px;font-weight:700;line-height:1.3}
+.ot-sub{font-size:12px;color:#777;margin-top:2px;line-height:1.45}
+.ot-note{font-size:13px;color:#333;background:#f5f5f7;border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.45;white-space:pre-wrap}
+.ot-pill{border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.ot-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ot-btn{flex:1;min-height:36px;padding:7px 12px;border-radius:9px;border:0.5px solid rgba(0,0,0,0.18);background:#fff;color:#333;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ot-btn.pri{background:#185FA5;color:#fff;border-color:#185FA5}
+.ot-btn.ok{background:#EAF3DE;color:#27500A;border-color:#3B6D11}
+.ot-btn.no{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D}
+.ot-status{font-size:12px;border-radius:8px;padding:6px 10px;margin-top:8px;font-weight:600}
+.ot-empty{background:#fff;border-radius:12px;padding:22px;text-align:center;color:#888;font-size:14px;margin-bottom:12px}
+.ot-nbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FFF8E6;border:0.5px solid #E8C873;color:#5A4300;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.ot-nbar .ot-btn{flex:0 0 auto}
+.ot-nbar.on{background:#EAF3DE;border-color:#B8D79A;color:#27500A}
+.ot-nbar a{color:inherit;text-decoration:underline;cursor:pointer;margin-left:4px}
+</style>
 <style id="tp-mobile-css">
 /* Tech Portal: phone + tablet friendly */
 #tp-body{max-width:780px;margin:0 auto;box-sizing:border-box;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
@@ -1115,6 +1141,8 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+smsTestBtn:'Send test text',smsTestBad:'Enter a 10-digit cell number first.',smsTestOk:'Test text sent to {n}. If it doesn\'t show up in a minute, the number may be wrong or block short-code texts.',smsTestFail:'The text did NOT go out. Message from the texting service:',prkNoPhone:'{n} has no cell number in Settings \u2192 Technicians, so no text was sent. He\'ll still see it in the app.',prkTexted:'Texted {n} that the part is here \u2713',prkTextFail:'Could not text {n}.',
+jtPauseBtn:'Pause',jtPauseTitle:'Pause this job',jtPauseHelp:'The job clock stops until you tap Back to Work. You stay clocked in.',jtRsnHelping:'Helping another tech',jtRsnBreak:'Short break',jtRsnOther:'Other',jtRsnLunch:'lunch',jtRsnClockout:'clocked out',jtRsnSwitched:'switched jobs',
 tpnArrived:'Your part is here: {p}',tpnArrivedKey:'is here',tpnOrdered:'Ordered: {p}',tpnApproved:'Approved: {p}',tpnDenied:'Denied: {p}',tpnNewJob:'New job assigned to you: {n}',tpnNewReq:'{n} new parts request(s)',
 aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 always confirm in official service software before major repairs.',aicGotIt:'Got it',
 prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
@@ -1146,6 +1174,8 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+smsTestBtn:'Mandar texto de prueba',smsTestBad:'Primero pon un numero de 10 digitos.',smsTestOk:'Texto de prueba mandado a {n}. Si no llega en un minuto, el numero puede estar mal.',smsTestFail:'El texto NO salio. Mensaje del servicio de textos:',prkNoPhone:'{n} no tiene numero en Configuracion \u2192 Tecnicos, asi que no se mando texto. Igual lo vera en la app.',prkTexted:'Se le mando texto a {n} que llego la parte \u2713',prkTextFail:'No se pudo mandar texto a {n}.',
+jtPauseBtn:'Pausar',jtPauseTitle:'Pausar este trabajo',jtPauseHelp:'El reloj del trabajo se detiene hasta que toques Volver al trabajo. Sigues marcado de entrada.',jtRsnHelping:'Ayudando a otro mecanico',jtRsnBreak:'Descanso corto',jtRsnOther:'Otro',jtRsnLunch:'comida',jtRsnClockout:'salida',jtRsnSwitched:'cambio de trabajo',
 tpnArrived:'Ya llego tu parte: {p}',tpnArrivedKey:'llego',tpnOrdered:'Pedida: {p}',tpnApproved:'Aprobada: {p}',tpnDenied:'Negada: {p}',tpnNewJob:'Nuevo trabajo para ti: {n}',tpnNewReq:'{n} pedido(s) de partes nuevo(s)',
 aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2014 siempre confirma en el software oficial de servicio antes de reparaciones grandes.',aicGotIt:'Entendido',
 prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
@@ -1851,10 +1881,120 @@ function svAssignTech(id){
   }
   rWO();
 }
+// ── SERVICE ORDER "HOW IT'S GOING" PANEL ─────────────────
+// Top of every service order (office side): what the tech is doing right
+// now, job time, parts and where they are, findings, codes, inspections /
+// job reports and tech notes - all in one place, refreshing itself while
+// the order is open.
+function woJobState(w){
+  var jt=w&&w.jobTimer;if(!jt||jt.status==='idle'||!jt.status)return{k:'idle',l:'Not started',c:'#888',bg:'#f5f5f7'};
+  var ms=jt_elapsed(jt);var hrs=(ms/3600000).toFixed(1);
+  if(jt.status==='running')return{k:'run',l:(jtRunner(w)||'Tech')+' is working on it',c:'#27500A',bg:'#EAF3DE',hrs:hrs};
+  if(jt.status==='waiting')return{k:'wait',l:jt.waitType==='approval'?'Waiting on customer approval':'Waiting for parts',c:'#633806',bg:'#FAEEDA',hrs:hrs};
+  if(jt.status==='paused'){var last=null;for(var i=jt.log.length-1;i>=0;i--){if(jt.log[i].action==='paused'){last=jt.log[i];break;}}
+    var r=last?last.reason:'';var why=r==='helping'?'helping another tech':r==='break'?'short break':r==='lunch'?'tech at lunch':r==='clockout'||r==='forced'?'tech clocked out':r==='switched'?'tech switched to another job':'paused';
+    return{k:'pause',l:'Paused — '+why,c:'#633806',bg:'#FAEEDA',hrs:hrs};}
+  if(jt.status==='done')return{k:'done',l:'Tech finished the job',c:'#0C447C',bg:'#E6F1FB',hrs:hrs};
+  return{k:'idle',l:jt.status,c:'#888',bg:'#f5f5f7'};
+}
+function woMiniBadges(w){
+  var s=woJobState(w),h='';
+  if(s.k!=='idle')h+='<span style="background:'+s.bg+';color:'+s.c+';padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">'+(s.k==='run'?'● Working':s.k==='wait'?'Waiting':s.k==='pause'?'Paused':'Tech done')+'</span>';
+  var reqs=TECH_REQS.filter(function(r){return r.type!=='got'&&(r.woId===w.id||String(r.woTicket)===String(w.ticket));});
+  var pend=reqs.filter(function(r){return r.status==='Pending';}).length;
+  var open=reqs.filter(function(r){var st=prStage(r);return st&&st!=='picked';}).length;
+  if(pend)h+='<span style="background:#FAEEDA;color:#633806;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">'+pend+' part'+(pend>1?'s':'')+' to approve</span>';
+  else if(open)h+='<span style="background:#E6F1FB;color:#0C447C;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">'+open+' part'+(open>1?'s':'')+' on the way</span>';
+  return h;
+}
+function woProgressHTML(id){
+  var w=WO[id];if(!w)return'';
+  var s=woJobState(w);
+  var reqs=TECH_REQS.filter(function(r){return r.type!=='got'&&(r.woId===w.id||String(r.woTicket)===String(w.ticket));});
+  var finds=TECH_FINDINGS.map(function(f,fi){return{f:f,fi:fi};}).filter(function(x){return x.f.woId===w.id||String(x.f.woTicket)===String(w.ticket);});
+  var codes=TECH_CODES[w.id]||[];
+  var dvis=(typeof dviForWO==='function')?dviForWO(w.id):[];
+  var sec='font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px';
+  var h='<div id="wopr-'+id+'" style="background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:12px;padding:12px 14px;margin-bottom:12px">';
+  // header: who + what now
+  h+='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+    +'<div style="font-size:13px;font-weight:700"><i class="ti ti-activity" style="color:#185FA5"></i> Shop floor — '+(w.tech?esc(getTN(w.tech)):'<span style="color:#A32D2D">no tech assigned</span>')+'</div>'
+    +'<span style="background:'+s.bg+';color:'+s.c+';border-radius:14px;padding:4px 10px;font-size:12px;font-weight:600">'+esc(s.l)+(s.hrs?' · '+s.hrs+' hrs on job':'')+'</span></div>';
+  // quick counts
+  var pend=reqs.filter(function(r){return r.status==='Pending';}).length;
+  var openP=reqs.filter(function(r){var st=prStage(r);return st&&st!=='picked';}).length;
+  var openF=finds.filter(function(x){return !x.f.customerResponse;}).length;
+  var chip=function(n,l,c,bg){return'<span style="background:'+bg+';color:'+c+';border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600">'+n+' '+l+'</span>';};
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'
+    +chip(reqs.length,reqs.length===1?'part request':'part requests',pend?'#633806':'#0C447C',pend?'#FAEEDA':'#E6F1FB')
+    +chip(finds.length,finds.length===1?'finding':'findings',openF?'#A32D2D':'#555',openF?'#FCEBEB':'#f5f5f7')
+    +chip(codes.length,codes.length===1?'code':'codes','#3C3489','#EEEDFE')
+    +chip(dvis.length,dvis.length===1?'inspection/report':'inspections/reports','#27500A','#EAF3DE')+'</div>';
+  // parts
+  if(reqs.length){
+    h+='<div style="'+sec+'">Parts</div>';
+    reqs.forEach(function(r){
+      var st=prStage(r);
+      var where=r.status==='Pending'?'<span style="color:#BA7517;font-weight:600">Needs your approval</span>'
+        :r.status==='Denied'?'<span style="color:#A32D2D;font-weight:600">Denied</span>'
+        :st==='approved'?'<span style="color:#185FA5;font-weight:600">Approved — not ordered yet</span>'
+        :st==='ordered'?'<span style="color:'+(prOverdue(r)?'#A32D2D':'#185FA5')+';font-weight:600">Ordered'+(r.vendor?' from '+esc(r.vendor):'')+(r.eta?' · ETA '+prFmtDate(r.eta)+(prOverdue(r)?' (late)':''):'')+'</span>'
+        :st==='arrived'?'<span style="color:#3B6D11;font-weight:600">Arrived'+(r.location?' — '+esc(r.location):'')+'</span>'
+        :st==='picked'?'<span style="color:#888">Picked up by '+esc(r.pickedBy||r.techName)+'</span>':esc(r.status);
+      h+='<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.07)">'
+        +'<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">×'+esc(String(r.qty))+'</span>'+(r.partNum?' <span style="font-weight:400;color:#888">#'+esc(r.partNum)+'</span>':'')+'</div>'
+        +'<div style="font-size:12px">'+where+'</div></div>';
+      if(r.status==='Pending')h+='<button class="btn xs" style="background:#EAF3DE;color:#27500A;border:1px solid #3B6D11" onclick="woAct('+id+',\'tpDecideYes\',\''+r.id+'\')">Approve</button><button class="btn xs" style="background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D" onclick="woAct('+id+',\'tpDecideNo\',\''+r.id+'\')">Deny</button>';
+      else if(st==='approved')h+='<button class="btn xs" onclick="woAct('+id+',\'prOrderedModal\',\''+r.id+'\')">Ordered</button><button class="btn xs" onclick="woAct('+id+',\'prArrivedModal\',\''+r.id+'\')">In stock</button>';
+      else if(st==='ordered')h+='<button class="btn xs" style="background:#EAF3DE;color:#27500A;border:1px solid #3B6D11" onclick="woAct('+id+',\'prArrivedModal\',\''+r.id+'\')">Arrived</button>';
+      h+='</div>';
+    });
+  }
+  // findings
+  if(finds.length){
+    h+='<div style="'+sec+'">Findings</div>';
+    finds.forEach(function(x){var f=x.f;
+      var sv=f.severity==='Safety'?'#A32D2D':f.severity==='Major'?'#BA7517':'#185FA5';
+      h+='<div style="padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.07);font-size:13px"><span style="color:'+sv+';font-weight:700">'+esc(f.severity||'')+'</span> — '+esc(f.description||'')
+        +'<div style="font-size:12px;color:#888">'+esc(f.techName||'')+' · '+(f.customerResponse?'Customer '+esc(f.customerResponse):f.customerNotified?'Waiting on customer':'<a style="color:#185FA5;cursor:pointer;font-weight:600" onclick="cM();goP(\'t\');_otFindF=\'act\';rOwnerTechs(\'findings\')">Needs action →</a>')+'</div></div>';
+    });
+  }
+  // codes
+  if(codes.length){
+    h+='<div style="'+sec+'">Diagnostic codes</div><div style="display:flex;gap:6px;flex-wrap:wrap">';
+    codes.forEach(function(c){h+='<button class="btn xs" title="AI explain" onclick="aiDiagCodeBtn(\''+esc(String(c.code)).replace(/'/g,'')+'\',\''+esc((w.vehicle||'').replace(/'/g,''))+'\',\'\')"><strong>'+esc(c.code)+'</strong>'+(c.note?' · '+esc(c.note):'')+' <i class="ti ti-sparkles"></i></button>';});
+    h+='</div>';
+  }
+  // inspections / job reports
+  if(dvis.length){
+    h+='<div style="'+sec+'">Inspections & job reports</div>';
+    dvis.forEach(function(d){
+      var it=d.items||[],nowN=it.filter(function(x){return x.rating==='r';}).length,soonN=it.filter(function(x){return x.rating==='y';}).length,rated=it.filter(function(x){return x.rating;}).length;
+      h+='<div onclick="dviOpenModal('+d.id+')" style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.07);cursor:pointer">'
+        +'<div style="flex:1"><div style="font-size:13px;font-weight:600">'+esc(d.kind==='job'?'Job Report':(d.tplName||'Inspection'))+' <span style="font-weight:400;color:#888">· '+esc(d.status||'')+'</span></div>'
+        +'<div style="font-size:12px;color:#888">'+rated+'/'+it.length+' checked'+(nowN?' · <span style="color:#A32D2D;font-weight:600">'+nowN+' now</span>':'')+(soonN?' · <span style="color:#BA7517;font-weight:600">'+soonN+' soon</span>':'')+(d.tech?' · '+esc(d.tech):'')+'</div></div>'
+        +'<i class="ti ti-chevron-right" style="color:#bbb"></i></div>';
+    });
+  }
+  if(w.techFindings)h+='<div style="'+sec+'">Tech notes</div><div style="font-size:13px;background:#f5f5f7;border-radius:8px;padding:8px 10px;white-space:pre-wrap">'+esc(w.techFindings)+'</div>';
+  if(!reqs.length&&!finds.length&&!codes.length&&!dvis.length&&!w.techFindings&&s.k==='idle')h+='<div style="font-size:12px;color:#888;margin-top:8px">Nothing from the shop floor yet. It shows up here as soon as the tech starts the job, requests parts, logs a code or writes notes.</div>';
+  return h+'</div>';
+}
+var _woReturn=null;
+function woAct(id,fn,rid){_woReturn=id;window[fn](rid);}
+function woReturnIfNeeded(){if(_woReturn!==null&&WO[_woReturn]){var i=_woReturn;_woReturn=null;vWO(i);return true;}_woReturn=null;return false;}
+function woProgressRefresh(){
+  var box=document.querySelector('[id^="wopr-"]');if(!box)return;
+  var id=parseInt(box.id.slice(5),10);if(isNaN(id)||!WO[id])return;
+  box.outerHTML=woProgressHTML(id);
+}
+setInterval(function(){try{if(document.querySelector('[id^="wopr-"]')&&!document.hidden)woProgressRefresh();}catch(e){}},15000);
+
 function rWO(){
   var rows=activeWO().length?activeWO().map(function(w){
     var techAssigned=w.tech&&w.tech!=='';
     var techBadge=techAssigned?'<span style="background:#EAF3DE;color:#27500A;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">'+esc(w.tech)+'</span>':'<span style="background:#FFF3CD;color:#664D03;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:600;margin-left:4px">Unassigned</span>';
+    techBadge+=woMiniBadges(w);
     var rsBadge=w.type==='Road Service'?'<span style="background:#FCEBEB;color:#A32D2D;padding:1px 6px;border-radius:10px;font-size:9px;font-weight:700;margin-left:4px">🚨 ROAD SVC</span>':'';
     return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vWO('+w.id+')">#'+w.ticket+(w.isNew?'<span style="background:#FFF3CD;color:#664D03;padding:1px 5px;border-radius:10px;font-size:9px;margin-left:4px">New</span>':'')+'</td><td style="padding:7px 9px">'+esc(w.customer)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(w.vehicle||'—')+'</td><td style="padding:7px 9px;font-size:11px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(w.complaint)+'</td><td style="padding:7px 9px;font-size:11px">'+techBadge+'</td><td style="padding:7px 9px">'+bdg(w.status)+'</td><td style="padding:7px 9px;font-size:11px">'+w.date+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs" onclick="vWO('+w.id+')">Open</button><button class="btn xs gr" onclick="assignTech('+w.id+')" title="Assign Tech"><i class="ti ti-user-plus"></i></button><button class="btn xs bl" onclick="sUpd('+w.id+')"><i class="ti ti-send"></i></button></td></tr>';
   }).join(''):'<tr><td colspan="8" style="padding:16px;color:#888;font-size:12px">No service orders yet.</td></tr>';
@@ -2054,7 +2194,7 @@ function vWO(id){
       +'<button class="btn xs" onclick="svcMnu('+id+')">Services</button>'
       +'<button class="btn xs" onclick="WO['+id+'].lines.push({type:\'svc\',desc:\'Misc Fee\',rate:0,tax:true,subtotal:0});rLns('+id+')">Misc</button>'
       +'<button class="btn xs" onclick="WO['+id+'].lines.push({type:\'svc\',desc:\'Diagnostic Fee\',rate:150,tax:false,subtotal:150});rLns('+id+')">+$150 Diagnostic</button></div>');
-  var body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">'
+  var body=woProgressHTML(id)+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">'
     +'<div style="background:#f5f5f7;border-radius:8px;padding:10px"><div style="font-size:10px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:6px">Customer</div>'
     +spHtml('vwo-cust','Type customer name...',custLabel)
     +'<input placeholder="Authorizer" value="'+esc(w.authorizer||'')+'" style="width:100%;padding:6px 8px;font-size:13px;border:0.5px solid var(--bd);border-radius:6px;background:#fff;font-family:inherit" onchange="WO['+id+'].authorizer=this.value"></div>'
@@ -5966,7 +6106,7 @@ function declineSvcReq(idx){
 
 function toggleAIKeyVis(){var i=document.getElementById('s-aikey');if(i)i.type=i.type==='password'?'text':'password';}
 function rSet(){
-  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Alert texts to (your cell, comma for more)</label><input id="salert" type="tel" value="'+esc(shop.alertPhone||'')+'" placeholder="760-555-1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
+  el('pg-body').innerHTML='<div class="card"><div style="font-size:14px;font-weight:600;margin-bottom:12px">Shop Info</div><div class="g2"><div class="fg full"><label>Shop Name</label><input id="sn" value="'+esc(shop.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Phone</label><input id="sp" value="'+esc(shop.phone)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Alert texts to (your cell, comma for more)</label><input id="salert" type="tel" value="'+esc(shop.alertPhone||'')+'" placeholder="760-555-1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"><button type="button" class="btn xs" style="margin-top:6px" onclick="smsTestFrom(\'salert\')"><i class="ti ti-message"></i> '+t('smsTestBtn')+'</button></div><div class="fg"><label>Email</label><input id="se" value="'+esc(shop.email)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg full"><label>Address</label><input id="sa" value="'+esc(shop.addr)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Labor Rate ($/hr)</label><input id="slr" type="number" value="'+esc(shop.laborRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Parts Markup (%)</label><input id="smk" type="number" value="'+esc(shop.markup)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Shop Supplies (%)</label><input id="ssu" type="number" value="'+esc(shop.suppliesRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div><div class="fg"><label>Tax Rate (%)</label><input id="stx" type="number" value="'+esc(shop.taxRate)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div></div>'
     +(ROLE==='owner'?'<div class="card" style="border:1.5px solid #185FA5;margin-bottom:12px">'
     +'<div style="font-size:14px;font-weight:600;margin-bottom:4px;color:#0C447C"><i class="ti ti-database-export" style="font-size:16px;vertical-align:-2px"></i> Daily Backups</div>'
     +'<div style="font-size:12px;color:#888;margin-bottom:10px">A full snapshot of everything — invoices, customers, inventory, work orders, all of it — is taken automatically once a day and kept for 14 days, whether or not anyone has the app open. Download one anytime, or restore your data back to a specific day if something ever goes wrong.</div>'
@@ -6220,7 +6360,7 @@ function tpEditTech(i){
     '<div class="g2">'
     +'<div class="fg full"><label>Full Name</label><input id="et-n" value="'+esc(tc.name)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>Portal PIN (4 digits)</label><input id="et-p" type="tel" maxlength="4" value="'+esc(tc.pin)+'" placeholder="1234" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
-    +'<div class="fg"><label>Cell Phone</label><input id="et-ph" type="tel" value="'+esc(tc.phone||'')+'" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
+    +'<div class="fg"><label>Cell Phone</label><input id="et-ph" type="tel" value="'+esc(tc.phone||'')+'" placeholder="(555) 555-5555" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"><button type="button" class="btn xs" style="margin-top:6px" onclick="smsTestFrom(\'et-ph\','+JSON.stringify(tc.name||'').replace(/"/g,'&quot;')+')"><i class="ti ti-message"></i> '+t('smsTestBtn')+'</button></div>'
     +'<div class="fg"><label>Tech Cost ($/hr) — for Profit reports</label><input id="et-pay" type="number" value="'+(tc.pay||'')+'" placeholder="e.g. 35" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
     +'<div class="fg"><label>'+t('techLangLbl')+'</label><select id="et-lang" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit"><option value="en"'+((tc.lang||'')!=='es'?' selected':'')+'>English</option><option value="es"'+((tc.lang||'')==='es'?' selected':'')+'>Espa\u00F1ol</option></select></div>'
     +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#EEEDFE;border-radius:8px;padding:10px 12px"><input type="checkbox" id="et-isparts" '+(tc.isParts?'checked':'')+' style="width:18px;height:18px;accent-color:#534AB7;flex-shrink:0"><label for="et-isparts" style="font-size:13px;cursor:pointer">This is the <strong>Parts Guy</strong> — gets the Parts Portal instead of job tools when they log in.</label></div>'
@@ -9316,8 +9456,11 @@ function buildJobTimerCard(woId){
   var wait=jt_waitTotal(jt);
   var colors={idle:{bg:'#f5f5f7',c:'#888',border:'rgba(0,0,0,0.1)'},running:{bg:'#EAF3DE',c:'#27500A',border:'#3B6D11'},waiting:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},paused:{bg:'#FAEEDA',c:'#633806',border:'#BA7517'},done:{bg:'#E6F1FB',c:'#0C447C',border:'#185FA5'}};
   var col=colors[status]||colors.idle;
-  var lbl=status==='idle'?t('jtNotStarted'):status==='running'?t('jtWorking'):status==='waiting'?(jt.waitType==='approval'?t('jtWaitApproval'):t('jtWaitParts')):status==='paused'?t('jtPaused'):t('jtCompleted');
-  var btn='flex:1;padding:10px;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;';
+  var lastPause=null;if(status==='paused'){for(var li=jt.log.length-1;li>=0;li--){if(jt.log[li].action==='paused'){lastPause=jt.log[li];break;}}}
+  var pr=lastPause?lastPause.reason:'';
+  var prTxt=pr==='helping'?t('jtRsnHelping'):pr==='break'?t('jtRsnBreak'):pr==='other'?t('jtRsnOther'):pr==='lunch'?t('jtRsnLunch'):pr==='clockout'||pr==='forced'?t('jtRsnClockout'):pr==='switched'?t('jtRsnSwitched'):'';
+  var lbl=status==='idle'?t('jtNotStarted'):status==='running'?t('jtWorking'):status==='waiting'?(jt.waitType==='approval'?t('jtWaitApproval'):t('jtWaitParts')):status==='paused'?t('jtPaused')+(prTxt?' ('+prTxt+')':''):t('jtCompleted');
+  var btn='flex:1 1 30%;min-width:96px;padding:10px 6px;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;';
   var h='<div style="background:'+col.bg+';border:1.5px solid '+col.border+';border-radius:12px;padding:14px;margin-bottom:12px">'
     +'<div style="font-size:11px;font-weight:600;color:'+col.c+';text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px"><i class="ti ti-clock"></i> '+t('jtTitle')+' — '+lbl+'</div>';
   if(status!=='idle'){
@@ -9328,10 +9471,11 @@ function buildJobTimerCard(woId){
   } else {
     h+='<div style="font-size:12px;color:#888">'+t('jtHelp')+'</div>';
   }
-  h+='<div style="display:flex;gap:8px;margin-top:10px">';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">';
   if(status==='idle'){
     h+='<button onclick="jtStart('+woId+')" style="'+btn+'background:#3B6D11"><i class="ti ti-player-play"></i> '+t('jtStart')+'</button>';
   } else if(status==='running'){
+    h+='<button onclick="jtPauseAsk('+woId+')" style="'+btn+'background:#6B6B70"><i class="ti ti-player-pause"></i> '+t('jtPauseBtn')+'</button>';
     h+='<button onclick="jtWait('+woId+')" style="'+btn+'background:#BA7517"><i class="ti ti-package"></i> '+t('jtWaitBtn')+'</button>';
   } else if(status==='waiting'||status==='paused'){
     h+='<button onclick="jtResume('+woId+')" style="'+btn+'background:#3B6D11"><i class="ti ti-player-play"></i> '+t('jtResume')+'</button>';
@@ -9371,6 +9515,24 @@ function jtWait(woId,wtype){
   jt.log.push({action:'waiting_for_'+(wtype||'parts'),ts:Date.now(),tech:TP_USER?TP_USER.name:''});
   WO[woId].status=wtype==='approval'?'Waiting - Approval':'Waiting - Parts';
   saveAll();tpRenderWO();tpShowDash();
+}
+function jtPauseAsk(woId){
+  var b='display:block;width:100%;padding:16px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(0,0,0,0.12);background:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left';
+  oM(t('jtPauseTitle'),
+    '<div style="font-size:13px;color:#888;margin-bottom:12px">'+t('jtPauseHelp')+'</div>'
+    +'<button style="'+b+'" onclick="jtPause('+woId+',\'helping\')"><i class="ti ti-users"></i> '+t('jtRsnHelping')+'</button>'
+    +'<button style="'+b+'" onclick="jtPause('+woId+',\'break\')"><i class="ti ti-coffee"></i> '+t('jtRsnBreak')+'</button>'
+    +'<button style="'+b+'" onclick="jtPause('+woId+',\'other\')"><i class="ti ti-dots"></i> '+t('jtRsnOther')+'</button>'
+    +'<button style="'+b+';background:#FAEEDA;border-color:#BA7517;color:#633806" onclick="cM();jtWait('+woId+')"><i class="ti ti-package"></i> '+t('jtWaitBtn')+'</button>',
+    '<button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function jtPause(woId,reason){
+  var jt=getJobTimer(woId);if(!jt||jt.status!=='running'){cM();return;}
+  var now=Date.now();
+  jt.activeMs+=Math.max(0,now-jt.lastStartMs);
+  jt.status='paused';
+  jt.log.push({action:'paused',reason:reason||'other',ts:now,tech:TP_USER?TP_USER.name:''});
+  saveAll();cM();tpRenderWO();
 }
 function jtResume(woId){
   if(!jtCanRun())return;
@@ -9596,6 +9758,22 @@ function smsTo(phone,msg){
   fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
   return true;
 }
+// "Send test text" buttons: shows exactly what Twilio said, so a bad
+// number or a texting problem shows up right away instead of silently.
+function smsTestFrom(inputId,who){
+  var v=el(inputId)?el(inputId).value:'';
+  var first=String(v||'').split(/[,;]/)[0].trim();
+  var digits=first.replace(/\D/g,'');
+  var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
+  if(!tel){alert(t('smsTestBad'));return;}
+  var b=event&&event.target?event.target.closest('button'):null;if(b){b.disabled=true;b._o=b.innerHTML;b.innerHTML='...';}
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:'Test text from '+(shop.name||'the shop app')+(who?' for '+who:'')+'. Alerts are working.'})})
+    .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+    .then(function(x){if(b){b.disabled=false;b.innerHTML=b._o;}
+      if(x.ok&&x.d&&x.d.success)alert(t('smsTestOk').replace('{n}',first));
+      else alert(t('smsTestFail')+'\n\n'+((x.d&&(x.d.error||x.d.message))?(x.d.error||x.d.message):JSON.stringify(x.d)));})
+    .catch(function(e){if(b){b.disabled=false;b.innerHTML=b._o;}alert(t('smsTestFail')+'\n\n'+e.message);});
+}
 function ownerAlertPhones(){return String(shop.alertPhone||'').split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);}
 function ownerAlert(msg){var n=0;ownerAlertPhones().forEach(function(p){if(smsTo(p,msg))n++;});return n;}
 
@@ -9606,15 +9784,15 @@ function tpChime(){
   }catch(e){}
   try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}
 }
-function tpToast(msg,color){
+function tpToast(msg,color,silent){
   var bx=el('tp-toast');
   if(!bx){bx=document.createElement('div');bx.id='tp-toast';document.body.appendChild(bx);}
   bx.style.cssText='position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:2000;max-width:560px;margin:0 auto;background:'+(color||'#185FA5')+';color:#fff;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:600;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:flex-start;cursor:pointer';
   bx.innerHTML='<i class="ti ti-bell-ringing" style="font-size:22px"></i><div style="flex:1">'+msg+'</div><span style="font-size:22px;line-height:1">×</span>';
   bx.onclick=function(){bx.style.display='none';};
   bx.style.display='flex';
-  clearTimeout(window._tpToastT);window._tpToastT=setTimeout(function(){bx.style.display='none';},20000);
-  tpChime();
+  clearTimeout(window._tpToastT);window._tpToastT=setTimeout(function(){bx.style.display='none';},silent?5000:20000);
+  if(!silent)tpChime();
 }
 // snapshot of what matters to this user, to spot changes between polls
 function tpSnapshot(){
@@ -9848,6 +10026,7 @@ function prOverdue(r){
 }
 function prFmtDate(s){if(!s)return'';var d=new Date(s+'T12:00:00');return isNaN(d)?s:(d.getMonth()+1)+'/'+d.getDate();}
 function prRefresh(){
+  if(woReturnIfNeeded())return;
   try{if(typeof TP_USER!=='undefined'&&TP_USER){if(TP_USER.isParts)ppRender();else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&el('tp-body')&&TP_TAB==='parts')tpRenderWO();else tpShowDash();}else if(typeof curP!=='undefined'&&curP==='t'&&typeof rTechAll==='function'){rTechAll();}else if(typeof goP==='function'&&typeof curP!=='undefined'){goP(curP);}}catch(e){}
 }
 // mode: 'tech' (can only tap Got it) or 'office' (owner/office/parts guy)
@@ -9929,13 +10108,17 @@ function prSaveArrived(id){
 }
 function prTextTech(r){
   var tc=getTechList().find(function(x){return x.name===r.techName;});
-  if(!tc||!tc.phone)return;
-  var digits=(tc.phone||'').replace(/\D/g,'');
+  var digits=((tc&&tc.phone)||'').replace(/\D/g,'');
   var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
-  if(!tel)return;
+  if(!tel){alert(t('prkNoPhone').replace('{n}',r.techName));return;}
   var es=tc.lang==='es';
   var msg=(es?'Llego tu parte: ':'Your part is here: ')+r.part+' x'+r.qty+(r.woTicket?(es?' (Orden #':' (SO #')+r.woTicket+')':'')+(r.location?(es?' — esta en: ':' — it\'s at: ')+r.location:'')+' — '+shop.name;
-  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})})
+    .then(function(x){return x.json().then(function(d){return{ok:x.ok,d:d};});})
+    .then(function(x){
+      if(x.ok&&x.d&&x.d.success){r.textedAt=Date.now();saveAll();tpToast(t('prkTexted').replace('{n}',esc(r.techName)),'#3B6D11',true);}
+      else alert(t('prkTextFail').replace('{n}',r.techName)+'\n\n'+((x.d&&(x.d.error||x.d.message))||''));
+    }).catch(function(e){alert(t('prkTextFail').replace('{n}',r.techName)+'\n\n'+e.message);});
 }
 function prPicked(id){
   var r=prGet(id);if(!r)return;
@@ -10455,6 +10638,162 @@ function ppAiSend(){
   });
 }
 
+// ── OWNER "TECHS" PAGE: Parts / Findings / Codes ─────────
+// Inbox-style: each tab opens on what needs you, with filter chips for the
+// rest, cards laid out in a grid on the computer and stacked on a phone.
+var _otPartsF='',_otFindF='',_otCodesAll=false;
+function otWOinfo(woId,ticket){
+  var w=(woId!==undefined&&woId!==null&&WO[woId])?WO[woId]:WO.find(function(x){return x&&String(x.ticket)===String(ticket);});
+  return w||null;
+}
+function otChips(list,cur,fn){
+  return'<div class="ot-chips">'+list.map(function(c){
+    return'<button class="ot-chip'+(c.k===cur?' on':'')+'" onclick="'+fn+'(\''+c.k+'\')">'+c.l+(c.n!==undefined?' <span class="ot-n">'+c.n+'</span>':'')+'</button>';
+  }).join('')+'</div>';
+}
+function otWOline(w,ticket){
+  if(!w)return ticket?'SO #'+esc(String(ticket)):'';
+  return'<a onclick="vWO('+w.id+')" style="color:#185FA5;cursor:pointer;font-weight:600">SO #'+esc(String(w.ticket))+'</a> · '+esc(w.customer||'')+(w.vehicle?' · '+esc(w.vehicle):'');
+}
+// ---------- PARTS ----------
+function otPartsBuckets(){
+  var b={need:[],order:[],arrived:[],receipts:[],done:[]};
+  TECH_REQS.forEach(function(r){
+    if(r.type==='got'){(r.status==='Pending'?b.receipts:b.done).push(r);return;}
+    if(r.status==='Pending')b.need.push(r);
+    else if(r.status==='Approved'){var st=prStage(r);if(st==='picked')b.done.push(r);else if(st==='arrived')b.arrived.push(r);else b.order.push(r);}
+    else b.done.push(r);
+  });
+  return b;
+}
+function otPartsSet(k){_otPartsF=k;rOwnerTechs('parts');}
+function otPartsHTML(){
+  var b=otPartsBuckets();
+  if(!_otPartsF)_otPartsF=b.need.length?'need':b.receipts.length?'receipts':b.order.length?'order':b.arrived.length?'arrived':'need';
+  var h=otChips([{k:'need',l:'Needs approval',n:b.need.length},{k:'order',l:'To order / on order',n:b.order.length},{k:'arrived',l:'Arrived',n:b.arrived.length},{k:'receipts',l:'Receipts',n:b.receipts.length},{k:'done',l:'Done'}],_otPartsF,'otPartsSet');
+  var list=b[_otPartsF]||[];
+  if(_otPartsF==='done')list=list.slice(0,40);
+  if(!list.length)return h+'<div class="ot-empty"><i class="ti ti-circle-check"></i> Nothing here right now.</div>';
+  h+='<div class="ot-grid">';
+  list.forEach(function(r){
+    var w=otWOinfo(r.woId,r.woTicket);
+    if(r.type==='got'){
+      h+='<div class="ot-card" style="border-left:4px solid #534AB7">'
+        +'<div class="ot-top"><div class="ot-title"><i class="ti ti-receipt"></i> Parts receipt'+(r.parsed&&r.parsed.lines?' · '+r.parsed.lines.length+' item(s)':'')+'</div><span class="ot-pill" style="background:#EEEDFE;color:#3C3489">'+esc(r.status)+'</span></div>'
+        +'<div class="ot-sub">'+esc(r.techName)+' · '+esc(r.time||'')+(r.parsed&&r.parsed.vendor?' · '+esc(r.parsed.vendor):'')+'</div>'
+        +(r.customer?'<div class="ot-sub">For: '+esc(r.customer)+'</div>':'')
+        +(r.status==='Pending'?'<div class="ot-actions">'+(r.receiptPath?'<button class="ot-btn" onclick="ownerViewGotPhoto(\''+r.receiptPath+'\')"><i class="ti ti-photo"></i> Receipt</button>':'')+'<button class="ot-btn pri" onclick="ownerReviewGot(\''+r.id+'\')">Review &amp; log</button></div>':'')
+        +'</div>';
+      return;
+    }
+    var pc=r.priority==='Urgent'?['#FCEBEB','#A32D2D']:r.priority==='High'?['#FAEEDA','#633806']:['#E6F1FB','#0C447C'];
+    var sc=r.status==='Approved'?['#EAF3DE','#27500A']:r.status==='Denied'?['#FCEBEB','#A32D2D']:['#FAEEDA','#633806'];
+    h+='<div class="ot-card" style="border-left:4px solid '+(r.status==='Pending'?'#BA7517':r.status==='Denied'?'#A32D2D':'#185FA5')+'">'
+      +'<div class="ot-top"><div class="ot-title">'+esc(r.part)+' <span style="font-weight:400;color:#888">×'+esc(String(r.qty))+'</span></div>'
+      +'<div style="display:flex;gap:4px;flex-shrink:0"><span class="ot-pill" style="background:'+pc[0]+';color:'+pc[1]+'">'+esc(r.priority||'Normal')+'</span><span class="ot-pill" style="background:'+sc[0]+';color:'+sc[1]+'">'+esc(r.status)+'</span></div></div>'
+      +'<div class="ot-sub"><i class="ti ti-user"></i> '+esc(r.techName)+' · '+esc(r.time||'')+'</div>'
+      +'<div class="ot-sub">'+otWOline(w,r.woTicket)+(r.jobDesc?' · Job: '+esc(r.jobDesc):'')+'</div>'
+      +(r.reason?'<div class="ot-note">'+esc(r.reason)+'</div>':'')
+      +prReqExtraHTML(r)
+      +(r.status==='Denied'&&r.denyReason?'<div class="ot-sub" style="color:#A32D2D">Denied: '+esc(r.denyReason)+'</div>':'');
+    if(r.status==='Pending'){
+      h+='<div class="ot-actions"><button class="ot-btn ok" onclick="tpDecideYes(\''+r.id+'\')"><i class="ti ti-check"></i> Approve</button><button class="ot-btn no" onclick="tpDecideNo(\''+r.id+'\')"><i class="ti ti-x"></i> Deny</button></div>';
+    }
+    h+='</div>';
+    if(r.status==='Approved'){h=h.slice(0,-6)+'<div style="margin-top:10px">'+prTrackHTML(r,'office').replace('margin:-2px 0 10px','margin:0')+'</div></div>';}
+  });
+  return h+'</div>';
+}
+// ---------- FINDINGS ----------
+function otFindSet(k){_otFindF=k;rOwnerTechs('findings');}
+function otFindingsHTML(){
+  var b={act:[],wait:[],ans:[]};
+  TECH_FINDINGS.forEach(function(f,fi){var x={f:f,fi:fi};if(f.customerResponse)b.ans.push(x);else if(f.customerNotified)b.wait.push(x);else b.act.push(x);});
+  if(!_otFindF)_otFindF=b.act.length?'act':b.wait.length?'wait':'act';
+  var h=otChips([{k:'act',l:'Needs action',n:b.act.length},{k:'wait',l:'Waiting on customer',n:b.wait.length},{k:'ans',l:'Answered',n:b.ans.length}],_otFindF,'otFindSet');
+  var list=b[_otFindF];
+  if(!list.length)return h+'<div class="ot-empty"><i class="ti ti-circle-check"></i> Nothing here right now.</div>'+'<button onclick="expFindings()" class="btn xs"><i class="ti ti-download"></i> Export Findings Report</button>';
+  h+='<div class="ot-grid">';
+  list.forEach(function(x){
+    var f=x.f,fi=x.fi;
+    var sv=f.severity==='Safety'?['#FCEBEB','#A32D2D']:f.severity==='Major'?['#FAEEDA','#633806']:['#E6F1FB','#0C447C'];
+    var w=otWOinfo(f.woId,f.woTicket);
+    h+='<div class="ot-card" style="border-left:4px solid '+sv[1]+'">'
+      +'<div class="ot-top"><div class="ot-title">'+esc(f.customer||'')+(f.vehicle?' <span style="font-weight:400;color:#888">· '+esc(f.vehicle)+'</span>':'')+'</div><span class="ot-pill" style="background:'+sv[0]+';color:'+sv[1]+'">'+esc(f.severity||'')+'</span></div>'
+      +'<div class="ot-sub"><i class="ti ti-user"></i> '+esc(f.techName||'')+' · '+esc(f.submittedAt||'')+'</div>'
+      +'<div class="ot-sub">'+otWOline(w,f.woTicket)+'</div>'
+      +'<div class="ot-note">'+esc(f.description||'')+'</div>'
+      +(f.photos&&f.photos.length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">'+f.photos.map(function(src){return'<img src="'+esc(src)+'" onclick="window.open(this.src,\'_blank\')" style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0">';}).join('')+'</div>':'');
+    if(f.customerResponse){
+      var ok=f.customerResponse==='Approved';
+      h+='<div class="ot-status" style="background:'+(ok?'#EAF3DE':f.customerResponse==='Denied'?'#FCEBEB':'#f5f5f7')+';color:'+(ok?'#27500A':f.customerResponse==='Denied'?'#A32D2D':'#666')+'">Customer: '+esc(f.customerResponse)+' · '+esc(f.customerResponseAt||'')+'</div>';
+    } else {
+      var cx=w?CUST.find(function(c){return c.name===w.customer;}):null;
+      var ph=cx?cx.phone:(w?w.phone||'':'');
+      if(!f.customerNotified){
+        h+='<div class="ot-actions">'+(ph?'<button class="ot-btn pri" onclick="notifyFindingCustomer('+fi+')"><i class="ti ti-message"></i> Text customer</button>':'')+'<button class="ot-btn" onclick="markFindingNotified('+fi+')"><i class="ti ti-phone"></i> I told them</button></div>';
+      } else {
+        h+='<div class="ot-status" style="background:#FAEEDA;color:#633806">Customer notified '+esc(f.customerNotifiedAt||'')+' — their answer:</div>';
+      }
+      if(f.customerNotified||!ph){
+        h+='<div class="ot-actions"><button class="ot-btn ok" onclick="recFindingResp('+fi+',\'approved\')">Approved</button><button class="ot-btn no" onclick="recFindingResp('+fi+',\'denied\')">Denied</button><button class="ot-btn" onclick="recFindingResp('+fi+',\'noreply\')">No reply</button></div>';
+      }
+    }
+    h+='</div>';
+  });
+  h+='</div><button onclick="expFindings()" class="btn xs" style="margin-top:6px"><i class="ti ti-download"></i> Export Findings Report</button>';
+  return h;
+}
+// ---------- DIAG CODES ----------
+function otCodesSet(k){_otCodesAll=(k==='all');rOwnerTechs('codes');}
+function otCodesHTML(){
+  var ids=Object.keys(TECH_CODES).filter(function(id){return TECH_CODES[id]&&TECH_CODES[id].length&&WO[parseInt(id,10)];});
+  var openIds=ids.filter(function(id){var w=WO[parseInt(id,10)];return w&&!w.deleted&&w.status!=='Completed'&&w.status!=='Invoiced'&&w.status!=='Closed';});
+  var h=otChips([{k:'open',l:'Open jobs',n:openIds.length},{k:'all',l:'All',n:ids.length}],_otCodesAll?'all':'open','otCodesSet');
+  var list=(_otCodesAll?ids:openIds).sort(function(a,b){return (WO[b].ticket||0)-(WO[a].ticket||0);});
+  if(!list.length)return h+'<div class="ot-empty"><i class="ti ti-circle-check"></i> No diagnostic codes on '+(_otCodesAll?'any':'open')+' jobs.</div>';
+  h+='<div class="ot-grid">';
+  list.forEach(function(id){
+    var w=WO[parseInt(id,10)],codes=TECH_CODES[id];
+    h+='<div class="ot-card" style="border-left:4px solid #534AB7">'
+      +'<div class="ot-top"><div class="ot-title">'+esc(w.customer||'')+'</div><span class="ot-pill" style="background:#EEEDFE;color:#3C3489">'+codes.length+' code'+(codes.length>1?'s':'')+'</span></div>'
+      +'<div class="ot-sub">'+otWOline(w,w.ticket)+'</div>'
+      +(w.complaint?'<div class="ot-sub">Complaint: '+esc(w.complaint)+'</div>':'');
+    codes.forEach(function(c){
+      var veh=(w.vehicle||'').replace(/'/g,'');
+      h+='<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:0.5px solid rgba(0,0,0,0.08);margin-top:6px">'
+        +'<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700;letter-spacing:.3px">'+esc(c.code)+'</div>'
+        +'<div style="font-size:12px;color:#666">'+(c.note?esc(c.note)+' · ':'')+esc(c.tech||'')+(c.time?' · '+esc(c.time):'')+'</div></div>'
+        +'<button class="ot-btn" style="flex:0 0 auto" onclick="aiDiagCodeBtn(\''+esc(String(c.code)).replace(/'/g,'')+'\',\''+esc(veh)+'\',\'\')"><i class="ti ti-sparkles"></i> AI explain</button></div>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+// ---------- Computer notifications ----------
+function deskNotifyOn(){return typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('mt-desk-notif')!=='off';}
+function deskNotifyAsk(){
+  if(typeof Notification==='undefined'){alert('This browser does not support notifications. Use Chrome or Edge on the computer.');return;}
+  Notification.requestPermission().then(function(p){
+    try{localStorage.setItem('mt-desk-notif',p==='granted'?'on':'off');}catch(e){}
+    if(p==='granted'){deskNotify('Notifications are on','You’ll get a pop-up here for parts requests, findings, codes and parts arriving.');}
+    else alert('Notifications are blocked for this site. Click the lock icon next to the web address and set Notifications to Allow.');
+    if(curP==='t')rOwnerTechs();
+  });
+}
+function deskNotifyOff(){try{localStorage.setItem('mt-desk-notif','off');}catch(e){}if(curP==='t')rOwnerTechs();}
+function deskNotify(title,body,target){
+  try{if(typeof tpChime==='function')tpChime();}catch(e){}
+  if(!deskNotifyOn())return;
+  try{var n=new Notification(title,{body:body,tag:'mt-'+(target||'x')+'-'+Date.now(),icon:'https://mttruckandtrailerrepair.com/favicon.ico'});
+    n.onclick=function(){try{window.focus();}catch(e){}if(target){goP('t');rOwnerTechs(target);}n.close();};}catch(e){}
+}
+function otNotifBarHTML(){
+  if(typeof Notification==='undefined')return'';
+  if(deskNotifyOn())return'<div class="ot-nbar on"><i class="ti ti-bell-ringing"></i> Computer notifications are on for this browser. <a onclick="deskNotifyOff()">Turn off</a></div>';
+  return'<div class="ot-nbar"><i class="ti ti-bell"></i> Get a pop-up on this computer when a tech requests parts, reports a finding or logs a code. <button class="ot-btn pri" onclick="deskNotifyAsk()">Turn on notifications</button></div>';
+}
+
 var _ownerTechsTab='live';
 function ownerTabClick(t){rOwnerTechs(t);}
 function rOwnerTechs(tab){
@@ -10465,7 +10804,8 @@ function rOwnerTechs(tab){
   var h='';
   // Sub-tabs
   var pendingFindings=TECH_FINDINGS.filter(function(f){return !f.customerResponse&&!f.customerNotified;});
-  var tabs=[{k:'live',l:'Live Status'},{k:'timesheet',l:'Timesheet'},{k:'history',l:'Job History'},{k:'findings',l:'Findings'+(pendingFindings.length?' ('+pendingFindings.length+')':'')},{k:'parts',l:'Parts Requests'+(pending.length?' ('+pending.length+')':'')},{k:'codes',l:'Diag Codes'}];
+  var tabs=[{k:'live',l:'Live Status'},{k:'timesheet',l:'Timesheet'},{k:'history',l:'Job History'},{k:'findings',l:'Findings'+(pendingFindings.length?' ('+pendingFindings.length+')':'')},{k:'parts',l:'Parts Requests'+(pending.length?' ('+pending.length+')':'')},{k:'codes',l:'Diag Codes'+(function(){var n=0;Object.keys(TECH_CODES).forEach(function(id){var w=WO[parseInt(id,10)];if(w&&!w.deleted&&w.status!=='Completed'&&w.status!=='Invoiced'&&TECH_CODES[id])n+=TECH_CODES[id].length;});return n?' ('+n+')':'';})()}];
+  h+=otNotifBarHTML();
   h+='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
   tabs.forEach(function(tab){
     var active=_ownerTechsTab===tab.k;
@@ -10555,58 +10895,7 @@ function rOwnerTechs(tab){
       });
     }
   }
-  if(_ownerTechsTab==='findings'){
-    if(!TECH_FINDINGS.length){
-      h+='<div class="card" style="font-size:13px;color:#888">No additional findings reported yet.</div>';
-    } else {
-      TECH_FINDINGS.forEach(function(f,fi){
-        var sevColor=f.severity==='Safety'?{bg:'#FCEBEB',c:'#501313',border:'#A32D2D'}:f.severity==='Major'?{bg:'#FAEEDA',c:'#633806',border:'#BA7517'}:{bg:'#E6F1FB',c:'#0C447C',border:'#185FA5'};
-        var statusTxt=f.customerResponse?'Customer '+f.customerResponse+' — '+f.customerResponseAt:f.customerNotified?'Notified customer '+f.customerNotifiedAt+' — awaiting response':'Not yet sent to customer';
-        var statusBg=f.customerResponse==='Denied'?'#FCEBEB':f.customerResponse==='Approved'?'#EAF3DE':f.customerNotified?'#FAEEDA':'#f5f5f7';
-        var statusTxtC=f.customerResponse==='Denied'?'#A32D2D':f.customerResponse==='Approved'?'#3B6D11':f.customerNotified?'#BA7517':'#888';
-        h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;border:0.5px solid rgba(0,0,0,0.1);border-left:3px solid '+sevColor.border+'">'
-          +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">'
-          +'<div><span style="background:'+sevColor.bg+';color:'+sevColor.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600">'+esc(f.severity)+'</span>'
-          +'<span style="font-size:11px;color:#888;margin-left:8px">'+esc(f.techName)+' · SO #'+f.woTicket+'</span></div>'
-          +'<span style="font-size:11px;color:#888">'+f.submittedAt+'</span>'
-          +'</div>'
-          +'<div style="font-size:13px;font-weight:500;margin-bottom:4px">'+esc(f.customer)+' — '+esc(f.vehicle)+'</div>'
-          +'<div style="font-size:13px;color:#555;margin-bottom:8px;padding:8px;background:#f5f5f7;border-radius:6px">'+esc(f.description)+'</div>'
-          +(f.photos&&f.photos.length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px">'+f.photos.map(function(src){return'<img src="'+esc(src)+'" style="width:80px;height:80px;object-fit:cover;border-radius:6px;flex-shrink:0">';}).join('')+'</div>':'')
-          +'<div style="font-size:11px;padding:5px 8px;border-radius:6px;background:'+statusBg+';color:'+statusTxtC+';margin-bottom:8px">'+statusTxt+'</div>';
-        if(!f.customerResponse){
-          // Notify customer button
-          var w2=WO.find(function(wo){return wo.id===f.woId;});
-          var cx2=w2?CUST.find(function(cc){return cc.name===w2.customer;}):null;
-          var custPh=cx2?cx2.phone:(w2?w2.phone||'':'');
-          if(!f.customerNotified){
-            h+='<div style="display:flex;gap:8px;margin-bottom:6px">';
-            if(custPh){
-              h+='<button onclick="notifyFindingCustomer(this.dataset.fi)" data-fi="'+fi+'" style="flex:1;padding:8px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit"><i class="ti ti-message"></i> Text Customer</button>';
-            }
-            h+='<button onclick="markFindingNotified(this.dataset.fi)" data-fi="'+fi+'" style="flex:1;padding:8px;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">Mark Notified</button>';
-            h+='</div>';
-          }
-          if(f.customerNotified||!custPh){
-            h+='<div style="font-size:12px;font-weight:600;color:#888;margin-bottom:5px">Customer Response:</div>'
-              +'<div style="display:flex;gap:8px">'
-              +'<button onclick="recFindingResp(this.dataset.fi,this.dataset.resp)" data-fi="'+fi+'" data-resp="approved" style="flex:1;padding:8px;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✓ Approved</button>'
-              +'<button onclick="recFindingResp(this.dataset.fi,this.dataset.resp)" data-fi="'+fi+'" data-resp="denied" style="flex:1;padding:8px;background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✗ Denied</button>'
-              +'<button onclick="recFindingResp(this.dataset.fi,this.dataset.resp)" data-fi="'+fi+'" data-resp="noreply" style="flex:1;padding:8px;background:#f5f5f7;color:#888;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit">No Reply</button>'
-              +'</div>';
-          }
-        } else {
-          h+='<div style="font-size:11px;color:#888;font-style:italic">'+
-            (f.customerResponse==='Denied'?'⚠️ Customer was notified and denied this work. Record saved for warranty reference.':
-             f.customerResponse==='Approved'?'✓ Customer approved — proceed with work.':
-             '📋 No response received. Documented for records.')
-            +'</div>';
-        }
-        h+='</div>';
-      });
-    }
-    h+='<button onclick="expFindings()" class="btn xs" style="margin-bottom:12px"><i class="ti ti-download"></i> Export Findings Report</button>';
-  }
+  if(_ownerTechsTab==='findings'){h+=otFindingsHTML();}
     if(_ownerTechsTab==='history'){
     var completedWOs=activeWO().filter(function(w){return w.completedBy;});
     var filterTech=el('hist-filter')?el('hist-filter').value:'';
@@ -10662,45 +10951,8 @@ function rOwnerTechs(tab){
       });
     }
   }
-    if(_ownerTechsTab==='parts'){
-    if(!TECH_REQS.length)h+='<div class="card" style="font-size:13px;color:#888">No parts requests yet</div>';
-    TECH_REQS.forEach(function(r){
-      if(r.type==='got'){
-        var gs=r.status==='Pending'?{bg:'#EEEDFE',c:'#3C3489',bar:'#534AB7'}:{bg:'#EAF3DE',c:'#27500A',bar:'#3B6D11'};
-        h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)'+(r.status==='Pending'?';border-left:3px solid '+gs.bar:'')+'">'
-          +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">'
-          +'<div><div style="font-size:13px;font-weight:600"><i class="ti ti-package"></i> Parts received'+(r.parsed&&r.parsed.lines?' \u00B7 '+r.parsed.lines.length+' item(s)':'')+'</div>'
-          +'<div style="font-size:11px;color:#888">'+_rcEsc(r.techName)+(r.woTicket?' \u00B7 SO #'+r.woTicket:'')+(r.truck?' \u00B7 '+_rcEsc(r.truck):'')+' \u00B7 '+r.time+'</div></div>'
-          +'<span style="background:'+gs.bg+';color:'+gs.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'
-          +((r.parsed&&r.parsed.vendor)?'<div style="font-size:12px;color:#888;margin-bottom:4px">'+_rcEsc(r.parsed.vendor)+(r.parsed.invoice?' \u00B7 Inv '+_rcEsc(r.parsed.invoice):'')+'</div>':'')
-          +(r.customer?'<div style="font-size:12px;color:#0C447C;background:#E6F1FB;display:inline-block;padding:2px 8px;border-radius:10px;margin-bottom:8px"><i class="ti ti-user"></i> For: '+_rcEsc(r.customer)+'</div>':'')
-          +(r.status==='Pending'?'<div style="display:flex;gap:8px">'+(r.receiptPath?'<button onclick="ownerViewGotPhoto(this.dataset.p)" data-p="'+r.receiptPath+'" class="btn xs">View receipt</button>':'')+'<button onclick="ownerReviewGot(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#534AB7;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Review &amp; route</button></div>':(r.receiptPath?'<button onclick="ownerViewGotPhoto(this.dataset.p)" data-p="'+r.receiptPath+'" class="btn xs">View receipt</button>':''))
-          +'</div>';
-        return;
-      }
-      var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};
-      var pc=r.priority==='High'?{bg:'#FAEEDA',c:'#633806'}:r.priority==='Urgent'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#E6F1FB',c:'#0C447C'};
-      h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)'+(r.status==='Pending'?';border-left:3px solid #BA7517':'')+'">'
-        +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">'
-        +'<div><div style="font-size:13px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div>'
-        +'<div style="font-size:11px;color:#888">'+esc(r.techName)+' · WO #'+r.woTicket+' · '+r.time+'</div></div>'
-        +'<div style="display:flex;gap:4px"><span style="background:'+pc.bg+';color:'+pc.c+';border-radius:6px;padding:2px 6px;font-size:10px;font-weight:500">'+r.priority+'</span><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div></div>'
-        +(r.reason?'<div style="font-size:12px;color:#888;margin-bottom:'+(r.status==='Pending'?'8':'0')+'px">'+esc(r.reason)+'</div>':'')
-        +(r.partNum||(r.photos&&r.photos.length)?'<div style="margin-bottom:8px">'+prReqExtraHTML(r)+'</div>':'')
-        +(r.status==='Pending'?'<div style="display:flex;gap:8px"><button onclick="tpDecideYes(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✓ Approve</button><button onclick="tpDecideNo(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✗ Deny</button></div>':'')
-        +'</div>';
-      h+=prTrackHTML(r,'office');
-    });
-  }
-  if(_ownerTechsTab==='codes'){
-    var codeWOs=Object.keys(TECH_CODES).filter(function(id){return TECH_CODES[id]&&TECH_CODES[id].length;});
-    if(!codeWOs.length)h+='<div class="card" style="font-size:13px;color:#888">No diagnostic codes logged yet</div>';
-    codeWOs.forEach(function(wId){
-      var w=WO[parseInt(wId,10)];if(!w)return;
-      var codes=TECH_CODES[wId];
-      h+='<div class="card" style="border-left:3px solid #534AB7"><div style="font-size:12px;font-weight:600;color:#3C3489;margin-bottom:4px">#'+w.ticket+' — '+esc(w.customer)+'</div>'+codes.map(function(code){return'<div style="font-size:13px;font-weight:600;color:#534AB7">'+esc(code.code)+'<span style="font-weight:400;color:#888;font-size:12px;margin-left:6px">'+esc(code.note)+'</span><span style="color:#aaa;font-size:11px;margin-left:6px">'+esc(code.tech)+'</span></div>';}).join('')+'</div>';
-    });
-  }
+  if(_ownerTechsTab==='parts'){h+=otPartsHTML();}
+  if(_ownerTechsTab==='codes'){h+=otCodesHTML();}
   h+='<div style="height:20px"></div>';
   el('pg-body').innerHTML=h;
   updTechBadge();
@@ -10965,6 +11217,8 @@ function svDeny(id){
 // Parts Portal (Needed tab) - refresh whichever one is actually on screen so
 // neither crashes reaching into a container the other screen doesn't have.
 function _afterPartsDecision(){
+  if(woReturnIfNeeded())return;
+  try{woProgressRefresh();}catch(e){}
   if(el('pg-body'))rOwnerTechs();
   if(typeof TP_USER!=='undefined'&&TP_USER&&TP_USER.isParts)ppRender();
 }
@@ -11025,7 +11279,13 @@ function startBackgroundPoll(){
   _pollInterval=setInterval(function(){checkForUpdates();},15000);
 }
 
+function otSnap(){
+  var st={};TECH_REQS.forEach(function(r){st[r.id]=r.status+'|'+(r.stage||'');});
+  var codes=0;Object.keys(TECH_CODES).forEach(function(k){codes+=(TECH_CODES[k]||[]).length;});
+  return{st:st,codes:codes,finds:TECH_FINDINGS.length};
+}
 async function checkForUpdates(){
+  var _snap0=otSnap(),_deskMsgs=[];
   try{
     // Re-fetch just the dynamic data silently
     var r1=await dbL('mttr-tech-reqs');
@@ -11047,6 +11307,32 @@ async function checkForUpdates(){
         _lastReqCount=pendingNow;
       }
     }
+    if(r1.ok&&r1.value){
+      try{
+        var nr1=JSON.parse(r1.value);
+        nr1.forEach(function(r){
+          var was=_snap0.st[r.id];
+          if(!was){
+            if(r.type==='got')_deskMsgs.push(['Parts receipt from '+r.techName,'Snapped a receipt'+(r.customer?' for '+r.customer:'')+'. Review and log it.','parts']);
+            else if(r.status==='Pending')_deskMsgs.push(['Parts request — '+r.techName,r.part+' ×'+r.qty+(r.woTicket?' for SO #'+r.woTicket:'')+(r.priority&&r.priority!=='Normal'?' ('+r.priority+')':''),'parts']);
+          } else if(was!==r.status+'|'+(r.stage||'')){
+            if(r.stage==='arrived'&&was.indexOf('|arrived')===-1)_deskMsgs.push(['Part arrived',r.part+' ×'+r.qty+' for '+r.techName+(r.location?' — '+r.location:''),'parts']);
+            else if(r.stage==='picked'&&was.indexOf('|picked')===-1)_deskMsgs.push(['Part picked up',r.techName+' picked up '+r.part,'parts']);
+          }
+        });
+        if(JSON.stringify(nr1)!==JSON.stringify(TECH_REQS)){TECH_REQS=nr1;updTechBadge();}
+      }catch(e){}
+    }
+    if(r2.ok&&r2.value){
+      try{var nf2=JSON.parse(r2.value);if(nf2.length>_snap0.finds){var lf=nf2[0]||{};_deskMsgs.push(['New finding — '+(lf.techName||'tech'),(lf.severity?lf.severity+': ':'')+(lf.description||'').slice(0,120)+(lf.woTicket?' (SO #'+lf.woTicket+')':''),'findings']);}}catch(e){}
+    }
+    try{
+      var rc=await dbL('mttr-tech-codes');
+      if(rc.ok&&rc.value){var nc=JSON.parse(rc.value);var cnt=0,last=null,lastWo=null;Object.keys(nc).forEach(function(k){cnt+=(nc[k]||[]).length;});
+        if(cnt>_snap0.codes){Object.keys(nc).forEach(function(k){var o=TECH_CODES[k]||[];if((nc[k]||[]).length>o.length){last=nc[k][nc[k].length-1];lastWo=WO[parseInt(k,10)];}});
+          _deskMsgs.push(['Diag code logged'+(last&&last.tech?' — '+last.tech:''),(last?last.code+(last.note?' ('+last.note+')':''):'New code')+(lastWo?' on SO #'+lastWo.ticket+' · '+(lastWo.customer||''):''),'codes']);}
+        if(JSON.stringify(nc)!==JSON.stringify(TECH_CODES))TECH_CODES=nc;}
+    }catch(e){}
     if(r2.ok&&r2.value){
       var newFinds=JSON.parse(r2.value);
       var pendingNow2=newFinds.filter(function(f){return !f.customerResponse&&!f.customerNotified;}).length;
@@ -11087,6 +11373,11 @@ async function checkForUpdates(){
         NOTIFS=newNotifs;
         updNotifBell();
       }
+    }
+    try{woProgressRefresh();}catch(e){}
+    if(_deskMsgs.length){
+      _deskMsgs.slice(0,3).forEach(function(m){deskNotify(m[0],m[1],m[2]);});
+      if(curP==='t'){var ae=document.activeElement;if(!(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'))&&!(el('MOD')&&el('MOD').style.display==='block'))rOwnerTechs();}
     }
     if(msgs.length){
       showNotif(msgs.join(' · '), msgs[0].includes('parts')?'parts':msgs[0].includes('finding')?'findings':msgs[0].includes('ROAD')?'w':msgs[0].includes('appointment')||msgs[0].includes('Appointment')?'a':'live');
