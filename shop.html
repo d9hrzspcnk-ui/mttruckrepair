@@ -1115,6 +1115,7 @@ var TR={
 };
 // DVI (inspections) strings
 Object.assign(TR.en,{
+prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'In stock / ready',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
 dviTab:'Inspect',dviPhotosCount:'photos/videos',dviOtherPhotos:'Notes and photos on items that passed',woPhTitle:'Tech photos',woPhBefore:'Before',woPhAfter:'After',woPhDiag:'Diagnostic screen',woPhFindings:'Additional findings',woPhNone:'No photos yet.',woPhLoading:'Loading photos...',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
 dviStInProg:'In progress',dviStDone:'Ready to send',dviStSent:'Sent to customer',dviStPartial:'Partially approved',dviStApproved:'Approved',dviStDeclined:'Declined',
 dviAddCanned:'Add write-up',dviAddItem:'Add item',dviAddNotePhoto:'Add note / photo',dviAddPart:'Part',dviAddToWO:'Add approved to work order',dviAddTpl:'Add template',dviAddedN:'item(s) added to the work order.',
@@ -1142,6 +1143,7 @@ dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (secti
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
 Object.assign(TR.es,{
+prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'En inventario / lista',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
 dviTab:'Inspecci\u00f3n',dviPhotosCount:'fotos/videos',dviOtherPhotos:'Notas y fotos en puntos que pasaron',woPhTitle:'Fotos del mec\u00e1nico',woPhBefore:'Antes',woPhAfter:'Despu\u00e9s',woPhDiag:'Pantalla de diagn\u00f3stico',woPhFindings:'Hallazgos adicionales',woPhNone:'A\u00fan no hay fotos.',woPhLoading:'Cargando fotos...',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
 dviStInProg:'En progreso',dviStDone:'Lista para enviar',dviStSent:'Enviada al cliente',dviStPartial:'Aprobada en parte',dviStApproved:'Aprobada',dviStDeclined:'Rechazada',
 dviAddCanned:'Agregar descripci\u00f3n',dviAddItem:'Agregar punto',dviAddNotePhoto:'Agregar nota / foto',dviAddPart:'Parte',dviAddToWO:'Agregar aprobados a la orden',dviAddTpl:'Agregar plantilla',dviAddedN:'punto(s) agregados a la orden de trabajo.',
@@ -8816,8 +8818,9 @@ function tpRenderDash(){
         +'<div style="font-size:11px;color:#888">'+(r.woTicket?'WO #'+r.woTicket+' · ':'')+r.time+'</div></div>'
         +'<span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span>'
         +'</div>'
-        +(r.status==='Approved'?'<div style="font-size:11px;color:#27500A;margin-top:4px">✓ Approved — go ahead and order</div>':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:4px">✗ Denied by owner</div>':'')
+        +(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:4px">✗ Denied by owner</div>':'')
         +'</div>';
+      h+=prTrackHTML(r,'tech');
     });
   }
   h+='<div style="height:20px"></div>';
@@ -9095,7 +9098,7 @@ function tpRenderWO(){
       +'<div style="font-size:11px;color:#0C447C;text-align:center;margin-top:5px;line-height:1.5">Owner reviews → approves or denies → can forward to customer for approval if needed</div></div>';
     if(wReqs.length){
       h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:4px 0 7px">Submitted ('+wReqs.length+')</div>';
-      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+r.reason+'</div>':'')+(r.status==='Approved'?'<div style="font-size:11px;color:#27500A;margin-top:3px">✓ Approved — go ahead and order</div>':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';});
+      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+r.reason+'</div>':'')+(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';h+=prTrackHTML(r,'tech');});
     }
   }
   if(TP_TAB==='ai'){h+=tpAIPanelHTML(w);}
@@ -9515,6 +9518,136 @@ function tpSubmitParts(woId){
   notifyPartsGuy('Parts needed: '+req.part+' x'+req.qty+' — '+TP_USER.name+', WO #'+(w?w.ticket:woId)+' ('+req.priority+'). Open the Parts Portal to handle it.');
   tpRenderWO();
 }
+// ── PARTS REQUEST TRACKING ────────────────────────────────
+// After a request is approved it moves through:
+//   Approved -> Ordered (vendor + ETA) -> Arrived (where it is) -> Picked up
+// The office / owner and the parts guy move it along; the tech taps "Got it"
+// when he grabs it. The tech gets a text when his part arrives.
+var PR_STAGES=['approved','ordered','arrived','picked'];
+function prStage(r){if(!r||r.type==='got'||r.status!=='Approved')return null;return r.stage||'approved';}
+function prLog(r,stage,note){
+  if(!r.trackLog)r.trackLog=[];
+  r.trackLog.push({stage:stage,at:Date.now(),by:TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner'),note:note||''});
+  r.stage=stage;r.stageAt=Date.now();
+}
+function prOverdue(r){
+  if(prStage(r)!=='ordered'||!r.eta)return false;
+  var d=new Date(r.eta+'T23:59:59');return !isNaN(d)&&d.getTime()<Date.now();
+}
+function prFmtDate(s){if(!s)return'';var d=new Date(s+'T12:00:00');return isNaN(d)?s:(d.getMonth()+1)+'/'+d.getDate();}
+function prRefresh(){
+  try{if(typeof TP_USER!=='undefined'&&TP_USER){if(TP_USER.isParts)ppRender();else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&el('tp-body')&&TP_TAB==='parts')tpRenderWO();else tpShowDash();}else if(typeof curP!=='undefined'&&curP==='t'&&typeof rTechAll==='function'){rTechAll();}else if(typeof goP==='function'&&typeof curP!=='undefined'){goP(curP);}}catch(e){}
+}
+// mode: 'tech' (can only tap Got it) or 'office' (owner/office/parts guy)
+function prTrackHTML(r,mode){
+  var st=prStage(r);if(!st)return'';
+  var idx=PR_STAGES.indexOf(st);
+  var lbl={approved:t('prkApproved'),ordered:t('prkOrdered'),arrived:t('prkArrived'),picked:t('prkPicked')};
+  var over=prOverdue(r);
+  var h='<div style="background:'+(over?'#FCEBEB':'#f7f9fc')+';border:0.5px solid '+(over?'#A32D2D':'rgba(24,95,165,0.25)')+';border-radius:10px;padding:10px 12px;margin:-2px 0 10px">';
+  h+='<div style="display:flex;align-items:center;gap:0">';
+  PR_STAGES.forEach(function(s,i){
+    var done=i<=idx,cur=i===idx;
+    h+='<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0">'
+      +'<div style="width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:'+(done?(over&&cur?'#A32D2D':'#185FA5'):'#e3e3e8')+';color:'+(done?'#fff':'#999')+'">'+(done?'✓':(i+1))+'</div>'
+      +'<div style="font-size:10.5px;line-height:1.1;text-align:center;color:'+(cur?'#0C447C':done?'#555':'#999')+';font-weight:'+(cur?'700':'500')+'">'+lbl[s]+'</div></div>';
+    if(i<PR_STAGES.length-1)h+='<div style="flex:0 0 14px;height:2px;margin-bottom:16px;background:'+(i<idx?'#185FA5':'#e3e3e8')+'"></div>';
+  });
+  h+='</div>';
+  var info=[];
+  if(r.vendor)info.push(t('prkVendor')+': <strong>'+esc(r.vendor)+'</strong>');
+  if(r.eta&&(st==='ordered'))info.push(t('prkEta')+': <strong style="color:'+(over?'#A32D2D':'inherit')+'">'+prFmtDate(r.eta)+(over?' — '+t('prkLate'):'')+'</strong>');
+  if(r.location&&(st==='arrived'||st==='picked'))info.push(t('prkWhere')+': <strong>'+esc(r.location)+'</strong>');
+  if(st==='picked'&&r.pickedBy)info.push(t('prkPickedBy')+' '+esc(r.pickedBy));
+  if(r.trackNote)info.push(esc(r.trackNote));
+  if(info.length)h+='<div style="font-size:12px;color:#333;margin-top:8px;line-height:1.5">'+info.join(' · ')+'</div>';
+  var btn='flex:1;min-height:40px;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;';
+  var b='';
+  if(mode==='office'){
+    if(st==='approved'){
+      b+='<button onclick="prOrderedModal(\''+r.id+'\')" style="'+btn+'background:#185FA5;color:#fff;border:none">'+t('prkMarkOrdered')+'</button>';
+      b+='<button onclick="prArrivedModal(\''+r.id+'\')" style="'+btn+'background:#fff;color:#185FA5;border:1px solid #185FA5">'+t('prkInStock')+'</button>';
+    } else if(st==='ordered'){
+      b+='<button onclick="prArrivedModal(\''+r.id+'\')" style="'+btn+'background:#3B6D11;color:#fff;border:none">'+t('prkMarkArrived')+'</button>';
+      b+='<button onclick="prOrderedModal(\''+r.id+'\')" style="'+btn+'background:#fff;color:#555;border:0.5px solid rgba(0,0,0,0.2)">'+t('prkEdit')+'</button>';
+    } else if(st==='arrived'){
+      b+='<button onclick="prPicked(\''+r.id+'\')" style="'+btn+'background:#fff;color:#3B6D11;border:1px solid #3B6D11">'+t('prkMarkPicked')+'</button>';
+    }
+  } else if(mode==='tech'&&st==='arrived'){
+    b+='<button onclick="prPicked(\''+r.id+'\')" style="'+btn+'background:#3B6D11;color:#fff;border:none">✓ '+t('prkGotIt')+'</button>';
+  }
+  if(b)h+='<div style="display:flex;gap:8px;margin-top:10px">'+b+'</div>';
+  return h+'</div>';
+}
+function prGet(id){return TECH_REQS.find(function(x){return x.id===id;});}
+function prOrderedModal(id){
+  var r=prGet(id);if(!r)return;
+  var inp='padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit';
+  oM(t('prkOrderedTitle')+' — '+r.part,
+    '<div class="fg"><label>'+t('prkVendor')+'</label><input id="prk-vendor" value="'+esc(r.vendor||'')+'" placeholder="FleetPride, TruckPro, dealer..." style="'+inp+'"></div>'
+    +'<div class="fg"><label>'+t('prkEta')+'</label><input id="prk-eta" type="date" value="'+esc(r.eta||'')+'" style="'+inp+'"></div>'
+    +'<div class="fg"><label>'+t('prkNote')+'</label><input id="prk-note" value="'+esc(r.trackNote||'')+'" placeholder="PO #, order #..." style="'+inp+'"></div>',
+    '<button class="btn bl" onclick="prSaveOrdered(\''+id+'\')"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function prSaveOrdered(id){
+  var r=prGet(id);if(!r)return;
+  r.vendor=gv('prk-vendor').trim();r.eta=gv('prk-eta');r.trackNote=gv('prk-note').trim();
+  if(prStage(r)!=='ordered')prLog(r,'ordered',r.vendor);
+  saveAll();cM();prRefresh();
+}
+function prArrivedModal(id){
+  var r=prGet(id);if(!r)return;
+  var inp='padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit';
+  var spots=['Parts shelf','Front counter','Tech bench','Parts room'];
+  oM(t('prkArrivedTitle')+' — '+r.part,
+    '<div class="fg"><label>'+t('prkWhere')+'</label><input id="prk-loc" value="'+esc(r.location||'')+'" placeholder="Parts shelf, bin #..." style="'+inp+'"></div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px">'+spots.map(function(s){return'<button type="button" class="btn xs" onclick="el(\'prk-loc\').value=this.textContent">'+s+'</button>';}).join('')+'</div>'
+    +'<label style="display:flex;align-items:center;gap:8px;font-size:13px"><input id="prk-sms" type="checkbox" checked style="width:20px;height:20px">'+t('prkTextTech')+'</label>',
+    '<button class="btn bl" onclick="prSaveArrived(\''+id+'\')"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="cM()">'+t('prCancel')+'</button>');
+}
+function prSaveArrived(id){
+  var r=prGet(id);if(!r)return;
+  r.location=gv('prk-loc').trim();
+  var txt=el('prk-sms')?el('prk-sms').checked:false;
+  prLog(r,'arrived',r.location);
+  saveAll();cM();
+  if(txt)prTextTech(r);
+  prRefresh();
+}
+function prTextTech(r){
+  var tc=getTechList().find(function(x){return x.name===r.techName;});
+  if(!tc||!tc.phone)return;
+  var digits=(tc.phone||'').replace(/\D/g,'');
+  var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
+  if(!tel)return;
+  var es=tc.lang==='es';
+  var msg=(es?'Llego tu parte: ':'Your part is here: ')+r.part+' x'+r.qty+(r.woTicket?(es?' (Orden #':' (SO #')+r.woTicket+')':'')+(r.location?(es?' — esta en: ':' — it\'s at: ')+r.location:'')+' — '+shop.name;
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})}).catch(function(){});
+}
+function prPicked(id){
+  var r=prGet(id);if(!r)return;
+  r.pickedBy=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  prLog(r,'picked','');
+  saveAll();prRefresh();
+}
+// Parts-guy / office list of everything approved but not picked up yet
+function prOpenList(){
+  return TECH_REQS.filter(function(r){var s=prStage(r);return s&&s!=='picked';})
+    .sort(function(a,b){var o={ordered:0,approved:1,arrived:2};var x=(prOverdue(b)?1:0)-(prOverdue(a)?1:0);return x||(o[prStage(a)]-o[prStage(b)]);});
+}
+function prOpenListHTML(){
+  var list=prOpenList();
+  var h='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">'+t('prkTrackTitle')+' ('+list.length+')</div>';
+  if(!list.length)return h+'<div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;color:#888;margin-bottom:10px">'+t('prkNone')+'</div>';
+  list.forEach(function(r){
+    h+='<div style="background:#fff;border-radius:10px 10px 0 0;padding:10px 12px 8px;border:0.5px solid rgba(0,0,0,0.08);border-bottom:none">'
+      +'<div style="font-size:14px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div>'
+      +'<div style="font-size:11px;color:#888">'+esc(r.techName)+(r.woTicket?' · SO #'+r.woTicket:'')+(r.jobDesc?' · '+esc(r.jobDesc):'')+'</div></div>'
+      +prTrackHTML(r,'office').replace('border-radius:10px;padding:10px 12px;margin:-2px 0 10px','border-radius:0 0 10px 10px;padding:10px 12px;margin:0 0 10px');
+  });
+  return h;
+}
+
 // Fires a real (no-tap-needed) text to whichever tech is flagged isParts, so
 // the parts guy hears about a need the moment it's logged instead of only
 // finding it next time he opens the app. Silent no-op if no parts guy is
@@ -9559,7 +9692,7 @@ function ppRender(){
   var pendingReq=TECH_REQS.filter(function(r){return r.status==='Pending'&&r.type!=='got';});
   var pendingGot=TECH_REQS.filter(function(r){return r.status==='Pending'&&r.type==='got';});
   var openReturns=RETURNS.filter(function(r){return r.status!=='Returned';});
-  var badges={needed:pendingReq.length+pendingGot.length,returns:openReturns.length,inventory:0,scan:0,insights:0};
+  var badges={needed:pendingReq.length+pendingGot.length+TECH_REQS.filter(function(r){return prStage(r)==='approved'||prOverdue(r);}).length,returns:openReturns.length,inventory:0,scan:0,insights:0};
   var tabs=[{k:'needed',l:'Needed'},{k:'returns',l:'Returns'},{k:'inventory',l:'Inventory'},{k:'scan',l:'Scan'},{k:'insights',l:'Insights'}];
   var h='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
   tabs.forEach(function(tab){
@@ -9600,6 +9733,7 @@ function ppNeededHTML(reqs,gots){
       +'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn xs bl" onclick="tpDecideYes(\''+r.id+'\')"><i class="ti ti-check"></i>Approve</button><button class="btn xs rd" onclick="tpDecideNo(\''+r.id+'\')"><i class="ti ti-x"></i>Deny</button></div>'
       +'</div>';
   });
+  h+=prOpenListHTML();
   h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">Receipts To Log ('+gots.length+')</div>';
   if(!gots.length)h+='<div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;color:#888">No parts receipts waiting.</div>';
   gots.forEach(function(r){
@@ -10239,6 +10373,7 @@ function rOwnerTechs(tab){
         +(r.reason?'<div style="font-size:12px;color:#888;margin-bottom:'+(r.status==='Pending'?'8':'0')+'px">'+esc(r.reason)+'</div>':'')
         +(r.status==='Pending'?'<div style="display:flex;gap:8px"><button onclick="tpDecideYes(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✓ Approve</button><button onclick="tpDecideNo(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✗ Deny</button></div>':'')
         +'</div>';
+      h+=prTrackHTML(r,'office');
     });
   }
   if(_ownerTechsTab==='codes'){
