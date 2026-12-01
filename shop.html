@@ -244,6 +244,32 @@ tr:last-child td{border-bottom:none}
 </div>
 
 <!-- TECH PORTAL -->
+<style id="ot-css">
+.ot-chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.ot-chip{border:0.5px solid rgba(0,0,0,0.15);background:#fff;color:#444;border-radius:18px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.ot-chip.on{background:#185FA5;color:#fff;border-color:#185FA5}
+.ot-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:rgba(0,0,0,0.08);font-size:11px;margin-left:3px}
+.ot-chip.on .ot-n{background:rgba(255,255,255,0.25)}
+.ot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+@media (max-width:600px){.ot-grid{grid-template-columns:1fr}}
+.ot-card{background:#fff;border-radius:12px;padding:12px 14px;border:0.5px solid rgba(0,0,0,0.1);box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.ot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.ot-title{font-size:15px;font-weight:700;line-height:1.3}
+.ot-sub{font-size:12px;color:#777;margin-top:2px;line-height:1.45}
+.ot-note{font-size:13px;color:#333;background:#f5f5f7;border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.45;white-space:pre-wrap}
+.ot-pill{border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.ot-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ot-btn{flex:1;min-height:36px;padding:7px 12px;border-radius:9px;border:0.5px solid rgba(0,0,0,0.18);background:#fff;color:#333;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ot-btn.pri{background:#185FA5;color:#fff;border-color:#185FA5}
+.ot-btn.ok{background:#EAF3DE;color:#27500A;border-color:#3B6D11}
+.ot-btn.no{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D}
+.ot-status{font-size:12px;border-radius:8px;padding:6px 10px;margin-top:8px;font-weight:600}
+.ot-empty{background:#fff;border-radius:12px;padding:22px;text-align:center;color:#888;font-size:14px;margin-bottom:12px}
+.ot-nbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FFF8E6;border:0.5px solid #E8C873;color:#5A4300;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.ot-nbar .ot-btn{flex:0 0 auto}
+.ot-nbar.on{background:#EAF3DE;border-color:#B8D79A;color:#27500A}
+.ot-nbar a{color:inherit;text-decoration:underline;cursor:pointer;margin-left:4px}
+</style>
 <style id="tp-mobile-css">
 /* Tech Portal: phone + tablet friendly */
 #tp-body{max-width:780px;margin:0 auto;box-sizing:border-box;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
@@ -10501,6 +10527,162 @@ function ppAiSend(){
   });
 }
 
+// ── OWNER "TECHS" PAGE: Parts / Findings / Codes ─────────
+// Inbox-style: each tab opens on what needs you, with filter chips for the
+// rest, cards laid out in a grid on the computer and stacked on a phone.
+var _otPartsF='',_otFindF='',_otCodesAll=false;
+function otWOinfo(woId,ticket){
+  var w=(woId!==undefined&&woId!==null&&WO[woId])?WO[woId]:WO.find(function(x){return x&&String(x.ticket)===String(ticket);});
+  return w||null;
+}
+function otChips(list,cur,fn){
+  return'<div class="ot-chips">'+list.map(function(c){
+    return'<button class="ot-chip'+(c.k===cur?' on':'')+'" onclick="'+fn+'(\''+c.k+'\')">'+c.l+(c.n!==undefined?' <span class="ot-n">'+c.n+'</span>':'')+'</button>';
+  }).join('')+'</div>';
+}
+function otWOline(w,ticket){
+  if(!w)return ticket?'SO #'+esc(String(ticket)):'';
+  return'<a onclick="vWO('+w.id+')" style="color:#185FA5;cursor:pointer;font-weight:600">SO #'+esc(String(w.ticket))+'</a> · '+esc(w.customer||'')+(w.vehicle?' · '+esc(w.vehicle):'');
+}
+// ---------- PARTS ----------
+function otPartsBuckets(){
+  var b={need:[],order:[],arrived:[],receipts:[],done:[]};
+  TECH_REQS.forEach(function(r){
+    if(r.type==='got'){(r.status==='Pending'?b.receipts:b.done).push(r);return;}
+    if(r.status==='Pending')b.need.push(r);
+    else if(r.status==='Approved'){var st=prStage(r);if(st==='picked')b.done.push(r);else if(st==='arrived')b.arrived.push(r);else b.order.push(r);}
+    else b.done.push(r);
+  });
+  return b;
+}
+function otPartsSet(k){_otPartsF=k;rOwnerTechs('parts');}
+function otPartsHTML(){
+  var b=otPartsBuckets();
+  if(!_otPartsF)_otPartsF=b.need.length?'need':b.receipts.length?'receipts':b.order.length?'order':b.arrived.length?'arrived':'need';
+  var h=otChips([{k:'need',l:'Needs approval',n:b.need.length},{k:'order',l:'To order / on order',n:b.order.length},{k:'arrived',l:'Arrived',n:b.arrived.length},{k:'receipts',l:'Receipts',n:b.receipts.length},{k:'done',l:'Done'}],_otPartsF,'otPartsSet');
+  var list=b[_otPartsF]||[];
+  if(_otPartsF==='done')list=list.slice(0,40);
+  if(!list.length)return h+'<div class="ot-empty"><i class="ti ti-circle-check"></i> Nothing here right now.</div>';
+  h+='<div class="ot-grid">';
+  list.forEach(function(r){
+    var w=otWOinfo(r.woId,r.woTicket);
+    if(r.type==='got'){
+      h+='<div class="ot-card" style="border-left:4px solid #534AB7">'
+        +'<div class="ot-top"><div class="ot-title"><i class="ti ti-receipt"></i> Parts receipt'+(r.parsed&&r.parsed.lines?' · '+r.parsed.lines.length+' item(s)':'')+'</div><span class="ot-pill" style="background:#EEEDFE;color:#3C3489">'+esc(r.status)+'</span></div>'
+        +'<div class="ot-sub">'+esc(r.techName)+' · '+esc(r.time||'')+(r.parsed&&r.parsed.vendor?' · '+esc(r.parsed.vendor):'')+'</div>'
+        +(r.customer?'<div class="ot-sub">For: '+esc(r.customer)+'</div>':'')
+        +(r.status==='Pending'?'<div class="ot-actions">'+(r.receiptPath?'<button class="ot-btn" onclick="ownerViewGotPhoto(\''+r.receiptPath+'\')"><i class="ti ti-photo"></i> Receipt</button>':'')+'<button class="ot-btn pri" onclick="ownerReviewGot(\''+r.id+'\')">Review &amp; log</button></div>':'')
+        +'</div>';
+      return;
+    }
+    var pc=r.priority==='Urgent'?['#FCEBEB','#A32D2D']:r.priority==='High'?['#FAEEDA','#633806']:['#E6F1FB','#0C447C'];
+    var sc=r.status==='Approved'?['#EAF3DE','#27500A']:r.status==='Denied'?['#FCEBEB','#A32D2D']:['#FAEEDA','#633806'];
+    h+='<div class="ot-card" style="border-left:4px solid '+(r.status==='Pending'?'#BA7517':r.status==='Denied'?'#A32D2D':'#185FA5')+'">'
+      +'<div class="ot-top"><div class="ot-title">'+esc(r.part)+' <span style="font-weight:400;color:#888">×'+esc(String(r.qty))+'</span></div>'
+      +'<div style="display:flex;gap:4px;flex-shrink:0"><span class="ot-pill" style="background:'+pc[0]+';color:'+pc[1]+'">'+esc(r.priority||'Normal')+'</span><span class="ot-pill" style="background:'+sc[0]+';color:'+sc[1]+'">'+esc(r.status)+'</span></div></div>'
+      +'<div class="ot-sub"><i class="ti ti-user"></i> '+esc(r.techName)+' · '+esc(r.time||'')+'</div>'
+      +'<div class="ot-sub">'+otWOline(w,r.woTicket)+(r.jobDesc?' · Job: '+esc(r.jobDesc):'')+'</div>'
+      +(r.reason?'<div class="ot-note">'+esc(r.reason)+'</div>':'')
+      +prReqExtraHTML(r)
+      +(r.status==='Denied'&&r.denyReason?'<div class="ot-sub" style="color:#A32D2D">Denied: '+esc(r.denyReason)+'</div>':'');
+    if(r.status==='Pending'){
+      h+='<div class="ot-actions"><button class="ot-btn ok" onclick="tpDecideYes(\''+r.id+'\')"><i class="ti ti-check"></i> Approve</button><button class="ot-btn no" onclick="tpDecideNo(\''+r.id+'\')"><i class="ti ti-x"></i> Deny</button></div>';
+    }
+    h+='</div>';
+    if(r.status==='Approved'){h=h.slice(0,-6)+'<div style="margin-top:10px">'+prTrackHTML(r,'office').replace('margin:-2px 0 10px','margin:0')+'</div></div>';}
+  });
+  return h+'</div>';
+}
+// ---------- FINDINGS ----------
+function otFindSet(k){_otFindF=k;rOwnerTechs('findings');}
+function otFindingsHTML(){
+  var b={act:[],wait:[],ans:[]};
+  TECH_FINDINGS.forEach(function(f,fi){var x={f:f,fi:fi};if(f.customerResponse)b.ans.push(x);else if(f.customerNotified)b.wait.push(x);else b.act.push(x);});
+  if(!_otFindF)_otFindF=b.act.length?'act':b.wait.length?'wait':'act';
+  var h=otChips([{k:'act',l:'Needs action',n:b.act.length},{k:'wait',l:'Waiting on customer',n:b.wait.length},{k:'ans',l:'Answered',n:b.ans.length}],_otFindF,'otFindSet');
+  var list=b[_otFindF];
+  if(!list.length)return h+'<div class="ot-empty"><i class="ti ti-circle-check"></i> Nothing here right now.</div>'+'<button onclick="expFindings()" class="btn xs"><i class="ti ti-download"></i> Export Findings Report</button>';
+  h+='<div class="ot-grid">';
+  list.forEach(function(x){
+    var f=x.f,fi=x.fi;
+    var sv=f.severity==='Safety'?['#FCEBEB','#A32D2D']:f.severity==='Major'?['#FAEEDA','#633806']:['#E6F1FB','#0C447C'];
+    var w=otWOinfo(f.woId,f.woTicket);
+    h+='<div class="ot-card" style="border-left:4px solid '+sv[1]+'">'
+      +'<div class="ot-top"><div class="ot-title">'+esc(f.customer||'')+(f.vehicle?' <span style="font-weight:400;color:#888">· '+esc(f.vehicle)+'</span>':'')+'</div><span class="ot-pill" style="background:'+sv[0]+';color:'+sv[1]+'">'+esc(f.severity||'')+'</span></div>'
+      +'<div class="ot-sub"><i class="ti ti-user"></i> '+esc(f.techName||'')+' · '+esc(f.submittedAt||'')+'</div>'
+      +'<div class="ot-sub">'+otWOline(w,f.woTicket)+'</div>'
+      +'<div class="ot-note">'+esc(f.description||'')+'</div>'
+      +(f.photos&&f.photos.length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">'+f.photos.map(function(src){return'<img src="'+esc(src)+'" onclick="window.open(this.src,\'_blank\')" style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0">';}).join('')+'</div>':'');
+    if(f.customerResponse){
+      var ok=f.customerResponse==='Approved';
+      h+='<div class="ot-status" style="background:'+(ok?'#EAF3DE':f.customerResponse==='Denied'?'#FCEBEB':'#f5f5f7')+';color:'+(ok?'#27500A':f.customerResponse==='Denied'?'#A32D2D':'#666')+'">Customer: '+esc(f.customerResponse)+' · '+esc(f.customerResponseAt||'')+'</div>';
+    } else {
+      var cx=w?CUST.find(function(c){return c.name===w.customer;}):null;
+      var ph=cx?cx.phone:(w?w.phone||'':'');
+      if(!f.customerNotified){
+        h+='<div class="ot-actions">'+(ph?'<button class="ot-btn pri" onclick="notifyFindingCustomer('+fi+')"><i class="ti ti-message"></i> Text customer</button>':'')+'<button class="ot-btn" onclick="markFindingNotified('+fi+')"><i class="ti ti-phone"></i> I told them</button></div>';
+      } else {
+        h+='<div class="ot-status" style="background:#FAEEDA;color:#633806">Customer notified '+esc(f.customerNotifiedAt||'')+' — their answer:</div>';
+      }
+      if(f.customerNotified||!ph){
+        h+='<div class="ot-actions"><button class="ot-btn ok" onclick="recFindingResp('+fi+',\'approved\')">Approved</button><button class="ot-btn no" onclick="recFindingResp('+fi+',\'denied\')">Denied</button><button class="ot-btn" onclick="recFindingResp('+fi+',\'noreply\')">No reply</button></div>';
+      }
+    }
+    h+='</div>';
+  });
+  h+='</div><button onclick="expFindings()" class="btn xs" style="margin-top:6px"><i class="ti ti-download"></i> Export Findings Report</button>';
+  return h;
+}
+// ---------- DIAG CODES ----------
+function otCodesSet(k){_otCodesAll=(k==='all');rOwnerTechs('codes');}
+function otCodesHTML(){
+  var ids=Object.keys(TECH_CODES).filter(function(id){return TECH_CODES[id]&&TECH_CODES[id].length&&WO[parseInt(id,10)];});
+  var openIds=ids.filter(function(id){var w=WO[parseInt(id,10)];return w&&!w.deleted&&w.status!=='Completed'&&w.status!=='Invoiced'&&w.status!=='Closed';});
+  var h=otChips([{k:'open',l:'Open jobs',n:openIds.length},{k:'all',l:'All',n:ids.length}],_otCodesAll?'all':'open','otCodesSet');
+  var list=(_otCodesAll?ids:openIds).sort(function(a,b){return (WO[b].ticket||0)-(WO[a].ticket||0);});
+  if(!list.length)return h+'<div class="ot-empty"><i class="ti ti-circle-check"></i> No diagnostic codes on '+(_otCodesAll?'any':'open')+' jobs.</div>';
+  h+='<div class="ot-grid">';
+  list.forEach(function(id){
+    var w=WO[parseInt(id,10)],codes=TECH_CODES[id];
+    h+='<div class="ot-card" style="border-left:4px solid #534AB7">'
+      +'<div class="ot-top"><div class="ot-title">'+esc(w.customer||'')+'</div><span class="ot-pill" style="background:#EEEDFE;color:#3C3489">'+codes.length+' code'+(codes.length>1?'s':'')+'</span></div>'
+      +'<div class="ot-sub">'+otWOline(w,w.ticket)+'</div>'
+      +(w.complaint?'<div class="ot-sub">Complaint: '+esc(w.complaint)+'</div>':'');
+    codes.forEach(function(c){
+      var veh=(w.vehicle||'').replace(/'/g,'');
+      h+='<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:0.5px solid rgba(0,0,0,0.08);margin-top:6px">'
+        +'<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700;letter-spacing:.3px">'+esc(c.code)+'</div>'
+        +'<div style="font-size:12px;color:#666">'+(c.note?esc(c.note)+' · ':'')+esc(c.tech||'')+(c.time?' · '+esc(c.time):'')+'</div></div>'
+        +'<button class="ot-btn" style="flex:0 0 auto" onclick="aiDiagCodeBtn(\''+esc(String(c.code)).replace(/'/g,'')+'\',\''+esc(veh)+'\',\'\')"><i class="ti ti-sparkles"></i> AI explain</button></div>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+// ---------- Computer notifications ----------
+function deskNotifyOn(){return typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('mt-desk-notif')!=='off';}
+function deskNotifyAsk(){
+  if(typeof Notification==='undefined'){alert('This browser does not support notifications. Use Chrome or Edge on the computer.');return;}
+  Notification.requestPermission().then(function(p){
+    try{localStorage.setItem('mt-desk-notif',p==='granted'?'on':'off');}catch(e){}
+    if(p==='granted'){deskNotify('Notifications are on','You’ll get a pop-up here for parts requests, findings, codes and parts arriving.');}
+    else alert('Notifications are blocked for this site. Click the lock icon next to the web address and set Notifications to Allow.');
+    if(curP==='t')rOwnerTechs();
+  });
+}
+function deskNotifyOff(){try{localStorage.setItem('mt-desk-notif','off');}catch(e){}if(curP==='t')rOwnerTechs();}
+function deskNotify(title,body,target){
+  try{if(typeof tpChime==='function')tpChime();}catch(e){}
+  if(!deskNotifyOn())return;
+  try{var n=new Notification(title,{body:body,tag:'mt-'+(target||'x')+'-'+Date.now(),icon:'https://mttruckandtrailerrepair.com/favicon.ico'});
+    n.onclick=function(){try{window.focus();}catch(e){}if(target){goP('t');rOwnerTechs(target);}n.close();};}catch(e){}
+}
+function otNotifBarHTML(){
+  if(typeof Notification==='undefined')return'';
+  if(deskNotifyOn())return'<div class="ot-nbar on"><i class="ti ti-bell-ringing"></i> Computer notifications are on for this browser. <a onclick="deskNotifyOff()">Turn off</a></div>';
+  return'<div class="ot-nbar"><i class="ti ti-bell"></i> Get a pop-up on this computer when a tech requests parts, reports a finding or logs a code. <button class="ot-btn pri" onclick="deskNotifyAsk()">Turn on notifications</button></div>';
+}
+
 var _ownerTechsTab='live';
 function ownerTabClick(t){rOwnerTechs(t);}
 function rOwnerTechs(tab){
@@ -10511,7 +10693,8 @@ function rOwnerTechs(tab){
   var h='';
   // Sub-tabs
   var pendingFindings=TECH_FINDINGS.filter(function(f){return !f.customerResponse&&!f.customerNotified;});
-  var tabs=[{k:'live',l:'Live Status'},{k:'timesheet',l:'Timesheet'},{k:'history',l:'Job History'},{k:'findings',l:'Findings'+(pendingFindings.length?' ('+pendingFindings.length+')':'')},{k:'parts',l:'Parts Requests'+(pending.length?' ('+pending.length+')':'')},{k:'codes',l:'Diag Codes'}];
+  var tabs=[{k:'live',l:'Live Status'},{k:'timesheet',l:'Timesheet'},{k:'history',l:'Job History'},{k:'findings',l:'Findings'+(pendingFindings.length?' ('+pendingFindings.length+')':'')},{k:'parts',l:'Parts Requests'+(pending.length?' ('+pending.length+')':'')},{k:'codes',l:'Diag Codes'+(function(){var n=0;Object.keys(TECH_CODES).forEach(function(id){var w=WO[parseInt(id,10)];if(w&&!w.deleted&&w.status!=='Completed'&&w.status!=='Invoiced'&&TECH_CODES[id])n+=TECH_CODES[id].length;});return n?' ('+n+')':'';})()}];
+  h+=otNotifBarHTML();
   h+='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
   tabs.forEach(function(tab){
     var active=_ownerTechsTab===tab.k;
@@ -10601,58 +10784,7 @@ function rOwnerTechs(tab){
       });
     }
   }
-  if(_ownerTechsTab==='findings'){
-    if(!TECH_FINDINGS.length){
-      h+='<div class="card" style="font-size:13px;color:#888">No additional findings reported yet.</div>';
-    } else {
-      TECH_FINDINGS.forEach(function(f,fi){
-        var sevColor=f.severity==='Safety'?{bg:'#FCEBEB',c:'#501313',border:'#A32D2D'}:f.severity==='Major'?{bg:'#FAEEDA',c:'#633806',border:'#BA7517'}:{bg:'#E6F1FB',c:'#0C447C',border:'#185FA5'};
-        var statusTxt=f.customerResponse?'Customer '+f.customerResponse+' — '+f.customerResponseAt:f.customerNotified?'Notified customer '+f.customerNotifiedAt+' — awaiting response':'Not yet sent to customer';
-        var statusBg=f.customerResponse==='Denied'?'#FCEBEB':f.customerResponse==='Approved'?'#EAF3DE':f.customerNotified?'#FAEEDA':'#f5f5f7';
-        var statusTxtC=f.customerResponse==='Denied'?'#A32D2D':f.customerResponse==='Approved'?'#3B6D11':f.customerNotified?'#BA7517':'#888';
-        h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;border:0.5px solid rgba(0,0,0,0.1);border-left:3px solid '+sevColor.border+'">'
-          +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px">'
-          +'<div><span style="background:'+sevColor.bg+';color:'+sevColor.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:600">'+esc(f.severity)+'</span>'
-          +'<span style="font-size:11px;color:#888;margin-left:8px">'+esc(f.techName)+' · SO #'+f.woTicket+'</span></div>'
-          +'<span style="font-size:11px;color:#888">'+f.submittedAt+'</span>'
-          +'</div>'
-          +'<div style="font-size:13px;font-weight:500;margin-bottom:4px">'+esc(f.customer)+' — '+esc(f.vehicle)+'</div>'
-          +'<div style="font-size:13px;color:#555;margin-bottom:8px;padding:8px;background:#f5f5f7;border-radius:6px">'+esc(f.description)+'</div>'
-          +(f.photos&&f.photos.length?'<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px">'+f.photos.map(function(src){return'<img src="'+esc(src)+'" style="width:80px;height:80px;object-fit:cover;border-radius:6px;flex-shrink:0">';}).join('')+'</div>':'')
-          +'<div style="font-size:11px;padding:5px 8px;border-radius:6px;background:'+statusBg+';color:'+statusTxtC+';margin-bottom:8px">'+statusTxt+'</div>';
-        if(!f.customerResponse){
-          // Notify customer button
-          var w2=WO.find(function(wo){return wo.id===f.woId;});
-          var cx2=w2?CUST.find(function(cc){return cc.name===w2.customer;}):null;
-          var custPh=cx2?cx2.phone:(w2?w2.phone||'':'');
-          if(!f.customerNotified){
-            h+='<div style="display:flex;gap:8px;margin-bottom:6px">';
-            if(custPh){
-              h+='<button onclick="notifyFindingCustomer(this.dataset.fi)" data-fi="'+fi+'" style="flex:1;padding:8px;background:#185FA5;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit"><i class="ti ti-message"></i> Text Customer</button>';
-            }
-            h+='<button onclick="markFindingNotified(this.dataset.fi)" data-fi="'+fi+'" style="flex:1;padding:8px;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">Mark Notified</button>';
-            h+='</div>';
-          }
-          if(f.customerNotified||!custPh){
-            h+='<div style="font-size:12px;font-weight:600;color:#888;margin-bottom:5px">Customer Response:</div>'
-              +'<div style="display:flex;gap:8px">'
-              +'<button onclick="recFindingResp(this.dataset.fi,this.dataset.resp)" data-fi="'+fi+'" data-resp="approved" style="flex:1;padding:8px;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✓ Approved</button>'
-              +'<button onclick="recFindingResp(this.dataset.fi,this.dataset.resp)" data-fi="'+fi+'" data-resp="denied" style="flex:1;padding:8px;background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✗ Denied</button>'
-              +'<button onclick="recFindingResp(this.dataset.fi,this.dataset.resp)" data-fi="'+fi+'" data-resp="noreply" style="flex:1;padding:8px;background:#f5f5f7;color:#888;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit">No Reply</button>'
-              +'</div>';
-          }
-        } else {
-          h+='<div style="font-size:11px;color:#888;font-style:italic">'+
-            (f.customerResponse==='Denied'?'⚠️ Customer was notified and denied this work. Record saved for warranty reference.':
-             f.customerResponse==='Approved'?'✓ Customer approved — proceed with work.':
-             '📋 No response received. Documented for records.')
-            +'</div>';
-        }
-        h+='</div>';
-      });
-    }
-    h+='<button onclick="expFindings()" class="btn xs" style="margin-bottom:12px"><i class="ti ti-download"></i> Export Findings Report</button>';
-  }
+  if(_ownerTechsTab==='findings'){h+=otFindingsHTML();}
     if(_ownerTechsTab==='history'){
     var completedWOs=activeWO().filter(function(w){return w.completedBy;});
     var filterTech=el('hist-filter')?el('hist-filter').value:'';
@@ -10708,45 +10840,8 @@ function rOwnerTechs(tab){
       });
     }
   }
-    if(_ownerTechsTab==='parts'){
-    if(!TECH_REQS.length)h+='<div class="card" style="font-size:13px;color:#888">No parts requests yet</div>';
-    TECH_REQS.forEach(function(r){
-      if(r.type==='got'){
-        var gs=r.status==='Pending'?{bg:'#EEEDFE',c:'#3C3489',bar:'#534AB7'}:{bg:'#EAF3DE',c:'#27500A',bar:'#3B6D11'};
-        h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)'+(r.status==='Pending'?';border-left:3px solid '+gs.bar:'')+'">'
-          +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">'
-          +'<div><div style="font-size:13px;font-weight:600"><i class="ti ti-package"></i> Parts received'+(r.parsed&&r.parsed.lines?' \u00B7 '+r.parsed.lines.length+' item(s)':'')+'</div>'
-          +'<div style="font-size:11px;color:#888">'+_rcEsc(r.techName)+(r.woTicket?' \u00B7 SO #'+r.woTicket:'')+(r.truck?' \u00B7 '+_rcEsc(r.truck):'')+' \u00B7 '+r.time+'</div></div>'
-          +'<span style="background:'+gs.bg+';color:'+gs.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'
-          +((r.parsed&&r.parsed.vendor)?'<div style="font-size:12px;color:#888;margin-bottom:4px">'+_rcEsc(r.parsed.vendor)+(r.parsed.invoice?' \u00B7 Inv '+_rcEsc(r.parsed.invoice):'')+'</div>':'')
-          +(r.customer?'<div style="font-size:12px;color:#0C447C;background:#E6F1FB;display:inline-block;padding:2px 8px;border-radius:10px;margin-bottom:8px"><i class="ti ti-user"></i> For: '+_rcEsc(r.customer)+'</div>':'')
-          +(r.status==='Pending'?'<div style="display:flex;gap:8px">'+(r.receiptPath?'<button onclick="ownerViewGotPhoto(this.dataset.p)" data-p="'+r.receiptPath+'" class="btn xs">View receipt</button>':'')+'<button onclick="ownerReviewGot(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#534AB7;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Review &amp; route</button></div>':(r.receiptPath?'<button onclick="ownerViewGotPhoto(this.dataset.p)" data-p="'+r.receiptPath+'" class="btn xs">View receipt</button>':''))
-          +'</div>';
-        return;
-      }
-      var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};
-      var pc=r.priority==='High'?{bg:'#FAEEDA',c:'#633806'}:r.priority==='Urgent'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#E6F1FB',c:'#0C447C'};
-      h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)'+(r.status==='Pending'?';border-left:3px solid #BA7517':'')+'">'
-        +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">'
-        +'<div><div style="font-size:13px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div>'
-        +'<div style="font-size:11px;color:#888">'+esc(r.techName)+' · WO #'+r.woTicket+' · '+r.time+'</div></div>'
-        +'<div style="display:flex;gap:4px"><span style="background:'+pc.bg+';color:'+pc.c+';border-radius:6px;padding:2px 6px;font-size:10px;font-weight:500">'+r.priority+'</span><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div></div>'
-        +(r.reason?'<div style="font-size:12px;color:#888;margin-bottom:'+(r.status==='Pending'?'8':'0')+'px">'+esc(r.reason)+'</div>':'')
-        +(r.partNum||(r.photos&&r.photos.length)?'<div style="margin-bottom:8px">'+prReqExtraHTML(r)+'</div>':'')
-        +(r.status==='Pending'?'<div style="display:flex;gap:8px"><button onclick="tpDecideYes(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#EAF3DE;color:#27500A;border:1px solid #3B6D11;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✓ Approve</button><button onclick="tpDecideNo(this.dataset.rid)" data-rid="'+r.id+'" style="flex:1;padding:7px 0;background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit">✗ Deny</button></div>':'')
-        +'</div>';
-      h+=prTrackHTML(r,'office');
-    });
-  }
-  if(_ownerTechsTab==='codes'){
-    var codeWOs=Object.keys(TECH_CODES).filter(function(id){return TECH_CODES[id]&&TECH_CODES[id].length;});
-    if(!codeWOs.length)h+='<div class="card" style="font-size:13px;color:#888">No diagnostic codes logged yet</div>';
-    codeWOs.forEach(function(wId){
-      var w=WO[parseInt(wId,10)];if(!w)return;
-      var codes=TECH_CODES[wId];
-      h+='<div class="card" style="border-left:3px solid #534AB7"><div style="font-size:12px;font-weight:600;color:#3C3489;margin-bottom:4px">#'+w.ticket+' — '+esc(w.customer)+'</div>'+codes.map(function(code){return'<div style="font-size:13px;font-weight:600;color:#534AB7">'+esc(code.code)+'<span style="font-weight:400;color:#888;font-size:12px;margin-left:6px">'+esc(code.note)+'</span><span style="color:#aaa;font-size:11px;margin-left:6px">'+esc(code.tech)+'</span></div>';}).join('')+'</div>';
-    });
-  }
+  if(_ownerTechsTab==='parts'){h+=otPartsHTML();}
+  if(_ownerTechsTab==='codes'){h+=otCodesHTML();}
   h+='<div style="height:20px"></div>';
   el('pg-body').innerHTML=h;
   updTechBadge();
@@ -11071,7 +11166,13 @@ function startBackgroundPoll(){
   _pollInterval=setInterval(function(){checkForUpdates();},15000);
 }
 
+function otSnap(){
+  var st={};TECH_REQS.forEach(function(r){st[r.id]=r.status+'|'+(r.stage||'');});
+  var codes=0;Object.keys(TECH_CODES).forEach(function(k){codes+=(TECH_CODES[k]||[]).length;});
+  return{st:st,codes:codes,finds:TECH_FINDINGS.length};
+}
 async function checkForUpdates(){
+  var _snap0=otSnap(),_deskMsgs=[];
   try{
     // Re-fetch just the dynamic data silently
     var r1=await dbL('mttr-tech-reqs');
@@ -11093,6 +11194,32 @@ async function checkForUpdates(){
         _lastReqCount=pendingNow;
       }
     }
+    if(r1.ok&&r1.value){
+      try{
+        var nr1=JSON.parse(r1.value);
+        nr1.forEach(function(r){
+          var was=_snap0.st[r.id];
+          if(!was){
+            if(r.type==='got')_deskMsgs.push(['Parts receipt from '+r.techName,'Snapped a receipt'+(r.customer?' for '+r.customer:'')+'. Review and log it.','parts']);
+            else if(r.status==='Pending')_deskMsgs.push(['Parts request — '+r.techName,r.part+' ×'+r.qty+(r.woTicket?' for SO #'+r.woTicket:'')+(r.priority&&r.priority!=='Normal'?' ('+r.priority+')':''),'parts']);
+          } else if(was!==r.status+'|'+(r.stage||'')){
+            if(r.stage==='arrived'&&was.indexOf('|arrived')===-1)_deskMsgs.push(['Part arrived',r.part+' ×'+r.qty+' for '+r.techName+(r.location?' — '+r.location:''),'parts']);
+            else if(r.stage==='picked'&&was.indexOf('|picked')===-1)_deskMsgs.push(['Part picked up',r.techName+' picked up '+r.part,'parts']);
+          }
+        });
+        if(JSON.stringify(nr1)!==JSON.stringify(TECH_REQS)){TECH_REQS=nr1;updTechBadge();}
+      }catch(e){}
+    }
+    if(r2.ok&&r2.value){
+      try{var nf2=JSON.parse(r2.value);if(nf2.length>_snap0.finds){var lf=nf2[0]||{};_deskMsgs.push(['New finding — '+(lf.techName||'tech'),(lf.severity?lf.severity+': ':'')+(lf.description||'').slice(0,120)+(lf.woTicket?' (SO #'+lf.woTicket+')':''),'findings']);}}catch(e){}
+    }
+    try{
+      var rc=await dbL('mttr-tech-codes');
+      if(rc.ok&&rc.value){var nc=JSON.parse(rc.value);var cnt=0,last=null,lastWo=null;Object.keys(nc).forEach(function(k){cnt+=(nc[k]||[]).length;});
+        if(cnt>_snap0.codes){Object.keys(nc).forEach(function(k){var o=TECH_CODES[k]||[];if((nc[k]||[]).length>o.length){last=nc[k][nc[k].length-1];lastWo=WO[parseInt(k,10)];}});
+          _deskMsgs.push(['Diag code logged'+(last&&last.tech?' — '+last.tech:''),(last?last.code+(last.note?' ('+last.note+')':''):'New code')+(lastWo?' on SO #'+lastWo.ticket+' · '+(lastWo.customer||''):''),'codes']);}
+        if(JSON.stringify(nc)!==JSON.stringify(TECH_CODES))TECH_CODES=nc;}
+    }catch(e){}
     if(r2.ok&&r2.value){
       var newFinds=JSON.parse(r2.value);
       var pendingNow2=newFinds.filter(function(f){return !f.customerResponse&&!f.customerNotified;}).length;
@@ -11133,6 +11260,10 @@ async function checkForUpdates(){
         NOTIFS=newNotifs;
         updNotifBell();
       }
+    }
+    if(_deskMsgs.length){
+      _deskMsgs.slice(0,3).forEach(function(m){deskNotify(m[0],m[1],m[2]);});
+      if(curP==='t'){var ae=document.activeElement;if(!(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'))&&!(el('MOD')&&el('MOD').style.display==='block'))rOwnerTechs();}
     }
     if(msgs.length){
       showNotif(msgs.join(' · '), msgs[0].includes('parts')?'parts':msgs[0].includes('finding')?'findings':msgs[0].includes('ROAD')?'w':msgs[0].includes('appointment')||msgs[0].includes('Appointment')?'a':'live');
