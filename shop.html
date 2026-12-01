@@ -1940,6 +1940,7 @@ function woProgressHTML(id){
   // parts
   if(reqs.length){
     h+='<div style="'+sec+'">Parts</div>';
+    var _prSeen={};
     reqs.forEach(function(r){
       var st=prStage(r);
       var where=r.status==='Pending'?'<span style="color:#BA7517;font-weight:600">Needs your approval</span>'
@@ -1950,6 +1951,10 @@ function woProgressHTML(id){
         :st==='picked'?'<span style="color:#888">Picked up by '+esc(r.pickedBy||r.techName)+'</span>':esc(r.status);
       h+='<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.07)">'
         +'<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">×'+esc(String(r.qty))+'</span>'+(r.partNum?' <span style="font-weight:400;color:#888">#'+esc(r.partNum)+'</span>':'')+'</div>'
+        +(r.jobDesc?'<div style="font-size:11px;color:#185FA5">For: '+esc(r.jobDesc)+'</div>':'')
+        +(function(){var gk=r.groupId||r.id;if(_prSeen[gk])return'';_prSeen[gk]=1;
+          return(r.reason?'<div style="font-size:12px;color:#333;background:#f5f5f7;border-radius:6px;padding:5px 8px;margin:4px 0;white-space:pre-wrap">'+esc(r.reason)+'</div>':'')
+            +((r.photos&&r.photos.length)?'<div style="display:flex;gap:6px;overflow-x:auto;margin:4px 0">'+r.photos.map(function(u){return'<img src="'+esc(u)+'" onclick="window.open(this.src,\'_blank\')" style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0;border:0.5px solid rgba(0,0,0,0.1)">';}).join('')+'</div>':'');})()
         +'<div style="font-size:12px">'+where+'</div></div>';
       if(r.status==='Pending')h+='<button class="btn xs" style="background:#EAF3DE;color:#27500A;border:1px solid #3B6D11" onclick="woAct('+id+',\'tpDecideYes\',\''+r.id+'\')">Approve</button><button class="btn xs" style="background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D" onclick="woAct('+id+',\'tpDecideNo\',\''+r.id+'\')">Deny</button>';
       else if(st==='approved')h+='<button class="btn xs" onclick="woAct('+id+',\'prOrderedModal\',\''+r.id+'\')">Ordered</button><button class="btn xs" onclick="woAct('+id+',\'prArrivedModal\',\''+r.id+'\')">In stock</button>';
@@ -9387,7 +9392,7 @@ function tpRenderWO(){
     h+=prfFormHTML(w);
     if(wReqs.length){
       h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:4px 0 7px">Submitted ('+wReqs.length+')</div>';
-      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+r.reason+'</div>':'')+(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';h+=prTrackHTML(r,'tech');});
+      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+esc(r.reason)+'</div>':'')+((r.photos&&r.photos.length)?'<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">'+r.photos.map(function(u){return'<img src="'+esc(u)+'" onclick="window.open(this.src,\'_blank\')" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0">';}).join('')+'</div>':'')+(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';h+=prTrackHTML(r,'tech');});
     }
   }
   if(TP_TAB==='ai'){h+=tpAIPanelHTML(w);}
