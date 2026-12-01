@@ -2189,7 +2189,29 @@ function selP(wid,idx,pn,desc,cost){
 // Job-based work order line editor: parts nest under each job's labor line
 // (WO[id].jobs), flat fees live in WO[id].extras. Mirrors bLns/rLns/srchP/selP
 // but with an extra job index. Old-format WOs (WO[id].lines) are untouched.
-function rJobLns(id){
+// While someone is typing in a box on the job list, don't rebuild the list
+// (that kicks the cursor out after one key). Just refresh the numbers.
+function rJobVals(id){
+  var w=WO[id];if(!w)return;var a=document.activeElement;
+  function setT(eid,v){var x=el(eid);if(x)x.textContent=v;}
+  function setV(eid,v){var x=el(eid);if(x&&x!==a)x.value=v;}
+  (w.jobs||[]).forEach(function(j,ji){
+    setT('wjl-'+id+'-'+ji,fm(j.laborSubtotal));
+    (j.parts||[]).forEach(function(p,pi){
+      setT('wjpt-'+id+'-'+ji+'-'+pi,fm(p.subtotal));
+      setV('wjsell-'+id+'-'+ji+'-'+pi,p.sell||0);
+      setV('wjmk-'+id+'-'+ji+'-'+pi,p.markup!==undefined?p.markup:shop.markup);
+    });
+    var st=el('wjst-'+id+'-'+ji);
+    if(st){var dec=jobApprEff(w,j)==='declined';st.innerHTML=dec?'<s>'+fm(j.subtotal)+'</s> \u00b7 '+t('apDeclNotBilled'):t('jbJobSubtotal')+': '+fm(j.subtotal);}
+  });
+  (w.extras||[]).forEach(function(x,i){setT('wjxt-'+id+'-'+i,fm(x.subtotal));});
+  var ab=el('wap'+id);if(ab)ab.innerHTML=apprBannerHTML(id);
+  rCS(id);
+}
+function rJobLns(id,force){
+  var a=document.activeElement,e0=el('wjb'+id),ee0=el('wje'+id);
+  if(!force&&a&&a.tagName==='INPUT'&&a.type!=='checkbox'&&((e0&&e0.contains(a))||(ee0&&ee0.contains(a)))){rJobVals(id);return;}
   var e=el('wjb'+id);if(e)e.innerHTML=bJobLns(id);
   var ab=el('wap'+id);if(ab)ab.innerHTML=apprBannerHTML(id);
   var ee=el('wje'+id);if(ee)ee.innerHTML=bJobExtras(id);
@@ -2224,7 +2246,7 @@ function bJobLns(id){
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px"><input class="li" type="number" step="0.5" value="'+(j.hrs||1)+'" style="width:55px" oninput="WO['+id+'].jobs['+ji+'].hrs=parseFloat(this.value)||0;jobRecalc('+id+','+ji+');rJobLns('+id+')"><span style="font-size:11px;color:#888">hrs @ $</span>'
       +'<input class="li" type="number" value="'+(j.rate||shop.laborRate)+'" style="width:60px" oninput="WO['+id+'].jobs['+ji+'].rate=parseFloat(this.value)||0;jobRecalc('+id+','+ji+');rJobLns('+id+')">'
       +'<label style="font-size:10px;color:#888;display:flex;align-items:center;gap:3px"><input type="checkbox" '+(j.tax!==false?'checked':'')+' onchange="WO['+id+'].jobs['+ji+'].tax=this.checked;rJobLns('+id+')">'+t('jbTax')+'</label>'
-      +'<span style="margin-left:auto;font-weight:700;font-size:12px;color:#888">'+fm(j.laborSubtotal)+'</span></div>';
+      +'<span id="wjl-'+id+'-'+ji+'" style="margin-left:auto;font-weight:700;font-size:12px;color:#888">'+fm(j.laborSubtotal)+'</span></div>';
     h+='<div style="padding-left:14px;border-left:2px solid #E6F1FB;margin-bottom:6px">';
     (j.parts||[]).forEach(function(p,pi){
       h+='<div style="background:#FBF4E6;border-radius:8px;padding:7px;margin-bottom:6px">'
@@ -2234,15 +2256,15 @@ function bJobLns(id){
         +'<input class="li" value="'+esc(p.desc||'')+'" placeholder="'+t('jbPartDescPlaceholder')+'" style="flex:1" oninput="WO['+id+'].jobs['+ji+'].parts['+pi+'].desc=this.value">'
         +'<button onclick="WO['+id+'].jobs['+ji+'].parts.splice('+pi+',1);jobRecalc('+id+','+ji+');rJobLns('+id+')" class="btn rd xs">×</button></div>'
         +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:5px"><span style="font-size:10px;color:#888">'+t('jbCost')+' $</span><input class="li" type="number" step="0.01" value="'+(p.cost||0)+'" style="width:60px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.cost=parseFloat(this.value)||0;if(!P._mkMan)P.markup=getMarkup(P.cost);P.sell=+(P.cost*(1+(P.markup||0)/100)).toFixed(2);P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')">'
-        +'<span style="font-size:10px;color:#888">'+t('jbMarkup')+' %</span><input class="li" type="number" value="'+(p.markup!==undefined?p.markup:shop.markup)+'" style="width:44px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.markup=parseFloat(this.value)||0;P._mkMan=true;P.sell=+((P.cost||0)*(1+P.markup/100)).toFixed(2);P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')"></div>'
+        +'<span style="font-size:10px;color:#888">'+t('jbMarkup')+' %</span><input class="li" type="number" id="wjmk-'+id+'-'+ji+'-'+pi+'" value="'+(p.markup!==undefined?p.markup:shop.markup)+'" style="width:44px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.markup=parseFloat(this.value)||0;P._mkMan=true;P.sell=+((P.cost||0)*(1+P.markup/100)).toFixed(2);P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')"></div>'
         +'<div style="display:flex;gap:6px;align-items:center"><input class="li" type="number" min="1" value="'+(p.qty||1)+'" style="width:45px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.qty=parseFloat(this.value)||0;P.subtotal=+(P.qty*(P.sell||0)).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')"><span style="font-size:11px;color:#888">× $</span>'
-        +'<input class="li" type="number" step="0.01" value="'+(p.sell||0)+'" style="width:65px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.sell=parseFloat(this.value)||0;P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')">'
+        +'<input class="li" type="number" step="0.01" id="wjsell-'+id+'-'+ji+'-'+pi+'" value="'+(p.sell||0)+'" style="width:65px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.sell=parseFloat(this.value)||0;P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')">'
         +'<label style="font-size:10px;color:#888;display:flex;align-items:center;gap:3px;margin-left:6px"><input type="checkbox" '+(p.tax!==false?'checked':'')+' onchange="WO['+id+'].jobs['+ji+'].parts['+pi+'].tax=this.checked;rJobLns('+id+')">'+t('jbTax')+'</label>'
-        +'<span style="margin-left:auto;font-weight:700;font-size:12px">'+fm(p.subtotal)+'</span></div></div>';
+        +'<span id="wjpt-'+id+'-'+ji+'-'+pi+'" style="margin-left:auto;font-weight:700;font-size:12px">'+fm(p.subtotal)+'</span></div></div>';
     });
     h+='<button class="btn xs" onclick="var J=WO['+id+'].jobs['+ji+'];J.parts=J.parts||[];J.parts.push({partNum:\'\',desc:\'\',cost:0,markup:shop.markup,qty:1,sell:0,tax:true,subtotal:0});rJobLns('+id+')" style="background:#fff;border:1px dashed #BA7517;color:#8a5a00"><i class="ti ti-plus"></i>'+t('jbAddPart')+'</button>';
     h+='</div>';
-    h+='<div style="text-align:right;font-size:11px;font-weight:700;color:'+(_as==='declined'?'#A32D2D':'#185FA5')+';border-top:0.5px solid var(--bd);padding-top:5px">'+(_as==='declined'?'<s>'+fm(j.subtotal)+'</s> \u00b7 '+t('apDeclNotBilled'):t('jbJobSubtotal')+': '+fm(j.subtotal))+'</div>';
+    h+='<div id="wjst-'+id+'-'+ji+'" style="text-align:right;font-size:11px;font-weight:700;color:'+(_as==='declined'?'#A32D2D':'#185FA5')+';border-top:0.5px solid var(--bd);padding-top:5px">'+(_as==='declined'?'<s>'+fm(j.subtotal)+'</s> \u00b7 '+t('apDeclNotBilled'):t('jbJobSubtotal')+': '+fm(j.subtotal))+'</div>';
     h+='</div>';
     return h;
   }).join('');
@@ -2256,7 +2278,7 @@ function bJobExtras(id){
       +'<button onclick="WO['+id+'].extras.splice('+i+',1);rJobLns('+id+')" class="btn rd xs">×</button></div>'
       +'<div style="display:flex;gap:6px;align-items:center"><span style="font-size:11px;color:#888">$</span><input class="li" type="number" step="0.01" value="'+(x.sell||0)+'" style="width:80px" oninput="WO['+id+'].extras['+i+'].sell=parseFloat(this.value)||0;WO['+id+'].extras['+i+'].subtotal=WO['+id+'].extras['+i+'].sell;rJobLns('+id+')">'
       +'<label style="font-size:10px;color:#888;display:flex;align-items:center;gap:3px;margin-left:6px"><input type="checkbox" '+(x.tax!==false?'checked':'')+' onchange="WO['+id+'].extras['+i+'].tax=this.checked;rJobLns('+id+')">'+t('jbTax')+'</label>'
-      +'<span style="margin-left:auto;font-weight:700;font-size:13px">'+fm(x.subtotal)+'</span></div></div>';
+      +'<span id="wjxt-'+id+'-'+i+'" style="margin-left:auto;font-weight:700;font-size:13px">'+fm(x.subtotal)+'</span></div></div>';
   }).join('');
 }
 function srchJobP(inp,wid,ji,pi){
@@ -2271,7 +2293,7 @@ function selJobP(wid,ji,pi,pn,desc,cost){
   var p=WO[wid].jobs[ji].parts[pi];p.partNum=pn;p.desc=desc;p.cost=parseFloat(cost)||0;p.markup=getMarkup(p.cost);
   p.sell=parseFloat((p.cost*(1+p.markup/100)).toFixed(2));p.subtotal=parseFloat((p.qty*p.sell).toFixed(2));
   var dd=el('pdj'+wid+'_'+ji+'_'+pi);if(dd)dd.style.display='none';
-  jobRecalc(wid,ji);rJobLns(wid);
+  jobRecalc(wid,ji);rJobLns(wid,true);
 }
 function selJobPObj(wid,ji,pi,m){
   var p=WO[wid].jobs[ji].parts[pi];if(!p||!m)return;
@@ -2279,7 +2301,7 @@ function selJobPObj(wid,ji,pi,m){
   p.cost=parseFloat(m.cost)||0;p.markup=(m.markup!=null&&m.markup!==''?parseFloat(m.markup):getMarkup(p.cost));
   p.sell=parseFloat(m.sell)|| +(p.cost*(1+(p.markup||0)/100)).toFixed(2);
   p.subtotal=+((p.qty||0)*p.sell).toFixed(2);
-  jobRecalc(wid,ji);rJobLns(wid);
+  jobRecalc(wid,ji);rJobLns(wid,true);
 }
 
 function unitInfoStrip(u){
