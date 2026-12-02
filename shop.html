@@ -188,6 +188,10 @@ tr:last-child td{border-bottom:none}
   </div>
   <div style="background:#fff;border-bottom:0.5px solid var(--bd);padding:10px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20">
     <div id="pg-title" style="font-size:16px;font-weight:600;flex:1">Dashboard</div>
+    <div id="sms-btn" onclick="smsInbox()" title="Messages" style="position:relative;cursor:pointer;padding:4px 8px">
+      <i class="ti ti-message-circle" style="font-size:20px;color:#185FA5"></i>
+      <span id="sms-count" style="position:absolute;top:0;right:0;background:#A32D2D;color:#fff;border-radius:10px;min-width:16px;height:16px;padding:0 3px;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center">0</span>
+    </div>
     <div id="notif-bell" onclick="showNotifPanel()" style="position:relative;cursor:pointer;padding:4px 8px;display:none">
       <i class="ti ti-bell" style="font-size:20px;color:#888"></i>
       <span id="notif-count" style="position:absolute;top:0;right:2px;background:#A32D2D;color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">0</span>
@@ -295,6 +299,7 @@ tr:last-child td{border-bottom:none}
   <div id="tp-hdr" style="background:#185FA5;color:#fff;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20">
     <button onclick="tpSignOut();goHome()" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px"><i class="ti ti-home" style="font-size:14px"></i><span id="tp-main-lbl">Main</span></button>
     <div id="tp-hdr-name" style="font-size:15px;font-weight:600">Tech Portal</div>
+    <button id="tp-lang-btn" onclick="tpToggleLang()" style="display:none;background:#fff;border:none;color:#185FA5;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-right:6px">ES</button>
     <button id="tp-hdr-btn" onclick="tpSignOut()" style="display:none;background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit"><span id="tp-signout-lbl">Sign out</span></button>
     <div id="tp-hdr-spacer" style="width:58px;display:none"></div>
   </div>
@@ -1147,9 +1152,9 @@ jtPauseBtn:'Pause',jtPauseTitle:'Pause this job',jtPauseHelp:'The job clock stop
 tpnArrived:'Your part is here: {p}',tpnArrivedKey:'is here',tpnOrdered:'Ordered: {p}',tpnApproved:'Approved: {p}',tpnDenied:'Denied: {p}',tpnNewJob:'New job assigned to you: {n}',tpnNewReq:'{n} new parts request(s)',
 aicLooking:'Looking up...',aicTitle:'Fault Code',aicWarn:'AI lookup \u2014 always confirm in official service software before major repairs.',aicGotIt:'Got it',
 prfTitle:'Request Parts',prfStep1:'Snap the old part or its tag',prfPhoto:'Photo',prfStep2:'Say or type what you need',prfNotePh:'e.g. left outer tie rod end, it\'s loose; need 2 boost hose clamps',prfAI:'AI: fill in the parts',prfAIWorking:'Reading photos and notes\u2026',prfAINeed:'Take a photo or say what you need first.',prfAIFail:'AI could not figure out the parts. Type them in below.',prfStep3:'Parts (check before sending)',prfPartPh:'Part name',prfPartNumPh:'Part # (if known)',prfPartNum:'Part #',prfAddLine:'Add another part',prfNormal:'Normal',prfHigh:'High',prfUrgent:'Urgent',prfSend:'Send to Owner for Approval',prfUploadFail:'Photo did not upload. Check signal and try again.',prfWaitUpload:'Wait for the photos to finish uploading.',
-prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'In stock / ready',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
+prkApproved:'Approved',prkOrdered:'Ordered',prkArrived:'Arrived',prkPicked:'Picked up',prkVendor:'Vendor',prkEta:'ETA',prkLate:'late',prkWhere:'Where',prkPickedBy:'Picked up by',prkMarkOrdered:'Mark Ordered',prkInStock:'Already in stock (skip ordering)',prkNotYet:'Not here yet \u2014 back to Ordered',prkMarkArrived:'Mark Arrived',prkEdit:'Edit',prkMarkPicked:'Mark picked up',prkGotIt:'Got it',prkOrderedTitle:'Ordered',prkArrivedTitle:'Arrived',prkNote:'Note',prkTextTech:'Text the tech that it arrived',prkTrackTitle:'Approved parts \u2014 tracking',prkNone:'Nothing on order right now.',
 dviTab:'Inspect',dviPhotosCount:'photos/videos',dviOtherPhotos:'Notes and photos on items that passed',woPhTitle:'Tech photos',woPhBefore:'Before',woPhAfter:'After',woPhDiag:'Diagnostic screen',woPhFindings:'Additional findings',woPhNone:'No photos yet.',woPhLoading:'Loading photos...',dviBtnOk:'OK',dviBtnSoon:'Soon',dviBtnNow:'Now',dviQty:'qty',dviBtnWO:'Inspection',dviPhotosTab:'Photos',dviInspTab:'Inspections',dviTitle:'Inspection',
-apTitle:'Customer approval',apApproved:'Approved',apDeclined:'Declined',apPending:'Waiting on customer',apNone:'Not sent (original work)',apBy:'by',apViaLink:'signed online',apViaManual:'recorded by shop',apViaInsp:'from inspection',apDeclNotBilled:'Declined jobs are not charged',apHistory:'Approval history',apNoHistory:'No approval requests sent yet.',apSendTitle:'Send for Approval',apPickJobs:'Check the jobs the customer needs to approve. They get a link to approve or decline each one and sign.',apPhone:'Text to',apEmail:'Email to',apSendHelp:'Answers come back into this work order by themselves. The tech sees them in the Tech Portal.',apSendBtn:'Send approval link',apOldWay:'Free-text message instead',apNoJobs:'Add jobs to this work order first.',apNoneSel:'Check at least one job.',apSent:'Approval link sent',apWhoPromptA:'Who approved it, and how? (e.g. Mike - by phone)',apWhoPromptD:'Who declined it, and how? (e.g. Mike - by phone)',apSetLabel:'Approval',apPendingInv:' job(s) are still waiting on customer approval. Create the invoice anyway?',apDeclinedNote:'Customer declined:',apWorkTitle:'Work to do on this truck',apGo:'OK to do',apGoApproved:'Customer approved - go ahead',apWait:'Waiting on customer - do not start',apStop:'Customer declined - do NOT do',tpnApprY:'SO {w}: {j} APPROVED - go ahead',tpnApprN:'SO {w}: {j} DECLINED - do not do it',apPubTitle:'Approval Request',apMiniWait:'awaiting OK',apMiniDecl:'declined',
+apTitle:'Customer approval',apApproved:'Approved',apDeclined:'Declined',apPending:'Waiting on customer',apNone:'Not sent (original work)',apBy:'by',apViaLink:'signed online',apViaManual:'recorded by shop',apViaInsp:'from inspection',apDeclNotBilled:'Declined jobs are not charged',apHistory:'Approval history',apNoHistory:'No approval requests sent yet.',apSendTitle:'Send for Approval',apPickJobs:'Check the jobs the customer needs to approve. They get a link to approve or decline each one and sign.',apPhone:'Text to',apEmail:'Email to',apSendHelp:'Answers come back into this work order by themselves. The tech sees them in the Tech Portal.',apSendBtn:'Send approval link',apOldWay:'Free-text message instead',apNoJobs:'Add jobs to this work order first.',apNoneSel:'Check at least one job.',apSent:'Approval link sent',apWhoPromptA:'Who approved it, and how? (e.g. Mike - by phone)',apWhoPromptD:'Who declined it, and how? (e.g. Mike - by phone)',apSetLabel:'Approval',apPendingInv:' job(s) are still waiting on customer approval. Create the invoice anyway?',apDeclinedNote:'Customer declined:',apWorkTitle:'Work to do on this truck',apGo:'OK to do',apGoApproved:'Customer approved - go ahead',apWait:'Waiting on customer - do not start',apStop:'Customer declined - do NOT do',tpnApprY:'SO {w}: {j} APPROVED - go ahead',tpnApprN:'SO {w}: {j} DECLINED - do not do it',apPubTitle:'Approval Request',smsTitle:'Messages',smsNew:'New text',smsClose:'Close',smsEmpty:'No texts yet. Customer replies to the shop number will show up here.',smsYou:'You',smsPhoto:'Photo',smsAll:'All conversations',smsAttachment:'Attachment',smsReplyPh:'Type a reply...',smsFail:'Could not send the text.',smsNewQ:'Phone number or customer name:',smsNoPh:'No phone number found for that.',jdBtn:'Mark this job done',trJobsBtn:'Translate jobs to Spanish',trJobsBusy:'Translating...',trJobsFail:'Could not translate right now. Try again.',trJobFixQ:'Fix the Spanish name (leave empty to show the original):',splBtn:'Split complaint into jobs',splBtnOffice:'Split complaint into separate jobs',splAddJob:'Add a job',splTitle:'Separate jobs',splComplaint:'Customer complaint',splThinking:'Finding each problem...',splHelp:'Each line becomes its own job. Fix, add or remove lines, then save.',splAdd:'Add line',splSave:'Create jobs',splDup:'Already a job with this name - it will be skipped',splNone:'Nothing new to add.',splAddQ:'What is the job? (e.g. Air leak at rear axle)',splMultiHint:'The complaint has more than one problem. Split it so each one is its own job.',splNoJobs:'No jobs listed yet. Split the complaint or add a job.',splWhichJob:'Which job is this part for?',splPickJob:'Pick which job this part is for.',bdTitle:'Shop board \u2014 who is on what',bdBack:'Back',bdHelp:'Every open service order: who is working it, each job, and parts. Tap yours to open it.',bdNone:'No open service orders.',bdNobody:'Nobody yet',bdYou:'you',bdParts:'Parts',bdNotStarted:'Not started',bdWorking:'Working',bdWaitAppr:'Waiting on customer',bdWaitParts:'Waiting for parts',bdPaused:'Paused',bdDone:'Tech finished',bdReqPending:'Needs approval',bdReqDenied:'Denied',bdReqToOrder:'Approved \u2014 not ordered yet',bdReqOrdered:'Ordered',bdReqArrived:'Arrived',bdReqPicked:'Picked up',wuTitle:'Write-up',wuAdd:'Add write-up',wuEdit:'Edit write-up',wuHelp:'Explain what you found and what you did on this job. Type or tap the mic and talk. The office cleans it up for the invoice.',wuMic:'Talk instead of typing',wuMicStop:'Stop',wuInvLabel:'Write-up for the invoice',wuAI:'Clean up with AI',wuTechWrote:'Tech wrote',wuNoTech:'Tech has not written this up yet. You can still type it below or let AI write it from the job and parts.',wuCleanPh:'What prints on the invoice (blank = tech write-up as is)',wuNothing:'There is nothing to clean up yet. Add a write-up or parts first.',wuAIFail:'AI could not clean it up right now. Try again.',jsPauseBtn:'Pause',jsPartsBtn:'Waiting for parts',jsResume:'Resume job',jsPaused:'Paused',jsParts:'Waiting for parts',jsPauseQ:'Why are you pausing? (optional)',jsPartsQ:'Which part are you waiting for? (optional)',jdTitle:'Job done',jdNote:'What did you do? (optional)',jdPhoto:'Add photo',jdSave:'Job done',jdDoneBy:'Done',jdUndo:'Undo',jdUndoQ:'Mark this job as NOT done?',jdWait:'Wait for the photos to finish uploading.',jdAllDone:'All jobs done! Tap Finish on the job timer.',appUpdReady:'New version of the app is ready',appUpdBtn:'Update',apLocked:'Locked copy on file',apCode:'code',apNotLocked:'No locked copy yet',apPrint:'Print / PDF',apMiniWait:'awaiting OK',apMiniDecl:'declined',
 dviStInProg:'In progress',dviStDone:'Ready to send',dviStSent:'Sent to customer',dviStPartial:'Partially approved',dviStApproved:'Approved',dviStDeclined:'Declined',
 dviAddCanned:'Add write-up',dviAddItem:'Add item',dviAddNotePhoto:'Add note / photo',dviAddPart:'Part',dviAddToWO:'Add approved to work order',dviAddTpl:'Add template',dviAddedN:'item(s) added to the work order.',
 dviAllGood:'Everything passed - nothing to approve.',dviAllInsp:'All inspections',dviAllSections:'All sections',dviAllUnits:'All units',dviApproved:'Approved',dviBackToWO:'Back to work order',
@@ -1182,9 +1187,9 @@ jtPauseBtn:'Pausar',jtPauseTitle:'Pausar este trabajo',jtPauseHelp:'El reloj del
 tpnArrived:'Ya llego tu parte: {p}',tpnArrivedKey:'llego',tpnOrdered:'Pedida: {p}',tpnApproved:'Aprobada: {p}',tpnDenied:'Negada: {p}',tpnNewJob:'Nuevo trabajo para ti: {n}',tpnNewReq:'{n} pedido(s) de partes nuevo(s)',
 aicLooking:'Buscando...',aicTitle:'Codigo de falla',aicWarn:'Busqueda con IA \u2014 siempre confirma en el software oficial de servicio antes de reparaciones grandes.',aicGotIt:'Entendido',
 prfTitle:'Pedir partes',prfStep1:'Toma foto de la parte vieja o su etiqueta',prfPhoto:'Foto',prfStep2:'Di o escribe lo que necesitas',prfNotePh:'ej. terminal de direccion exterior izquierda, esta floja; 2 abrazaderas de manguera del turbo',prfAI:'IA: llenar las partes',prfAIWorking:'Leyendo fotos y notas\u2026',prfAINeed:'Primero toma una foto o di lo que necesitas.',prfAIFail:'La IA no pudo sacar las partes. Escribelas abajo.',prfStep3:'Partes (revisa antes de mandar)',prfPartPh:'Nombre de la parte',prfPartNumPh:'Numero de parte (si lo sabes)',prfPartNum:'Num. de parte',prfAddLine:'Agregar otra parte',prfNormal:'Normal',prfHigh:'Alta',prfUrgent:'Urgente',prfSend:'Mandar al dueno para aprobar',prfUploadFail:'La foto no se subio. Revisa la senal e intenta otra vez.',prfWaitUpload:'Espera a que terminen de subir las fotos.',
-prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'En inventario / lista',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
+prkApproved:'Aprobada',prkOrdered:'Pedida',prkArrived:'Llego',prkPicked:'Recogida',prkVendor:'Proveedor',prkEta:'Llega',prkLate:'atrasada',prkWhere:'Donde',prkPickedBy:'Recogida por',prkMarkOrdered:'Marcar pedida',prkInStock:'Ya hay en inventario (no pedir)',prkNotYet:'No ha llegado \u2014 regresar a Pedida',prkMarkArrived:'Marcar que llego',prkEdit:'Editar',prkMarkPicked:'Marcar recogida',prkGotIt:'Ya la tengo',prkOrderedTitle:'Pedida',prkArrivedTitle:'Llego',prkNote:'Nota',prkTextTech:'Mandar texto al mecanico que llego',prkTrackTitle:'Partes aprobadas \u2014 seguimiento',prkNone:'No hay nada pedido ahorita.',
 dviTab:'Inspecci\u00f3n',dviPhotosCount:'fotos/videos',dviOtherPhotos:'Notas y fotos en puntos que pasaron',woPhTitle:'Fotos del mec\u00e1nico',woPhBefore:'Antes',woPhAfter:'Despu\u00e9s',woPhDiag:'Pantalla de diagn\u00f3stico',woPhFindings:'Hallazgos adicionales',woPhNone:'A\u00fan no hay fotos.',woPhLoading:'Cargando fotos...',dviBtnOk:'Bien',dviBtnSoon:'Pronto',dviBtnNow:'Ya',dviQty:'cant.',dviBtnWO:'Inspecci\u00f3n',dviPhotosTab:'Fotos',dviInspTab:'Inspecciones',dviTitle:'Inspecci\u00f3n',
-apTitle:'Aprobacion del cliente',apApproved:'Aprobado',apDeclined:'Rechazado',apPending:'Esperando al cliente',apNone:'Sin enviar (trabajo original)',apBy:'por',apViaLink:'firmado en linea',apViaManual:'registrado por el taller',apViaInsp:'de la inspeccion',apDeclNotBilled:'Los trabajos rechazados no se cobran',apHistory:'Historial de aprobaciones',apNoHistory:'No se han enviado solicitudes.',apSendTitle:'Enviar para aprobacion',apPickJobs:'Marque los trabajos que el cliente debe aprobar.',apPhone:'Texto a',apEmail:'Correo a',apSendHelp:'Las respuestas regresan solas a esta orden.',apSendBtn:'Enviar enlace',apOldWay:'Mensaje libre',apNoJobs:'Agregue trabajos primero.',apNoneSel:'Marque al menos un trabajo.',apSent:'Enlace enviado',apWhoPromptA:'Quien lo aprobo y como?',apWhoPromptD:'Quien lo rechazo y como?',apSetLabel:'Aprobacion',apPendingInv:' trabajo(s) esperan aprobacion. Crear la factura de todos modos?',apDeclinedNote:'El cliente rechazo:',apWorkTitle:'Trabajo a hacer en este camion',apGo:'Si, hazlo',apGoApproved:'Cliente aprobo - adelante',apWait:'Esperando al cliente - no empieces',apStop:'Cliente rechazo - NO lo hagas',tpnApprY:'SO {w}: {j} APROBADO - adelante',tpnApprN:'SO {w}: {j} RECHAZADO - no lo hagas',apPubTitle:'Solicitud de Aprobacion',apMiniWait:'esperan OK',apMiniDecl:'rechazados',
+apTitle:'Aprobacion del cliente',apApproved:'Aprobado',apDeclined:'Rechazado',apPending:'Esperando al cliente',apNone:'Sin enviar (trabajo original)',apBy:'por',apViaLink:'firmado en linea',apViaManual:'registrado por el taller',apViaInsp:'de la inspeccion',apDeclNotBilled:'Los trabajos rechazados no se cobran',apHistory:'Historial de aprobaciones',apNoHistory:'No se han enviado solicitudes.',apSendTitle:'Enviar para aprobacion',apPickJobs:'Marque los trabajos que el cliente debe aprobar.',apPhone:'Texto a',apEmail:'Correo a',apSendHelp:'Las respuestas regresan solas a esta orden.',apSendBtn:'Enviar enlace',apOldWay:'Mensaje libre',apNoJobs:'Agregue trabajos primero.',apNoneSel:'Marque al menos un trabajo.',apSent:'Enlace enviado',apWhoPromptA:'Quien lo aprobo y como?',apWhoPromptD:'Quien lo rechazo y como?',apSetLabel:'Aprobacion',apPendingInv:' trabajo(s) esperan aprobacion. Crear la factura de todos modos?',apDeclinedNote:'El cliente rechazo:',apWorkTitle:'Trabajo a hacer en este camion',apGo:'Si, hazlo',apGoApproved:'Cliente aprobo - adelante',apWait:'Esperando al cliente - no empieces',apStop:'Cliente rechazo - NO lo hagas',tpnApprY:'SO {w}: {j} APROBADO - adelante',tpnApprN:'SO {w}: {j} RECHAZADO - no lo hagas',apPubTitle:'Solicitud de Aprobacion',smsTitle:'Mensajes',smsNew:'Nuevo texto',smsClose:'Cerrar',smsEmpty:'No hay mensajes todavia.',smsYou:'Tu',smsPhoto:'Foto',smsAll:'Todas las conversaciones',smsAttachment:'Archivo',smsReplyPh:'Escribe una respuesta...',smsFail:'No se pudo enviar el texto.',smsNewQ:'Numero o nombre del cliente:',smsNoPh:'No se encontro un numero.',jdBtn:'Marcar trabajo terminado',trJobsBtn:'Traducir trabajos al espa\u00f1ol',trJobsBusy:'Traduciendo...',trJobsFail:'No se pudo traducir ahora. Intenta otra vez.',trJobFixQ:'Corrige el nombre en espa\u00f1ol (vacio = mostrar el original):',splBtn:'Separar la queja en trabajos',splBtnOffice:'Separar la queja en trabajos',splAddJob:'Agregar trabajo',splTitle:'Separar trabajos',splComplaint:'Queja del cliente',splThinking:'Buscando cada problema...',splHelp:'Cada linea sera un trabajo. Corrige, agrega o quita lineas y guarda.',splAdd:'Agregar linea',splSave:'Crear trabajos',splDup:'Ya existe un trabajo con este nombre - se omite',splNone:'No hay nada nuevo que agregar.',splAddQ:'Cual es el trabajo? (ej. Fuga de aire en eje trasero)',splMultiHint:'La queja tiene mas de un problema. Separala para que cada uno sea su propio trabajo.',splNoJobs:'No hay trabajos todavia. Separa la queja o agrega un trabajo.',splWhichJob:'Para cual trabajo es esta parte?',splPickJob:'Escoge para cual trabajo es esta parte.',bdTitle:'Tablero del taller \u2014 quien hace que',bdBack:'Volver',bdHelp:'Todas las ordenes abiertas: quien la trabaja, cada trabajo y las partes. Toca la tuya para abrirla.',bdNone:'No hay ordenes abiertas.',bdNobody:'Nadie todavia',bdYou:'tu',bdParts:'Partes',bdNotStarted:'Sin empezar',bdWorking:'Trabajando',bdWaitAppr:'Esperando al cliente',bdWaitParts:'Esperando partes',bdPaused:'En pausa',bdDone:'Tecnico termino',bdReqPending:'Falta aprobar',bdReqDenied:'Negada',bdReqToOrder:'Aprobada \u2014 sin pedir',bdReqOrdered:'Pedida',bdReqArrived:'Llego',bdReqPicked:'Recogida',wuTitle:'Reporte',wuAdd:'Escribir reporte',wuEdit:'Editar reporte',wuHelp:'Explica que encontraste y que hiciste en este trabajo. Escribe o toca el microfono y habla. La oficina lo arregla para la factura.',wuMic:'Hablar en vez de escribir',wuMicStop:'Parar',wuInvLabel:'Reporte para la factura',wuAI:'Arreglar con IA',wuTechWrote:'Tecnico escribio',wuNoTech:'El tecnico no ha escrito el reporte.',wuCleanPh:'Lo que sale en la factura',wuNothing:'No hay nada que arreglar todavia.',wuAIFail:'La IA no pudo ahora. Intenta otra vez.',jsPauseBtn:'Pausar',jsPartsBtn:'Esperando partes',jsResume:'Seguir trabajo',jsPaused:'En pausa',jsParts:'Esperando partes',jsPauseQ:'Por que pausas? (opcional)',jsPartsQ:'Que parte esperas? (opcional)',jdTitle:'Trabajo terminado',jdNote:'Que hiciste? (opcional)',jdPhoto:'Agregar foto',jdSave:'Trabajo terminado',jdDoneBy:'Terminado',jdUndo:'Deshacer',jdUndoQ:'Marcar este trabajo como NO terminado?',jdWait:'Espera a que terminen de subir las fotos.',jdAllDone:'Todos los trabajos listos! Toca Terminar en el reloj.',appUpdReady:'Hay una nueva version de la app',appUpdBtn:'Actualizar',apLocked:'Copia bloqueada guardada',apCode:'codigo',apNotLocked:'Sin copia bloqueada',apPrint:'Imprimir / PDF',apMiniWait:'esperan OK',apMiniDecl:'rechazados',
 dviStInProg:'En progreso',dviStDone:'Lista para enviar',dviStSent:'Enviada al cliente',dviStPartial:'Aprobada en parte',dviStApproved:'Aprobada',dviStDeclined:'Rechazada',
 dviAddCanned:'Agregar descripci\u00f3n',dviAddItem:'Agregar punto',dviAddNotePhoto:'Agregar nota / foto',dviAddPart:'Parte',dviAddToWO:'Agregar aprobados a la orden',dviAddTpl:'Agregar plantilla',dviAddedN:'punto(s) agregados a la orden de trabajo.',
 dviAllGood:'Todo pas\u00f3 - nada que aprobar.',dviAllInsp:'Todas las inspecciones',dviAllSections:'Todas las secciones',dviAllUnits:'Todas las unidades',dviApproved:'Aprobado',dviBackToWO:'Volver a la orden',
@@ -1679,7 +1684,7 @@ function setLang(lang){
 function goHome(){showScr('SH');el('h-addr').textContent=shop.addr||'12200 Hibiscus Rd, Adelanto CA';}
 function goPin(){showScr('SP');pe='';updD();el('perr').style.display='none';}
 function goCI(){showScr('SCI');buildCI();setTimeout(initSig,100);var h=document.getElementById('ci-hdr-title');if(h)h.textContent=t('ciTitle');}
-function goShop(){showScr('SS');applyRole();goP('d');startBackgroundPoll();checkInvoiceReminders();}
+function goShop(){showScr('SS');applyRole();goP('d');startBackgroundPoll();checkInvoiceReminders();liveStart();smsStart();}
 function applyRole(){['r','pf','t','s'].forEach(function(p){var n=el('n-'+p);if(n)n.style.display='';});}
 
 function pk(n){if(pe.length<4){pe+=n;updD();if(pe.length===4){if(pe===PIN){ROLE='owner';el('perr').style.display='none';pe='';updD();goShop();}else if(OPIN&&pe===OPIN){ROLE='office';el('perr').style.display='none';pe='';updD();goShop();}else{el('perr').style.display='block';pe='';updD();}}}}
@@ -1697,6 +1702,111 @@ function goP(p){
   var nav=el('n-'+p);if(nav)nav.classList.add('on');
   if(p==='d')rDash();else if(p==='w')rWO();else if(p==='e')rEST();else if(p==='i')rINV();else if(p==='c')rCUST();else if(p==='p')rParts();else if(p==='pm')rPM();else if(p==='a')rAppts();else if(p==='sr')rSvcReq();else if(p==='r')rReports();else if(p==='s')rSet();else if(p==='t')rOwnerTechs();else if(p==='pf')rProfit();else if(p==='cr')rEngineRef();
 }
+
+// ── LIVE SYNC + AUTO UPDATE ─────────────────────────────────
+// 1) Live data: every 10 seconds (and the moment the app comes back to the
+//    screen on a phone) ask Supabase which data categories changed. Any
+//    category changed by another device - and with no unsaved edits on this
+//    device - is pulled in and the current page is redrawn. Unsaved local
+//    edits are never overwritten; the next save merges them as before.
+// 2) New app version: check whether shop.html was updated on the website.
+//    If yes and nobody is in the middle of something, reload by itself;
+//    otherwise show a small "Update ready" bar.
+var _LIVE_T=null,_LIVE_BUSY=false,_LIVE_PENDING_RENDER=false;
+var _LIVE_SKIP=['mttr-shop','mttr-ctrs','mttr-estc','mttr-engine-ref'];
+function _liveApply(k,d){
+  if(k==='mttr-wo')WO=d;else if(k==='mttr-inv')INV=d;else if(k==='mttr-cust')CUST=d;else if(k==='mttr-parts')PARTS=d;
+  else if(k==='mttr-tech')TECH=d;else if(k==='mttr-pms')PMS=d;else if(k==='mttr-appts')APPTS=d;else if(k==='mttr-vendors')VENDORS=d;
+  else if(k==='mttr-kits')KITS=d;else if(k==='mttr-tech-reqs')TECH_REQS=d;else if(k==='mttr-tech-clocks')TECH_CLOCKS=d;
+  else if(k==='mttr-tech-codes')TECH_CODES=d;else if(k==='mttr-estimates')ESTIMATES=d;else if(k==='mttr-notifs')NOTIFS=d;
+  else if(k==='mttr-tech-timelog')TECH_TIMELOG=d;else if(k==='mttr-tech-findings')TECH_FINDINGS=d;else if(k==='mttr-exp')EXPENSES=d;
+  else if(k==='mttr-svcreq')SVCREQ=d;else if(k==='mttr-returns')RETURNS=d;else if(k==='mttr-dvi')DVI=Array.isArray(d)?d:[];
+  else return false;
+  return true;
+}
+function _liveUserBusy(){
+  var a=document.activeElement;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable))return true;
+  if(el('MOD')&&el('MOD').style.display==='block')return true;
+  return false;
+}
+function _liveOfficeOn(){var s=el('SS');return !!(s&&s.style.display!=='none'&&!(typeof TP_USER!=='undefined'&&TP_USER));}
+function _liveRedraw(){
+  if(!_liveOfficeOn())return;
+  if(_liveUserBusy()||curP==='s'){_LIVE_PENDING_RENDER=true;return;}
+  _LIVE_PENDING_RENDER=false;
+  var y=window.scrollY;
+  try{goP(curP);}catch(e){}
+  try{updTechBadge();}catch(e){}
+  try{if(typeof updNotifBell==='function')updNotifBell();}catch(e){}
+  window.scrollTo(0,y);
+}
+async function liveSync(){
+  if(_LIVE_BUSY||document.hidden||_loadState!=='ok'||!_liveOfficeOn())return;
+  _LIVE_BUSY=true;
+  try{
+    var r=await fetchT(SB+'/rest/v1/shop_data?select=key,updated_at',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}},10000);
+    if(!r.ok)return;
+    var rows=await r.json();var cur=_currentCategoryJSON();var changed=0;
+    for(var i=0;i<rows.length;i++){
+      var k=rows[i].key;
+      if(_LIVE_SKIP.indexOf(k)!==-1||!(k in cur))continue;
+      if(!rows[i].updated_at||rows[i].updated_at===_LOAD_TS[k])continue;
+      if(cur[k]!==_LAST_SAVED[k])continue; // unsaved edits here - keep them
+      var res=await dbL(k);if(!res.ok||!res.value)continue;
+      if(_currentCategoryJSON()[k]!==_LAST_SAVED[k])continue; // user edited while we fetched
+      var d;try{d=JSON.parse(res.value);}catch(e){continue;}
+      if(!_liveApply(k,d))continue;
+      _LOAD_TS[k]=res.updatedAt;_LAST_SAVED[k]=_currentCategoryJSON()[k];changed++;
+    }
+    if(changed)_liveRedraw();
+    else if(_LIVE_PENDING_RENDER&&!_liveUserBusy()&&curP!=='s')_liveRedraw();
+  }catch(e){}
+  finally{_LIVE_BUSY=false;}
+}
+// Redraw that was held back (modal open / typing) once the user is done
+var _liveCM=cM;cM=function(){_liveCM.apply(this,arguments);if(_LIVE_PENDING_RENDER)setTimeout(_liveRedraw,50);};
+
+var _APP_VER=null,_APP_UPD=false;
+var _APP_VER_T=null;
+function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,60000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
+async function appVerCheck(){
+  if(_APP_UPD||!/^https?:/.test(location.protocol))return;
+  try{
+    var r=await fetch(location.pathname+'?vchk='+Date.now(),{method:'HEAD',cache:'no-store'});
+    if(!r.ok)return;
+    var v=r.headers.get('etag')||r.headers.get('last-modified');if(!v)return;
+    if(_APP_VER===null){_APP_VER=v;return;}
+    if(v!==_APP_VER){_APP_UPD=true;appUpdReady();}
+  }catch(e){}
+}
+function _appNoUnsaved(){try{var c=_currentCategoryJSON();return Object.keys(c).every(function(k){return c[k]===_LAST_SAVED[k];});}catch(e){return false;}}
+function appUpdReady(){
+  // A phone in the Tech Portal stays logged in only in memory, so never
+  // reload it out from under the tech - show the bar instead.
+  var inTech=typeof TP_USER!=='undefined'&&TP_USER;
+  if(!inTech&&!_liveUserBusy()&&_appNoUnsaved()){location.reload();return;}
+  if(el('app-upd-bar'))return;
+  var b=document.createElement('div');b.id='app-upd-bar';
+  b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:99999;background:#185FA5;color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+  b.innerHTML='<i class="ti ti-refresh"></i><span style="flex:1">'+t('appUpdReady')+'</span><button style="background:#fff;color:#185FA5;border:none;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;font-family:inherit" onclick="appUpdNow()">'+t('appUpdBtn')+'</button>';
+  document.body.appendChild(b);
+}
+async function appUpdNow(){
+  if(!_appNoUnsaved()){try{await saveAll();}catch(e){}}
+  location.reload();
+}
+function liveStart(){
+  if(_LIVE_T)return;
+  _LIVE_T=setInterval(liveSync,10000);
+  appVerStart();
+  function wake(){if(!document.hidden){liveSync();appVerCheck();if(_APP_UPD&&!(typeof TP_USER!=='undefined'&&TP_USER)&&!_liveUserBusy()&&_appNoUnsaved())location.reload();}}
+  document.addEventListener('visibilitychange',wake);
+  window.addEventListener('focus',wake);
+  window.addEventListener('online',wake);
+  window.addEventListener('pageshow',function(e){if(e.persisted)wake();});
+}
+
 function hdrAct(){
   if(curP==='d'||curP==='w')nWO();else if(curP==='e')nEst();else if(curP==='i')nInv();else if(curP==='c')nCust();else if(curP==='p')nPart();else if(curP==='pm')nPM();else if(curP==='a')nAppt();else if(curP==='s')saveSet();else if(curP==='cr')nEngineRef();
 }
@@ -1839,6 +1949,30 @@ function calcSJobs(wo){
 }
 
 
+// Text the tech (real SMS through Twilio, in his language) when a service
+// order is assigned to him. Only once per tech per order. He also gets a
+// pop-up in the Tech Portal (tpPoll) if he has it open.
+function techAssignNotify(id,techName){
+  var w=WO[id];if(!w||!techName)return;
+  if(w.techNotifiedFor===techName)return;
+  var tc=getTechList().find(function(x){return x.name===techName;});
+  var digits=((tc&&tc.phone)||'').replace(/\D/g,'');
+  var tel=digits.length===10?'+1'+digits:(digits.length===11&&digits.charAt(0)==='1'?'+'+digits:'');
+  w.techNotifiedFor=techName;w.techNotifiedAt=Date.now();
+  if(!tel){try{tpToast(techName+' has no phone number on file \u2014 add it in Settings > Techs so he gets texts.','#BA7517',true);}catch(e){alert(techName+' has no phone number on file. Add it in Settings so he gets texts.');}saveAll();return;}
+  var es=tc&&tc.lang==='es';
+  var jobs=(w.jobs||[]).filter(function(j){return j&&j.desc&&jobApprEff(w,j)!=='declined';}).map(function(j){return j.desc;});
+  var link=location.origin+location.pathname;
+  var msg=es
+    ?(shop.name+': Nuevo trabajo para ti \u2014 SO #'+w.ticket+' \u00b7 '+(w.customer||'')+' \u00b7 '+(w.vehicle||'')+(w.complaint?'. Queja: '+w.complaint:'')+(jobs.length?'. Trabajos: '+jobs.join(', '):'')+(w.techNotes?'. Notas: '+w.techNotes:'')+(w.priority&&w.priority!=='Normal'?' ('+w.priority+')':'')+'. Abre el Tech Portal: '+link)
+    :(shop.name+': New job for you \u2014 SO #'+w.ticket+' \u00b7 '+(w.customer||'')+' \u00b7 '+(w.vehicle||'')+(w.complaint?'. Complaint: '+w.complaint:'')+(jobs.length?'. Jobs: '+jobs.join(', '):'')+(w.techNotes?'. Notes: '+w.techNotes:'')+(w.priority&&w.priority!=='Normal'?' ('+w.priority+')':'')+'. Open the Tech Portal: '+link);
+  if(msg.length>600)msg=msg.slice(0,597)+'\u2026';
+  saveAll();
+  fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:tel,body:msg})})
+    .then(function(x){return x.json().then(function(d){return{ok:x.ok,d:d};});})
+    .then(function(x){if(x.ok&&x.d&&x.d.success!==false){try{tpToast('Texted '+esc(techName)+' about SO #'+w.ticket,'#3B6D11',true);}catch(e){}}else{w.techNotifiedFor='';saveAll();alert('Could not text '+techName+'. '+((x.d&&(x.d.error||x.d.message))||''));}})
+    .catch(function(e){w.techNotifiedFor='';saveAll();alert('Could not text '+techName+'. '+e.message);});
+}
 function assignTech(id){
   var w=WO[id];
   var techs=getTechList();
@@ -1876,14 +2010,7 @@ function svAssignTech(id){
     // Find tech phone if available
     var techObj=getTechList().find(function(t){return t.name===techName;});
     var techPhone=techObj?techObj.phone||'':'';
-    var w=WO[id];
-    var msg='New work order assigned to you: SO #'+w.ticket+' — '+w.customer+', '+w.vehicle+'. Complaint: '+w.complaint+(w.techNotes?' | Notes: '+w.techNotes:'')+'. Open the Tech Portal to view.';
-    if(techPhone){
-      window.open('sms:'+techPhone.replace(/[^0-9]/g,'')+'?body='+encodeURIComponent(msg));
-    } else {
-      // Notify owner to relay — show confirmation
-      alert('✅ '+techName+t('okTechAssigned')+w.ticket+t('okTechAssignedSuffix'));
-    }
+    techAssignNotify(id,techName);
   }
   rWO();
 }
@@ -1940,6 +2067,7 @@ function woProgressHTML(id){
   // parts
   if(reqs.length){
     h+='<div style="'+sec+'">Parts</div>';
+    var _prSeen={};
     reqs.forEach(function(r){
       var st=prStage(r);
       var where=r.status==='Pending'?'<span style="color:#BA7517;font-weight:600">Needs your approval</span>'
@@ -1950,6 +2078,13 @@ function woProgressHTML(id){
         :st==='picked'?'<span style="color:#888">Picked up by '+esc(r.pickedBy||r.techName)+'</span>':esc(r.status);
       h+='<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:0.5px solid rgba(0,0,0,0.07)">'
         +'<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">'+esc(r.part)+' <span style="font-weight:400;color:#888">×'+esc(String(r.qty))+'</span>'+(r.partNum?' <span style="font-weight:400;color:#888">#'+esc(r.partNum)+'</span>':'')+'</div>'
+        +(r.jobDesc?'<div style="font-size:11px;color:#185FA5">For: '+esc(r.jobDesc)+'</div>':'')
+        +((r.estimatedCost||r.sellTotal)?'<div style="font-size:12px;margin-top:2px"><b>Cost $'+esc(String(r.estimatedCost||''))+'</b>'+(r.sellTotal?' · customer price <b>'+fm(r.sellTotal)+'</b>':'')+(r.attachedToWO?' · <span style="color:#3B6D11">on the work order</span>':' · <span style="color:#A32D2D">not on the work order yet</span>')+'</div>':'')
+        +(r.decidedBy?'<div style="font-size:11px;color:#888">'+(r.status==='Denied'?'Denied':'Approved')+' by '+esc(r.decidedBy)+(r.decidedAt?' · '+new Date(r.decidedAt).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'</div>':'')
+        +(r.custTextedAt?'<div style="font-size:11px;color:#0C447C;background:#E6F1FB;border-radius:6px;padding:4px 7px;margin-top:3px"><i class="ti ti-message"></i> Customer texted '+new Date(r.custTextedAt).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+': '+esc(r.custTextMsg||'')+'</div>':'')
+        +(function(){var gk=r.groupId||r.id;if(_prSeen[gk])return'';_prSeen[gk]=1;
+          return(r.reason?'<div style="font-size:12px;color:#333;background:#f5f5f7;border-radius:6px;padding:5px 8px;margin:4px 0;white-space:pre-wrap">'+esc(r.reason)+'</div>':'')
+            +((r.photos&&r.photos.length)?'<div style="display:flex;gap:6px;overflow-x:auto;margin:4px 0">'+r.photos.map(function(u){return'<img src="'+esc(u)+'" onclick="window.open(this.src,\'_blank\')" style="width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0;border:0.5px solid rgba(0,0,0,0.1)">';}).join('')+'</div>':'');})()
         +'<div style="font-size:12px">'+where+'</div></div>';
       if(r.status==='Pending')h+='<button class="btn xs" style="background:#EAF3DE;color:#27500A;border:1px solid #3B6D11" onclick="woAct('+id+',\'tpDecideYes\',\''+r.id+'\')">Approve</button><button class="btn xs" style="background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D" onclick="woAct('+id+',\'tpDecideNo\',\''+r.id+'\')">Deny</button>';
       else if(st==='approved')h+='<button class="btn xs" onclick="woAct('+id+',\'prOrderedModal\',\''+r.id+'\')">Ordered</button><button class="btn xs" onclick="woAct('+id+',\'prArrivedModal\',\''+r.id+'\')">In stock</button>';
@@ -2076,7 +2211,29 @@ function selP(wid,idx,pn,desc,cost){
 // Job-based work order line editor: parts nest under each job's labor line
 // (WO[id].jobs), flat fees live in WO[id].extras. Mirrors bLns/rLns/srchP/selP
 // but with an extra job index. Old-format WOs (WO[id].lines) are untouched.
-function rJobLns(id){
+// While someone is typing in a box on the job list, don't rebuild the list
+// (that kicks the cursor out after one key). Just refresh the numbers.
+function rJobVals(id){
+  var w=WO[id];if(!w)return;var a=document.activeElement;
+  function setT(eid,v){var x=el(eid);if(x)x.textContent=v;}
+  function setV(eid,v){var x=el(eid);if(x&&x!==a)x.value=v;}
+  (w.jobs||[]).forEach(function(j,ji){
+    setT('wjl-'+id+'-'+ji,fm(j.laborSubtotal));
+    (j.parts||[]).forEach(function(p,pi){
+      setT('wjpt-'+id+'-'+ji+'-'+pi,fm(p.subtotal));
+      setV('wjsell-'+id+'-'+ji+'-'+pi,p.sell||0);
+      setV('wjmk-'+id+'-'+ji+'-'+pi,p.markup!==undefined?p.markup:shop.markup);
+    });
+    var st=el('wjst-'+id+'-'+ji);
+    if(st){var dec=jobApprEff(w,j)==='declined';st.innerHTML=dec?'<s>'+fm(j.subtotal)+'</s> \u00b7 '+t('apDeclNotBilled'):t('jbJobSubtotal')+': '+fm(j.subtotal);}
+  });
+  (w.extras||[]).forEach(function(x,i){setT('wjxt-'+id+'-'+i,fm(x.subtotal));});
+  var ab=el('wap'+id);if(ab)ab.innerHTML=apprBannerHTML(id);
+  rCS(id);
+}
+function rJobLns(id,force){
+  var a=document.activeElement,e0=el('wjb'+id),ee0=el('wje'+id);
+  if(!force&&a&&a.tagName==='INPUT'&&a.type!=='checkbox'&&((e0&&e0.contains(a))||(ee0&&ee0.contains(a)))){rJobVals(id);return;}
   var e=el('wjb'+id);if(e)e.innerHTML=bJobLns(id);
   var ab=el('wap'+id);if(ab)ab.innerHTML=apprBannerHTML(id);
   var ee=el('wje'+id);if(ee)ee.innerHTML=bJobExtras(id);
@@ -2104,14 +2261,14 @@ function bJobLns(id){
     var h='<div style="background:'+(_as==='declined'?'#FBF6F6':'#fff')+';border:1px solid '+(_as==='declined'?'#E8B4B4':'var(--bd)')+';border-radius:10px;padding:10px;margin-bottom:9px">'
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap"><span style="font-size:10px;color:#888;font-weight:600">'+t('apSetLabel')+'</span>'+apprChip(_as)
       +'<select class="li" style="width:auto;font-size:11px;padding:3px 6px;margin-left:auto" onchange="apprSetManual('+id+','+ji+',this.value)">'+[['',t('apNone')],['pending',t('apPending')],['approved',t('apApproved')],['declined',t('apDeclined')]].map(function(o){return'<option value="'+o[0]+'"'+(_as===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'
-      +apprWhoLine(j)
+      +apprWhoLine(j)+jdDoneHTML(j,true)+jdStatusHTML(j)+(_as==='declined'?'':wuOfficeHTML(id,ji,j))
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span style="background:#E6F1FB;color:#0C447C;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:700">'+t('jbJob').toUpperCase()+'</span>'
       +'<input class="li" value="'+esc(j.desc||'')+'" placeholder="'+t('jbDescPlaceholder')+'" style="flex:1;font-weight:600" oninput="WO['+id+'].jobs['+ji+'].desc=this.value">'
       +'<button onclick="WO['+id+'].jobs.splice('+ji+',1);rJobLns('+id+')" class="btn rd xs">×</button></div>'
       +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px"><input class="li" type="number" step="0.5" value="'+(j.hrs||1)+'" style="width:55px" oninput="WO['+id+'].jobs['+ji+'].hrs=parseFloat(this.value)||0;jobRecalc('+id+','+ji+');rJobLns('+id+')"><span style="font-size:11px;color:#888">hrs @ $</span>'
       +'<input class="li" type="number" value="'+(j.rate||shop.laborRate)+'" style="width:60px" oninput="WO['+id+'].jobs['+ji+'].rate=parseFloat(this.value)||0;jobRecalc('+id+','+ji+');rJobLns('+id+')">'
       +'<label style="font-size:10px;color:#888;display:flex;align-items:center;gap:3px"><input type="checkbox" '+(j.tax!==false?'checked':'')+' onchange="WO['+id+'].jobs['+ji+'].tax=this.checked;rJobLns('+id+')">'+t('jbTax')+'</label>'
-      +'<span style="margin-left:auto;font-weight:700;font-size:12px;color:#888">'+fm(j.laborSubtotal)+'</span></div>';
+      +'<span id="wjl-'+id+'-'+ji+'" style="margin-left:auto;font-weight:700;font-size:12px;color:#888">'+fm(j.laborSubtotal)+'</span></div>';
     h+='<div style="padding-left:14px;border-left:2px solid #E6F1FB;margin-bottom:6px">';
     (j.parts||[]).forEach(function(p,pi){
       h+='<div style="background:#FBF4E6;border-radius:8px;padding:7px;margin-bottom:6px">'
@@ -2121,15 +2278,15 @@ function bJobLns(id){
         +'<input class="li" value="'+esc(p.desc||'')+'" placeholder="'+t('jbPartDescPlaceholder')+'" style="flex:1" oninput="WO['+id+'].jobs['+ji+'].parts['+pi+'].desc=this.value">'
         +'<button onclick="WO['+id+'].jobs['+ji+'].parts.splice('+pi+',1);jobRecalc('+id+','+ji+');rJobLns('+id+')" class="btn rd xs">×</button></div>'
         +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:5px"><span style="font-size:10px;color:#888">'+t('jbCost')+' $</span><input class="li" type="number" step="0.01" value="'+(p.cost||0)+'" style="width:60px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.cost=parseFloat(this.value)||0;if(!P._mkMan)P.markup=getMarkup(P.cost);P.sell=+(P.cost*(1+(P.markup||0)/100)).toFixed(2);P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')">'
-        +'<span style="font-size:10px;color:#888">'+t('jbMarkup')+' %</span><input class="li" type="number" value="'+(p.markup!==undefined?p.markup:shop.markup)+'" style="width:44px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.markup=parseFloat(this.value)||0;P._mkMan=true;P.sell=+((P.cost||0)*(1+P.markup/100)).toFixed(2);P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')"></div>'
+        +'<span style="font-size:10px;color:#888">'+t('jbMarkup')+' %</span><input class="li" type="number" id="wjmk-'+id+'-'+ji+'-'+pi+'" value="'+(p.markup!==undefined?p.markup:shop.markup)+'" style="width:44px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.markup=parseFloat(this.value)||0;P._mkMan=true;P.sell=+((P.cost||0)*(1+P.markup/100)).toFixed(2);P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')"></div>'
         +'<div style="display:flex;gap:6px;align-items:center"><input class="li" type="number" min="1" value="'+(p.qty||1)+'" style="width:45px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.qty=parseFloat(this.value)||0;P.subtotal=+(P.qty*(P.sell||0)).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')"><span style="font-size:11px;color:#888">× $</span>'
-        +'<input class="li" type="number" step="0.01" value="'+(p.sell||0)+'" style="width:65px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.sell=parseFloat(this.value)||0;P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')">'
+        +'<input class="li" type="number" step="0.01" id="wjsell-'+id+'-'+ji+'-'+pi+'" value="'+(p.sell||0)+'" style="width:65px" oninput="var P=WO['+id+'].jobs['+ji+'].parts['+pi+'];P.sell=parseFloat(this.value)||0;P.subtotal=+((P.qty||0)*P.sell).toFixed(2);jobRecalc('+id+','+ji+');rJobLns('+id+')">'
         +'<label style="font-size:10px;color:#888;display:flex;align-items:center;gap:3px;margin-left:6px"><input type="checkbox" '+(p.tax!==false?'checked':'')+' onchange="WO['+id+'].jobs['+ji+'].parts['+pi+'].tax=this.checked;rJobLns('+id+')">'+t('jbTax')+'</label>'
-        +'<span style="margin-left:auto;font-weight:700;font-size:12px">'+fm(p.subtotal)+'</span></div></div>';
+        +'<span id="wjpt-'+id+'-'+ji+'-'+pi+'" style="margin-left:auto;font-weight:700;font-size:12px">'+fm(p.subtotal)+'</span></div></div>';
     });
     h+='<button class="btn xs" onclick="var J=WO['+id+'].jobs['+ji+'];J.parts=J.parts||[];J.parts.push({partNum:\'\',desc:\'\',cost:0,markup:shop.markup,qty:1,sell:0,tax:true,subtotal:0});rJobLns('+id+')" style="background:#fff;border:1px dashed #BA7517;color:#8a5a00"><i class="ti ti-plus"></i>'+t('jbAddPart')+'</button>';
     h+='</div>';
-    h+='<div style="text-align:right;font-size:11px;font-weight:700;color:'+(_as==='declined'?'#A32D2D':'#185FA5')+';border-top:0.5px solid var(--bd);padding-top:5px">'+(_as==='declined'?'<s>'+fm(j.subtotal)+'</s> \u00b7 '+t('apDeclNotBilled'):t('jbJobSubtotal')+': '+fm(j.subtotal))+'</div>';
+    h+='<div id="wjst-'+id+'-'+ji+'" style="text-align:right;font-size:11px;font-weight:700;color:'+(_as==='declined'?'#A32D2D':'#185FA5')+';border-top:0.5px solid var(--bd);padding-top:5px">'+(_as==='declined'?'<s>'+fm(j.subtotal)+'</s> \u00b7 '+t('apDeclNotBilled'):t('jbJobSubtotal')+': '+fm(j.subtotal))+'</div>';
     h+='</div>';
     return h;
   }).join('');
@@ -2143,7 +2300,7 @@ function bJobExtras(id){
       +'<button onclick="WO['+id+'].extras.splice('+i+',1);rJobLns('+id+')" class="btn rd xs">×</button></div>'
       +'<div style="display:flex;gap:6px;align-items:center"><span style="font-size:11px;color:#888">$</span><input class="li" type="number" step="0.01" value="'+(x.sell||0)+'" style="width:80px" oninput="WO['+id+'].extras['+i+'].sell=parseFloat(this.value)||0;WO['+id+'].extras['+i+'].subtotal=WO['+id+'].extras['+i+'].sell;rJobLns('+id+')">'
       +'<label style="font-size:10px;color:#888;display:flex;align-items:center;gap:3px;margin-left:6px"><input type="checkbox" '+(x.tax!==false?'checked':'')+' onchange="WO['+id+'].extras['+i+'].tax=this.checked;rJobLns('+id+')">'+t('jbTax')+'</label>'
-      +'<span style="margin-left:auto;font-weight:700;font-size:13px">'+fm(x.subtotal)+'</span></div></div>';
+      +'<span id="wjxt-'+id+'-'+i+'" style="margin-left:auto;font-weight:700;font-size:13px">'+fm(x.subtotal)+'</span></div></div>';
   }).join('');
 }
 function srchJobP(inp,wid,ji,pi){
@@ -2158,7 +2315,7 @@ function selJobP(wid,ji,pi,pn,desc,cost){
   var p=WO[wid].jobs[ji].parts[pi];p.partNum=pn;p.desc=desc;p.cost=parseFloat(cost)||0;p.markup=getMarkup(p.cost);
   p.sell=parseFloat((p.cost*(1+p.markup/100)).toFixed(2));p.subtotal=parseFloat((p.qty*p.sell).toFixed(2));
   var dd=el('pdj'+wid+'_'+ji+'_'+pi);if(dd)dd.style.display='none';
-  jobRecalc(wid,ji);rJobLns(wid);
+  jobRecalc(wid,ji);rJobLns(wid,true);
 }
 function selJobPObj(wid,ji,pi,m){
   var p=WO[wid].jobs[ji].parts[pi];if(!p||!m)return;
@@ -2166,7 +2323,7 @@ function selJobPObj(wid,ji,pi,m){
   p.cost=parseFloat(m.cost)||0;p.markup=(m.markup!=null&&m.markup!==''?parseFloat(m.markup):getMarkup(p.cost));
   p.sell=parseFloat(m.sell)|| +(p.cost*(1+(p.markup||0)/100)).toFixed(2);
   p.subtotal=+((p.qty||0)*p.sell).toFixed(2);
-  jobRecalc(wid,ji);rJobLns(wid);
+  jobRecalc(wid,ji);rJobLns(wid,true);
 }
 
 function unitInfoStrip(u){
@@ -2192,7 +2349,7 @@ function vWO(id){
   var tO=TECH.map(function(t){var tn=typeof t==='string'?t:t.name;return'<option'+(w.tech===tn?' selected':'')+'>'+tn+'</option>';}).join('');
   if(w.jobs)apprApplyWO(id);
   var lineItemsHtml=w.jobs
-    ?('<div id="wap'+id+'">'+apprBannerHTML(id)+'</div><div id="wjb'+id+'">'+bJobLns(id)+'</div>'
+    ?('<div id="wap'+id+'">'+apprBannerHTML(id)+'</div>'+(w.complaint?'<button class="btn xs" style="margin-bottom:8px;color:#534AB7;border-color:#534AB7" onclick="splitOpen('+id+')"><i class="ti ti-arrows-split"></i>'+t('splBtnOffice')+'</button>':'')+'<div id="wjb'+id+'">'+bJobLns(id)+'</div>'
       +'<div style="margin-bottom:8px"><button class="btn bl xs" onclick="WO['+id+'].jobs.push({desc:\'\',hrs:1,rate:shop.laborRate,tax:false,laborSubtotal:shop.laborRate,parts:[],subtotal:shop.laborRate});rJobLns('+id+')"><i class="ti ti-plus"></i>'+t('jbAddLabor')+'</button></div>'
       +'<div id="wje'+id+'">'+bJobExtras(id)+'</div>'
       +'<div style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn xs" style="background:#FBF4E6;color:#8a5a00;border:1px solid #BA7517" onclick="WO['+id+'].extras.push({desc:\'\',sell:0,tax:true,subtotal:0});rJobLns('+id+')"><i class="ti ti-plus"></i>'+t('jbAddFee')+'</button>'
@@ -2217,7 +2374,7 @@ function vWO(id){
     +lineItemsHtml
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'
     +'<div class="fg" style="margin-bottom:0"><label>Status</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="woSetStatus('+id+',this.value)">'+sO+'</select></div>'
-    +'<div class="fg" style="margin-bottom:0"><label>Tech</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="WO['+id+'].tech=this.value"><option value="">Unassigned</option>'+tO+'</select></div>'
+    +'<div class="fg" style="margin-bottom:0"><label>Tech</label><select style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7" onchange="WO['+id+'].tech=this.value;saveAll();techAssignNotify('+id+',this.value)"><option value="">Unassigned</option>'+tO+'</select></div>'
     +'<div class="fg full" style="margin-bottom:0"><label>Notes (carries over when you create the invoice)</label><textarea style="padding:7px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#f5f5f7;width:100%;min-height:55px;resize:vertical" onchange="WO['+id+'].notes=this.value">'+esc(w.notes||w.complaint||'')+'</textarea></div></div>'
     +'<div id="wop'+id+'" style="background:#f5f5f7;border-radius:8px;padding:12px;margin-bottom:12px"><div style="font-size:12px;color:#888"><i class="ti ti-camera"></i> '+t('woPhLoading')+'</div></div>'
     +'<div style="background:#f5f5f7;border-radius:8px;padding:12px"><div style="font-size:12px;font-weight:600;margin-bottom:8px">Cost Summary</div><div id="cs'+id+'"></div></div>';
@@ -2503,11 +2660,13 @@ function toInv(wid){
   var w=WO[wid];
   if(w.jobs){var _apc=apprCounts(w);if(_apc.pending&&!confirm(_apc.pending+t('apPendingInv')))return;}
   var s=calcS(w);
+  if(!(parseFloat(s.tot)>0)&&!confirm('This work order has no labor or parts \u2014 the invoice would be $0.00. Create it anyway?'))return;
   var ni={id:INV.length,num:invc++,customer:w.customer,phone:w.phone||'',vehicle:w.vehicle||'',vin:(w.unit&&w.unit.vin)||'',woTicket:w.ticket,labor:s.l,parts:s.p,supplies:s.sup,subtotal:s.sub,tax:s.tax,total:s.tot,status:'Unpaid',payment:'',date:td(),notes:w.notes||''};
   if(w.jobs){ni.jobs=JSON.parse(JSON.stringify((w.jobs||[]).filter(function(j){return jobApprEff(w,j)!=='declined';})));ni.extras=JSON.parse(JSON.stringify(w.extras||[]));
     var _dec=(w.jobs||[]).filter(function(j){return jobApprEff(w,j)==='declined';});
     if(_dec.length){ni.declinedJobs=_dec.map(function(j){return{desc:j.desc||'',subtotal:j.subtotal||0,by:j.apprBy||'',at:j.apprAt||''};});ni.notes=(ni.notes?ni.notes+'\n':'')+t('apDeclinedNote')+' '+_dec.map(function(j){return j.desc||'';}).join('; ');}}
   else{ni.lines=JSON.parse(JSON.stringify(w.lines||[]));}
+  ni.woId=wid;
   INV.push(ni);
   w.status='Completed';var cx=CUST.find(function(c){return c.name===w.customer;});if(cx)cx.jobs=(cx.jobs||0)+1;
   saveAll();cM();goP('i');
@@ -2603,6 +2762,8 @@ async function svNWO(){
   WO.push({id:WO.length,ticket:woc++,custId:ci,customer:cn,phone:phone,vehicle:veh,unit:unit||{},complaint:cp,status:'Open',tech:gv('nw2-tech')||'',date:td(),notes:'',jobs:[],extras:[],isNew:false,authorizer:auth,poNum:gv('nw2-po')||'',custPO:''});
   CUST[ci].lastVisit=td();
   var _newWO=WO[WO.length-1];
+  (function(){var its=complaintSplitRule(cp);if(its.length>1)its.forEach(function(d){_newWO.jobs.push(newJobObj(d,''));});})();
+  if(_newWO.tech)setTimeout(function(){techAssignNotify(_newWO.id,_newWO.tech);},1500);
   var btn=document.querySelector('#MOD .btn.bl[onclick^="svNWO("]');
   if(btn){btn.disabled=true;btn.textContent='Saving...';}
   saveAll().then(function(ok){
@@ -4351,14 +4512,14 @@ function rINV(){
 function vInv(id){var i=INV[id];var ll,pl;var hist=(i.history||[]).slice().reverse();
 var histHtml=hist.length?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:10px 0 5px">Send History</div><div style="background:#f5f5f7;border-radius:8px;padding:2px 10px">'+hist.map(function(h){var ok=h.status==='sent';return'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);font-size:12px"><div>'+(h.type==='text-invoice'?'<i class="ti ti-message"></i> Text':h.type==='auto-reminder'?'<i class="ti ti-bell"></i> Auto-Reminder':'<i class="ti ti-mail"></i> Email')+' to '+esc(h.to||'—')+'</div><div style="text-align:right"><span style="color:'+(ok?'#3B6D11':'#A32D2D')+';font-weight:600">'+(ok?'Sent':'Failed')+'</span><br><span style="color:#888;font-size:10px">'+h.at+'</span></div></div>';}).join('')+'</div>':'';
 if(i.jobs){
-  ll=(i.jobs||[]).map(function(j){return'<tr><td style="padding:6px 9px">'+esc(j.desc||'')+'</td><td style="padding:6px 9px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(j.laborSubtotal)+'</td></tr>';}).join('');
+  ll=(i.jobs||[]).map(function(j){var _w4=invJobWriteup(i,j);return(_w4?'<tr><td colspan="3" style="padding:4px 9px 0;font-size:11px;color:#555;white-space:pre-wrap"><b>Work performed:</b> '+esc(_w4)+'</td></tr>':'')+'<tr><td style="padding:6px 9px">'+esc(j.desc||'')+'</td><td style="padding:6px 9px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(j.laborSubtotal)+'</td></tr>';}).join('');
   pl='';(i.jobs||[]).forEach(function(j){(j.parts||[]).forEach(function(l){pl+='<tr><td style="padding:6px 9px">'+(l.partNum?esc(l.partNum)+': ':'')+esc(l.desc||'')+'</td><td style="padding:6px 9px">'+l.qty+' x '+fm(l.sell)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(l.subtotal)+'</td></tr>';});});
   (i.extras||[]).forEach(function(x){pl+='<tr><td style="padding:6px 9px">'+esc(x.desc||'')+'</td><td style="padding:6px 9px">—</td><td style="padding:6px 9px;font-weight:600">'+fm(x.subtotal)+'</td></tr>';});
 }else{
   ll=(i.lines||[]).filter(function(l){return l.type==='labor';}).map(function(l){return'<tr><td style="padding:6px 9px">'+esc(l.desc||'')+'</td><td style="padding:6px 9px">'+l.hrs+'hrs @ $'+l.rate+'</td><td style="padding:6px 9px;font-weight:600">'+fm(l.subtotal)+'</td></tr>';}).join('');
   pl=(i.lines||[]).filter(function(l){return l.type==='part';}).map(function(l){return'<tr><td style="padding:6px 9px">'+(l.partNum?esc(l.partNum)+': ':'')+esc(l.desc)+'</td><td style="padding:6px 9px">'+l.qty+' x '+fm(l.sell)+'</td><td style="padding:6px 9px;font-weight:600">'+fm(l.subtotal)+'</td></tr>';}).join('');
 }
-oM('Invoice #'+i.num,'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:0.5px solid var(--bd)"><div><strong>'+shop.name+'</strong><br>'+shop.phone+'<br>'+shop.addr+'</div><div style="text-align:right">Invoice #'+i.num+'<br>'+i.date+'<br>'+bdg(i.status)+'</div></div>'+(i.notReady?'<div style="background:#FFF3CD;border:1px solid #BA7517;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#633806"><i class="ti ti-clock-pause"></i> Still being worked on — paused from auto-send and payment reminders.</div>':'')+'<div style="background:#f5f5f7;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px"><strong>Bill To:</strong> '+esc(i.customer)+' | '+esc(i.vehicle||'—')+(invVIN(i)?'<br><strong>VIN:</strong> '+invVIN(i):'')+'</div>'+(ll?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:5px">Labor</div><div class="tbl"><table><thead><tr><th>Description</th><th>Detail</th><th>Total</th></tr></thead><tbody>'+ll+'</tbody></table></div>':'')+(pl?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:8px 0 5px">Parts</div><div class="tbl"><table><thead><tr><th>Part</th><th>Qty/Price</th><th>Total</th></tr></thead><tbody>'+pl+'</tbody></table></div>':'')+'<div style="text-align:right;padding-top:8px;border-top:0.5px solid var(--bd);margin-top:8px"><div style="font-size:13px;color:#888">Labor: '+fm(parseFloat(i.labor)||0)+' | Parts: '+fm(parseFloat(i.parts)||0)+(parseFloat(i.supplies)>0?' | Supplies: '+fm(parseFloat(i.supplies)):'')+(parseFloat(i.discountAmt)>0?' | Discount: −'+fm(parseFloat(i.discountAmt)):'')+' | Tax: '+fm(parseFloat(i.tax)||0)+'</div><div style="font-size:18px;font-weight:700;color:#185FA5;margin-top:3px">Total: '+fm(parseFloat(i.total)||0)+'</div>'+(invPaidAmt(i)>0.005?'<div style="font-size:13px;color:#27500A;margin-top:2px">Paid: '+fm(invPaidAmt(i))+'</div>':'')+(invBal(i)>0.005?'<div style="font-size:15px;font-weight:700;color:#A32D2D;margin-top:1px">Balance Due: '+fm(invBal(i))+'</div>':(invPaidAmt(i)>0.005?'<div style="font-size:12px;font-weight:600;color:#27500A;margin-top:1px">\u2713 Paid in full</div>':''))+'</div>'+histHtml,'<button class="btn" onclick="cM();eInv('+id+')"><i class="ti ti-edit"></i>Edit</button><button class="btn gr" onclick="prtInv('+id+')"><i class="ti ti-printer"></i>Print</button><button class="btn bl" onclick="txtInv('+id+')"><i class="ti ti-message"></i>Text Invoice</button><button class="btn bl" onclick="sndInv('+id+')"><i class="ti ti-send"></i>Send</button><button class="btn'+(i.status==='Paid'?'':' bl')+'" onclick="cM();payInv('+id+')"><i class="ti ti-cash"></i>Payments</button>'+(i.status!=='Paid'&&i.status!=='Written Off'?'<button class="btn" onclick="toggleInvNotReady('+id+')"><i class="ti ti-clock-pause"></i>'+(i.notReady?'Mark Ready to Send':'Pause — Still Working')+'</button>':'')+(ROLE==='owner'?(i.status==='Written Off'?'<button class="btn" onclick="restoreWrittenOffInv('+id+')"><i class="ti ti-rotate"></i>Restore to Unpaid</button>':(i.status!=='Paid'?'<button class="btn" onclick="writeOffInv('+id+')"><i class="ti ti-file-off"></i>Write Off</button>':''))+'<button class="btn rd" onclick="softDeleteInv('+id+')"><i class="ti ti-trash"></i></button>':'')+'<button class="btn" onclick="cM()">Close</button>');}
+oM('Invoice #'+i.num,invRecBtn(i)+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:0.5px solid var(--bd)"><div><strong>'+shop.name+'</strong><br>'+shop.phone+'<br>'+shop.addr+'</div><div style="text-align:right">Invoice #'+i.num+'<br>'+i.date+'<br>'+bdg(i.status)+'</div></div>'+(i.notReady?'<div style="background:#FFF3CD;border:1px solid #BA7517;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#633806"><i class="ti ti-clock-pause"></i> Still being worked on — paused from auto-send and payment reminders.</div>':'')+'<div style="background:#f5f5f7;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px"><strong>Bill To:</strong> '+esc(i.customer)+' | '+esc(i.vehicle||'—')+(invVIN(i)?'<br><strong>VIN:</strong> '+invVIN(i):'')+'</div>'+(ll?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:5px">Labor</div><div class="tbl"><table><thead><tr><th>Description</th><th>Detail</th><th>Total</th></tr></thead><tbody>'+ll+'</tbody></table></div>':'')+(pl?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:8px 0 5px">Parts</div><div class="tbl"><table><thead><tr><th>Part</th><th>Qty/Price</th><th>Total</th></tr></thead><tbody>'+pl+'</tbody></table></div>':'')+'<div style="text-align:right;padding-top:8px;border-top:0.5px solid var(--bd);margin-top:8px"><div style="font-size:13px;color:#888">Labor: '+fm(parseFloat(i.labor)||0)+' | Parts: '+fm(parseFloat(i.parts)||0)+(parseFloat(i.supplies)>0?' | Supplies: '+fm(parseFloat(i.supplies)):'')+(parseFloat(i.discountAmt)>0?' | Discount: −'+fm(parseFloat(i.discountAmt)):'')+' | Tax: '+fm(parseFloat(i.tax)||0)+'</div><div style="font-size:18px;font-weight:700;color:#185FA5;margin-top:3px">Total: '+fm(parseFloat(i.total)||0)+'</div>'+(invPaidAmt(i)>0.005?'<div style="font-size:13px;color:#27500A;margin-top:2px">Paid: '+fm(invPaidAmt(i))+'</div>':'')+(invBal(i)>0.005?'<div style="font-size:15px;font-weight:700;color:#A32D2D;margin-top:1px">Balance Due: '+fm(invBal(i))+'</div>':(invPaidAmt(i)>0.005?'<div style="font-size:12px;font-weight:600;color:#27500A;margin-top:1px">\u2713 Paid in full</div>':''))+'</div>'+histHtml,'<button class="btn" onclick="cM();eInv('+id+')"><i class="ti ti-edit"></i>Edit</button><button class="btn gr" onclick="prtInv('+id+')"><i class="ti ti-printer"></i>Print</button><button class="btn bl" onclick="txtInv('+id+')"><i class="ti ti-message"></i>Text Invoice</button><button class="btn bl" onclick="sndInv('+id+')"><i class="ti ti-send"></i>Send</button><button class="btn'+(i.status==='Paid'?'':' bl')+'" onclick="cM();payInv('+id+')"><i class="ti ti-cash"></i>Payments</button>'+(i.status!=='Paid'&&i.status!=='Written Off'?'<button class="btn" onclick="toggleInvNotReady('+id+')"><i class="ti ti-clock-pause"></i>'+(i.notReady?'Mark Ready to Send':'Pause — Still Working')+'</button>':'')+(ROLE==='owner'?(i.status==='Written Off'?'<button class="btn" onclick="restoreWrittenOffInv('+id+')"><i class="ti ti-rotate"></i>Restore to Unpaid</button>':(i.status!=='Paid'?'<button class="btn" onclick="writeOffInv('+id+')"><i class="ti ti-file-off"></i>Write Off</button>':''))+'<button class="btn rd" onclick="softDeleteInv('+id+')"><i class="ti ti-trash"></i></button>':'')+'<button class="btn" onclick="cM()">Close</button>');}
 function toggleInvNotReady(id,fromList){
   var i=INV[id];if(!i)return;
   i.notReady=!i.notReady;
@@ -4785,6 +4946,7 @@ function prtInv(id){
   if(i.jobs){
     (i.jobs||[]).forEach(function(j){
       rows+='<tr class="ln" style="background:#f5f5f7"><td colspan="6" style="font-weight:bold;color:#0F2A47">'+_escFind(j.desc||t('jbJob'))+'</td></tr>';
+      var _wu=invJobWriteup(i,j);if(_wu)rows+='<tr class="ln"><td colspan="6" style="font-size:11px;color:#333;white-space:pre-wrap;padding-top:4px;padding-bottom:6px"><b>Work performed:</b> '+_escFind(_wu)+'</td></tr>';
       var ltx=(j.tax!==false)?'Y':'N';
       rows+='<tr class="ln"><td>'+t('jbLabor')+'</td><td>'+_escFind(j.desc||'')+'</td><td class="r">'+(parseFloat(j.hrs)||0).toFixed(2)+'</td><td class="r">'+fm(j.rate)+'</td><td class="r b">'+fm(j.laborSubtotal)+'</td><td class="c">'+ltx+'</td></tr>';
       lineSum+=parseFloat(j.laborSubtotal)||0;
@@ -4999,6 +5161,7 @@ function sndInvEmail(id){
     (inv.jobs||[]).forEach(function(j){
       if(!j)return;
       invRows+='<tr style="background:#f5f5f7"><td colspan="4" style="padding:7px 10px;font-weight:bold;color:#0F2A47">'+(j.desc||'Job')+'</td></tr>';
+      var _wu2=invJobWriteup(inv,j);if(_wu2)invRows+='<tr><td colspan="4" style="padding:4px 10px 8px;font-size:12px;color:#333;white-space:pre-wrap"><b>Work performed:</b> '+esc(_wu2)+'</td></tr>';
       invRows+='<tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px;color:#185FA5;font-weight:bold">Labor</td><td style="padding:7px 10px">'+(j.desc||'')+'</td><td style="padding:7px 10px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:7px 10px;text-align:right;font-weight:bold">$'+(parseFloat(j.laborSubtotal)||0).toFixed(2)+'</td></tr>';
       (j.parts||[]).forEach(function(l){
         if(!l)return;
@@ -5151,6 +5314,7 @@ function emInv(id,em){
     (i.jobs||[]).forEach(function(j){
       if(!j)return;
       rows+='<tr style="background:#f5f5f7"><td colspan="4" style="padding:7px 10px;font-weight:bold;color:#0F2A47">'+(j.desc||'Job')+'</td></tr>';
+      var _wu3=invJobWriteup(i,j);if(_wu3)rows+='<tr><td colspan="4" style="padding:4px 10px 8px;font-size:12px;color:#333;white-space:pre-wrap"><b>Work performed:</b> '+esc(_wu3)+'</td></tr>';
       rows+='<tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px;color:#185FA5;font-weight:bold">Labor</td><td style="padding:7px 10px">'+(j.desc||'')+'</td><td style="padding:7px 10px">'+(j.hrs||0)+'hrs @ $'+(j.rate||0)+'</td><td style="padding:7px 10px;text-align:right;font-weight:bold">$'+(parseFloat(j.laborSubtotal)||0).toFixed(2)+'</td></tr>';
       (j.parts||[]).forEach(function(l){
         if(!l)return;
@@ -8909,7 +9073,21 @@ function tpLangStart(user){
     ['tp-body','MOD'].forEach(function(id){var e=el(id);if(e)_tpLocObs.observe(e,{childList:true,subtree:true});});
   }
 }
+// EN/ES switch in the Tech Portal header. The choice is saved on the tech's
+// profile so the portal opens in his language next time too.
+function tpLangBtnUpd(){var b=el('tp-lang-btn');if(!b)return;b.style.display=TP_USER?'inline-block':'none';b.textContent=APP_LANG==='es'?'EN':'ES';b.title=APP_LANG==='es'?'Switch to English':'Cambiar a Espa\u00f1ol';}
+function tpToggleLang(){
+  if(!TP_USER)return;
+  var nl=APP_LANG==='es'?'en':'es';
+  setLang(nl);TP_USER.lang=nl;
+  try{(TECH||[]).forEach(function(x){if(x&&typeof x==='object'&&x.name===TP_USER.name&&(!TP_USER.pin||x.pin===TP_USER.pin))x.lang=nl;});saveAll();}catch(e){}
+  tpLangBtnUpd();
+  if(TP_USER.isParts&&typeof ppRender==='function')ppRender();
+  else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&el('tp-body')&&typeof tpRenderWO==='function'&&WO[TP_WO_ID])tpRenderWO();
+  else tpShowDash();
+}
 function tpLangEnd(){
+  var lb=el('tp-lang-btn');if(lb)lb.style.display='none';
   try{document.body.classList.remove('tp-on');}catch(e){}
   if(_tpPrevLang&&_tpPrevLang!==APP_LANG)setLang(_tpPrevLang);
   _tpPrevLang=null;
@@ -8945,9 +9123,11 @@ function tpPk(n){
   }
 }
 function tpShowDash(){
+  _tpBoardOn=false;
   if(TP_TICK)clearInterval(TP_TICK);
   el('tp-hdr-name').textContent=TP_USER.name;
   el('tp-hdr-btn').style.display='block';
+  tpLangBtnUpd();
   var ml=document.getElementById('tp-main-lbl');if(ml)ml.textContent=t('tpMain');
   var sl=document.getElementById('tp-signout-lbl');if(sl)sl.textContent=t('tpSignOut');
   var sp=el('tp-hdr-spacer');if(sp)sp.style.display='none';
@@ -9214,6 +9394,7 @@ function svComplete(id){
   WO[id].completedTs=Date.now();
   WO[id].completionChecklist=checklist;
   WO[id].techSignature=canvas?canvas.toDataURL():'';
+  techDoneNotify(WO[id],(WO[id].completedBy||'Tech')+' signed off SO #'+WO[id].ticket+' as complete \u2014 '+(WO[id].customer||'')+(WO[id].vehicle?' \u00b7 '+WO[id].vehicle:'')+' ('+checklist.filter(function(c){return c.done;}).length+'/'+checklist.length+' checklist). Ready to invoice.');
   saveAll();cM();tpShowDash();autoNotify('truck_ready',{customer:WO[id].customer,phone:WO[id].phone,vehicle:WO[id].vehicle,ticket:WO[id].ticket});
 }
 function tpPhotoClick(t){var inp=document.getElementById('tp-photo-inp');if(inp){inp.dataset.ptype=t;inp.click();}}
@@ -9286,7 +9467,7 @@ function tpRenderWO(){
   var wp={before:getWOPhotos(w.id,'before'),after:getWOPhotos(w.id,'after')};
   var wCodes=TECH_CODES[w.id]||[];
   var wReqs=TECH_REQS.filter(function(r){return r.woId===w.id&&r.techName===TP_USER.name;});
-  var badges={dvi:dviForWO(w.id).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
+  var badges={dvi:dviForWO(w.id).filter(function(d){return d.kind!=='job';}).length,job:0,photos:wp.before.length+wp.after.length,codes:wCodes.length+(TP_PHOTOS[w.id]&&TP_PHOTOS[w.id].diag?(TP_PHOTOS[w.id].diag.length):0),parts:wReqs.length,ai:(TP_AI[w.id]?TP_AI[w.id].length:0)};
   var h='<button onclick="tpShowDash()" class="tp-back"><i class="ti ti-arrow-left"></i>Back to My Orders</button>';
   h+='<div class="tp-tabs">';
   [{k:'job',l:t('tpJob'),ic:'ti-tool'},{k:'dvi',l:t('dviTab'),ic:'ti-clipboard-check'},{k:'photos',l:t('tpPhotos'),ic:'ti-camera'},{k:'codes',l:t('tpCodes'),ic:'ti-code'},{k:'parts',l:t('tpParts'),ic:'ti-package'},{k:'ai',l:(APP_LANG==='es'?'Asistente':'Assistant'),ic:'ti-sparkles'}].forEach(function(tab){
@@ -9387,7 +9568,7 @@ function tpRenderWO(){
     h+=prfFormHTML(w);
     if(wReqs.length){
       h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:4px 0 7px">Submitted ('+wReqs.length+')</div>';
-      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span></div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+r.reason+'</div>':'')+(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';h+=prTrackHTML(r,'tech');});
+      wReqs.forEach(function(r){var rc=r.status==='Approved'?{bg:'#EAF3DE',c:'#27500A'}:r.status==='Denied'?{bg:'#FCEBEB',c:'#501313'}:{bg:'#FAEEDA',c:'#633806'};h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:7px;border:0.5px solid rgba(0,0,0,0.1)">'+'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px"><div style="font-size:13px;font-weight:500">'+r.part+' <span style="font-weight:400;color:#888">x'+r.qty+'</span>'+(r.jobDesc?' <span style="font-weight:600;color:#185FA5;font-size:11px">\u2192 '+esc(r.jobDesc)+'</span>':'')+'</div><span style="background:'+rc.bg+';color:'+rc.c+';border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500">'+r.status+'</span></div>'+(r.reason?'<div style="font-size:12px;color:#888">'+esc(r.reason)+'</div>':'')+((r.photos&&r.photos.length)?'<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">'+r.photos.map(function(u){return'<img src="'+esc(u)+'" onclick="window.open(this.src,\'_blank\')" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;flex-shrink:0">';}).join('')+'</div>':'')+(r.status==='Approved'?'':r.status==='Denied'?'<div style="font-size:11px;color:#A32D2D;margin-top:3px">✗ Denied by owner</div>':'')+'</div>';h+=prTrackHTML(r,'tech');});
     }
   }
   if(TP_TAB==='ai'){h+=tpAIPanelHTML(w);}
@@ -9586,8 +9767,20 @@ function jtStart(woId){
   jtPauseFor(TP_USER.name,'switched',now);
   jt.status='running';jt.lastStartMs=now;
   if(!jt.startedAt)jt.startedAt=now;
+  var _first=!jt.startNotified;
   jt.log.push({action:'start',ts:now,tech:TP_USER.name});
+  if(_first){jt.startNotified=now;techStartNotify(WO[woId]);}
   saveAll();tpRenderWO();startJTTick(woId);
+}
+// Office (in-app + alert text) and the parts guy (text) hear when a tech
+// starts a service order - once per order, not on every resume.
+function techStartNotify(w){
+  if(!w)return;
+  var jobs=(w.jobs||[]).filter(function(j){return j&&j.desc&&jobApprEff(w,j)!=='declined';}).map(function(j){return j.desc;});
+  var msg=(TP_USER?TP_USER.name:'Tech')+' STARTED SO #'+w.ticket+' \u2014 '+(w.customer||'')+(w.vehicle?' \u00b7 '+w.vehicle:'')+(jobs.length?' \u00b7 Jobs: '+jobs.join(', '):(w.complaint?' \u00b7 '+w.complaint:''));
+  try{NOTIFS.unshift({id:'N-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),type:'start',icon:'ti-player-play',color:'#185FA5',bg:'#E6F1FB',msg:msg,read:false,ts:Date.now(),link:'w'});}catch(e){}
+  try{ownerAlert(msg);}catch(e){}
+  try{if(!(TP_USER&&TP_USER.isParts))notifyPartsGuy(msg);}catch(e){}
 }
 function jtWait(woId,wtype){
   var jt=getJobTimer(woId);
@@ -9635,6 +9828,8 @@ function jtFinish(woId){
   jt.status='done';jt.completedAt=Date.now();
   jt.log.push({action:'finished',ts:Date.now(),tech:TP_USER?TP_USER.name:''});
   WO[woId].jobTimerHrs=+(jt.activeMs/3600000).toFixed(2);
+  var _w=WO[woId];techDoneMark(_w);
+  techDoneNotify(_w,(TP_USER?TP_USER.name:'Tech')+' finished SO #'+_w.ticket+' \u2014 '+(_w.customer||'')+(_w.vehicle?' \u00b7 '+_w.vehicle:'')+' \u00b7 '+_w.jobTimerHrs+' hrs on job. Ready to invoice.');
   saveAll();tpRenderWO();
 }
 var _jtTick=null;
@@ -9939,7 +10134,8 @@ async function tpPoll(){
     }
     if(msgs.length)tpToast(msgs.join('<br>'),msgs.some(function(m){return m.indexOf(t('tpnArrivedKey'))>-1;})?'#3B6D11':'#185FA5');
     if(!tpBusy()){
-      if(TP_USER.isParts)ppRender();
+      if(_tpBoardOn)tpBoard();
+      else if(TP_USER.isParts)ppRender();
       else if(TP_WO_ID!==null&&TP_WO_ID!==undefined&&WO[TP_WO_ID])tpRenderWO();
       else tpShowDash();
     }
@@ -9949,9 +10145,11 @@ function tpStartPoll(){
   if(_tpPollT)clearInterval(_tpPollT);
   _tpSeen=tpSnapshot();
   _tpPollT=setInterval(tpPoll,15000);
+  appVerStart();
 }
 function tpStopPoll(){if(_tpPollT){clearInterval(_tpPollT);_tpPollT=null;}_tpSeen=null;}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&_tpPollT)tpPoll();});
+window.addEventListener('focus',function(){if(_tpPollT)tpPoll();});
 
 // ── PARTS REQUEST FORM (photos + voice + AI) ──────────────
 // The tech snaps the old part / its tag, says what he needs, and the AI
@@ -9997,8 +10195,10 @@ function prfFormHTML(w){
   });
   h+='<button onclick="prfAddLine()" style="width:100%;padding:9px;margin-bottom:10px;border-radius:10px;border:1px dashed #185FA5;background:transparent;color:#185FA5;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">+ '+t('prfAddLine')+'</button>';
   if(w.jobs&&w.jobs.length){
-    h+='<select onchange="PRF.jobIdx=this.value" style="width:100%;'+inp+';margin-bottom:10px"><option value="">'+t('jbNoJobSelect')+'</option>'
-      +w.jobs.map(function(j,ji){return'<option value="'+ji+'"'+(String(F.jobIdx)===String(ji)?' selected':'')+'>'+esc(j.desc||('Job '+(ji+1)))+'</option>';}).join('')+'</select>';
+    if(w.jobs.length===1&&F.jobIdx==='')F.jobIdx='0';
+    h+='<div style="font-size:12px;font-weight:700;color:'+(w.jobs.length>1&&F.jobIdx===''?'#A32D2D':'#555')+';margin-bottom:4px">'+t('splWhichJob')+'</div>';
+    h+='<select onchange="PRF.jobIdx=this.value;var _n=el(\'prf-note\');if(_n)PRF.note=_n.value;prfRender()" style="width:100%;'+inp+';margin-bottom:10px"><option value="">'+t('jbNoJobSelect')+'</option>'
+      +w.jobs.map(function(j,ji){return'<option value="'+ji+'"'+(String(F.jobIdx)===String(ji)?' selected':'')+'>'+esc(jobDescL(j)||('Job '+(ji+1)))+'</option>';}).join('')+'</select>';
   }
   h+='<div style="display:flex;gap:6px;margin-bottom:10px">';
   [['Normal','#E6F1FB','#0C447C','#185FA5'],['High','#FAEEDA','#633806','#BA7517'],['Urgent','#FCEBEB','#501313','#A32D2D']].forEach(function(p){
@@ -10078,6 +10278,7 @@ function prfSubmit(woId){
   var lines=F.lines.filter(function(l){return (l.part||'').trim();});
   if(!lines.length){alert(t('errEnterPartNameTP'));return;}
   var w=WO[woId];var gid='PG-'+Date.now();var photos=F.photos.map(function(p){return p.url;});
+  if(w&&w.jobs&&w.jobs.length>1&&F.jobIdx===''){alert(t('splPickJob'));return;}
   var ji=F.jobIdx!==''?parseInt(F.jobIdx,10):null;
   lines.slice().reverse().forEach(function(l,k){
     var req={id:'PR-'+Date.now()+'-'+k,groupId:gid,part:l.part.trim(),qty:String(l.qty||1),partNum:(l.partNum||'').trim(),reason:(F.note||'').trim(),priority:F.prio,techName:TP_USER.name,woId:woId,woTicket:w?w.ticket:'',status:'Pending',time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),photos:photos,aiFilled:!!F.ai};
@@ -10154,6 +10355,7 @@ function prTrackHTML(r,mode){
       b+='<button onclick="prOrderedModal(\''+r.id+'\')" style="'+btn+'background:#fff;color:#555;border:0.5px solid rgba(0,0,0,0.2)">'+t('prkEdit')+'</button>';
     } else if(st==='arrived'){
       b+='<button onclick="prPicked(\''+r.id+'\')" style="'+btn+'background:#fff;color:#3B6D11;border:1px solid #3B6D11">'+t('prkMarkPicked')+'</button>';
+      b+='<button onclick="prBackToOrdered(\''+r.id+'\')" style="'+btn+'background:#fff;color:#555;border:0.5px solid rgba(0,0,0,0.2)">'+t('prkNotYet')+'</button>';
     }
   } else if(mode==='tech'&&st==='arrived'){
     b+='<button onclick="prPicked(\''+r.id+'\')" style="'+btn+'background:#3B6D11;color:#fff;border:none">✓ '+t('prkGotIt')+'</button>';
@@ -10162,6 +10364,12 @@ function prTrackHTML(r,mode){
   return h+'</div>';
 }
 function prGet(id){return TECH_REQS.find(function(x){return x.id===id;});}
+function prWho(){return (typeof TP_USER!=='undefined'&&TP_USER)?TP_USER.name:(ROLE==='office'?'Office':'Owner');}
+// Tell the office when someone else (parts guy / tech) prices, orders or texts.
+function prOfficeNote(r,msg){
+  try{NOTIFS.unshift({id:'N-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),type:'parts',icon:'ti-package',color:'#185FA5',bg:'#E6F1FB',msg:msg,read:false,ts:Date.now(),link:'w'});if(typeof updNotifBell==='function')updNotifBell();}catch(e){}
+  if(typeof TP_USER!=='undefined'&&TP_USER)ownerAlert(msg);
+}
 function prOrderedModal(id){
   var r=prGet(id);if(!r)return;
   var inp='padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit';
@@ -10174,7 +10382,9 @@ function prOrderedModal(id){
 function prSaveOrdered(id){
   var r=prGet(id);if(!r)return;
   r.vendor=gv('prk-vendor').trim();r.eta=gv('prk-eta');r.trackNote=gv('prk-note').trim();
-  if(prStage(r)!=='ordered')prLog(r,'ordered',r.vendor);
+  var _was=prStage(r);
+  if(_was!=='ordered')prLog(r,'ordered',r.vendor);
+  prOfficeNote(r,(_was==='ordered'?'Order updated: ':'Part ordered: ')+r.part+' x'+r.qty+(r.vendor?' from '+r.vendor:'')+(r.eta?' · ETA '+prFmtDate(r.eta):'')+(r.woTicket?' · SO #'+r.woTicket:'')+' — by '+prWho());
   saveAll();cM();prRefresh();
 }
 function prArrivedModal(id){
@@ -10196,6 +10406,11 @@ function prSaveArrived(id){
   if(txt)prTextTech(r);
   if(TP_USER)ownerAlert('Part arrived: '+r.part+' x'+r.qty+(r.woTicket?' (SO #'+r.woTicket+')':'')+' for '+r.techName+(r.location?' \u2014 '+r.location:'')+' \u2014 marked by '+TP_USER.name);
   prRefresh();
+}
+function prBackToOrdered(id){
+  var r=prGet(id);if(!r)return;
+  prLog(r,'ordered','moved back - not here yet');r.location='';
+  saveAll();prOrderedModal(id);
 }
 function prTextTech(r){
   var tc=getTechList().find(function(x){return x.name===r.techName;});
@@ -10270,6 +10485,7 @@ function ppShowDash(){
   if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
   el('tp-hdr-name').textContent='Parts Portal — '+TP_USER.name;
   el('tp-hdr-btn').style.display='block';
+  tpLangBtnUpd();
   var sp=el('tp-hdr-spacer');if(sp)sp.style.display='none';
   PP_TAB='needed';
   ppRender();
@@ -10282,7 +10498,8 @@ function ppRender(){
   var openReturns=RETURNS.filter(function(r){return r.status!=='Returned';});
   var badges={needed:pendingReq.length+pendingGot.length+TECH_REQS.filter(function(r){return prStage(r)==='approved'||prOverdue(r);}).length,returns:openReturns.length,inventory:0,scan:0,insights:0};
   var tabs=[{k:'needed',l:'Needed'},{k:'returns',l:'Returns'},{k:'inventory',l:'Inventory'},{k:'scan',l:'Scan'},{k:'insights',l:'Insights'}];
-  var h='<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
+  _tpBoardOn=false;
+  var h=tpBoardBtn()+'<div style="display:flex;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;overflow-x:auto">';
   tabs.forEach(function(tab){
     var active=PP_TAB===tab.k;var badge=badges[tab.k];
     h+='<div onclick="ppSetTab(this.dataset.tab)" data-tab="'+tab.k+'" style="flex:0 0 auto;padding:8px 14px;font-size:12px;cursor:pointer;color:'+(active?'#185FA5':'#888')+';border-bottom:2px solid '+(active?'#185FA5':'transparent')+';font-weight:'+(active?'600':'400')+';display:flex;align-items:center;gap:4px">'
@@ -11035,7 +11252,9 @@ function rOwnerTechs(tab){
           +'<div style="font-size:11px;color:#888">'+w.completedAt+'</div></div>'
           +'</div>'
           +'<div style="font-size:12px;color:#888;margin-top:3px">'+esc(w.complaint)+'</div>'
+          +(w.jobTimerHrs?'<div style="font-size:11px;color:#185FA5;margin-top:3px"><i class="ti ti-clock"></i> '+w.jobTimerHrs+' hrs on job</div>':'')
           +(allDone?'<div style="font-size:11px;color:#185FA5;margin-top:3px">Checklist: '+allDone+' items complete</div>':'')
+          +(function(){var iv=INV.find(function(x){return x&&!x.deleted&&String(x.woTicket)===String(w.ticket);});return iv?'<button class="btn xs" style="margin-top:5px" onclick="invRecord('+iv.id+')"><i class="ti ti-file-text"></i>Job record \u00b7 Invoice #'+iv.num+'</button>':'';})()
           +(w.techFindings?'<div style="font-size:12px;color:#555;margin-top:3px;padding:6px 8px;background:#f5f5f7;border-radius:6px">'+esc(w.techFindings)+'</div>':'')
           +(w.techSignature?'<div style="margin-top:6px"><img src="'+esc(w.techSignature)+'" style="max-height:40px;border:0.5px solid #ddd;border-radius:4px"></div>':'')
           +'</div>';
@@ -11228,9 +11447,12 @@ function tpDecide(id,ok){
       +'<input id="pr-cost" type="number" placeholder="0.00" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
       +'<div class="fg"><label>Qty</label>'
       +'<input id="pr-qty" type="number" min="1" value="'+(r.qty||1)+'" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div></div>'
+      +'<div style="background:#E6F1FB;border-radius:8px;padding:9px 10px;margin-bottom:10px"><div style="font-size:12px;font-weight:600;color:#0C447C;margin-bottom:6px"><i class="ti ti-truck-delivery"></i> Already ordered it? Fill in the vendor so it shows as Ordered</div>'
+      +'<div class="g2"><div class="fg" style="margin-bottom:0"><label>Vendor</label><input id="pr-vendor" placeholder="FleetPride, TruckPro..." style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;width:100%"></div>'
+      +'<div class="fg" style="margin-bottom:0"><label>Arrives (ETA)</label><input id="pr-eta" type="date" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;width:100%"></div></div></div>'
       +'<div class="fg"><label>Note back to tech (optional)</label>'
       +'<input id="pr-note" placeholder="e.g. Ordered from FleetPride, arrives tomorrow..." style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%"></div>'
-      +(custPhone?'<div style="background:#f5f5f7;border-radius:8px;padding:10px;font-size:12px;color:#555;margin-top:4px"><i class="ti ti-user"></i> "Approve + Text Customer" sends a link showing the part photos and price so they can approve or decline online.</div>':'<div style="font-size:12px;color:#888;margin-top:4px">No customer phone on file to send notification.</div>'),
+      +(custPhone?'<div style="background:#f5f5f7;border-radius:8px;padding:10px;font-size:12px;color:#555;margin-top:4px"><i class="ti ti-user"></i> "Approve + Text Customer" sends them the price and asks them to call to approve.</div>':'<div style="font-size:12px;color:#888;margin-top:4px">No customer phone on file to send notification.</div>'),
       '<button class="btn bl" id="approve-btn-internal"><i class="ti ti-check"></i>Approve</button>'
       +(custPhone?'<button class="btn gr" id="approve-btn-customer"><i class="ti ti-message"></i>Approve + Text Customer</button>':'')
       +'<button class="btn" onclick="cM()">Cancel</button>'
@@ -11260,6 +11482,8 @@ function svApprove(id,notifyCustomer){
   r.status='Approved';
   r.approveNote=el('pr-note')?el('pr-note').value.trim():'';
   r.estimatedCost=el('pr-cost')?el('pr-cost').value:'';
+  r.decidedBy=prWho();r.decidedAt=Date.now();
+  var _vend=el('pr-vendor')?el('pr-vendor').value.trim():'',_eta=el('pr-eta')?el('pr-eta').value:'';
   // One-step approval: if the owner filled in a cost, attach the real part
   // line right away - to the selected job if the WO uses jobs, otherwise to
   // the WO's flat lines (old format). Leaving cost blank keeps today's
@@ -11272,10 +11496,17 @@ function svApprove(id,notifyCustomer){
       var mk=getMarkup(costVal);
       var sell=+(costVal*(1+mk/100)).toFixed(2);
       var partLine={type:'part',partNum:'',desc:r.part,qty:qty,cost:costVal,markup:mk,sell:sell,tax:true,subtotal:+(qty*sell).toFixed(2)};
+      r.unitCost=costVal;r.unitSell=sell;r.sellTotal=+(qty*sell).toFixed(2);
+      // Job-based WO with no job picked: one job -> use it; otherwise a "Parts" job
+      if(w2.jobs&&(r.jobIdx==null||!w2.jobs[r.jobIdx])){
+        if(w2.jobs.length===1)r.jobIdx=0;
+        else{w2.jobs.push({desc:r.part,hrs:0,rate:0,tax:true,parts:[],laborSubtotal:0,subtotal:0,fromReq:r.id});r.jobIdx=w2.jobs.length-1;}
+        r.jobDesc=w2.jobs[r.jobIdx].desc;
+      }
       if(w2.jobs&&r.jobIdx!=null&&w2.jobs[r.jobIdx]){
         var j=w2.jobs[r.jobIdx];
         if(!j.parts)j.parts=[];
-        j.parts.push({partNum:'',desc:r.part,qty:qty,cost:costVal,markup:mk,sell:sell,tax:true,subtotal:+(qty*sell).toFixed(2)});
+        j.parts.push({partNum:r.partNum||'',desc:r.part,qty:qty,cost:costVal,markup:mk,sell:sell,tax:true,subtotal:+(qty*sell).toFixed(2),reqId:r.id,photos:(r.photos||[]).slice()});
         jobRecalc(w2.id,r.jobIdx);
       }else if(!w2.jobs){
         if(!w2.lines)w2.lines=[];
@@ -11284,19 +11515,23 @@ function svApprove(id,notifyCustomer){
       r.attachedToWO=true;
     }
   }
-  saveAll();updTechBadge();cM();
+  if(_vend||_eta){r.vendor=_vend;r.eta=_eta;prLog(r,'ordered',_vend);}
+  var w=WO.find(function(wo){return wo.id===r.woId;});
+  var msg='';
   if(notifyCustomer){
-    var w=WO.find(function(wo){return wo.id===r.woId;});
     var cx=w?CUST.find(function(cc){return cc.name===w.customer;}):null;
-    var ph=cx?cx.phone:(w?w.phone||'':'');
+    var ph=cx?(cx.cell||cx.phone):(w?w.phone||'':'');
     if(ph){
-      var custPrice=(typeof sell!=='undefined'&&sell>0)?sell:0;
-      var finding={id:'TF-'+Date.now(),woId:r.woId,woTicket:w?w.ticket:'',customer:w?w.customer:r.techName,vehicle:w?w.vehicle:'',techName:r.techName,description:r.part+' ×'+r.qty+(r.partNum?' (#'+r.partNum+')':'')+(r.reason?' — '+r.reason:''),severity:'Part Needed',photos:r.photos||[],estimate:custPrice,customerPhone:ph,submittedAt:new Date().toLocaleString(),submittedTs:Date.now(),ownerNotified:true,customerNotified:true,customerNotifiedAt:new Date().toLocaleString(),customerResponse:null,customerResponseAt:null,customerResponseNote:''};
-      TECH_FINDINGS.unshift(finding);
-      saveAll();
-      sndAuthLink(r.woId,0);
+      var cn=(cx&&custContactName(cx))||(w?w.customer:'');
+      var price=r.sellTotal?r.sellTotal.toFixed(2):(r.estimatedCost||'');
+      var est=price?(' Estimated price: $'+price+' plus tax. Please call '+shop.phone+' to approve.'):(' Please call '+shop.phone+' to approve.');
+      msg='Hi'+(cn?' '+cn.split(' ')[0]:'')+', we found your '+(w&&w.vehicle?w.vehicle:'truck')+' needs '+r.part+' (qty: '+r.qty+').'+est+' — '+shop.name;
+      r.custTextedAt=Date.now();r.custTextMsg=msg;r.custTextTo=ph;
+      sms(ph,msg);
     }
   }
+  prOfficeNote(r,'Part approved: '+r.part+' x'+r.qty+(r.estimatedCost?' · cost $'+r.estimatedCost:'')+(r.sellTotal?' · customer price $'+r.sellTotal.toFixed(2):'')+(r.vendor?' · ordered from '+r.vendor:'')+(msg?' · customer texted':'')+(w?' · SO #'+w.ticket:'')+' — by '+r.decidedBy);
+  saveAll();updTechBadge();cM();
   _afterPartsDecision();
 }
 function svDeny(id){
@@ -11304,6 +11539,8 @@ function svDeny(id){
   if(!r)return;
   r.status='Denied';
   r.denyReason=el('pr-deny')?el('pr-deny').value.trim():'';
+  r.decidedBy=prWho();r.decidedAt=Date.now();
+  prOfficeNote(r,'Part denied: '+r.part+' x'+r.qty+(r.woTicket?' · SO #'+r.woTicket:'')+(r.denyReason?' — '+r.denyReason:'')+' — by '+r.decidedBy);
   saveAll();updTechBadge();cM();_afterPartsDecision();
 }
 // svApprove/svDeny are shared by the owner's Techs page and the Parts Guy's
@@ -11358,7 +11595,7 @@ function notifClick(i){
   var n=NOTIFS[i];if(!n)return;
   NOTIFS[i].read=true;
   saveAll();updNotifBell();cM();
-  if(n.link)goP(n.link);
+  if(n.link==='sms'){if(typeof smsInbox==='function')smsInbox();}else if(n.link)goP(n.link);
 }
 
 function markAllNotifsRead(){
@@ -13019,7 +13256,7 @@ function dviJobCodesPubHTML(d,T){
     +d.codes.map(function(c){return'<div style="font-size:13px;padding:3px 0"><strong>'+esc(c.code)+'</strong>'+(c.note?' — '+esc(c.note):'')+'</div>';}).join('')+'</div>';
 }
 function dviPickTemplate(woId,host){
-  var h=dviJobPickHTML(woId,host)+'<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
+  var h='<div style="font-size:13px;color:#888;margin-bottom:10px">'+t('dviPickTpl')+'</div>';
   dviTpls().forEach(function(tp,i){
     h+='<button onclick="dviStartAndOpen('+woId+','+i+',\''+host+'\')" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;margin-bottom:8px;background:#fff;border:1px solid var(--bd);border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-align:left"><span>'+esc(APP_LANG==='es'?(tp.es||tp.en):tp.en)+'</span><span style="font-size:12px;color:#888;font-weight:400">'+tp.items.length+' '+t('dviItems')+' \u203a</span></button>';
   });
@@ -13039,6 +13276,8 @@ function dviTabHTML(w){
   if(DVI_CUR&&!list.some(function(d){return d.id===DVI_CUR;}))DVI_CUR=null;
   if(DVI_CUR)return'<div id="dvi-host">'+dviChecklistHTML(dviGet(DVI_CUR))+'</div>';
   var h='<div id="dvi-host">';
+  // Inspection tab = inspections only. Job reports (the complaint) live on the Job tab.
+  list=list.filter(function(d){return d.kind!=='job';});
   if(list.length){
     h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;margin:2px 0 7px">'+t('dviThisWO')+'</div>';
     list.forEach(function(d){
@@ -13065,7 +13304,7 @@ function dviProgressHTML(d){
 function dviChecklistHTML(d){
   if(!d)return'';
   var locked=d.status==='Sent'||d.status==='Approved'||d.status==='Declined'||d.status==='Partially approved';
-  var h='<div onclick="DVI_CUR=null;dviBack()" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:8px"><i class="ti ti-arrow-left"></i>'+t('dviAllInsp')+'</div>';
+  var h='<div onclick="DVI_CUR=null;'+(d.kind==='job'?'if(TP_USER){TP_TAB=\'job\';tpRenderWO();}else dviBack()':'dviBack()')+'" style="display:flex;align-items:center;gap:5px;color:#888;font-size:13px;cursor:pointer;margin-bottom:8px"><i class="ti ti-arrow-left"></i>'+t('dviAllInsp')+'</div>';
   h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:15px">'+esc(APP_LANG==='es'?(d.tplNameEs||d.tplName):d.tplName)+'</div>'+dviBadge(d.status)+'</div>'
     +'<div style="font-size:12px;color:#888;margin-top:2px">SO #'+esc(String(d.ticket||''))+' \u00b7 '+esc(d.vehicle||'')+'</div>'
     +(locked?'<div style="font-size:12px;color:#633806;background:#FAEEDA;border-radius:8px;padding:7px 9px;margin-top:8px">'+t('dviLockedNote')+'</div>':'')
@@ -13570,6 +13809,7 @@ function apprSetManual(id,ji,v){
     var who=prompt(t(v==='approved'?'apWhoPromptA':'apWhoPromptD'),(w.authorizer||'').split(',')[0]);
     if(who===null){rJobLns(id);return;}
     j.apprBy=who.trim();j.apprVia='manual';j.apprAt=new Date().toISOString();j.appr=v;
+    apprLockRecord({kind:'manual',request_id:null,wo_id:id,wo_ticket:String(w.ticket||''),customer:w.customer||'',vehicle:w.vehicle||'',signer_name:j.apprBy,signature:'',items:[{job:j.desc||'',detail:apprJobNote(j,false),price:+(parseFloat(j.subtotal)||0).toFixed(2),decision:v}],total:v==='approved'?+(parseFloat(j.subtotal)||0).toFixed(2):0,user_agent:navigator.userAgent,lang:'',note:'Recorded by shop ('+(typeof ROLE!=='undefined'?ROLE:'')+')'});
   }else{
     delete j.apprBy;delete j.apprVia;delete j.apprAt;
     if(v)j.appr=v;else{delete j.appr;delete j.apprReq;}
@@ -13585,7 +13825,7 @@ function apprBannerHTML(id){
     +'<span style="font-size:12px;font-weight:700;margin-right:2px"><i class="ti ti-signature" style="color:#185FA5"></i> '+t('apTitle')+'</span>'
     +ch(c.approved,'approved')+ch(c.pending,'pending')+ch(c.declined,'declined')
     +(c.declined?'<span style="font-size:10px;color:#A32D2D">'+t('apDeclNotBilled')+'</span>':'')
-    +(reqs.length?'<button class="btn xs" style="margin-left:auto" onclick="apprHistory('+id+')"><i class="ti ti-history"></i>'+t('apHistory')+' ('+reqs.length+')</button>':'')
+    +'<button class="btn xs" style="margin-left:auto" onclick="apprHistory('+id+')"><i class="ti ti-history"></i>'+t('apHistory')+(reqs.length?' ('+reqs.length+')':'')+'</button>'
     +'</div>';
 }
 function apprJobNote(j,es){
@@ -13595,8 +13835,36 @@ function apprJobNote(j,es){
   if(parts.length)s+=(s?' · ':'')+(es?'Partes: ':'Parts: ')+parts.join(', ');
   return s;
 }
+// A job that holds several separate tech-requested parts (old "Parts (tech
+// requests)" job) is split into one job per part so the customer can approve
+// or decline each part on its own.
+function apprSplitLumped(wid){
+  var w=WO[wid];if(!w||!w.jobs)return;
+  for(var ji=w.jobs.length-1;ji>=0;ji--){
+    var j=w.jobs[ji];
+    if(!j||j.desc!=='Parts (tech requests)'||(j.parts||[]).length<2||(parseFloat(j.hrs)||0)>0)continue;
+    var st=jobApprEff(w,j);if(st==='approved'||st==='declined')continue;
+    var nj=j.parts.map(function(p){return{desc:p.desc||'Part',hrs:0,rate:0,tax:true,parts:[p],laborSubtotal:0,subtotal:0,fromReq:p.reqId};});
+    w.jobs.splice.apply(w.jobs,[ji,1].concat(nj));
+    // keep tech requests pointing at the right job
+    TECH_REQS.forEach(function(r){if(r.woId===wid&&r.jobIdx!=null){
+      var k=nj.findIndex(function(x){return x.parts[0].reqId===r.id||(x.desc||'').toLowerCase()===(r.part||'').toLowerCase();});
+      if(r.jobIdx===ji&&k!==-1){r.jobIdx=ji+k;r.jobDesc=nj[k].desc;}else if(r.jobIdx>ji)r.jobIdx+=nj.length-1;}});
+  }
+  w.jobs.forEach(function(x,i){jobRecalc(wid,i);});
+}
+function apprJobPhotos(w,j){
+  var urls=[];
+  function add(u){if(u&&urls.indexOf(u)===-1)urls.push(u);}
+  (j.parts||[]).forEach(function(p){(p.photos||[]).forEach(add);
+    TECH_REQS.forEach(function(r){if(r.woId===w.id&&(r.id===p.reqId||((r.part||'').trim().toLowerCase()===(p.desc||'').trim().toLowerCase())))(r.photos||[]).forEach(add);});});
+  TECH_REQS.forEach(function(r){if(r.woId===w.id&&r.jobDesc&&r.jobDesc===j.desc)(r.photos||[]).forEach(add);});
+  if(j.fromDvi){var dd=dviGet(j.fromDvi);if(dd)(dd.items||[]).forEach(function(it){if(it.resp==='approved'&&(j.desc||'').indexOf(it.en)!==-1)(it.media||[]).forEach(function(m){add(m.url);});});}
+  return urls;
+}
 function apprSendModal(wid){
   var w=WO[wid];if(!w)return;
+  apprSplitLumped(wid);
   var jobs=w.jobs||[];
   if(!jobs.length){alert(t('apNoJobs'));return;}
   var cx=(w.custId!==undefined&&CUST[w.custId])?CUST[w.custId]:CUST.find(function(c){return c.name===w.customer;});
@@ -13607,7 +13875,9 @@ function apprSendModal(wid){
     h+='<label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:7px;cursor:pointer">'
       +'<input type="checkbox" id="ap-ck-'+ji+'"'+(chk?' checked':'')+' style="width:20px;height:20px;flex-shrink:0">'
       +'<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">'+esc(j.desc||(t('jbJob')+' '+(ji+1)))+'</div>'
-      +'<div style="font-size:11px;color:#888">'+esc(apprJobNote(j,false))+'</div></div>'
+      +'<div style="font-size:11px;color:#888">'+esc(apprJobNote(j,false))+'</div>'
+      +(function(){var ph=apprJobPhotos(w,j);return ph.length?'<div style="display:flex;gap:4px;margin-top:4px">'+ph.slice(0,4).map(function(u){return'<img src="'+esc(u)+'" style="width:34px;height:34px;object-fit:cover;border-radius:6px">';}).join('')+'</div>':'';})()
+      +'</div>'
       +'<div style="text-align:right"><div style="font-weight:700;font-size:13px">'+fm(j.subtotal||0)+'</div>'+apprChip(s)+'</div></label>';
   });
   h+='<div class="g2" style="margin-top:10px">'
@@ -13635,7 +13905,7 @@ async function apprDoSend(wid){
   sel.forEach(function(ji){
     var j=w.jobs[ji];jobJid(j);
     d.items.push({jid:j.jid,en:j.desc||('Job '+(ji+1)),es:j.desc||('Trabajo '+(ji+1)),rating:'r',
-      custEn:apprJobNote(j,false),custEs:apprJobNote(j,true),price:+(parseFloat(j.subtotal)||0).toFixed(2),media:[],parts:[]});
+      custEn:apprJobNote(j,false),custEs:apprJobNote(j,true),price:+(parseFloat(j.subtotal)||0).toFixed(2),media:apprJobPhotos(w,j).map(function(u){return{url:u,type:'image'};}),parts:[]});
     j.appr='pending';j.apprReq=d.id;delete j.apprBy;delete j.apprAt;delete j.apprVia;
   });
   DVI.push(d);
@@ -13681,16 +13951,703 @@ function apprHistory(wid){
       h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid #eee"><div style="font-size:13px;font-weight:600">'+esc(it.en)+'</div><div style="display:flex;gap:6px;align-items:center"><span style="font-size:12px">'+fm(dviItemPrice(it))+'</span>'+apprChip(s||'pending')+'</div></div>';
     });
     if(d.custResp)h+='<div style="font-size:12px;margin-top:8px"><b>'+t('dviCustResponse')+':</b> '+esc(d.custResp.name||'')+' · '+new Date(d.custResp.at).toLocaleString()+(d.custResp.sig?'<br><img src="'+esc(d.custResp.sig)+'" style="max-width:200px;height:60px;object-fit:contain;background:#fff;border:0.5px solid #eee;border-radius:6px;margin-top:6px">':'')+'</div>';
+    if(d.custResp)h+='<div id="aplk-'+d.id+'" style="font-size:11px;color:#888;margin-top:6px">\u2026</div>';
     h+='<div style="display:flex;gap:6px;margin-top:8px"><button class="btn xs" onclick="window.open(\''+dviLink(d)+'\',\'_blank\')"><i class="ti ti-eye"></i>'+t('dviPreview')+'</button><button class="btn xs" onclick="dviCopyLink('+d.id+')"><i class="ti ti-link"></i>'+t('dviCopyLink')+'</button></div>';
     h+='</div>';
   });
-  oM(t('apHistory')+' — SO #'+w.ticket,h,'<button class="btn" onclick="cM();vWO('+wid+')">'+t('dviBackToWO')+'</button>');
+  h+='<div id="aplk-manual"></div>';
+  oM(t('apHistory')+' \u2014 SO #'+w.ticket,h,'<button class="btn bl" onclick="apprPrint('+wid+')"><i class="ti ti-printer"></i>'+t('apPrint')+'</button><button class="btn" onclick="cM();vWO('+wid+')">'+t('dviBackToWO')+'</button>');
+  apprLockedFor(wid).then(function(rows){
+    rows=rows||[];
+    reqs.forEach(function(d){var b=el('aplk-'+d.id);if(!b)return;var rec=rows.find(function(r){return r.request_id===d.id;});b.innerHTML=rec?'<span style="color:#27500A;font-weight:600">'+apprLockLabel(rec)+'</span>':t('apNotLocked');});
+    var man=rows.filter(function(r){return r.kind==='manual';});var mb=el('aplk-manual');
+    if(mb&&man.length)mb.innerHTML='<div style="font-size:12px;font-weight:700;margin:6px 0">'+t('apViaManual')+'</div>'+man.map(function(r){var it=(r.items||[])[0]||{};return'<div style="background:#fff;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin-bottom:7px"><div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:13px">'+esc(it.job||'')+'</b>'+apprChip(it.decision)+'</div><div style="font-size:11px;color:#888">'+esc(r.signer_name||'')+' \u00b7 '+fm(it.price||0)+'</div><div style="font-size:11px;color:#27500A;margin-top:3px">'+apprLockLabel(r)+'</div></div>';}).join('');
+  });
 }
+
+// ── LOCKED APPROVAL RECORDS (Supabase table approval_records) ──
+// Every customer sign-off (approval link or inspection) and every approval the
+// shop records by hand is also written as its own row in approval_records.
+// That table only allows adding rows: the database refuses any change or
+// delete, stamps the server time, and stores a fingerprint (hash) of the row.
+async function apprLockRecord(rec){
+  try{
+    var r=await fetchT(SB+'/rest/v1/approval_records',{method:'POST',headers:{'Content-Type':'application/json','apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'return=minimal'},body:JSON.stringify(rec)});
+    return r.ok;
+  }catch(e){return false;}
+}
+async function apprLockedFor(woId){
+  try{
+    var r=await fetchT(SB+'/rest/v1/approval_records?wo_id=eq.'+encodeURIComponent(woId)+'&order=created_at.asc',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+    if(!r.ok)return null;
+    return await r.json();
+  }catch(e){return null;}
+}
+function apprLockFromDvi(d,fl){
+  var w=WO[d.woId]||{};
+  var items=fl.map(function(x){return{job:dviItemLabel(x.it,'en'),detail:x.it.custEn||x.it.note||'',price:dviItemPrice(x.it),decision:x.it.resp};});
+  return{kind:d.kind==='appr'?'signed':'inspection',request_id:d.id,wo_id:d.woId,wo_ticket:String(d.ticket||''),customer:d.customer||'',vehicle:d.vehicle||'',
+    signer_name:d.custResp.name||'',signature:d.custResp.sig||'',items:items,
+    total:+items.filter(function(i){return i.decision==='approved';}).reduce(function(s,i){return s+(i.price||0);},0).toFixed(2),
+    user_agent:d.custResp.ua||'',lang:d.custResp.lang||'',note:'Signed online by customer'};
+}
+function apprLockLabel(rec){
+  return'🔒 '+t('apLocked')+' · '+new Date(rec.created_at).toLocaleString()+(rec.record_hash?' · '+t('apCode')+' '+String(rec.record_hash).slice(0,10).toUpperCase():'');
+}
+async function apprPrint(wid){
+  var w=WO[wid];if(!w)return;
+  var rows=await apprLockedFor(wid);
+  var reqs=apprForWO(wid);
+  var body=prtHdr('APPROVAL RECORD',w.ticket,'Printed: '+new Date().toLocaleString(),'','');
+  body+='<div class="boxes"><div class="box"><div class="lbl">Customer</div><div class="big">'+esc(w.customer||'')+'</div></div>'
+    +'<div class="box"><div class="lbl">Vehicle</div><div class="big">'+esc(w.vehicle||'—')+'</div>'+(w.unit&&w.unit.vin?'<div class="row">VIN '+esc(w.unit.vin)+'</div>':'')+'</div></div>';
+  function itemsTable(items){
+    return'<table style="width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 10px"><thead><tr><th style="text-align:left;border-bottom:1px solid #ccc;padding:5px">Job</th><th style="text-align:right;border-bottom:1px solid #ccc;padding:5px">Price</th><th style="text-align:center;border-bottom:1px solid #ccc;padding:5px">Customer decision</th></tr></thead><tbody>'
+      +items.map(function(i){var a=i.decision==='approved';return'<tr><td style="padding:6px 5px;border-bottom:0.5px solid #eee"><b>'+esc(i.job||'')+'</b>'+(i.detail?'<div style="font-size:11px;color:#666">'+esc(i.detail)+'</div>':'')+'</td><td style="padding:6px 5px;text-align:right;border-bottom:0.5px solid #eee">'+fm(i.price||0)+'</td><td style="padding:6px 5px;text-align:center;border-bottom:0.5px solid #eee;font-weight:700;color:'+(a?'#27500A':'#A32D2D')+'">'+(a?'APPROVED':i.decision==='declined'?'DECLINED':'—')+'</td></tr>';}).join('')
+      +'</tbody></table>';
+  }
+  var used={};
+  (rows||[]).forEach(function(rec){
+    used[rec.request_id]=1;
+    var items=rec.items||[];
+    var ap=items.filter(function(i){return i.decision==='approved';}).reduce(function(s,i){return s+(parseFloat(i.price)||0);},0);
+    body+='<div style="border:1px solid #ccc;border-radius:8px;padding:10px 12px;margin:10px 0;page-break-inside:avoid">'
+      +'<div style="font-size:13px;font-weight:700">'+(rec.kind==='manual'?'Recorded by shop':rec.kind==='inspection'?'Inspection — signed online by customer':'Signed online by customer')+'</div>'
+      +'<div style="font-size:11px;color:#555;margin:2px 0 4px">'+esc(rec.signer_name||'')+' · '+new Date(rec.created_at).toLocaleString()+(rec.note&&rec.kind==='manual'?' · '+esc(rec.note):'')+'</div>'
+      +itemsTable(items)
+      +'<div style="text-align:right;font-size:13px;font-weight:700">Approved total (before tax): '+fm(ap)+'</div>'
+      +(rec.signature?'<div style="margin-top:8px"><div style="font-size:10px;color:#888">Customer signature</div><img src="'+esc(rec.signature)+'" style="height:70px;max-width:260px;object-fit:contain;border-bottom:1px solid #999"></div>':'')
+      +'<div style="font-size:10px;color:#555;margin-top:8px">Locked record. Saved '+new Date(rec.created_at).toLocaleString()+' (server time). Verification code: '+esc(String(rec.record_hash||'').toUpperCase())+'</div>'
+      +'</div>';
+  });
+  // Requests with no locked copy yet (sent and waiting, or answered before locking was turned on)
+  reqs.forEach(function(d){
+    if(used[d.id])return;
+    var items=(d.items||[]).map(function(it){return{job:it.en,detail:it.custEn||'',price:dviItemPrice(it),decision:it.resp||''};});
+    body+='<div style="border:1px dashed #bbb;border-radius:8px;padding:10px 12px;margin:10px 0;page-break-inside:avoid">'
+      +'<div style="font-size:13px;font-weight:700">'+(d.custResp?'Signed online by customer':'Sent — waiting for customer')+'</div>'
+      +'<div style="font-size:11px;color:#555;margin:2px 0 4px">'+(d.custResp?esc(d.custResp.name||'')+' · '+new Date(d.custResp.at).toLocaleString():'Sent '+new Date(d.sentAt||d.startedAt).toLocaleString()+(d.sentTo?' to '+esc(d.sentTo):''))+'</div>'
+      +itemsTable(items)
+      +(d.custResp&&d.custResp.sig?'<div><div style="font-size:10px;color:#888">Customer signature</div><img src="'+esc(d.custResp.sig)+'" style="height:70px;max-width:260px;object-fit:contain;border-bottom:1px solid #999"></div>':'')
+      +'</div>';
+  });
+  if(!(rows||[]).length&&!reqs.length)body+='<div class="note">No approvals on file for this work order.</div>';
+  body+='<div class="note" style="margin-top:12px">By signing, the customer authorized '+esc(shop.name)+' to perform the approved work at the prices shown (plus tax and shop supplies). Declined work was not performed.</div>';
+  prtOpen('Approval Record — SO #'+w.ticket,body);
+}
+
+
+// ── TECH FINISHED A JOB: tell the office + put it in his job history ──
+function techDoneNotify(w,msg){
+  try{NOTIFS.unshift({id:'N-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),type:'done',icon:'ti-circle-check',color:'#27500A',bg:'#EAF3DE',msg:msg,read:false,ts:Date.now(),link:'w'});if(typeof updNotifBell==='function')updNotifBell();}catch(e){}
+  try{ownerAlert(msg);}catch(e){}
+}
+function techDoneMark(w){
+  if(!w.completedBy){w.completedBy=TP_USER?TP_USER.name:'';w.completedAt=new Date().toLocaleString();w.completedTs=Date.now();}
+}
+
+// ── FULL JOB RECORD (opened from the invoice) ────────────────
+// Everything about the job in one place, read from the work order the
+// invoice came from: customer approvals + signatures, tech time, notes,
+// findings, codes, parts requests, photos, inspections and office notes.
+// Works for paid and unpaid invoices; nothing is copied or deleted.
+function invFindWO(i){
+  if(!i)return null;
+  if(i.woId!=null&&WO[i.woId]&&String(WO[i.woId].ticket)===String(i.woTicket))return WO[i.woId];
+  if(i.woTicket==null||i.woTicket==='')return null;
+  return WO.find(function(w){return w&&String(w.ticket)===String(i.woTicket);})||null;
+}
+function recDT(v){if(!v)return'';var d=typeof v==='number'?new Date(v):new Date(v);return isNaN(d)?String(v):d.toLocaleString([],{month:'numeric',day:'numeric',year:'2-digit',hour:'numeric',minute:'2-digit'});}
+function recHrs(ms){return ms?(ms/3600000).toFixed(2)+' hrs':'0 hrs';}
+function invRecordHTML(i,w,forPrint){
+  var S='font-size:11px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.5px;margin:16px 0 6px;border-bottom:1px solid #E6F1FB;padding-bottom:4px';
+  var R='font-size:13px;padding:4px 0;line-height:1.45';
+  var M='color:#888;font-size:12px';
+  function img(u,sz){return'<img src="'+esc(u)+'" '+(forPrint?'':'onclick="window.open(this.src,\'_blank\')" ')+'style="width:'+(sz||70)+'px;height:'+(sz||70)+'px;object-fit:cover;border-radius:8px;border:0.5px solid #ddd;cursor:pointer;flex-shrink:0">';}
+  function strip(urls){urls=(urls||[]).filter(function(u){return u&&String(u).indexOf('data:')!==0;});return urls.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">'+urls.map(function(u){return img(u);}).join('')+'</div>':'';}
+  var h='';
+  h+='<div style="background:#f5f5f7;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5">'
+    +'<b>Invoice #'+esc(String(i.num))+'</b> · '+bdg(i.status)+(i.payment?' · '+esc(i.payment):'')+'<br>'
+    +'<b>SO #'+esc(String(i.woTicket||''))+'</b> · '+esc(i.customer||'')+' · '+esc(i.vehicle||'')+(i.vin?' · VIN '+esc(i.vin):'')+'<br>'
+    +'<span style="'+M+'">'+(w&&w.date?'Opened '+esc(w.date)+' · ':'')+(w&&w.completedAt?'Completed '+esc(w.completedAt)+' · ':'')+'Invoiced '+esc(i.date||'')+'</span></div>';
+  if(!w)return h+'<div style="'+R+';color:#A32D2D;margin-top:10px">The work order for this invoice was not found, so only the invoice itself is on file.</div>';
+
+  // CUSTOMER
+  h+='<div style="'+S+'"><i class="ti ti-user"></i> Customer</div>';
+  h+='<div style="'+R+'"><b>Complaint:</b> '+esc(w.complaint||'—')+'</div>';
+  if(w.authorizer)h+='<div style="'+R+'"><b>Authorized by:</b> '+esc(w.authorizer)+'</div>';
+  if(w.jobs&&w.jobs.length){
+    h+='<div style="'+R+'"><b>Job approvals:</b></div>';
+    w.jobs.forEach(function(j){var s=jobApprEff(w,j);
+      h+='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 8px;border:0.5px solid #eee;border-radius:8px;margin-bottom:4px'+(s==='declined'?';background:#FBF6F6':'')+'"><div style="font-size:13px">'+esc(j.desc||'')+' <span style="'+M+'">'+fm(j.subtotal||0)+'</span>'+(j.apprBy||j.apprAt?'<div style="'+M+'">'+[j.apprBy?esc(j.apprBy):'',recDT(j.apprAt),j.apprVia?esc(j.apprVia==='link'?'signed online':j.apprVia==='manual'?'recorded by shop':j.apprVia==='insp'?'from inspection':j.apprVia):''].filter(Boolean).join(' · ')+'</div>':'')+'</div>'+(apprChip(s)||'<span style="'+M+'">original work</span>')+'</div>';});
+  }
+  apprForWO(w.id).forEach(function(d){
+    h+='<div style="'+R+'"><b>Approval request</b> sent '+recDT(d.sentAt||d.startedAt)+(d.sentTo?' to '+esc(d.sentTo):'')+' · '+dviBadge(d.status)
+      +(d.custResp?'<br>Answered by <b>'+esc(d.custResp.name||'')+'</b> '+recDT(d.custResp.at)+': '+(d.items||[]).map(function(it){return esc(it.en)+' '+(it.resp==='approved'?'✓':it.resp==='declined'?'✗':'?');}).join(', ')
+        +(d.custResp.sig?'<br><img src="'+esc(d.custResp.sig)+'" style="height:50px;max-width:200px;object-fit:contain;background:#fff;border-bottom:1px solid #999">':''):'')+'</div>';
+  });
+  h+='<div id="irec-lock-'+w.id+'" style="'+M+'"></div>';
+
+  // TECHNICIAN
+  h+='<div style="'+S+'"><i class="ti ti-tool"></i> Technician</div>';
+  h+='<div style="'+R+'"><b>Tech:</b> '+esc(w.tech?getTN(w.tech):'—')+(w.completedBy?' · <b>Finished by</b> '+esc(w.completedBy)+(w.completedAt?' '+esc(w.completedAt):''):'')+'</div>';
+  var jt=w.jobTimer;
+  if(jt){
+    h+='<div style="'+R+'"><b>Time on job:</b> '+recHrs(jt.activeMs)+(jt.partsMs?' · waiting on parts '+recHrs(jt.partsMs):'')+(jt.status?' · '+esc(jt.status):'')+'</div>';
+    if(jt.log&&jt.log.length)h+='<div style="'+M+';margin-bottom:4px">'+jt.log.map(function(l){return recDT(l.ts)+' '+esc(l.action||'')+(l.reason?' ('+esc(l.reason)+')':'')+(l.tech?' — '+esc(l.tech):'');}).join('<br>')+'</div>';
+  }
+  (w.jobs||[]).forEach(function(j){if(j.statusLog&&j.statusLog.length)h+='<div style="'+M+'">'+esc(j.desc||'')+': '+j.statusLog.map(function(x){return recDT(x.at)+' '+(x.s==='parts'?'waiting for parts':x.s)+' ('+esc(x.by||'')+')'+(x.note?' \u2014 '+esc(x.note):'');}).join('; ')+'</div>';});
+  (w.jobs||[]).forEach(function(j){if(j.writeup||j.writeupClean)h+='<div style="'+R+';border-left:3px solid #185FA5;padding-left:8px;margin:4px 0"><b>Write-up: '+esc(j.desc||'')+'</b>'+(j.writeup?'<div style="'+M+'">Tech'+(j.writeupBy?' ('+esc(j.writeupBy)+')':'')+': '+esc(j.writeup)+'</div>':'')+(j.writeupClean?'<div>On invoice: '+esc(j.writeupClean)+'</div>':'')+'</div>';});
+  (w.jobs||[]).forEach(function(j){if(j.techDone){var d=j.techDone;h+='<div style="'+R+';border-left:3px solid #3B6D11;padding-left:8px;margin:4px 0"><b>Job done: '+esc(j.desc||'')+'</b><div style="'+M+'">'+esc(d.by||'')+' \u00b7 '+recDT(d.at)+'</div>'+(d.note?'<div>'+esc(d.note)+'</div>':'')+strip(d.photos)+'</div>';}});
+  if(w.techNotes)h+='<div style="'+R+'"><b>Tech notes:</b> '+esc(w.techNotes)+'</div>';
+  if(w.techFindings)h+='<div style="'+R+'"><b>Findings:</b> '+esc(w.techFindings)+'</div>';
+  if(w.completionChecklist&&w.completionChecklist.length)h+='<div style="'+R+'"><b>Completion checklist:</b><br>'+w.completionChecklist.map(function(c){return(c.done?'✓ ':'✗ ')+esc(c.item);}).join('<br>')+'</div>';
+  if(w.techSignature)h+='<div style="'+R+'"><b>Tech signature:</b><br><img src="'+esc(w.techSignature)+'" style="height:50px;max-width:200px;object-fit:contain;border-bottom:1px solid #999"></div>';
+  var codes=TECH_CODES[w.id]||[];
+  if(codes.length)h+='<div style="'+R+'"><b>Diagnostic codes:</b> '+codes.map(function(c){return esc(c.code)+(c.note?' ('+esc(c.note)+')':'')+(c.tech?' — '+esc(c.tech):'');}).join(', ')+'</div>';
+  var finds=TECH_FINDINGS.filter(function(f){return f.woId===w.id||String(f.woTicket)===String(w.ticket);});
+  finds.forEach(function(f){h+='<div style="'+R+';border-left:3px solid #BA7517;padding-left:8px;margin:4px 0"><b>'+esc(f.severity||'Finding')+':</b> '+esc(f.description||'')+'<div style="'+M+'">'+esc(f.techName||'')+(f.customerResponse?' · customer '+esc(f.customerResponse):'')+'</div>'+strip(f.photos)+'</div>';});
+  var tp=w.tpPhotos||{};
+  [['before','Before photos'],['after','After photos'],['diag','Diagnostic photos']].forEach(function(g){if((tp[g[0]]||[]).length)h+='<div style="'+R+'"><b>'+g[1]+':</b>'+strip(tp[g[0]])+'</div>';});
+
+  // PARTS
+  var reqs=TECH_REQS.filter(function(r){return r.type!=='got'&&(r.woId===w.id||String(r.woTicket)===String(w.ticket));});
+  if(reqs.length){
+    h+='<div style="'+S+'"><i class="ti ti-package"></i> Parts requests</div>';
+    reqs.forEach(function(r){
+      var st=prStage(r);
+      h+='<div style="'+R+';border:0.5px solid #eee;border-radius:8px;padding:7px 9px;margin-bottom:6px">'
+        +'<b>'+esc(r.part)+'</b> x'+esc(String(r.qty))+(r.partNum?' #'+esc(r.partNum):'')+(r.jobDesc?' <span style="'+M+'">for '+esc(r.jobDesc)+'</span>':'')
+        +'<div style="'+M+'">Requested by '+esc(r.techName||'')+(r.time?' '+esc(r.time):'')+' · '+esc(r.status)+(st?' → '+esc(st):'')+(r.decidedBy?' · decided by '+esc(r.decidedBy)+' '+recDT(r.decidedAt):'')+'</div>'
+        +(r.reason?'<div style="font-size:12px">'+esc(r.reason)+'</div>':'')
+        +((r.estimatedCost||r.sellTotal)?'<div style="font-size:12px">Cost $'+esc(String(r.estimatedCost||''))+(r.sellTotal?' · customer price '+fm(r.sellTotal):'')+'</div>':'')
+        +(r.vendor||r.eta?'<div style="font-size:12px">Ordered'+(r.vendor?' from '+esc(r.vendor):'')+(r.eta?' · ETA '+prFmtDate(r.eta):'')+'</div>':'')
+        +(r.location?'<div style="font-size:12px">Arrived — '+esc(r.location)+'</div>':'')
+        +(r.pickedBy?'<div style="font-size:12px">Picked up by '+esc(r.pickedBy)+'</div>':'')
+        +(r.custTextMsg?'<div style="font-size:12px;color:#0C447C">Customer texted '+recDT(r.custTextedAt)+': '+esc(r.custTextMsg)+'</div>':'')
+        +(r.denyReason?'<div style="font-size:12px;color:#A32D2D">Denied: '+esc(r.denyReason)+'</div>':'')
+        +strip(r.photos)+'</div>';
+    });
+  }
+  // INSPECTIONS
+  var dvis=dviForWO(w.id);
+  if(dvis.length){
+    h+='<div style="'+S+'"><i class="ti ti-clipboard-check"></i> Inspections</div>';
+    dvis.forEach(function(d){
+      var c=dviCounts(d);
+      h+='<div style="'+R+'"><b>'+esc(d.tplName||'Inspection')+'</b> by '+esc(d.tech||'')+' '+recDT(d.doneAt||d.startedAt)+' · '+dviBadge(d.status)
+        +'<div style="'+M+'">'+c.r+' needs repair now · '+c.y+' soon · '+c.g+' OK'+(d.custResp?' · answered by '+esc(d.custResp.name||'')+' '+recDT(d.custResp.at):'')+'</div>'
+        +(forPrint?'':'<button class="btn xs" style="margin-top:4px" onclick="window.open(\''+dviLink(d)+'\',\'_blank\')"><i class="ti ti-eye"></i>Open report</button>')+'</div>';
+    });
+  }
+  // OFFICE
+  h+='<div style="'+S+'"><i class="ti ti-building-store"></i> Office</div>';
+  if(w.notes)h+='<div style="'+R+'"><b>Work order notes:</b> '+esc(w.notes)+'</div>';
+  if(i.notes)h+='<div style="'+R+'"><b>Invoice notes:</b> '+esc(i.notes)+'</div>';
+  if(i.declinedJobs&&i.declinedJobs.length)h+='<div style="'+R+';color:#A32D2D"><b>Customer declined (not billed):</b> '+i.declinedJobs.map(function(j){return esc(j.desc)+' '+fm(j.subtotal||0)+(j.by?' ('+esc(j.by)+')':'');}).join('; ')+'</div>';
+  var hist=i.history||[];
+  if(hist.length)h+='<div style="'+R+'"><b>Sent to customer:</b><br>'+hist.map(function(x){return recDT(x.ts||x.at||x.date)+' — '+esc(x.type||'')+(x.to?' to '+esc(x.to):'')+' · '+esc(x.status||'');}).join('<br>')+'</div>';
+  h+='<div style="'+R+'"><b>Totals:</b> labor '+fm(i.labor||0)+' · parts '+fm(i.parts||0)+' · tax '+fm(i.tax||0)+' · <b>total '+fm(i.total||0)+'</b> · '+esc(i.status||'')+'</div>';
+  return h;
+}
+function invRecord(id){
+  var i=INV[id];if(!i)return;
+  var w=invFindWO(i);
+  oM('Job Record — Invoice #'+i.num,invRecordHTML(i,w,false),
+    '<button class="btn bl" onclick="invRecordPrint('+id+')"><i class="ti ti-printer"></i>Print / PDF</button>'
+    +'<button class="btn" onclick="vInv('+id+')"><i class="ti ti-arrow-left"></i>Back to invoice</button>');
+  if(w)apprLockedFor(w.id).then(function(rows){var b=el('irec-lock-'+w.id);if(b&&rows&&rows.length)b.innerHTML='🔒 '+rows.length+' locked approval record'+(rows.length>1?'s':'')+' on file: '+rows.map(function(r){return esc(r.signer_name||'')+' '+recDT(r.created_at)+' ('+esc(r.kind)+')';}).join(', ');});
+}
+function invRecordPrint(id){
+  var i=INV[id];if(!i)return;var w=invFindWO(i);
+  prtOpen('Job Record — Invoice #'+i.num,prtHdr('JOB RECORD',i.woTicket||'','Invoice #'+i.num+' · Printed '+new Date().toLocaleString(),'','')+invRecordHTML(i,w,true));
+}
+function invRecBtn(i){
+  return'<button class="btn bl" style="width:100%;justify-content:center;margin-bottom:10px" onclick="invRecord('+i.id+')"><i class="ti ti-file-text"></i>Full job record — customer, tech, parts, photos, approvals</button>';
+}
+
+
+// ── TECH: MARK EACH JOB DONE (with optional photos + note) ──
+// j.techDone = {by, at, note, photos:[urls]}
+var JD=null;
+function jdCount(w){var n=0,d=0;(w.jobs||[]).forEach(function(j){if(jobApprEff(w,j)==='declined')return;n++;if(j.techDone)d++;});return{n:n,d:d};}
+function tpJobDoneOpen(woId,ji){
+  var w=WO[woId];var j=w&&w.jobs&&w.jobs[ji];if(!j)return;
+  JD={woId:woId,ji:ji,photos:[],note:''};
+  jdRender();
+}
+function jdRender(){
+  var F=JD;if(!F)return;var w=WO[F.woId];var j=w.jobs[F.ji];
+  var ta=el('jd-note');if(ta)F.note=ta.value;
+  oM(t('jdTitle')+' — '+(j.desc||''),
+    '<div style="background:#f5f5f7;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:13px"><b>SO #'+esc(String(w.ticket))+'</b> · '+esc(w.vehicle||'')+'<div style="font-size:15px;font-weight:700;margin-top:3px">'+esc(j.desc||'')+'</div></div>'
+    +'<div class="fg"><label>'+t('jdNote')+'</label><textarea id="jd-note" rows="3" style="width:100%;padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit">'+esc(F.note)+'</textarea></div>'
+    +'<input type="file" id="jd-file" accept="image/*" capture="environment" multiple style="display:none" onchange="jdAddPhotos(this)">'
+    +'<button class="btn" style="width:100%;justify-content:center;min-height:46px;font-size:15px" onclick="el(\'jd-file\').click()"><i class="ti ti-camera"></i>'+t('jdPhoto')+'</button>'
+    +(F.photos.length?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+F.photos.map(function(p,k){return'<div style="position:relative"><img src="'+esc(p.small)+'" style="width:76px;height:76px;object-fit:cover;border-radius:8px;opacity:'+(p.url?1:.45)+'">'+(p.url?'':'<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">…</div>')+'<button onclick="JD.photos.splice('+k+',1);jdRender()" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:none;background:#A32D2D;color:#fff;font-size:12px">×</button></div>';}).join('')+'</div>':''),
+    '<button class="btn bl" style="min-height:46px" onclick="jdSave()"><i class="ti ti-circle-check"></i>'+t('jdSave')+'</button><button class="btn" onclick="JD=null;cM()">'+t('prCancel')+'</button>');
+}
+async function jdAddPhotos(inp){
+  var F=JD;if(!F)return;var files=Array.prototype.slice.call(inp.files||[]);inp.value='';
+  var ta=el('jd-note');if(ta)F.note=ta.value;
+  for(var k=0;k<files.length;k++){
+    try{
+      var orig=await new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(e){res(e.target.result);};rd.onerror=rej;rd.readAsDataURL(files[k]);});
+      var small=await _rcResize(orig,1400,0.72);
+      var p={small:small,url:''};F.photos.push(p);jdRender();
+      var w=WO[F.woId];
+      var url=await uploadToStorage(small,'job-done/'+(w?w.ticket:'x')+'/'+Date.now()+'-'+Math.floor(Math.random()*1e4)+'.jpg');
+      if(url)p.url=url;else{F.photos.splice(F.photos.indexOf(p),1);alert(t('prfUploadFail'));}
+      if(JD===F)jdRender();
+    }catch(e){alert(t('errCouldNotReadPhoto'));}
+  }
+}
+function jdSave(){
+  var F=JD;if(!F)return;
+  var ta=el('jd-note');if(ta)F.note=ta.value;
+  if(F.photos.some(function(p){return !p.url;})){alert(t('jdWait'));return;}
+  var w=WO[F.woId];var j=w.jobs[F.ji];if(!j)return;
+  var who=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  j.techDone={by:who,at:Date.now(),note:(F.note||'').trim(),photos:F.photos.map(function(p){return p.url;})};
+  if(j.techStatus){if(!j.statusLog)j.statusLog=[];delete j.techStatus;}
+  if(j.techDone.note&&!(j.writeup||'').trim()){j.writeup=j.techDone.note;j.writeupBy=who;j.writeupAt=Date.now();}
+  var c=jdCount(w);
+  techDoneNotify(w,who+' finished job "'+(j.desc||'')+'" on SO #'+w.ticket+' — '+(w.customer||'')+' ('+c.d+' of '+c.n+' jobs done)'+(j.techDone.photos.length?' · '+j.techDone.photos.length+' photo(s)':'')+(j.techDone.note?' — '+j.techDone.note:'')+(c.d>=c.n?'. ALL JOBS DONE.':''));
+  JD=null;saveAll();cM();
+  if(c.d>=c.n&&TP_USER)setTimeout(function(){tpToast(t('jdAllDone'),'#3B6D11',true);},300);
+  if(TP_USER)tpRenderWO();else if(el('wjb'+F.woId))rJobLns(F.woId,true);
+}
+function tpJobUndo(woId,ji){
+  var j=WO[woId]&&WO[woId].jobs&&WO[woId].jobs[ji];if(!j||!j.techDone)return;
+  if(!confirm(t('jdUndoQ')))return;
+  delete j.techDone;saveAll();
+  if(TP_USER)tpRenderWO();else if(el('wjb'+woId))rJobLns(woId,true);
+}
+// Per-job Pause / Waiting for parts: j.techStatus = {s:'paused'|'parts', by, at, note}
+function tpJobStatus(woId,ji,st){
+  var w=WO[woId];var j=w&&w.jobs&&w.jobs[ji];if(!j)return;
+  var note=prompt(t(st==='parts'?'jsPartsQ':'jsPauseQ'),'');
+  if(note===null)return;
+  var who=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  j.techStatus={s:st,by:who,at:Date.now(),note:note.trim()};
+  if(!j.statusLog)j.statusLog=[];j.statusLog.push({s:st,by:who,at:Date.now(),note:note.trim()});
+  techDoneNotify(w,who+(st==='parts'?' is WAITING FOR PARTS on job "':' PAUSED job "')+(j.desc||'')+'" \u2014 SO #'+w.ticket+' '+(w.customer||'')+(note.trim()?' \u2014 '+note.trim():''));
+  saveAll();
+  if(TP_USER)tpRenderWO();else if(el('wjb'+woId))rJobLns(woId,true);
+}
+function tpJobResume(woId,ji){
+  var j=WO[woId]&&WO[woId].jobs&&WO[woId].jobs[ji];if(!j)return;
+  var who=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');
+  if(!j.statusLog)j.statusLog=[];j.statusLog.push({s:'resumed',by:who,at:Date.now()});
+  delete j.techStatus;saveAll();
+  if(TP_USER)tpRenderWO();else if(el('wjb'+woId))rJobLns(woId,true);
+}
+function jdStatusHTML(j){
+  var d=j.techStatus;if(!d||j.techDone)return'';
+  var parts=d.s==='parts';
+  return'<div style="background:'+(parts?'#E6F1FB':'#FAEEDA')+';border-radius:8px;padding:7px 9px;margin:6px 0;font-size:12px;color:'+(parts?'#0C447C':'#633806')+'">'
+    +'<b><i class="ti '+(parts?'ti-package':'ti-player-pause')+'"></i> '+t(parts?'jsParts':'jsPaused')+'</b> \u2014 '+esc(d.by||'')+' \u00b7 '+new Date(d.at).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})
+    +(d.note?'<div style="color:#1d1d1f;margin-top:3px">'+esc(d.note)+'</div>':'')+'</div>';
+}
+function jdDoneHTML(j,small){
+  var d=j.techDone;if(!d)return'';
+  return'<div style="background:#EAF3DE;border-radius:8px;padding:7px 9px;margin:'+(small?'4px 0 6px':'6px 0')+';font-size:12px;color:#27500A">'
+    +'<b><i class="ti ti-circle-check"></i> '+t('jdDoneBy')+'</b> — '+esc(d.by||'')+' · '+new Date(d.at).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})
+    +(d.note?'<div style="color:#1d1d1f;margin-top:3px">'+esc(d.note)+'</div>':'')
+    +((d.photos||[]).length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">'+d.photos.map(function(u){return'<img src="'+esc(u)+'" onclick="window.open(this.src,\'_blank\')" style="width:56px;height:56px;object-fit:cover;border-radius:6px;cursor:pointer">';}).join('')+'</div>':'')
+    +'</div>';
+}
+
+
+// ── JOB WRITE-UPS ────────────────────────────────────────────
+// j.writeup      = what the tech wrote (any language)
+// j.writeupClean = the office's cleaned-up version (AI or by hand) - this is
+//                  what prints on the invoice; falls back to the tech's text.
+var WU=null,_wuRec=null;
+function jobWriteupText(j){return((j&&(j.writeupClean||j.writeup))||'').trim();}
+// invoice job -> write-up (invoices made before this feature look it up on the WO)
+function invJobWriteup(i,j,k){
+  var s=jobWriteupText(j);if(s)return s;
+  var w=typeof invFindWO==='function'?invFindWO(i):null;if(!w||!w.jobs)return'';
+  var m=w.jobs.find(function(x){return x&&x.desc===j.desc;});
+  return m?jobWriteupText(m):'';
+}
+function tpWriteupOpen(woId,ji){
+  var j=WO[woId]&&WO[woId].jobs&&WO[woId].jobs[ji];if(!j)return;
+  WU={woId:woId,ji:ji};
+  oM(t('wuTitle')+' — '+(j.desc||''),
+    '<div style="font-size:13px;color:#555;margin-bottom:8px">'+t('wuHelp')+'</div>'
+    +'<textarea id="wu-text" rows="7" style="width:100%;padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit">'+esc(j.writeup||'')+'</textarea>'
+    +'<button id="wu-mic" class="btn" style="width:100%;justify-content:center;min-height:44px;margin-top:8px" onclick="wuMic()"><i class="ti ti-microphone"></i>'+t('wuMic')+'</button>',
+    '<button class="btn bl" style="min-height:46px" onclick="wuSave()"><i class="ti ti-check"></i>'+t('prSave')+'</button><button class="btn" onclick="wuStop();WU=null;cM()">'+t('prCancel')+'</button>');
+}
+function wuStop(){if(_wuRec){try{_wuRec.stop();}catch(e){}_wuRec=null;}var b=el('wu-mic');if(b)b.innerHTML='<i class="ti ti-microphone"></i>'+t('wuMic');}
+function wuMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(_wuRec){wuStop();return;}
+  if(!SR){alert(t('dviNoMic'));var ta0=el('wu-text');if(ta0)ta0.focus();return;}
+  var ta=el('wu-text');var base=ta&&ta.value?ta.value.replace(/\s+$/,'')+' ':'';
+  var rec=new SR();rec.lang=APP_LANG==='es'?'es-US':'en-US';rec.interimResults=true;rec.continuous=true;
+  rec.onresult=function(ev){var s='';for(var k=0;k<ev.results.length;k++)s+=ev.results[k][0].transcript;var x=el('wu-text');if(x)x.value=(base+s).replace(/\s+/g,' ');};
+  rec.onend=function(){if(_wuRec===rec)wuStop();};
+  _wuRec=rec;try{rec.start();}catch(e){}
+  var b=el('wu-mic');if(b)b.innerHTML='<i class="ti ti-player-stop"></i>'+t('wuMicStop');
+}
+function wuSave(){
+  wuStop();var F=WU;if(!F)return;
+  var j=WO[F.woId]&&WO[F.woId].jobs&&WO[F.woId].jobs[F.ji];if(!j)return;
+  var v=(gv('wu-text')||'').trim();
+  var changed=v!==(j.writeup||'');
+  j.writeup=v;j.writeupBy=TP_USER?TP_USER.name:(ROLE==='office'?'Office':'Owner');j.writeupAt=Date.now();
+  if(changed&&v&&TP_USER)techDoneNotify(WO[F.woId],TP_USER.name+' wrote up job "'+(j.desc||'')+'" on SO #'+WO[F.woId].ticket+': '+v.slice(0,140)+(v.length>140?'…':''));
+  WU=null;saveAll();cM();
+  if(TP_USER)tpRenderWO();else if(el('wjb'+F.woId))rJobLns(F.woId,true);
+}
+function wuOfficeHTML(id,ji,j){
+  return'<div style="background:#F4F8FC;border:0.5px solid #cfe0f1;border-radius:8px;padding:8px 9px;margin:6px 0 8px">'
+    +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span style="font-size:11px;font-weight:700;color:#0C447C"><i class="ti ti-notes"></i> '+t('wuInvLabel')+'</span>'
+    +'<button class="btn xs" style="margin-left:auto" id="wu-ai-'+id+'-'+ji+'" onclick="wuAI('+id+','+ji+')"><i class="ti ti-sparkles"></i>'+t('wuAI')+'</button></div>'
+    +(j.writeup?'<div style="font-size:11px;color:#666;margin-bottom:5px;white-space:pre-wrap"><b>'+t('wuTechWrote')+(j.writeupBy?' ('+esc(j.writeupBy)+')':'')+':</b> '+esc(j.writeup)+'</div>':'<div style="font-size:11px;color:#999;margin-bottom:5px">'+t('wuNoTech')+'</div>')
+    +'<textarea class="li" id="wu-clean-'+id+'-'+ji+'" rows="3" placeholder="'+t('wuCleanPh')+'" style="width:100%;font-size:12px;white-space:pre-wrap" oninput="WO['+id+'].jobs['+ji+'].writeupClean=this.value">'+esc(j.writeupClean||'')+'</textarea>'
+    +'</div>';
+}
+async function wuAI(id,ji){
+  var w=WO[id];var j=w&&w.jobs&&w.jobs[ji];if(!j)return;
+  var src=(j.writeupClean||j.writeup||'').trim();
+  var parts=(j.parts||[]).filter(function(p){return p&&(p.desc||'').trim();}).map(function(p){return p.desc+(parseFloat(p.qty)>1?' x'+p.qty:'');});
+  if(!src&&!parts.length){alert(t('wuNothing'));return;}
+  var b=el('wu-ai-'+id+'-'+ji);if(b){b.disabled=true;b.innerHTML='<i class="ti ti-loader"></i>…';}
+  var prompt='You write the "work performed" description for a heavy-duty truck repair invoice. Rewrite the technician\'s notes below into clear, professional English the fleet customer will read on the invoice.\n'
+    +'Rules: 2-5 short sentences or a few short lines. Keep every fact (parts, measurements, findings, what was replaced/adjusted/tested). Do NOT add work, parts or findings that are not in the notes. Translate Spanish to English. No prices, no greeting, no headings, no markdown. Output only the description.\n\n'
+    +'Vehicle: '+(w.vehicle||'')+'\nCustomer complaint: '+(w.complaint||'')+'\nJob: '+(j.desc||'')+'\nParts on this job: '+(parts.join(', ')||'none')+'\nLabor hours: '+(j.hrs||0)+'\nTechnician notes: '+(src||'(none - describe the job from the job name and parts only)');
+  var out=null;
+  try{
+    var res=await fetch(AIPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,max_tokens:500,messages:[{role:'user',content:prompt}]})});
+    var data=await res.json();out=data.content?data.content.map(function(x){return x.text||'';}).join('').trim():null;
+  }catch(e){out=null;}
+  if(b){b.disabled=false;b.innerHTML='<i class="ti ti-sparkles"></i>'+t('wuAI');}
+  if(!out){alert(t('wuAIFail'));return;}
+  j.writeupClean=out;
+  var ta=el('wu-clean-'+id+'-'+ji);if(ta)ta.value=out;
+  saveAll();
+}
+
+
+// ── SHOP BOARD (Tech Portal + Parts Portal) ─────────────────
+// Read-only view of every open service order: who is on it, what state it's
+// in, each job's status and every parts request. No prices.
+var _tpBoardOn=false;
+function boardState(w){
+  var jt=w.jobTimer;
+  if(!jt||!jt.status||jt.status==='idle')return{l:t('bdNotStarted'),c:'#888',bg:'#f5f5f7'};
+  if(jt.status==='running')return{l:'● '+t('bdWorking'),c:'#27500A',bg:'#EAF3DE'};
+  if(jt.status==='waiting')return{l:jt.waitType==='approval'?t('bdWaitAppr'):t('bdWaitParts'),c:'#633806',bg:'#FAEEDA'};
+  if(jt.status==='paused')return{l:t('bdPaused'),c:'#633806',bg:'#FAEEDA'};
+  if(jt.status==='done')return{l:t('bdDone'),c:'#0C447C',bg:'#E6F1FB'};
+  return{l:jt.status,c:'#888',bg:'#f5f5f7'};
+}
+function boardReqStage(r){
+  if(r.status==='Pending')return{l:t('bdReqPending'),c:'#BA7517'};
+  if(r.status==='Denied')return{l:t('bdReqDenied'),c:'#A32D2D'};
+  var st=prStage(r);
+  if(st==='approved')return{l:t('bdReqToOrder'),c:'#185FA5'};
+  if(st==='ordered')return{l:t('bdReqOrdered')+(r.eta?' · '+prFmtDate(r.eta):'')+(prOverdue(r)?' ('+t('prkLate')+')':''),c:prOverdue(r)?'#A32D2D':'#185FA5'};
+  if(st==='arrived')return{l:t('bdReqArrived')+(r.location?' — '+r.location:''),c:'#3B6D11'};
+  if(st==='picked')return{l:t('bdReqPicked')+(r.pickedBy?' — '+r.pickedBy:''),c:'#888'};
+  return{l:r.status||'',c:'#888'};
+}
+function boardHTML(){
+  var me=TP_USER?TP_USER.name:'';
+  var list=activeWO().filter(function(w){return w&&w.status!=='Completed';});
+  list.sort(function(a,b){
+    var am=getTN(a.tech||'')===me?0:1,bm=getTN(b.tech||'')===me?0:1;if(am!==bm)return am-bm;
+    var at=a.tech?getTN(a.tech):'~',bt=b.tech?getTN(b.tech):'~';return at<bt?-1:at>bt?1:(a.ticket-b.ticket);
+  });
+  var h='<div style="font-size:12px;color:#888;margin:2px 0 10px">'+t('bdHelp')+'</div>';
+  if(!list.length)return h+'<div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;color:#888">'+t('bdNone')+'</div>';
+  list.forEach(function(w){
+    var st=boardState(w);var mine=me&&getTN(w.tech||'')===me;
+    var reqs=TECH_REQS.filter(function(r){return r.type!=='got'&&(r.woId===w.id||String(r.woTicket)===String(w.ticket))&&prStage(r)!=='picked'&&r.status!=='Denied';});
+    h+='<div style="background:#fff;border-radius:12px;padding:11px 13px;margin-bottom:9px;border:'+(mine?'1.5px solid #185FA5':'0.5px solid rgba(0,0,0,0.1)')+'"'+(mine?' onclick="_tpBoardOn=false;tpOpenWO('+w.id+')" ':'')+'>'
+      +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">'
+      +'<div style="min-width:0"><div style="font-size:14px;font-weight:700">SO #'+esc(String(w.ticket))+' · '+esc(w.vehicle||'')+'</div>'
+      +'<div style="font-size:12px;color:#888">'+esc(w.customer||'')+(w.unit&&w.unit.num?' · #'+esc(w.unit.num):'')+'</div></div>'
+      +'<span style="background:'+st.bg+';color:'+st.c+';padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap">'+st.l+'</span></div>'
+      +'<div style="font-size:13px;margin-top:6px"><i class="ti ti-user" style="color:#185FA5"></i> <b>'+(w.tech?esc(getTN(w.tech)):'<span style="color:#A32D2D">'+t('bdNobody')+'</span>')+'</b>'+(mine?' <span style="color:#185FA5;font-size:11px">('+t('bdYou')+')</span>':'')+'</div>';
+    var jobs=(w.jobs||[]).filter(function(j){return j&&jobApprEff(w,j)!=='declined';});
+    if(jobs.length){
+      h+='<div style="margin-top:6px">';
+      jobs.forEach(function(j){
+        var s=jobApprEff(w,j);
+        var tag=j.techDone?['✓ '+t('jdDoneBy'),'#27500A','#EAF3DE']
+          :j.techStatus?[j.techStatus.s==='parts'?t('jsParts'):t('jsPaused'),'#633806','#FAEEDA']
+          :s==='pending'?[t('apWait').split(' - ')[0],'#633806','#FAEEDA']
+          :null;
+        h+='<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px;padding:3px 0;border-top:0.5px solid #f0f0f0"><span>'+esc(j.desc||'')+'</span>'
+          +(tag?'<span style="background:'+tag[2]+';color:'+tag[1]+';padding:1px 7px;border-radius:8px;font-size:10px;font-weight:700;white-space:nowrap">'+esc(tag[0])+'</span>':'')+'</div>';
+      });
+      h+='</div>';
+    } else if(w.complaint)h+='<div style="font-size:12px;color:#555;margin-top:4px">'+esc(w.complaint)+'</div>';
+    if(reqs.length){
+      h+='<div style="background:#f7f9fc;border-radius:8px;padding:6px 8px;margin-top:7px"><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px"><i class="ti ti-package"></i> '+t('bdParts')+'</div>';
+      reqs.forEach(function(r){var g=boardReqStage(r);
+        h+='<div style="font-size:12px;padding:2px 0"><b>'+esc(r.part)+'</b> x'+esc(String(r.qty))+' <span style="color:#888">('+esc(r.techName||'')+')</span> — <span style="color:'+g.c+';font-weight:600">'+esc(g.l)+'</span></div>';});
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  return h;
+}
+function tpBoard(){
+  if(!TP_USER||!TP_USER.isParts)return;
+  _tpBoardOn=true;TP_WO_ID=null;
+  if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
+  el('tp-body').innerHTML='<button onclick="_tpBoardOn=false;'+(TP_USER.isParts?'ppRender()':'tpShowDash()')+'" style="background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;color:#185FA5;margin-bottom:10px;font-family:inherit"><i class="ti ti-arrow-left"></i> '+t('bdBack')+'</button>'
+    +'<div style="font-size:17px;font-weight:700;margin-bottom:2px"><i class="ti ti-layout-board" style="color:#185FA5"></i> '+t('bdTitle')+'</div>'
+    +boardHTML();
+}
+function tpBoardBtn(){
+  var n=activeWO().filter(function(w){return w&&w.status!=='Completed';}).length;
+  return'<button onclick="tpBoard()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;color:#185FA5;border:1.5px solid #185FA5;border-radius:12px;padding:12px;font-size:14px;font-weight:700;margin:4px 0 10px;font-family:inherit"><i class="ti ti-layout-board"></i>'+t('bdTitle')+' ('+n+')</button>';
+}
+
+
+// ── ONE COMPLAINT, SEVERAL PROBLEMS → SEPARATE JOBS ─────────
+// Customers often list several problems in one complaint. Each problem
+// becomes its own job so the tech can mark each done, request parts for the
+// right one, and the customer approves each one separately.
+function complaintSplitRule(txt){
+  txt=String(txt||'').replace(/\r/g,'').trim();if(!txt)return[];
+  var parts=txt.split(/\n+|;|\s+(?=\d+[\.\)]\s)|(?:^|\s)[•\-\*]\s+|\s+(?:also|and also|plus|tambien|y tambien|ademas)\s+/i);
+  return parts.map(function(x){return x.replace(/^\s*\d+[\.\)]\s*/,'').replace(/^[\s,\.\-•\*]+|[\s,\.]+$/g,'').trim();}).filter(function(x){return x.length>1;});
+}
+async function complaintSplitAI(txt){
+  try{
+    var res=await fetch(AIPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,max_tokens:400,messages:[{role:'user',content:'A truck repair customer described these problems. Split them into separate repair jobs, one per problem. Each job title is short (2-8 words), keeps the customer\'s language, and adds nothing that was not said. If there is only one problem, return one item. Reply with ONLY a JSON array of strings.\n\nComplaint: '+txt}]})});
+    var d=await res.json();var out=d.content?d.content.map(function(x){return x.text||'';}).join(''):'';
+    var m=out.match(/\[[\s\S]*\]/);var arr=JSON.parse(m?m[0]:out);
+    if(Array.isArray(arr)){arr=arr.map(function(x){return String(x||'').trim();}).filter(Boolean);if(arr.length)return arr;}
+  }catch(e){}
+  return null;
+}
+function newJobObj(desc,by){
+  var j={desc:desc,hrs:0,rate:shop.laborRate||0,tax:true,parts:[],laborSubtotal:0,subtotal:0};
+  if(by)j.addedBy=by;jobJid(j);return j;
+}
+var SPL=null;
+async function splitOpen(woId){
+  var w=WO[woId];if(!w)return;
+  if(!w.jobs)w.jobs=[];
+  SPL={woId:woId,items:complaintSplitRule(w.complaint),busy:true};
+  splitRender();
+  var ai=await complaintSplitAI(w.complaint||'');
+  if(SPL&&SPL.woId===woId){if(ai)SPL.items=ai;SPL.busy=false;splitRender();}
+}
+function splitRender(){
+  var F=SPL;if(!F)return;var w=WO[F.woId];
+  var have=(w.jobs||[]).map(function(j){return(j.desc||'').toLowerCase().trim();});
+  var inp='padding:10px;font-size:16px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;font-family:inherit';
+  var h='<div style="background:#f5f5f7;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:13px"><b>'+t('splComplaint')+':</b> '+esc(w.complaint||'—')+'</div>'
+    +'<div style="font-size:13px;color:#555;margin-bottom:8px">'+(F.busy?'<i class="ti ti-loader"></i> '+t('splThinking'):t('splHelp'))+'</div>';
+  F.items.forEach(function(x,i){
+    var dup=have.indexOf(x.toLowerCase().trim())!==-1;
+    h+='<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><span style="font-weight:700;color:#185FA5;width:18px">'+(i+1)+'</span><input value="'+esc(x)+'" oninput="SPL.items['+i+']=this.value" style="'+inp+'">'
+      +'<button onclick="SPL.items.splice('+i+',1);splitRender()" style="width:40px;height:40px;border-radius:9px;border:0.5px solid #A32D2D;background:#fff;color:#A32D2D;font-size:18px">×</button></div>'
+      +(dup?'<div style="font-size:11px;color:#BA7517;margin:-3px 0 6px 24px">'+t('splDup')+'</div>':'');
+  });
+  h+='<button onclick="SPL.items.push(\'\');splitRender()" style="width:100%;padding:9px;border-radius:10px;border:1px dashed #185FA5;background:transparent;color:#185FA5;font-size:14px;font-weight:600;font-family:inherit">+ '+t('splAdd')+'</button>';
+  oM(t('splTitle')+' — SO #'+w.ticket,h,
+    '<button class="btn bl" style="min-height:44px" onclick="splitSave()"><i class="ti ti-check"></i>'+t('splSave')+'</button><button class="btn" onclick="var _w=SPL&&SPL.woId;SPL=null;cM();if(!TP_USER&&_w!=null)vWO(_w)">'+t('prCancel')+'</button>');
+}
+function splitSave(){
+  var F=SPL;if(!F)return;var w=WO[F.woId];
+  var have=(w.jobs||[]).map(function(j){return(j.desc||'').toLowerCase().trim();});
+  var add=F.items.map(function(x){return String(x||'').trim();}).filter(function(x){return x&&have.indexOf(x.toLowerCase())===-1;});
+  if(!add.length){alert(t('splNone'));return;}
+  var by=TP_USER?TP_USER.name:'';
+  add.forEach(function(d){w.jobs.push(newJobObj(d,by));});
+  if(TP_USER)techDoneNotify(w,TP_USER.name+' split SO #'+w.ticket+' into separate jobs: '+add.join(' | ')+' — add labor/prices in the office.');
+  SPL=null;saveAll();cM();
+  if(TP_USER)tpRenderWO();else vWO(F.woId);
+}
+function tpAddJob(woId){
+  var w=WO[woId];if(!w)return;
+  var d=prompt(t('splAddQ'),'');if(d===null||!d.trim())return;
+  if(!w.jobs)w.jobs=[];w.jobs.push(newJobObj(d.trim(),TP_USER?TP_USER.name:''));
+  if(TP_USER)techDoneNotify(w,TP_USER.name+' added a job on SO #'+w.ticket+': "'+d.trim()+'" — add labor/prices in the office.');
+  saveAll();if(TP_USER)tpRenderWO();else vWO(woId);
+}
+function splitLooksMulti(w){return complaintSplitRule(w&&w.complaint).length>1;}
+
+
+// ── JOB NAMES IN THE TECH'S LANGUAGE ────────────────────────
+// j.descEs = Spanish job name (AI or fixed by hand), j.descEsFrom = the
+// English name it was made from (if the office renames the job, the old
+// translation is ignored until translated again).
+function jobDescL(j){
+  if(!j)return'';
+  if(APP_LANG==='es'&&j.descEs&&j.descEsFrom===j.desc)return j.descEs;
+  return j.desc||'';
+}
+function jobsNeedEs(w){return (w.jobs||[]).some(function(j){return j&&j.desc&&!(j.descEs&&j.descEsFrom===j.desc);});}
+var _trAuto={};
+async function tpTranslateJobs(woId,btn,silent){
+  var w=WO[woId];if(!w||!w.jobs)return;
+  var todo=w.jobs.map(function(j,i){return{i:i,d:j.desc||''};}).filter(function(x){var j=w.jobs[x.i];return x.d&&!(j.descEs&&j.descEsFrom===j.desc);});
+  if(!todo.length)return;
+  if(btn){btn.disabled=true;btn.innerHTML='<i class="ti ti-loader"></i> '+t('trJobsBusy');}
+  var out=null;
+  try{
+    var res=await fetch(AIPROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,max_tokens:500,messages:[{role:'user',content:'Translate these heavy-duty truck repair job names into short, natural Mexican Spanish that a truck mechanic uses in the shop. Fix obvious typos first. Keep part numbers and codes as they are. Reply with ONLY a JSON array of strings in the same order.\n\n'+JSON.stringify(todo.map(function(x){return x.d;}))}]})});
+    var d=await res.json();var txt=d.content?d.content.map(function(x){return x.text||'';}).join(''):'';
+    var m=txt.match(/\[[\s\S]*\]/);out=JSON.parse(m?m[0]:txt);
+  }catch(e){out=null;}
+  if(!Array.isArray(out)||out.length!==todo.length){if(!silent)alert(t('trJobsFail'));if(btn){btn.disabled=false;btn.innerHTML='<i class="ti ti-language"></i> '+t('trJobsBtn');}return;}
+  todo.forEach(function(x,k){var j=w.jobs[x.i];j.descEs=String(out[k]||'').trim()||j.desc;j.descEsFrom=j.desc;});
+  saveAll();if(TP_USER&&TP_WO_ID===woId&&!tpBusy())tpRenderWO();
+}
+function tpFixJobEs(woId,ji){
+  var j=WO[woId]&&WO[woId].jobs&&WO[woId].jobs[ji];if(!j)return;
+  var v=prompt(t('trJobFixQ')+'\n\n'+(j.desc||''),jobDescL(j));
+  if(v===null)return;v=v.trim();
+  if(v){j.descEs=v;j.descEsFrom=j.desc;}else{delete j.descEs;delete j.descEsFrom;}
+  saveAll();tpRenderWO();
+}
+
+
+// ── TWO-WAY TEXTING (Messages inbox) ─────────────────────────
+// Incoming texts: Twilio -> Supabase edge function "sms-in" -> sms_messages.
+// Outgoing texts: every successful /send-sms call from the app is logged to
+// sms_messages too (wrapper below), so each conversation shows both sides.
+var SMS=[],SMS_T=null,SMS_SEEN_MAX=0,SMS_CUR=null;
+function smsNorm(p){var d=String(p||'').replace(/\D/g,'');if(d.length===10)return'+1'+d;if(d.length===11&&d.charAt(0)==='1')return'+'+d;return'';}
+function smsWho(){try{if(typeof TP_USER!=='undefined'&&TP_USER)return TP_USER.name;}catch(e){}return(typeof ROLE!=='undefined'&&ROLE==='office')?'Office':'Owner';}
+function smsLogOut(to,body){
+  var ph=smsNorm(to);if(!ph)return;
+  try{fetch(SB+'/rest/v1/sms_messages',{method:'POST',headers:{'Content-Type':'application/json','apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'return=minimal'},body:JSON.stringify({direction:'out',phone:ph,body:String(body||'').slice(0,4000),sent_by:smsWho()})}).then(function(){if(el('sms-host'))smsLoad(true);});}catch(e){}
+}
+(function(){
+  if(window._smsWrapped||!window.fetch)return;window._smsWrapped=true;
+  var of=window.fetch;
+  window.fetch=function(u,o){
+    var p=of.apply(this,arguments);
+    try{
+      if(typeof u==='string'&&u.indexOf('/send-sms')>-1&&o&&o.body){
+        var b=JSON.parse(o.body);
+        p.then(function(r){if(r&&r.ok)r.clone().json().then(function(d){if(!d||d.success!==false)smsLogOut(b.to,b.body);}).catch(function(){});}).catch(function(){});
+      }
+    }catch(e){}
+    return p;
+  };
+})();
+function smsName(ph){
+  var d=String(ph||'').replace(/\D/g,'').slice(-10);if(!d)return'';
+  function m(x){return String(x||'').replace(/\D/g,'').slice(-10)===d;}
+  var c=(CUST||[]).find(function(x){return x&&(m(x.cell)||m(x.phone));});
+  if(c){var cn=custContactName(c);return(cn?cn+' · ':'')+c.name;}
+  var tc=getTechList().find(function(x){return m(x.phone);});if(tc)return tc.name+' (tech)';
+  var w=(WO||[]).slice().reverse().find(function(x){return x&&m(x.phone);});if(w)return w.customer||'';
+  if(ownerAlertPhones().some(m))return'Shop alert phone';
+  return'';
+}
+function smsFmtPh(ph){var d=String(ph||'').replace(/\D/g,'').slice(-10);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):ph;}
+async function smsLoad(render){
+  try{
+    var r=await fetchT(SB+'/rest/v1/sms_messages?select=*&order=created_at.desc&limit=600',{headers:{'apikey':SK,'Authorization':'Bearer '+SK}},10000);
+    if(!r.ok)return;
+    var rows=await r.json();
+    var maxIn=0;rows.forEach(function(x){if(x.direction==='in'&&x.id>maxIn)maxIn=x.id;});
+    if(SMS_SEEN_MAX&&maxIn>SMS_SEEN_MAX){
+      rows.filter(function(x){return x.direction==='in'&&x.id>SMS_SEEN_MAX;}).forEach(function(x){
+        var nm=smsName(x.phone)||smsFmtPh(x.phone);
+        try{NOTIFS.unshift({id:'N-sms-'+x.id,type:'sms',icon:'ti-message',color:'#185FA5',bg:'#E6F1FB',msg:'Text from '+nm+': '+(x.body||'(photo)').slice(0,120),read:false,ts:Date.now(),link:'sms'});if(typeof updNotifBell==='function')updNotifBell();}catch(e){}
+        try{tpToast('<b>'+esc(nm)+'</b>: '+esc((x.body||'(photo)').slice(0,120)),'#185FA5',true);}catch(e){}
+      });
+    }
+    if(maxIn>SMS_SEEN_MAX)SMS_SEEN_MAX=maxIn;
+    SMS=rows;smsBadge();
+    if(render&&el('sms-host'))smsRender();
+  }catch(e){}
+}
+function smsUnread(){return SMS.filter(function(x){return x.direction==='in'&&!x.read;}).length;}
+function smsBadge(){var b=el('sms-count');if(!b)return;var n=smsUnread();b.textContent=n>99?'99+':n;b.style.display=n?'flex':'none';}
+function smsStart(){if(SMS_T)return;smsLoad(false);SMS_T=setInterval(function(){if(!document.hidden)smsLoad(true);},12000);}
+function smsInbox(){SMS_CUR=null;oM(t('smsTitle'),'<div id="sms-host"></div>','<button class="btn" onclick="smsNew()"><i class="ti ti-pencil-plus"></i>'+t('smsNew')+'</button><button class="btn" onclick="SMS_CUR=null;cM()">'+t('smsClose')+'</button>');smsRender();smsLoad(true);}
+function smsThreads(){
+  var by={};SMS.forEach(function(x){(by[x.phone]=by[x.phone]||[]).push(x);});
+  return Object.keys(by).map(function(ph){var l=by[ph];return{ph:ph,last:l[0],unread:l.filter(function(x){return x.direction==='in'&&!x.read;}).length,list:l};})
+    .sort(function(a,b){return b.last.id-a.last.id;});
+}
+function smsRender(){
+  var host=el('sms-host');if(!host)return;
+  if(SMS_CUR){host.innerHTML=smsThreadHTML(SMS_CUR);var sc=el('sms-scroll');if(sc)sc.scrollTop=sc.scrollHeight;return;}
+  var th=smsThreads();
+  if(!th.length){host.innerHTML='<div style="font-size:13px;color:#888;padding:10px 0">'+t('smsEmpty')+'</div>';return;}
+  host.innerHTML=th.map(function(x){
+    var nm=smsName(x.ph);
+    return'<div onclick="smsOpen(\''+x.ph+'\')" style="display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:0.5px solid #eee;cursor:pointer">'
+      +'<div style="width:38px;height:38px;border-radius:50%;background:'+(x.unread?'#185FA5':'#E6F1FB')+';color:'+(x.unread?'#fff':'#185FA5')+';display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-user"></i></div>'
+      +'<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(nm||smsFmtPh(x.ph))+'</b><span style="font-size:11px;color:#888;white-space:nowrap">'+new Date(x.last.created_at).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</span></div>'
+      +(nm?'<div style="font-size:11px;color:#888">'+smsFmtPh(x.ph)+'</div>':'')
+      +'<div style="font-size:13px;color:'+(x.unread?'#1d1d1f':'#666')+';font-weight:'+(x.unread?'600':'400')+';white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(x.last.direction==='out'?'<span style="color:#888">'+t('smsYou')+': </span>':'')+esc(x.last.body||(x.last.media?'📷 '+t('smsPhoto'):''))+'</div></div>'
+      +(x.unread?'<span style="background:#A32D2D;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700">'+x.unread+'</span>':'')+'</div>';
+  }).join('');
+}
+function smsThreadHTML(ph){
+  var list=SMS.filter(function(x){return x.phone===ph;}).slice().reverse();
+  var nm=smsName(ph);
+  var h='<div onclick="SMS_CUR=null;smsRender()" style="display:flex;align-items:center;gap:5px;color:#185FA5;font-size:13px;cursor:pointer;margin-bottom:6px"><i class="ti ti-arrow-left"></i>'+t('smsAll')+'</div>'
+    +'<div style="font-size:15px;font-weight:700">'+esc(nm||smsFmtPh(ph))+'</div><div style="font-size:12px;color:#888;margin-bottom:8px">'+smsFmtPh(ph)+'</div>'
+    +'<div id="sms-scroll" style="max-height:52vh;overflow-y:auto;background:#f5f5f7;border-radius:12px;padding:10px">';
+  list.forEach(function(x){
+    var out=x.direction==='out';
+    h+='<div style="display:flex;justify-content:'+(out?'flex-end':'flex-start')+';margin-bottom:6px"><div style="max-width:80%;background:'+(out?'#185FA5':'#fff')+';color:'+(out?'#fff':'#1d1d1f')+';border-radius:14px;padding:8px 11px;font-size:14px;white-space:pre-wrap;word-wrap:break-word;border:'+(out?'none':'0.5px solid #e3e3e8')+'">'
+      +esc(x.body||'')
+      +((x.media||[]).length?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px">'+x.media.map(function(m){return(m.type||'').indexOf('image')===0?'<img src="'+esc(m.url)+'" onclick="window.open(this.src,\'_blank\')" style="width:120px;max-height:160px;object-fit:cover;border-radius:8px;cursor:pointer">':'<a href="'+esc(m.url)+'" target="_blank" style="color:inherit">'+t('smsAttachment')+'</a>';}).join('')+'</div>':'')
+      +'<div style="font-size:10px;opacity:.7;margin-top:3px;text-align:right">'+new Date(x.created_at).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+(out&&x.sent_by?' · '+esc(x.sent_by):'')+'</div></div></div>';
+  });
+  h+='</div><div style="display:flex;gap:6px;margin-top:8px"><textarea id="sms-reply" rows="2" placeholder="'+t('smsReplyPh')+'" style="flex:1;padding:9px 10px;font-size:16px;border:0.5px solid var(--bd);border-radius:10px;font-family:inherit;resize:none"></textarea>'
+    +'<button id="sms-send" class="btn bl" style="align-self:stretch" onclick="smsSend(\''+ph+'\')"><i class="ti ti-send"></i></button></div>';
+  return h;
+}
+function smsOpen(ph){
+  SMS_CUR=ph;smsRender();
+  var ids=SMS.filter(function(x){return x.phone===ph&&x.direction==='in'&&!x.read;}).map(function(x){return x.id;});
+  if(ids.length){
+    SMS.forEach(function(x){if(ids.indexOf(x.id)>-1)x.read=true;});smsBadge();
+    fetch(SB+'/rest/v1/sms_messages?id=in.('+ids.join(',')+')',{method:'PATCH',headers:{'Content-Type':'application/json','apikey':SK,'Authorization':'Bearer '+SK,'Prefer':'return=minimal'},body:JSON.stringify({read:true})}).catch(function(){});
+  }
+}
+async function smsSend(ph){
+  var ta=el('sms-reply');var body=(ta&&ta.value||'').trim();if(!body)return;
+  var b=el('sms-send');if(b)b.disabled=true;
+  try{
+    var r=await fetch(AIPROXY+'/send-sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:ph,body:body})});
+    var d=await r.json().catch(function(){return{};});
+    if(!r.ok||(d&&d.success===false)){alert(t('smsFail')+' '+((d&&(d.error||d.message))||''));if(b)b.disabled=false;return;}
+  }catch(e){alert(t('smsFail')+' '+e.message);if(b)b.disabled=false;return;}
+  SMS.unshift({id:(SMS[0]?SMS[0].id:0)+0.5,created_at:new Date().toISOString(),direction:'out',phone:ph,body:body,sent_by:smsWho()});
+  if(ta)ta.value='';if(b)b.disabled=false;smsRender();
+}
+function smsNew(){
+  var v=prompt(t('smsNewQ'),'');if(v===null)return;
+  var ph=smsNorm(v);
+  if(!ph){var q=v.trim().toLowerCase();var c=(CUST||[]).find(function(x){return x&&((x.name||'').toLowerCase().indexOf(q)>-1||custContactName(x).toLowerCase().indexOf(q)>-1);});if(c)ph=smsNorm(c.cell||c.phone);}
+  if(!ph){alert(t('smsNoPh'));return;}
+  if(!el('sms-host'))smsInbox();
+  smsOpen(ph);
+}
+
 // Tech Portal: the jobs on this truck and whether each one is OK to do.
 function tpWorkListHTML(w){
-  if(!w.jobs||!w.jobs.length)return'';
+  var _tools='<div style="display:flex;gap:6px;margin-top:4px">'
+    +((w.jobs||[]).length<2&&w.complaint?'<button onclick="splitOpen('+w.id+')" style="flex:1;min-height:42px;border-radius:9px;border:1px solid #534AB7;background:#fff;color:#534AB7;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-arrows-split"></i> '+t('splBtn')+'</button>':'')
+    +'<button onclick="tpAddJob('+w.id+')" style="flex:1;min-height:42px;border-radius:9px;border:1px dashed #185FA5;background:#fff;color:#185FA5;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-plus"></i> '+t('splAddJob')+'</button></div>';
+  if(!w.jobs||!w.jobs.length)return'<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px"><div style="font-size:13px;font-weight:600;margin-bottom:6px"><i class="ti ti-list-check" style="color:#185FA5"></i> '+t('apWorkTitle')+'</div><div style="font-size:12px;color:#888;margin-bottom:6px">'+t(splitLooksMulti(w)?'splMultiHint':'splNoJobs')+'</div>'+_tools+'</div>';
   var h='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
-    +'<div style="font-size:13px;font-weight:600;margin-bottom:8px"><i class="ti ti-list-check" style="color:#185FA5;font-size:15px;vertical-align:-2px"></i> '+t('apWorkTitle')+'</div>';
+    +'<div style="font-size:13px;font-weight:600;margin-bottom:8px"><i class="ti ti-list-check" style="color:#185FA5;font-size:15px;vertical-align:-2px"></i> '+t('apWorkTitle')+(function(){var c=jdCount(w);return c.n?' <span style="color:'+(c.d>=c.n?'#3B6D11':'#888')+'">\u00b7 '+c.d+'/'+c.n+' '+t('jdDoneBy').toLowerCase()+'</span>':'';})()+'</div>'
+    +(APP_LANG==='es'&&jobsNeedEs(w)&&!_trAuto[w.id]?(function(){_trAuto[w.id]=1;setTimeout(function(){tpTranslateJobs(w.id,null,true);},300);return'';})():'')
+    +(APP_LANG==='es'&&jobsNeedEs(w)?'<button onclick="tpTranslateJobs('+w.id+',this)" style="width:100%;min-height:42px;margin-bottom:8px;border-radius:9px;border:1px solid #534AB7;background:#F3F1FD;color:#534AB7;font-size:14px;font-weight:700;font-family:inherit"><i class="ti ti-language"></i> '+t('trJobsBtn')+'</button>':'');
   w.jobs.forEach(function(j,ji){
     var s=jobApprEff(w,j);
     var st=s==='approved'?{bg:'#EAF3DE',c:'#27500A',bd:'#3B6D11',k:'apGoApproved',ic:'ti-circle-check'}
@@ -13698,13 +14655,27 @@ function tpWorkListHTML(w){
       :s==='pending'?{bg:'#FAEEDA',c:'#633806',bd:'#BA7517',k:'apWait',ic:'ti-hand-stop'}
       :{bg:'#EAF3DE',c:'#27500A',bd:'#3B6D11',k:'apGo',ic:'ti-circle-check'};
     var parts=(j.parts||[]).filter(function(p){return p&&(p.desc||'').trim();});
-    h+='<div style="border:1px solid rgba(0,0,0,0.1);border-left:5px solid '+st.bd+';border-radius:10px;padding:9px 11px;margin-bottom:7px'+(s==='declined'?';opacity:.75':'')+'">'
-      +'<div style="font-size:14px;font-weight:600;margin-bottom:5px'+(s==='declined'?';text-decoration:line-through':'')+'">'+esc(j.desc||(t('jbJob')+' '+(ji+1)))+'</div>'
+    if(j.techDone)st.bd='#185FA5';
+    h+='<div style="border:1px solid rgba(0,0,0,0.1);border-left:5px solid '+st.bd+';border-radius:10px;padding:9px 11px;margin-bottom:7px'+(s==='declined'?';opacity:.75':'')+(j.techDone?';background:#F7FBF3':'')+'">'
+      +'<div style="font-size:14px;font-weight:600;margin-bottom:5px'+(s==='declined'?';text-decoration:line-through':'')+'">'+esc(jobDescL(j)||(t('jbJob')+' '+(ji+1)))
+        +(APP_LANG==='es'&&j.descEs&&j.descEsFrom===j.desc?' <i class="ti ti-pencil" onclick="tpFixJobEs('+w.id+','+ji+')" style="color:#888;font-size:14px;cursor:pointer;padding:2px"></i><div style="font-size:11px;color:#999;font-weight:400">'+esc(j.desc)+'</div>':'')+'</div>'
       +(parts.length?'<div style="font-size:12px;color:#666;margin-bottom:6px">'+parts.map(function(p){var q=parseFloat(p.qty)||1;return esc(p.desc)+(q!==1?' x'+q:'');}).join(' · ')+'</div>':'')
-      +'<span style="display:inline-flex;align-items:center;gap:4px;background:'+st.bg+';color:'+st.c+';padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700"><i class="ti '+st.ic+'"></i>'+t(st.k)+'</span>'
+      +(j.techDone?'':'<span style="display:inline-flex;align-items:center;gap:4px;background:'+st.bg+';color:'+st.c+';padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700"><i class="ti '+st.ic+'"></i>'+t(st.k)+'</span>')
+      +(s==='declined'||s==='pending'?'':('<div style="margin-top:6px">'+(j.writeup?'<div style="font-size:12px;color:#333;background:#f5f5f7;border-radius:6px;padding:6px 8px;margin-bottom:5px;white-space:pre-wrap"><b>'+t('wuTitle')+':</b> '+esc(j.writeup)+'</div>':'')
+        +'<button onclick="tpWriteupOpen('+w.id+','+ji+')" style="width:100%;min-height:40px;border-radius:9px;border:1px solid #185FA5;background:#fff;color:#185FA5;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-notes"></i> '+t(j.writeup?'wuEdit':'wuAdd')+'</button></div>'))
+      +(s==='declined'||s==='pending'?'':(j.techDone
+        ?jdDoneHTML(j)+'<button onclick="tpJobUndo('+w.id+','+ji+')" style="background:none;border:none;color:#888;font-size:12px;padding:2px 0;font-family:inherit"><i class="ti ti-arrow-back-up"></i> '+t('jdUndo')+'</button>'
+        :(jdStatusHTML(j)
+          +'<button onclick="tpJobDoneOpen('+w.id+','+ji+')" style="display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin-top:8px;min-height:44px;border-radius:10px;border:none;background:#3B6D11;color:#fff;font-size:15px;font-weight:700;font-family:inherit"><i class="ti ti-circle-check"></i>'+t('jdBtn')+'</button>'
+          +'<div style="display:flex;gap:6px;margin-top:6px">'
+          +(j.techStatus
+            ?'<button onclick="tpJobResume('+w.id+','+ji+')" style="flex:1;min-height:40px;border-radius:9px;border:1px solid #185FA5;background:#fff;color:#185FA5;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-player-play"></i> '+t('jsResume')+'</button>'
+            :'<button onclick="tpJobStatus('+w.id+','+ji+',\'paused\')" style="flex:1;min-height:40px;border-radius:9px;border:1px solid #BA7517;background:#fff;color:#633806;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-player-pause"></i> '+t('jsPauseBtn')+'</button>'
+             +'<button onclick="tpJobStatus('+w.id+','+ji+',\'parts\')" style="flex:1;min-height:40px;border-radius:9px;border:1px solid #185FA5;background:#fff;color:#0C447C;font-size:13px;font-weight:600;font-family:inherit"><i class="ti ti-package"></i> '+t('jsPartsBtn')+'</button>')
+          +'</div>')))
       +'</div>';
   });
-  return h+'</div>';
+  return h+_tools+'</div>';
 }
 function apprMiniBadge(w){
   if(!w||!w.jobs)return'';
@@ -13949,6 +14920,7 @@ async function dviPubSubmit(param){
     if(btn){btn.disabled=false;btn.textContent=dvT('dviPubSubmit');}
     alert(dvT('dviPubSaveFail')+' '+shop.phone);return;
   }
+  await apprLockRecord(apprLockFromDvi(d,fl));
   if(typeof emailjs!=='undefined'&&shop.email){
     try{emailjs.send(ES,ET,{email:shop.email,to_email:shop.email,to_name:shop.name,from_name:d.customer,subject:(d.kind==='appr'?'Approval ':'Inspection ')+d.status+' \u2014 SO #'+d.ticket,message:d.customer+' ('+name+') '+d.status.toLowerCase()+' the inspection for '+d.vehicle+' (SO #'+d.ticket+'): '+nA+' of '+fl.length+' items approved.',shop_phone:shop.phone,shop_addr:shop.addr});}catch(e){}
   }
