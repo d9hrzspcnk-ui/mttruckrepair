@@ -485,6 +485,10 @@ var TR={
     ciAlertFields:'Please fill in name, vehicle make, and complaint.',
     ciAlertTerms:'Customer must agree to the Terms & Conditions before signing.',
     ciAlertSig:'Please have the customer sign before submitting.',
+    ciDriverToggle:"I'm a driver / employee checking in this truck, not the person who approves repairs",
+    ciDriverName:"Driver's Name *",ciAuthPerson:'Authorized Person (approves repairs & parts) *',ciAuthPhone:'Authorized Person Phone',
+    ciAuthHelp:"If anything comes up beyond what's written above, we'll confirm it with this person before doing it — not just whoever is with the truck.",
+    ciAlertDriverFields:"Please fill in the driver's name and who at the company is authorized to approve repairs.",
     tpTitle:'Tech Portal',tpSub:'Enter Your PIN',tpWrongPin:'Wrong PIN, try again',
     tpSignOut:'Sign out',tpMain:'Main',
     tpClockIn:'Clock In',tpClockOut:'Clock Out',tpClockedIn:'Clocked in',tpNotClockedIn:'Not clocked in',
@@ -823,6 +827,10 @@ var TR={
     ciAlertFields:'Por favor complete nombre, marca del vehiculo y la queja.',
     ciAlertTerms:'El cliente debe aceptar los Terminos y Condiciones antes de firmar.',
     ciAlertSig:'Por favor haga que el cliente firme antes de enviar.',
+    ciDriverToggle:'Soy chofer/empleado registrando este camion, no la persona que aprueba reparaciones',
+    ciDriverName:'Nombre del Chofer *',ciAuthPerson:'Persona Autorizada (aprueba reparaciones y piezas) *',ciAuthPhone:'Telefono de la Persona Autorizada',
+    ciAuthHelp:'Si surge algo mas alla de lo escrito arriba, lo confirmaremos con esta persona antes de hacerlo — no solo con quien traiga el camion.',
+    ciAlertDriverFields:'Por favor complete el nombre del chofer y quien en la compania esta autorizado para aprobar reparaciones.',
     tpTitle:'Portal del Tecnico',tpSub:'Ingrese su PIN',tpWrongPin:'PIN incorrecto, intente de nuevo',
     tpSignOut:'Cerrar sesion',tpMain:'Inicio',
     tpClockIn:'Marcar Entrada',tpClockOut:'Marcar Salida',tpClockedIn:'Entrada marcada',tpNotClockedIn:'Sin marcar entrada',
@@ -2367,7 +2375,8 @@ function vWO(id){
   var body=woProgressHTML(id)+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">'
     +'<div style="background:#f5f5f7;border-radius:8px;padding:10px"><div style="font-size:10px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:6px">Customer</div>'
     +spHtml('vwo-cust','Type customer name...',custLabel)
-    +'<input placeholder="Authorizer" value="'+esc(w.authorizer||'')+'" style="width:100%;padding:6px 8px;font-size:13px;border:0.5px solid var(--bd);border-radius:6px;background:#fff;font-family:inherit" onchange="WO['+id+'].authorizer=this.value"></div>'
+    +'<input placeholder="Authorizer" value="'+esc(w.authorizer||'')+'" style="width:100%;padding:6px 8px;font-size:13px;border:0.5px solid var(--bd);border-radius:6px;background:#fff;font-family:inherit" onchange="WO['+id+'].authorizer=this.value">'
+    +(w.driverName?'<div style="font-size:11px;color:#BA7517;margin-top:4px"><i class="ti ti-steering-wheel"></i> Driver at drop-off: '+esc(w.driverName)+(w.authorizer?' (not the authorizer)':'')+'</div>':'')+'</div>'
     +'<div style="background:#f5f5f7;border-radius:8px;padding:10px"><div style="font-size:10px;font-weight:600;color:#888;text-transform:uppercase;margin-bottom:6px">Unit</div>'
     +spHtml('vwo-unit','Select customer first...',unitLabel)
     +unitInfoStrip(w.unit)+'</div></div>'
@@ -2862,7 +2871,7 @@ function prtWO(id){
   var meta='Date: '+w.date+'<br>Tech: '+(w.tech||'________________');
   var body=prtHdr('SERVICE ORDER',w.ticket,meta,w.status,prtBadge(w.status));
   body+='<div class="boxes"><div class="box"><div class="lbl">Customer</div><div class="big">'+esc(w.customer)+'</div><div class="row">'
-    +(w.phone?esc(w.phone)+'<br>':'')+(w.authorizer?'Authorized by: '+esc(w.authorizer)+'<br>':'')+(w.poNum?'PO #: '+esc(w.poNum):'')+'</div></div>'
+    +(w.phone?esc(w.phone)+'<br>':'')+(w.driverName?'Driver at drop-off: '+esc(w.driverName)+'<br>':'')+(w.authorizer?'Authorized by: '+esc(w.authorizer)+'<br>':'')+(w.poNum?'PO #: '+esc(w.poNum):'')+'</div></div>'
     +'<div class="box"><div class="lbl">Vehicle</div><div class="big">'+esc(w.vehicle||'\u2014')+'</div><div class="row">'
     +(u.vin?'VIN: '+esc(u.vin)+'<br>':'')+(u.engine?'Engine: '+esc(u.engine)+'<br>':'')
     +(u.num?'Unit #: '+esc(u.num)+' &nbsp; ':'')+(u.plate?'Plate: '+esc(u.plate)+' &nbsp; ':'')+(u.miles?'Miles: '+esc(u.miles):'')+'</div></div></div>';
@@ -6785,6 +6794,12 @@ function buildCI(){
     +'<div class="fg"><label>Email</label><input id="ci-em" type="email" placeholder="your@email.com" style="width:100%"></div>'
     +'<div class="fg"><label>DOT #</label><input id="ci-dot" placeholder="DOT number" style="width:100%"></div>'
     +'<div class="fg"><label>'+t('ciMC')+'</label><input id="ci-mc" placeholder="MC number" style="width:100%"></div>'
+    +'<div class="fg full" style="display:flex;align-items:center;gap:8px;background:#f5f5f7;border-radius:8px;padding:10px 12px;margin-top:4px"><input type="checkbox" id="ci-isdriver" onchange="ciToggleDriver()" style="width:18px;height:18px;accent-color:#185FA5;flex-shrink:0"><label for="ci-isdriver" style="font-size:13px;cursor:pointer">'+t('ciDriverToggle')+'</label></div>'
+    +'<div id="ci-driver-box" class="fg full" style="display:none;background:#FAEEDA;border-radius:8px;padding:12px;margin-top:2px"><div class="g2">'
+    +'<div class="fg"><label>'+t('ciDriverName')+'</label><input id="ci-drivername" placeholder="Driver name" style="width:100%"></div>'
+    +'<div class="fg"><label>'+t('ciAuthPerson')+'</label><input id="ci-authperson" placeholder="Dispatcher / fleet manager name" style="width:100%"></div>'
+    +'<div class="fg full"><label>'+t('ciAuthPhone')+'</label><input id="ci-authphone" type="tel" placeholder="(555) 555-5555" style="width:100%"></div>'
+    +'</div><div style="font-size:12px;color:#633806;margin-top:2px">'+t('ciAuthHelp')+'</div></div>'
     +'</div></div>'
     +'<div class="card"><div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Vehicle Info</div><div class="g2">'
     +'<div class="fg"><label>Type</label><select id="ci-type" style="width:100%;-webkit-appearance:none"><option>Semi Truck</option><option>Trailer</option><option>Box Truck</option><option>Pickup</option><option>Other</option></select></div>'
@@ -6852,8 +6867,9 @@ function getSigData(){var c=document.getElementById('sig-canvas');if(!c)return''
 function isSigEmpty(){var c=document.getElementById('sig-canvas');if(!c)return true;var ctx=c.getContext('2d');var d=ctx.getImageData(0,0,c.width,c.height).data;for(var i=3;i<d.length;i+=4){if(d[i]>0)return false;}return true;}
 function ciSrch(q){var dd=el('ci-dd');if(!dd||q.length<2){if(dd)dd.style.display='none';return;}var m=CUST.filter(function(c){return c.name.toLowerCase().includes(q.toLowerCase());}).slice(0,5);if(!m.length){dd.style.display='none';return;}dd.innerHTML=m.map(function(c){return'<div onclick="ciFill('+CUST.indexOf(c)+')" style="padding:11px 14px;cursor:pointer;border-bottom:0.5px solid var(--bd)"><div style="font-size:14px;font-weight:600">'+esc(c.name)+'</div><div style="font-size:12px;color:#888">'+esc(c.phone||'')+' | '+(c.units||[]).length+' unit(s)</div></div>';}).join('');dd.style.display='block';}
 function ciPhSrch(q){if(q.replace(/\D/g,'').length<7)return;var m=CUST.find(function(c){return(c.phone||'').replace(/\D/g,'').includes(q.replace(/\D/g,''));});if(m)ciFill(CUST.indexOf(m));}
+function ciToggleDriver(){var b=el('ci-driver-box');if(b)b.style.display=(el('ci-isdriver')&&el('ci-isdriver').checked)?'block':'none';}
 function ciFill(i){var c=CUST[i];function sv(id,v){var e=el(id);if(e)e.value=v||'';}sv('ci-n',c.name);sv('ci-ph',c.phone);sv('ci-em',c.email);sv('ci-dot',c.dot);sv('ci-mc',c.mc);var dd=el('ci-dd');if(dd)dd.style.display='none';var ret=el('ci-ret');if(ret)ret.style.display='flex';var rt=el('ci-ret-txt');if(rt)rt.textContent='Welcome back, '+c.name+'! '+(c.units&&c.units.length?c.units.length+' vehicle(s) on file.':'');if(c.units&&c.units.length){var u=c.units[c.units.length-1];sv('ci-type',u.type);sv('ci-yr',u.year);sv('ci-mk',u.make);sv('ci-md',u.model);sv('ci-en',u.engine);sv('ci-vin',u.vin);sv('ci-pl',u.plate);sv('ci-un',u.num);}}
-function submitCI(){var n=gv('ci-n'),ph=gv('ci-ph'),mk=gv('ci-mk'),cp=gv('ci-cp');if(!n||!mk||!cp){alert(t('ciAlertFields'));return;}if(!el('ci-terms')||!el('ci-terms').checked){alert(t('ciAlertTerms'));return;}if(isSigEmpty()){alert(t('ciAlertSig'));return;}var svcs=[];var svcMap=[['svc-diag','Diagnostic'],['svc-oil','Oil Change'],['svc-tire','Tire Change'],['svc-brake','Brake Service'],['svc-pm','Preventive Maintenance'],['svc-90','90-Day Inspection'],['svc-ann','Annual Inspection'],['svc-filter','Filter Service'],['svc-cool','Coolant Service'],['svc-elec','Electrical'],['svc-smog','Smog Test']];svcMap.forEach(function(s){if(el(s[0])&&el(s[0]).checked)svcs.push(s[1]);});var sigData=getSigData();var unit={type:el('ci-type').value,year:gv('ci-yr'),make:mk,model:gv('ci-md'),engine:gv('ci-en'),vin:gv('ci-vin'),miles:gv('ci-mi'),plate:gv('ci-pl'),num:gv('ci-un'),trailer:gv('ci-tr')};var veh=(unit.year+' '+mk+' '+unit.model).trim();var cx=CUST.findIndex(function(c){return c.name.toLowerCase()===n.toLowerCase();});if(cx===-1){CUST.push({name:n,phone:ph,email:gv('ci-em'),dot:gv('ci-dot'),mc:gv('ci-mc'),units:[unit],jobs:0,lastVisit:td()});cx=CUST.length-1;}else{CUST[cx].lastVisit=td();CUST[cx].units=CUST[cx].units||[];var _existingUnit=CUST[cx].units.find(function(u){return u.vin&&unit.vin&&u.vin===unit.vin;});if(_existingUnit){if(unit.miles)_existingUnit.miles=unit.miles;if(unit.plate)_existingUnit.plate=unit.plate;if(unit.engine)_existingUnit.engine=unit.engine;}else{CUST[cx].units.push(unit);}}WO.push({id:WO.length,ticket:woc++,custId:cx,customer:n,phone:ph,vehicle:veh,unit:unit,complaint:cp,status:'Open',tech:'',date:td(),notes:'',jobs:[],extras:[],isNew:true,authorizer:'',poNum:'',custPO:'',checklist:svcs,custSig:sigData,sigDate:new Date().toLocaleString()});
+function submitCI(){var n=gv('ci-n'),ph=gv('ci-ph'),mk=gv('ci-mk'),cp=gv('ci-cp');if(!n||!mk||!cp){alert(t('ciAlertFields'));return;}if(!el('ci-terms')||!el('ci-terms').checked){alert(t('ciAlertTerms'));return;}if(isSigEmpty()){alert(t('ciAlertSig'));return;}var isDriver=el('ci-isdriver')&&el('ci-isdriver').checked;var driverName=gv('ci-drivername'),authPerson=gv('ci-authperson'),authPhone=gv('ci-authphone');if(isDriver&&(!driverName||!authPerson)){alert(t('ciAlertDriverFields'));return;}var svcs=[];var svcMap=[['svc-diag','Diagnostic'],['svc-oil','Oil Change'],['svc-tire','Tire Change'],['svc-brake','Brake Service'],['svc-pm','Preventive Maintenance'],['svc-90','90-Day Inspection'],['svc-ann','Annual Inspection'],['svc-filter','Filter Service'],['svc-cool','Coolant Service'],['svc-elec','Electrical'],['svc-smog','Smog Test']];svcMap.forEach(function(s){if(el(s[0])&&el(s[0]).checked)svcs.push(s[1]);});var sigData=getSigData();var unit={type:el('ci-type').value,year:gv('ci-yr'),make:mk,model:gv('ci-md'),engine:gv('ci-en'),vin:gv('ci-vin'),miles:gv('ci-mi'),plate:gv('ci-pl'),num:gv('ci-un'),trailer:gv('ci-tr')};var veh=(unit.year+' '+mk+' '+unit.model).trim();var cx=CUST.findIndex(function(c){return c.name.toLowerCase()===n.toLowerCase();});if(cx===-1){CUST.push({name:n,phone:ph,email:gv('ci-em'),dot:gv('ci-dot'),mc:gv('ci-mc'),units:[unit],jobs:0,lastVisit:td()});cx=CUST.length-1;}else{CUST[cx].lastVisit=td();CUST[cx].units=CUST[cx].units||[];var _existingUnit=CUST[cx].units.find(function(u){return u.vin&&unit.vin&&u.vin===unit.vin;});if(_existingUnit){if(unit.miles)_existingUnit.miles=unit.miles;if(unit.plate)_existingUnit.plate=unit.plate;if(unit.engine)_existingUnit.engine=unit.engine;}else{CUST[cx].units.push(unit);}}WO.push({id:WO.length,ticket:woc++,custId:cx,customer:n,phone:ph,vehicle:veh,unit:unit,complaint:cp,status:'Open',tech:'',date:td(),notes:'',jobs:[],extras:[],isNew:true,authorizer:isDriver?(authPerson+(authPhone?', '+authPhone:'')):'',driverName:isDriver?driverName:'',poNum:'',custPO:'',checklist:svcs,custSig:sigData,sigDate:new Date().toLocaleString()});
   svcs.forEach(function(s){if(PM_INTERVAL_DAYS[s])upsertPM(n,veh,s,unit.miles);});
   var newWO2=WO[WO.length-1];
   _ciTrySave(n,ph,cp,svcs,newWO2);
@@ -8028,7 +8044,10 @@ function buildFleetCI(){
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'
     +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">Driver Name</label><input id="fc-driver" placeholder="Driver name" style="width:100%;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"></div>'
     +'<div><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">Phone</label><input id="fc-phone" type="tel" placeholder="(555) 555-5555" style="width:100%;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"></div>'
-    +'</div></div>';
+    +'</div>'
+    +'<div style="margin-top:10px"><label style="font-size:12px;color:#888;display:block;margin-bottom:4px">Authorized Person (who approves extra repairs, if not the driver)</label><input id="fc-authperson" placeholder="Dispatcher / fleet manager name" style="width:100%;padding:9px 10px;font-size:14px;border-radius:8px;border:0.5px solid rgba(0,0,0,0.15);background:#f5f5f7;font-family:inherit"></div>'
+    +'<div style="font-size:11px;color:#888;margin-top:6px"><i class="ti ti-info-circle"></i> We record this so extra work is only confirmed with the person who can actually approve it — not just whoever dropped off the truck.</div>'
+    +'</div>';
 
   // Vehicle info
   h+='<div style="background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;border:0.5px solid rgba(0,0,0,0.1)">'
@@ -8096,6 +8115,7 @@ async function submitFleetCI(){
   if(!_fcService){alert(t('errSelectService'));return;}
   if(!unit){alert(t('errEnterUnitNumber'));return;}
   var driver=el('fc-driver')?el('fc-driver').value.trim():'';
+  var authPerson=el('fc-authperson')?el('fc-authperson').value.trim():'';
   var phone=el('fc-phone')?el('fc-phone').value.trim():'';
   var vehicle=el('fc-vehicle')?el('fc-vehicle').value.trim():'';
   var miles=el('fc-miles')?el('fc-miles').value.trim():'';
@@ -8121,7 +8141,7 @@ async function submitFleetCI(){
   var wo={id:WO.length,ticket:woc++,custId:cxIdx,customer:company,phone:phone,
     vehicle:vehicle,unit:{type:'Semi Truck',num:unit,vin:vin,miles:miles},
     complaint:complaint,status:'Open',tech:'',date:td(),notes:'Fleet: '+company+(driver?' | Driver: '+driver:''),
-    jobs:[],extras:[],isNew:true,authorizer:'',poNum:'',type:'Fleet',priority:'Normal'};
+    jobs:[],extras:[],isNew:true,driverName:driver,authorizer:authPerson?(authPerson+(phone?', '+phone:'')):'',poNum:'',type:'Fleet',priority:'Normal'};
   WO.push(wo);
   saveAll();
   // Auto-send SMS confirmation
@@ -8516,6 +8536,7 @@ async function buildWOPdfUrl(id){
     doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);
     var custY=y+32;
     if(w.phone){doc.text(w.phone,margin+5,custY);custY+=10;}
+    if(w.driverName){doc.text(('Driver: '+w.driverName).substring(0,32),margin+5,custY);custY+=10;}
     if(w.authorizer)doc.text(('Auth: '+w.authorizer).substring(0,32),margin+5,custY);
 
     var vBoxX=margin+94;
@@ -14075,6 +14096,7 @@ function invRecordHTML(i,w,forPrint){
   // CUSTOMER
   h+='<div style="'+S+'"><i class="ti ti-user"></i> Customer</div>';
   h+='<div style="'+R+'"><b>Complaint:</b> '+esc(w.complaint||'—')+'</div>';
+  if(w.driverName)h+='<div style="'+R+'"><b>Driver at drop-off:</b> '+esc(w.driverName)+'</div>';
   if(w.authorizer)h+='<div style="'+R+'"><b>Authorized by:</b> '+esc(w.authorizer)+'</div>';
   if(w.jobs&&w.jobs.length){
     h+='<div style="'+R+'"><b>Job approvals:</b></div>';
