@@ -1417,6 +1417,64 @@ var _MERGEABLE_KEYS=['mttr-wo','mttr-inv','mttr-estimates','mttr-ctrs','mttr-dvi
 // first) and can have records removed, so they use their own merge:
 var _ORDERED_LIST_KEYS=['tech-timelog','tech-reqs','tech-findings'];
 var _KEYED_OBJ_KEYS=['tech-clocks','tech-codes'];
+// Field-level 3-way merge. b = what this device last loaded/saved,
+// s = what is on the server now, l = this device's copy. Takes each side's
+// changes; only the SAME field changed to two different values is a
+// conflict. Lists whose items all have a unique id/jid are merged item by
+// item (so the office adding a note and the tech marking a job done on the
+// same service order no longer block each other).
+function _m3(b,s,l){
+  var js=JSON.stringify,jb=js(b),jsv=js(s),jl=js(l);
+  if(jl===jb)return{ok:true,v:s};
+  if(jsv===jb||jsv===jl)return{ok:true,v:l};
+  function isObj(x){return x!==null&&typeof x==='object'&&!Array.isArray(x);}
+  if(isObj(s)&&isObj(l)&&(b===undefined||b===null||isObj(b))){
+    var B=isObj(b)?b:{},out={},keys={},bad=false;
+    [B,s,l].forEach(function(o){Object.keys(o).forEach(function(k){keys[k]=1;});});
+    Object.keys(keys).forEach(function(k){
+      if(bad)return;
+      var r=_m3(B[k],s[k],l[k]);if(!r.ok){bad=true;return;}
+      if(r.v!==undefined)out[k]=r.v;
+    });
+    return bad?{ok:false}:{ok:true,v:out};
+  }
+  if(Array.isArray(s)&&Array.isArray(l)&&(b===undefined||b===null||Array.isArray(b))){
+    var Ba=Array.isArray(b)?b:[];
+    function idOf(x){return isObj(x)?(x.id!=null?'i'+x.id:(x.jid!=null?'j'+x.jid:null)):null;}
+    function map(a){var m={};for(var i=0;i<a.length;i++){var k=idOf(a[i]);if(k===null||m[k])return null;m[k]=a[i];}return m;}
+    var MB=map(Ba),MS=map(s),ML=map(l);
+    if(!MB||!MS||!ML)return{ok:false};
+    var res={},fail=false;
+    var all={};[MB,MS,ML].forEach(function(m){Object.keys(m).forEach(function(k){all[k]=1;});});
+    Object.keys(all).forEach(function(k){
+      if(fail)return;
+      var r=_m3(MB[k],MS[k],ML[k]);if(!r.ok){fail=true;return;}
+      if(r.v!==undefined)res[k]=r.v;
+    });
+    if(fail)return{ok:false};
+    // keep order: server order, with this device's new items placed right
+    // after the item they followed here (or first, if they were first)
+    var keysOut=[],seen={};
+    for(var j=0;j<s.length;j++){var k2=idOf(s[j]);if(res[k2]!==undefined&&!seen[k2]){keysOut.push(k2);seen[k2]=1;}}
+    var prev=null;
+    for(var i=0;i<l.length;i++){
+      var k=idOf(l[i]);
+      if(!seen[k]&&res[k]!==undefined){var at=prev===null?0:keysOut.indexOf(prev)+1;keysOut.splice(at,0,k);seen[k]=1;}
+      if(seen[k])prev=k;
+    }
+    Object.keys(res).forEach(function(k3){if(!seen[k3])keysOut.push(k3);});
+    return{ok:true,v:keysOut.map(function(k4){return res[k4];})};
+  }
+  return{ok:false};
+}
+// Whole-category 3-way merge for categories without their own merge
+// (customers, parts, techs, shop settings, ...).
+function _mergeGeneric(baselineJSON,serverJSON,localJSON){
+  var B,S,L;
+  try{B=baselineJSON?JSON.parse(baselineJSON):undefined;S=JSON.parse(serverJSON||'null');L=JSON.parse(localJSON||'null');}catch(e){return null;}
+  var r=_m3(B,S,L);
+  return r.ok?{conflict:false,merged:r.v}:{conflict:true};
+}
 // Record-by-record merge for lists with string ids that keep their order
 // and may have records removed. Only the same record changed differently
 // on both sides is a real conflict.
@@ -1436,7 +1494,10 @@ function _mergeOrderedById(baselineJSON,serverJSON,localJSON){
   Object.keys(L).forEach(function(id){
     if(js(L[id])===js(B[id]))return;            // we didn't touch it
     if(js(L[id])===js(S[id]))return;            // same as server already
-    if(B[id]!==undefined&&js(S[id])!==js(B[id]))conflict.push(id); // both changed it differently (or they deleted it)
+    if(B[id]!==undefined&&js(S[id])!==js(B[id])){ // both changed it - try field by field
+      var fm=S[id]!==undefined?_m3(B[id],S[id],L[id]):{ok:false};
+      if(fm.ok)out[id]=fm.v;else conflict.push(id);
+    }
     else out[id]=L[id];
   });
   // our deletions
@@ -1464,7 +1525,7 @@ function _mergeKeyedObj(baselineJSON,serverJSON,localJSON){
     var ours=js(L[k])!==js(B[k]),theirs=js(S[k])!==js(B[k]);
     if(!ours)return;
     if(js(L[k])===js(S[k]))return;
-    if(theirs){conflict.push(k);return;}
+    if(theirs){var fm=_m3(B[k],S[k],L[k]);if(!fm.ok){conflict.push(k);return;}if(fm.v===undefined)delete out[k];else out[k]=fm.v;return;}
     if(L[k]===undefined)delete out[k];else out[k]=L[k];
   });
   if(conflict.length)return{conflict:true,conflictIds:conflict};
@@ -1507,11 +1568,19 @@ function _mergeArraysById(baselineJSON,serverJSON,localJSON){
   var changedByOthers={},changedByUs={};
   Object.keys(srvById).forEach(function(id){if(JSON.stringify(srvById[id])!==JSON.stringify(baseById[id]))changedByOthers[id]=true;});
   Object.keys(locById).forEach(function(id){if(JSON.stringify(locById[id])!==JSON.stringify(baseById[id]))changedByUs[id]=true;});
-  var conflictIds=Object.keys(changedByUs).filter(function(id){return changedByOthers[id]&&JSON.stringify(locById[id])!==JSON.stringify(srvById[id]);});
+  var fieldMerged={};
+  var conflictIds=Object.keys(changedByUs).filter(function(id){
+    if(!(changedByOthers[id]&&JSON.stringify(locById[id])!==JSON.stringify(srvById[id])))return false;
+    // both changed the same record - merge field by field
+    if(srvById[id]===undefined||locById[id]===undefined)return true;
+    var fm=_m3(baseById[id],srvById[id],locById[id]);
+    if(fm.ok){fieldMerged[id]=fm.v;return false;}
+    return true;
+  });
   if(conflictIds.length)return{conflict:true,conflictIds:conflictIds};
   var mergedById={};
   Object.keys(srvById).forEach(function(id){mergedById[id]=srvById[id];});
-  Object.keys(changedByUs).forEach(function(id){mergedById[id]=locById[id];});
+  Object.keys(changedByUs).forEach(function(id){mergedById[id]=fieldMerged[id]!==undefined?fieldMerged[id]:locById[id];});
   var merged=Object.keys(mergedById).map(function(id){return mergedById[id];}).sort(function(a,b){return a.id-b.id;});
   return{conflict:false,merged:merged};
 }
@@ -1571,10 +1640,10 @@ async function saveAll(){
         for(var ci2=0;ci2<cf.conflicts.length;ci2++){
           var shortKey=cf.conflicts[ci2];
           var fullKey='mttr-'+shortKey;
-          if(_MERGEABLE_KEYS.indexOf(fullKey)===-1){trueConflicts.push(shortKey);continue;}
           var srvRes=await dbL(fullKey);
           if(!srvRes.ok){trueConflicts.push(shortKey);continue;}
-          var mergeResult=shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+          var mergeResult=_MERGEABLE_KEYS.indexOf(fullKey)===-1?_mergeGeneric(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
+            :shortKey==='ctrs'?_mergeCtrs(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
             :_ORDERED_LIST_KEYS.indexOf(shortKey)!==-1?_mergeOrderedById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
             :_KEYED_OBJ_KEYS.indexOf(shortKey)!==-1?_mergeKeyedObj(_LAST_SAVED[fullKey],srvRes.value,all[fullKey])
             :_mergeArraysById(_LAST_SAVED[fullKey],srvRes.value,all[fullKey]);
@@ -1582,7 +1651,8 @@ async function saveAll(){
           // Safe to merge: someone else's changes were to different records
           // than ours, so combine both instead of blocking either side.
           all[fullKey]=JSON.stringify(mergeResult.merged);
-          _applyMergedCategory(shortKey,mergeResult.merged);
+          if(_MERGEABLE_KEYS.indexOf(fullKey)===-1){if(!_liveApply(fullKey,mergeResult.merged)){if(fullKey==='mttr-shop')Object.assign(shop,mergeResult.merged);else{trueConflicts.push(shortKey);continue;}}}
+          else _applyMergedCategory(shortKey,mergeResult.merged);
         }
         if(trueConflicts.length){
           var ci=el('sv-ind');
@@ -1793,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-05b';
+var APP_BUILD='2026-12-05c';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
