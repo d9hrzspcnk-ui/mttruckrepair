@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-05g';
+var APP_BUILD='2026-12-05h';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -7249,6 +7249,9 @@ async function _ciTrySave(n,ph,cp,svcs,newWO2){
     if(ciBody)ciBody.insertBefore(errBox,ciBody.firstChild);
     return;
   }
+  // Customer checked himself in (no Parts Guy picking a tech): text the techs
+  // so somebody grabs it from the Open Jobs board.
+  try{if(!newWO2.checkedInBy&&!newWO2.tech)notifyOpenJob(newWO2);}catch(e){}
   // Auto-send SMS confirmation to customer via the real Twilio backend (not a sms: link, which does nothing on a front-desk tablet)
   var digits=(ph||'').replace(/\D/g,'');
   var tel=(digits.length===10)?('+1'+digits):((digits.length===11&&digits.charAt(0)==='1')?('+'+digits):'');
@@ -8494,6 +8497,7 @@ async function submitFleetCI(){
   WO.push(wo);
   ciStampStaff(wo);
   saveAll();
+  try{if(!wo.checkedInBy)notifyOpenJob(wo);}catch(e){}
   // Auto-send SMS confirmation
   if(phone&&shop.phone){
     var fMsg='Hi! '+company+' Unit #'+unit+' is checked in at '+shop.name+'. WO #'+wo.ticket+' — Service: '+_fcService+'. We will notify you when ready. Call '+shop.phone+' for questions.';
