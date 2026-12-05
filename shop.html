@@ -1775,25 +1775,41 @@ async function liveSync(){
 // Redraw that was held back (modal open / typing) once the user is done
 var _liveCM=cM;cM=function(){_liveCM.apply(this,arguments);if(_LIVE_PENDING_RENDER)setTimeout(_liveRedraw,50);};
 
+// APP_BUILD must match the text in version.txt. Bump BOTH every time
+// shop.html is published (see CLAUDE.md). The app compares its own
+// APP_BUILD with version.txt on the website - a real version number, not
+// the web server's ETag/Last-Modified headers, which GitHub Pages changes
+// between servers and caused false "New version" bars.
+var APP_BUILD='2026-12-05a';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
-function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,60000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
+function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
 async function appVerCheck(){
   if(_APP_UPD||!/^https?:/.test(location.protocol))return;
   try{
-    var r=await fetch(location.pathname+'?vchk='+Date.now(),{method:'HEAD',cache:'no-store'});
+    var base=location.pathname.replace(/[^\/]*$/,'');
+    var r=await fetch(base+'version.txt?vchk='+Date.now(),{cache:'no-store'});
     if(!r.ok)return;
-    var v=r.headers.get('etag')||r.headers.get('last-modified');if(!v)return;
-    if(_APP_VER===null){_APP_VER=v;return;}
-    if(v!==_APP_VER){_APP_UPD=true;appUpdReady();}
+    var v=(await r.text()).trim();
+    if(!/^[\w.\-]{4,40}$/.test(v)||v===APP_BUILD)return;
+    // Already tried to load this version and the browser still gave us the
+    // old page - don't nag again (avoids an update loop).
+    try{if(sessionStorage.getItem('mttr-upd-tried')===v)return;}catch(e){}
+    _APP_VER=v;_APP_UPD=true;appUpdReady();
   }catch(e){}
+}
+async function _appHardReload(){
+  try{sessionStorage.setItem('mttr-upd-tried',_APP_VER||'');}catch(e){}
+  // Refresh the browser's cached copy first so the reload gets the new file
+  try{await fetch(location.pathname,{cache:'reload'});}catch(e){}
+  location.reload();
 }
 function _appNoUnsaved(){try{var c=_currentCategoryJSON();return Object.keys(c).every(function(k){return c[k]===_LAST_SAVED[k];});}catch(e){return false;}}
 function appUpdReady(){
   // A phone in the Tech Portal stays logged in only in memory, so never
   // reload it out from under the tech - show the bar instead.
   var inTech=typeof TP_USER!=='undefined'&&TP_USER;
-  if(!inTech&&!_liveUserBusy()&&_appNoUnsaved()){location.reload();return;}
+  if(!inTech&&!_liveUserBusy()&&_appNoUnsaved()){_appHardReload();return;}
   if(el('app-upd-bar'))return;
   var b=document.createElement('div');b.id='app-upd-bar';
   b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:99999;background:#185FA5;color:#fff;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.25)';
@@ -1802,13 +1818,13 @@ function appUpdReady(){
 }
 async function appUpdNow(){
   if(!_appNoUnsaved()){try{await saveAll();}catch(e){}}
-  location.reload();
+  _appHardReload();
 }
 function liveStart(){
   if(_LIVE_T)return;
   _LIVE_T=setInterval(liveSync,10000);
   appVerStart();
-  function wake(){if(!document.hidden){liveSync();appVerCheck();if(_APP_UPD&&!(typeof TP_USER!=='undefined'&&TP_USER)&&!_liveUserBusy()&&_appNoUnsaved())location.reload();}}
+  function wake(){if(!document.hidden){liveSync();appVerCheck();if(_APP_UPD&&!(typeof TP_USER!=='undefined'&&TP_USER)&&!_liveUserBusy()&&_appNoUnsaved())_appHardReload();}}
   document.addEventListener('visibilitychange',wake);
   window.addEventListener('focus',wake);
   window.addEventListener('online',wake);
