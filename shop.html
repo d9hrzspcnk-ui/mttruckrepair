@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-05i';
+var APP_BUILD='2026-12-08a';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -2668,8 +2668,9 @@ function walkAround(wid){
     +'<div class="fg" style="margin-bottom:0"><label>VIN Confirmed</label><div style="display:flex;gap:5px"><input id="wa-vin" value="'+(wa.vin||w.unit&&w.unit.vin||'')+'" placeholder="17-digit VIN" maxlength="17" style="flex:1;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit"><button type="button" onclick="scanVINBtn(this.dataset.f)" data-f="wa-vin" title="Scan VIN barcode" style="padding:7px 11px;background:#534AB7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit"><i class="ti ti-scan"></i></button><button type="button" onclick="vinQuickLookup(this.dataset.f)" data-f="wa-vin" style="padding:7px 12px;background:#185FA5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit"><i class=ti ti-search></i> Lookup</button></div></div>'
     +'</div>'
     // Photos grid
-    +'<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px"><i class="ti ti-camera"></i> Vehicle Photos ('+takenCount+'/4) — date/time stamped automatically</div>'
+    +'<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px"><i class="ti ti-camera"></i> Vehicle Photos ('+takenCount+'/'+sides.length+') — date/time stamped automatically'+(wa.by?' \u00b7 '+esc(wa.by):'')+'</div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'+photoCells+'</div>'
+    +((Array.isArray(wa.extra)&&wa.extra.length)?'<div style="font-size:12px;font-weight:600;color:#555;margin-bottom:6px">'+t('waOther')+'</div><div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px">'+wa.extra.map(function(u){return dviMediaThumb({url:u,type:'img'},null);}).join('')+'</div>':'')
     +'<div style="background:#FFF3CD;border-radius:8px;padding:8px;font-size:11px;color:#664D03;margin-bottom:12px"><i class="ti ti-alert-triangle"></i> <strong>Tip:</strong> Dashboard photo captures all active warning lights — check engine, ABS, airbag, DEF, etc. Protects you from "that light was already on" disputes.</div>'
     // Damage notes
     +'<div class="fg" style="margin-bottom:8px"><label>Pre-Existing Damage / Notes</label><textarea id="wa-damage" placeholder="Note any dents, scratches, cracks, missing parts before service..." style="padding:8px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;width:100%;min-height:70px;font-family:inherit;resize:vertical">'+(wa.damage||'')+'</textarea></div>'
@@ -14091,6 +14092,22 @@ async function woPhotosFill(woId){
   try{var rf=await dbL('mttr-tech-findings');if(rf.ok&&rf.value)TECH_FINDINGS=JSON.parse(rf.value);}catch(e){}
   box=el('wop'+woId);if(!box||!w)return;
   var groups=[];
+  // Truck check-in photos the tech took (walk-around). Fill in any the office copy is missing
+  // so the Walk-Around screen shows them too (never overwrites what is already there).
+  var swa=w.walkAround||{};
+  if(WO[woId]&&w!==WO[woId]&&w.walkAround){
+    var lwa=WO[woId].walkAround||(WO[woId].walkAround={});
+    WA_SLOTS.forEach(function(x){if(swa[x.k]&&!lwa[x.k])lwa[x.k]=swa[x.k];});
+    if(Array.isArray(swa.extra)){if(!Array.isArray(lwa.extra))lwa.extra=[];swa.extra.forEach(function(u){if(u&&lwa.extra.indexOf(u)<0)lwa.extra.push(u);});}
+    if(swa.miles&&!lwa.miles)lwa.miles=swa.miles;
+    if(swa.by&&!lwa.by)lwa.by=swa.by;
+    if(swa.savedAt&&!lwa.savedAt)lwa.savedAt=swa.savedAt;
+    swa=lwa;
+  }
+  var wai=[];
+  WA_SLOTS.forEach(function(x){var u=swa[x.k];if(u&&u.indexOf('data:')!==0)wai.push({url:u,type:'img'});});
+  (Array.isArray(swa.extra)?swa.extra:[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)wai.push({url:u,type:'img'});});
+  if(wai.length)groups.push({l:t('waTitle')+(swa.by?' \u2014 '+swa.by:''),items:wai});
   var tp=w.tpPhotos||{};
   [['before',t('woPhBefore')],['after',t('woPhAfter')],['diag',t('woPhDiag')]].forEach(function(g){
     var it=(tp[g[0]]||[]).filter(function(u){return u&&u.indexOf('data:')!==0;}).map(function(u){return{url:u,type:'img'};});
