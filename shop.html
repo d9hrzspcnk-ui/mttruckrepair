@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08e';
+var APP_BUILD='2026-12-08f';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -4645,7 +4645,7 @@ async function svEInv(id){
 function invRowHtml(i){
   var paid=i.status==='Paid';var bal=invBal(i);
   var rowSt=i.status==='Unpaid'?' style="background:#FDF2F2;border-left:3px solid #A32D2D"':i.status==='Partial'?' style="background:#FFFBEB;border-left:3px solid #BA7517"':'';
-  return'<tr'+rowSt+'><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vInv('+i.id+')">#'+i.num+'</td><td style="padding:7px 9px;font-size:11px">'+i.date+'</td><td style="padding:7px 9px">'+esc(i.customer)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(i.vehicle||'\u2014')+'</td><td style="padding:7px 9px">'+fm(parseFloat(i.labor)||0)+'</td><td style="padding:7px 9px">'+fm(parseFloat(i.parts)||0)+'</td><td style="padding:7px 9px">'+fm(parseFloat(i.tax)||0)+'</td><td style="padding:7px 9px;font-weight:600">'+fm(parseFloat(i.total)||0)+'</td><td style="padding:7px 9px;font-weight:700;color:'+(bal>0.005?'#A32D2D':'#27500A')+'">'+(bal>0.005?fm(bal):'\u2014')+'</td><td style="padding:7px 9px"><select style="font-size:11px;padding:3px 5px;border:0.5px solid var(--bd);border-radius:4px;font-family:inherit" onchange="INV['+i.id+'].payment=this.value;saveAll()"><option value="">\u2014</option><option'+(i.payment==='Cash'?' selected':'')+'>Cash</option><option'+(i.payment==='Card'?' selected':'')+'>Card</option><option'+(i.payment==='Check'?' selected':'')+'>Check</option><option'+(i.payment==='Zelle'?' selected':'')+'>Zelle</option><option'+(i.payment==='Net-30'?' selected':'')+'>Net-30</option></select></td><td style="padding:7px 9px">'+bdg(i.status)+(i.reminderCapped?' <i class="ti ti-phone-off" style="color:#A32D2D" title="4 auto-reminders sent, no response"></i>':'')+(i.notReady?' <i class="ti ti-clock-pause" style="color:#BA7517" title="Still working, paused from auto-send/reminders"></i>':'')+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs'+(paid?'':' bl')+'" onclick="payInv('+i.id+')" title="Payments"><i class="ti ti-cash"></i></button><button class="btn xs" onclick="eInv('+i.id+')"><i class="ti ti-edit"></i></button><button class="btn xs gr" onclick="prtInv('+i.id+')"><i class="ti ti-printer"></i></button><button class="btn xs bl" onclick="sndInv('+i.id+')"><i class="ti ti-send"></i></button>'+(i.status!=='Paid'&&i.status!=='Written Off'?'<button class="btn xs" title="'+(i.notReady?'Mark Ready to Send':'Pause - Still Working')+'" style="'+(i.notReady?'background:#FFF3CD;color:#664D03':'')+'" onclick="toggleInvNotReady('+i.id+',true)"><i class="ti ti-clock-pause"></i></button>':'')+'</td></tr>';
+  return'<tr'+rowSt+'><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vInv('+i.id+')">#'+i.num+'</td><td style="padding:7px 9px;font-size:11px">'+i.date+'</td><td style="padding:7px 9px">'+esc(i.customer)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(i.vehicle||'\u2014')+'</td><td style="padding:7px 9px">'+fm(parseFloat(i.labor)||0)+'</td><td style="padding:7px 9px">'+fm(parseFloat(i.parts)||0)+'</td><td style="padding:7px 9px">'+fm(parseFloat(i.tax)||0)+'</td><td style="padding:7px 9px;font-weight:600">'+fm(parseFloat(i.total)||0)+'</td><td style="padding:7px 9px;font-weight:700;color:'+(bal>0.005?'#A32D2D':'#27500A')+'">'+(bal>0.005?fm(bal):'\u2014')+'</td><td style="padding:7px 9px"><select style="font-size:11px;padding:3px 5px;border:0.5px solid var(--bd);border-radius:4px;font-family:inherit" onchange="INV['+i.id+'].payment=this.value;saveAll()"><option value="">\u2014</option><option'+(i.payment==='Cash'?' selected':'')+'>Cash</option><option'+(i.payment==='Card'?' selected':'')+'>Card</option><option'+(i.payment==='Check'?' selected':'')+'>Check</option><option'+(i.payment==='Zelle'?' selected':'')+'>Zelle</option><option'+(i.payment==='Net-30'?' selected':'')+'>Net-30</option></select></td><td style="padding:7px 9px">'+bdg(i.status)+(i.status==='Partial'&&(i.payments||[]).length?'<div style="font-size:10px;color:#8a5a00;margin-top:2px;white-space:nowrap">paid '+fm(invPaidAmt(i))+' \u00b7 last '+esc(i.payments[i.payments.length-1].date||'')+'</div>':'')+(i.reminderCapped?' <i class="ti ti-phone-off" style="color:#A32D2D" title="4 auto-reminders sent, no response"></i>':'')+(i.notReady?' <i class="ti ti-clock-pause" style="color:#BA7517" title="Still working, paused from auto-send/reminders"></i>':'')+'</td><td style="padding:7px 9px;display:flex;gap:3px"><button class="btn xs'+(paid?'':' bl')+'" onclick="payInv('+i.id+')" title="Payments"><i class="ti ti-cash"></i></button><button class="btn xs" onclick="eInv('+i.id+')"><i class="ti ti-edit"></i></button><button class="btn xs gr" onclick="prtInv('+i.id+')"><i class="ti ti-printer"></i></button><button class="btn xs bl" onclick="sndInv('+i.id+')"><i class="ti ti-send"></i></button>'+(i.status!=='Paid'&&i.status!=='Written Off'?'<button class="btn xs" title="'+(i.notReady?'Mark Ready to Send':'Pause - Still Working')+'" style="'+(i.notReady?'background:#FFF3CD;color:#664D03':'')+'" onclick="toggleInvNotReady('+i.id+',true)"><i class="ti ti-clock-pause"></i></button>':'')+'</td></tr>';
 }
 var _invSort={key:'date',dir:'desc'};
 function invSortArrow(key){return _invSort.key===key?(_invSort.dir==='asc'?' \u2191':' \u2193'):'';}
@@ -5798,6 +5798,16 @@ function custBulkPay(ci){
     '<button class="btn bl" onclick="svCustBulkPay('+ci+')"><i class="ti ti-cash"></i>Save Payment</button><button class="btn" onclick="cM()">Cancel</button>'
   );
 }
+// "Already paid" box: every earlier payment on this invoice with date, amount, check #.
+function payPastHTML(iv){
+  var ps=(iv.payments||[]).filter(function(p){return(parseFloat(p.amt)||0)>0.005;});
+  if(!ps.length)return'';
+  var paid=ps.reduce(function(s2,p){return s2+(parseFloat(p.amt)||0);},0);
+  return'<div style="background:#FAEEDA;border-radius:7px;padding:6px 9px;margin:4px 0 6px 24px;font-size:12px;color:#633806">'
+    +'<div style="font-weight:700;margin-bottom:2px"><i class="ti ti-alert-circle"></i> Already paid '+fm(paid)+' of '+fm(parseFloat(iv.total)||0)+'</div>'
+    +ps.map(function(p){var ck=payChkNum(p);return'<div style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(p.date||'')+' \u00b7 '+(ck?'Check #'+esc(ck):esc(p.method||'Payment'))+'</span><b>'+fm(parseFloat(p.amt)||0)+'</b></div>';}).join('')
+    +'</div>';
+}
 function cbpRowHtml(iv,checked){
   var bal=invBal(iv);
   var lblTxt=checked?'Full':'Skipped';
@@ -5807,6 +5817,7 @@ function cbpRowHtml(iv,checked){
     +'<label style="font-size:13px;display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" class="cbp-chk" data-num="'+iv.num+'" '+(checked?'checked':'')+' onchange="cbpRowToggle('+iv.num+')" style="width:16px;height:16px">Invoice #'+iv.num+' <span style="color:#888;font-size:11px">'+iv.date+'</span></label>'
     +'<span style="font-size:12px;color:#888">Balance: <strong style="color:#333">'+fm(bal)+'</strong></span>'
     +'</div>'
+    +payPastHTML(iv)
     +'<div style="display:flex;align-items:center;gap:8px;padding-left:24px">'
     +'<input type="number" class="cbp-amt" data-num="'+iv.num+'" data-bal="'+bal.toFixed(2)+'" step="0.01" min="0" value="'+bal.toFixed(2)+'" '+(checked?'':'disabled')+' oninput="cbpRowToggle('+iv.num+')" style="flex:1;padding:7px 9px;font-size:13px;border:0.5px solid var(--bd);border-radius:6px;background:#fff">'
     +'<span class="cbp-lbl" id="cbp-lbl-'+iv.num+'" style="font-size:11px;font-weight:700;color:'+lblColor+';min-width:52px;text-align:right">'+lblTxt+'</span>'
@@ -12567,7 +12578,7 @@ function payInv(id){
   var bal=invBal(i),pd=invPaidAmt(i);
   var hist=(i.payments&&i.payments.length)?i.payments.map(function(p,pi){
     return'<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--bd);font-size:13px">'
-      +'<div><strong>'+fm(parseFloat(p.amt)||0)+'</strong> <span style="color:#888;font-size:12px">'+esc(p.method||'')+'</span>'
+      +'<div><strong>'+fm(parseFloat(p.amt)||0)+'</strong> <span style="color:#888;font-size:12px">'+esc(p.method||'')+(payChkNum(p)&&String(p.note||'').indexOf(payChkNum(p))<0?' #'+esc(payChkNum(p)):'')+'</span>'
       +'<div style="font-size:11px;color:#888">'+(p.date||'')+(p.note?' · '+esc(p.note):'')+'</div></div>'
       +'<button onclick="delInvPay(this.dataset.id,this.dataset.pi)" data-id="'+id+'" data-pi="'+pi+'" title="Delete payment" style="background:none;border:none;color:#A32D2D;cursor:pointer;font-size:14px;padding:2px 6px"><i class="ti ti-trash"></i></button>'
       +'</div>';
