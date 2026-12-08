@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08c';
+var APP_BUILD='2026-12-08d';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -9555,6 +9555,7 @@ function tpRenderDash(){
   }
   h+='<label style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#534AB7;color:#fff;border-radius:12px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:4px"><i class="ti ti-camera-ai" style="font-size:18px"></i>Got Parts — snap receipt<input type="file" accept="image/*" capture="environment" style="display:none" onchange="tpGotParts(this,null)"></label>'
     +'<div style="font-size:11px;color:#888;text-align:center;margin-bottom:12px">For a parts run that’s not tied to one of your own jobs — snap it here and the owner will route each item to the right customer.</div>';
+  h+=tpBoardBtn();
   h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px">My Work Orders ('+myWOs.length+')</div>';
   if(!myWOs.length)h+='<div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;color:#888;margin-bottom:8px">No open orders assigned to you</div>';
   // Show available jobs if any of their WOs are in waiting status
@@ -14964,6 +14965,7 @@ function boardHTML(){
       });
       h+='</div>';
     } else if(w.complaint)h+='<div style="font-size:12px;color:#555;margin-top:4px">'+esc(w.complaint)+'</div>';
+    if(TP_USER&&!TP_USER.isParts&&!w.tech&&w.status==='Open')h+='<button onclick="event.stopPropagation();_tpBoardOn=false;tpGrabJob('+w.id+')" style="display:flex;width:100%;justify-content:center;align-items:center;gap:6px;margin-top:8px;min-height:44px;border-radius:10px;border:none;background:#185FA5;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer"><i class="ti ti-hand-grab"></i> '+t('tpGrabBtn')+'</button>';
     if(reqs.length){
       h+='<div style="background:#f7f9fc;border-radius:8px;padding:6px 8px;margin-top:7px"><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px"><i class="ti ti-package"></i> '+t('bdParts')+'</div>';
       reqs.forEach(function(r){var g=boardReqStage(r);
@@ -14975,7 +14977,7 @@ function boardHTML(){
   return h;
 }
 function tpBoard(){
-  if(!TP_USER||!TP_USER.isParts)return;
+  if(!TP_USER)return;
   _tpBoardOn=true;TP_WO_ID=null;
   if(TP_TICK){clearInterval(TP_TICK);TP_TICK=null;}
   el('tp-body').innerHTML='<button onclick="_tpBoardOn=false;'+(TP_USER.isParts?'ppRender()':'tpShowDash()')+'" style="background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;color:#185FA5;margin-bottom:10px;font-family:inherit"><i class="ti ti-arrow-left"></i> '+t('bdBack')+'</button>'
