@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08a';
+var APP_BUILD='2026-12-08b';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -15354,6 +15354,9 @@ function dviCustMedia(c){
   var groups=[];
   activeWO().filter(function(w){return w.customer===c.name;}).forEach(function(w){
     var items=[];
+    var wa=w.walkAround||{};
+    WA_SLOTS.forEach(function(x){var u=wa[x.k];if(u&&u.indexOf('data:')!==0)items.push({url:u,type:'img',tag:'checkin'});});
+    (Array.isArray(wa.extra)?wa.extra:[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)items.push({url:u,type:'img',tag:'checkin'});});
     var tp=w.tpPhotos||{};
     ['before','after','diag'].forEach(function(k){(tp[k]||[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)items.push({url:u,type:'img',tag:k});});});
     TECH_FINDINGS.filter(function(f){return f.woId===w.id;}).forEach(function(f){(f.photos||[]).forEach(function(u){if(u&&u.indexOf('data:')!==0)items.push({url:u,type:'img',tag:'finding'});});});
