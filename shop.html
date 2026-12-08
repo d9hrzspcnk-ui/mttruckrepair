@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08d';
+var APP_BUILD='2026-12-08e';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -5762,7 +5762,7 @@ function vCust(i){
     +'<div class="tbc" id="tj">'+jRows+'</div>'
     +'<div class="tbc" id="tph">'+dviCustPhotosHTML(i)+'</div>'
     +'<div class="tbc" id="tdv">'+dviCustInspHTML(i)+'</div>'
-    +'<div class="tbc" id="ti">'+(unp>0.005?'<button class="btn xs bl" style="margin-bottom:10px" onclick="custBulkPay('+i+')"><i class="ti ti-cash"></i>Record Payment</button>':'')+iRows+'</div>';
+    +'<div class="tbc" id="ti"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+(unp>0.005?'<button class="btn xs bl" onclick="custBulkPay('+i+')"><i class="ti ti-cash"></i>Record Payment</button>':'')+'<button class="btn xs" onclick="custPayHist('+i+')"><i class="ti ti-history"></i>Payment History</button></div>'+iRows+'</div>';
   oM(esc(c.name),body,
     '<button class="btn bl" onclick="svCust('+i+')"><i class="ti ti-check"></i>Save Info</button>'
     +'<button class="btn" style="background:#534AB7;color:#fff" onclick="fleetPortalLink('+i+')"><i class="ti ti-world"></i>Customer Portal</button>'
@@ -5781,6 +5781,12 @@ function custBulkPay(ci){
     +'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px">Apply Payment to Invoices</div>'
     +'<div style="font-size:11px"><a href="#" onclick="cbpSelectAll(true);return false" style="color:#185FA5;text-decoration:none;font-weight:600">Select All</a> · <a href="#" onclick="cbpSelectAll(false);return false" style="color:#888;text-decoration:none">Clear</a></div>'
     +'</div>'
+    +'<div style="background:#E6F1FB;border-radius:8px;padding:9px 10px;margin-bottom:8px">'
+    +'<div style="display:flex;gap:8px">'
+    +'<div style="flex:1"><div style="font-size:11px;font-weight:600;color:#0C447C;margin-bottom:3px">Check / payment amount</div><input id="cbp-total" type="number" step="0.01" min="0" placeholder="e.g. 6000" oninput="cbpAutoApply()" style="width:100%;padding:8px 10px;font-size:15px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;font-family:inherit;box-sizing:border-box"></div>'
+    +'<div style="width:38%"><div style="font-size:11px;font-weight:600;color:#0C447C;margin-bottom:3px">Check #</div><input id="cbp-chknum" inputmode="numeric" placeholder="e.g. 4363" oninput="if(this.value&&el(\'cbp-mth\'))el(\'cbp-mth\').value=\'Check\'" style="width:100%;padding:8px 10px;font-size:15px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;font-family:inherit;box-sizing:border-box"></div></div>'
+    +'<div style="font-size:11px;color:#0C447C;margin-top:5px">Type the amount and it pays the oldest invoices first. The last one becomes partial.</div>'
+    +'<div id="cbp-left" style="font-size:12px;font-weight:700;margin-top:4px"></div></div>'
     +'<div id="cbp-list" style="max-height:280px;overflow:auto;margin-bottom:10px">'+rows+'</div>'
     +'<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;padding:8px 0;border-top:0.5px solid var(--bd);margin-bottom:10px"><span>Total Applying</span><span id="cbp-seltotal" style="color:#185FA5">'+fm(totalBal)+'</span></div>'
     +'<div style="display:flex;gap:8px;margin-bottom:10px">'
@@ -5832,6 +5838,22 @@ function cbpRecalcTotal(){
   });
   var st=document.getElementById('cbp-seltotal');if(st)st.textContent=fm(total);
 }
+// Spreads one check amount over the invoices, oldest first (list is already oldest-first).
+function cbpAutoApply(){
+  var tv=parseFloat(el('cbp-total')&&el('cbp-total').value)||0,left=tv;
+  var lf=el('cbp-left');
+  if(tv<=0){if(lf)lf.textContent='';return;}
+  document.querySelectorAll('.cbp-amt').forEach(function(a){
+    var num=parseInt(a.dataset.num,10),bal=parseFloat(a.dataset.bal)||0;
+    var chk=document.querySelector('.cbp-chk[data-num="'+num+'"]');
+    var use=Math.min(bal,left);use=Math.round(use*100)/100;
+    if(chk)chk.checked=use>0.005;
+    a.value=use>0.005?use.toFixed(2):bal.toFixed(2);
+    left=Math.round((left-use)*100)/100;
+    cbpRowToggle(num);
+  });
+  if(lf){lf.style.color=left>0.005?'#A32D2D':'#3B6D11';lf.textContent=left>0.005?'$'+left.toFixed(2)+' more than everything owed - check the amount':'All of it is applied';}
+}
 function cbpSelectAll(state){
   document.querySelectorAll('.cbp-chk').forEach(function(c){c.checked=state;cbpRowToggle(parseInt(c.dataset.num,10));});
 }
@@ -5840,6 +5862,8 @@ function cbpApply(){
   var dv=el('cbp-date')?el('cbp-date').value:'';
   var dstr=dv?new Date(dv+'T12:00:00').toLocaleDateString():td();
   var note=el('cbp-note')?el('cbp-note').value.trim():'';
+  var chkNum=el('cbp-chknum')?el('cbp-chknum').value.replace(/[^0-9A-Za-z-]/g,''):'';
+  if(chkNum&&note.indexOf(chkNum)<0)note='Check #'+chkNum+(note?' - '+note:'');
   // Snapshot every checked row's number+amount BEFORE touching any invoice.
   // Paying an invoice off in full can pop the "Notify Customer" dialog,
   // which replaces this whole modal's DOM - if we queried .cbp-chk/.cbp-amt
@@ -5865,7 +5889,8 @@ function cbpApply(){
     var bal=invBal(iv);
     if(p.amt>bal+0.005&&!confirm(t('confirmAmtMoreThanBalPre')+iv.num+t('confirmAmtMoreThanBalMid')+fm(p.amt)+t('confirmAmtMoreThanBalMid2')+fm(bal)+t('confirmAmtMoreThanBalSuffix'))){blocked=true;return;}
     iv.payments=iv.payments||[];
-    iv.payments.push({amt:p.amt,method:mth,date:dstr,note:note,batchId:batchId});
+    var _pm={amt:p.amt,method:mth,date:dstr,note:note,batchId:batchId};if(chkNum)_pm.checkNum=chkNum;
+    iv.payments.push(_pm);
     if(!iv.payment)iv.payment=mth;
     var wasPaid=iv.status==='Paid';
     syncInvStatus(iv);
@@ -5877,6 +5902,12 @@ function cbpApply(){
   return{summary:summary,total:total,newlyPaid:newlyPaid};
 }
 function svCustBulkPay(ci){
+  var _cn=el('cbp-chknum')?el('cbp-chknum').value.replace(/[^0-9A-Za-z-]/g,''):'';
+  var _c=CUST[ci];
+  if(_cn&&_c){
+    var dup=paymentsFlat().filter(function(p){var iv=INV.find(function(x){return x.id===p.invId;});return iv&&iv.customer===_c.name&&payChkNum(iv.payments[p.pi])===_cn;});
+    if(dup.length&&!confirm('Check #'+_cn+' is ALREADY entered for '+_c.name+':\n'+dup.map(function(p){return'Inv #'+p.invNum+' - '+fm(p.amt)+' on '+p.date;}).join('\n')+'\n\nEnter it again anyway?'))return;
+  }
   var res=cbpApply();
   if(!res)return;
   if(!res.summary.length){alert(t('errEnterAmtAtLeastOneInv'));return;}
@@ -5888,6 +5919,49 @@ function svCustBulkPay(ci){
   rINV();rDash();
   if(res.newlyPaid.length===1)autoNotify('invoice_paid',res.newlyPaid[0]);
   else vCust(ci);
+}
+// Check # of a payment: the saved field, or a number typed in the note of a check payment.
+function payChkNum(p){
+  if(!p)return'';if(p.checkNum)return String(p.checkNum);
+  var m=String(p.note||'').match(/\b(\d{3,8})\b/);
+  return(m&&(String(p.method||'').toLowerCase()==='check'||/check|chk|#/i.test(p.note||'')))?m[1]:'';
+}
+// One screen per customer: every payment received (grouped as entered), which
+// invoices each one paid and how much, and what is still owed.
+function custPayHist(ci,q){
+  var c=CUST[ci];if(!c)return;q=(q||'').trim();
+  var invs=activeInv().filter(function(iv){return iv.customer===c.name;});
+  var groups={},order=[];
+  invs.forEach(function(iv){(iv.payments||[]).forEach(function(p,pi){
+    var k=p.batchId||('S'+iv.id+'-'+pi);
+    if(!groups[k]){groups[k]={date:p.date||iv.date,method:p.method||'',chk:payChkNum(p),note:p.note||'',total:0,rows:[]};order.push(k);}
+    var g=groups[k];g.total+=parseFloat(p.amt)||0;if(!g.chk)g.chk=payChkNum(p);
+    g.rows.push({iv:iv,amt:parseFloat(p.amt)||0});
+  });});
+  order.sort(function(a,b){return new Date(groups[b].date)-new Date(groups[a].date);});
+  if(q)order=order.filter(function(k){var g=groups[k];return g.chk.indexOf(q)>-1||g.note.indexOf(q)>-1||String(g.total.toFixed(2)).indexOf(q)>-1||g.rows.some(function(r){return String(r.iv.num)===q;});});
+  var paidTot=0;order.forEach(function(k){paidTot+=groups[k].total;});
+  var owed=invs.filter(function(iv){return invBal(iv)>0.005;}).sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+  var owedTot=owed.reduce(function(s2,iv){return s2+invBal(iv);},0);
+  var h='<input id="cph-q" value="'+esc(q)+'" placeholder="Find a check # , amount or invoice #" onkeydown="if(event.key===\'Enter\')custPayHist('+ci+',this.value)" style="width:100%;padding:10px;font-size:15px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit;box-sizing:border-box;margin-bottom:6px">'
+    +'<button class="btn xs bl" style="margin-bottom:12px" onclick="custPayHist('+ci+',el(\'cph-q\').value)"><i class="ti ti-search"></i>Search</button>'+(q?' <button class="btn xs" style="margin-bottom:12px" onclick="custPayHist('+ci+')">Show all</button>':'');
+  h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Still owed ('+owed.length+') \u2014 '+fm(owedTot)+'</div>';
+  h+=owed.length?owed.map(function(iv){var paid=(iv.payments||[]).reduce(function(s2,p){return s2+(parseFloat(p.amt)||0);},0);var part=paid>0.005;
+    return'<div onclick="cM();vInv('+iv.id+')" style="cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:'+(part?'#FAEEDA':'#FCEBEB')+';margin-bottom:5px;font-size:13px">'
+      +'<span><b>Inv #'+iv.num+'</b> <span style="color:#888">'+esc(iv.date||'')+'</span>'+(part?'<br><span style="font-size:11px;color:#633806">Partial \u2014 paid '+fm(paid)+' of '+fm(parseFloat(iv.total)||0)+'</span>':'')+'</span>'
+      +'<b style="color:'+(part?'#633806':'#A32D2D')+'">'+fm(invBal(iv))+'</b></div>';}).join('')
+    :'<div style="font-size:13px;color:#3B6D11;margin-bottom:6px">Nothing owed.</div>';
+  h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">Payments received ('+order.length+') \u2014 '+fm(paidTot)+'</div>';
+  if(!order.length)h+='<div style="font-size:13px;color:#888">'+(q?'No payment matches "'+esc(q)+'". If this is a check you have in hand, it has NOT been entered.':'No payments yet.')+'</div>';
+  order.forEach(function(k){var g=groups[k];
+    h+='<div style="border:0.5px solid var(--bd);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#fff">'
+      +'<div style="display:flex;justify-content:space-between;gap:8px"><div style="font-size:14px;font-weight:700">'+(g.chk?'Check #'+esc(g.chk):esc(g.method||'Payment'))+'</div><div style="font-size:15px;font-weight:700;color:#3B6D11">'+fm(g.total)+'</div></div>'
+      +'<div style="font-size:11px;color:#888;margin-bottom:5px">'+esc(g.date)+(g.chk?' \u00b7 '+esc(g.method):'')+(g.note&&!(g.chk&&g.note.replace(/check|#|\s|-/gi,'')===g.chk)?' \u00b7 '+esc(g.note):'')+'</div>'
+      +g.rows.map(function(r){var bal=invBal(r.iv);
+        return'<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-top:0.5px solid #f0f0f0"><span>Inv #'+r.iv.num+' '+(bal>0.005?'<span style="color:#BA7517;font-weight:600">partial \u2014 '+fm(bal)+' still owed</span>':'<span style="color:#3B6D11;font-weight:600">paid in full</span>')+'</span><b>'+fm(r.amt)+'</b></div>';}).join('')
+      +'</div>';
+  });
+  oM('Payment History \u2014 '+esc(c.name),h,(owed.length?'<button class="btn bl" onclick="custBulkPay('+ci+')"><i class="ti ti-cash"></i>Record Payment</button>':'')+'<button class="btn" onclick="vCust('+ci+')">Back</button>');
 }
 function buildUnitRows(ci){
   var c=CUST[ci];
