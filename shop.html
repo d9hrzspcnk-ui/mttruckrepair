@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08g';
+var APP_BUILD='2026-12-08h';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -13630,6 +13630,20 @@ var DVI_SEC_ORDER=['brakes','air','tires','steer','lights','engine','coupling','
 
 // Item = [section, English, Spanish]
 var DVI_DEFAULT_TPLS=[
+  // Guillermo's own full inspection - every truck, not just the customer's complaint.
+  {id:'mtfull',en:'MT Full Inspection',es:'Inspecci\u00f3n Completa MT',items:[
+    ['brakes','Brakes (all axles)','Frenos (todos los ejes)'],
+    ['brakes','Brake drums','Tambores de freno'],
+    ['brakes','Rotors','Rotores'],
+    ['tires','Wheel seals (all axles)','Retenes de rueda (todos los ejes)'],
+    ['steer','Third axle (brakes, seals, suspension)','Tercer eje (frenos, retenes, suspensi\u00f3n)'],
+    ['steer','Shocks','Amortiguadores'],
+    ['steer','Rear bushings','Bujes traseros'],
+    ['engine','U-joints','Crucetas'],
+    ['engine','Center bearing (check for play)','Balero central (revisar juego)'],
+    ['air','Air lines','L\u00edneas de aire'],
+    ['frame','Loose parts (check whole truck)','Partes sueltas (revisar todo el cami\u00f3n)']
+  ]},
   {id:'dot',en:'DOT Annual Inspection',es:'Inspecci\u00f3n Anual DOT',items:[
     ['brakes','Service brakes','Frenos de servicio'],['brakes','Parking brake','Freno de estacionamiento'],
     ['brakes','Brake linings / pads','Balatas / pastillas'],['brakes','Brake drums / rotors','Tambores / rotores'],
