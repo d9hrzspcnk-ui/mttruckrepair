@@ -1184,7 +1184,7 @@ dviPubThanks:'Thank you!',dviPubThanksA:'We received your approval and will get 
 dviPubTitle:'Vehicle Inspection Report',dviPubYellow:'need attention soon',dviPubYourName:'Your name',dviQuickWriteups:'Quick write-ups',dviRecommended:'Recommended work',dviRed:'repair now',
 dviResend:'Resend',dviReset:'Reset to defaults',dviResetQ:'Replace with the default list? Your changes will be lost.',dviReviewSend:'Review & send',dviSave:'Save',dviSaveDone:'Save changes',
 dviSendCust:'Send to customer',dviSendTo:'Text the report to this number (leave blank to only email):',dviSentOn:'sent',dviSetDesc:'Checklists techs use in the Tech Portal, and the saved write-ups (with labor and parts) that turn findings into estimate lines.',
-dviSetTitle:'Digital Inspections',dviSpeakIn:'Speak in:',dviStartNew:'Start a new inspection',dviTech:'Tech',dviTechNote:'Tech note',dviTextSent:'Text sent.',dviThisWO:'Inspections on this job',
+dviSetTitle:'Digital Inspections',dviSpeakIn:'Speak in:',dviStartNew:'Start a new inspection',mtOilReq:'Oil change: do the MT Full Inspection',mtOilReqStart:'Required on every oil change - tap to start',mtOilReqCont:'{d} of {n} checked - tap to finish',mtOilDone:'MT Full Inspection done',dviTech:'Tech',dviTechNote:'Tech note',dviTextSent:'Text sent.',dviThisWO:'Inspections on this job',
 dviTplHelp:'Each template is a checklist. Tap the arrow to edit its items (section, English, Spanish).',dviUncheckedQ:'item(s) are not checked yet. Finish anyway?',dviUnit:'Unit',dviUploadFail:'Upload failed. Check your signal and try again.',
 dviVidTooBig:'That video is too big (over 50 MB). Record a shorter clip (about 30 seconds).',dviVoice:'Voice note',dviYellow:'soon'
 });
@@ -1219,7 +1219,7 @@ dviPubThanks:'\u00a1Gracias!',dviPubThanksA:'Recibimos su aprobaci\u00f3n y empe
 dviPubTitle:'Reporte de Inspecci\u00f3n del Veh\u00edculo',dviPubYellow:'atender pronto',dviPubYourName:'Su nombre',dviQuickWriteups:'Descripciones r\u00e1pidas',dviRecommended:'Trabajo recomendado',dviRed:'reparar ya',
 dviResend:'Reenviar',dviReset:'Restaurar original',dviResetQ:'\u00bfReemplazar con la lista original? Se perder\u00e1n sus cambios.',dviReviewSend:'Revisar y enviar',dviSave:'Guardar',dviSaveDone:'Guardar cambios',
 dviSendCust:'Enviar al cliente',dviSendTo:'Enviar el reporte por texto a este n\u00famero (deje vac\u00edo para solo correo):',dviSentOn:'enviada',dviSetDesc:'Listas que usan los mec\u00e1nicos en el Portal T\u00e9cnico, y las descripciones guardadas (con mano de obra y partes) que convierten hallazgos en l\u00edneas del estimado.',
-dviSetTitle:'Inspecciones Digitales',dviSpeakIn:'Hablar en:',dviStartNew:'Empezar una inspecci\u00f3n nueva',dviTech:'Mec\u00e1nico',dviTechNote:'Nota del mec\u00e1nico',dviTextSent:'Texto enviado.',dviThisWO:'Inspecciones de este trabajo',
+dviSetTitle:'Inspecciones Digitales',dviSpeakIn:'Hablar en:',dviStartNew:'Empezar una inspecci\u00f3n nueva',mtOilReq:'Cambio de aceite: haz la Inspecci\u00f3n Completa MT',mtOilReqStart:'Obligatoria en cada cambio de aceite - toca para empezar',mtOilReqCont:'{d} de {n} revisados - toca para terminar',mtOilDone:'Inspecci\u00f3n Completa MT terminada',dviTech:'Mec\u00e1nico',dviTechNote:'Nota del mec\u00e1nico',dviTextSent:'Texto enviado.',dviThisWO:'Inspecciones de este trabajo',
 dviTplHelp:'Cada plantilla es una lista. Toque la flecha para editar sus puntos (secci\u00f3n, ingl\u00e9s, espa\u00f1ol).',dviUncheckedQ:'punto(s) sin revisar. \u00bfTerminar de todos modos?',dviUnit:'Unidad',dviUploadFail:'Fall\u00f3 la subida. Revise la se\u00f1al e intente otra vez.',
 dviVidTooBig:'Ese video es muy grande (m\u00e1s de 50 MB). Grabe un clip m\u00e1s corto (unos 30 segundos).',dviVoice:'Nota de voz',dviYellow:'pronto'
 });
@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08h';
+var APP_BUILD='2026-12-08i';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -9971,6 +9971,7 @@ function tpRenderWO(){
   });
   h+='</div>';
   if(TP_TAB==='job'){
+    h+=mtOilBannerHTML(w);
     h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px">'
       +bdg(w.status)
       +(w.priority&&w.priority!=='Normal'?'<span style="background:'+(w.priority==='High'?'#FCEBEB':'#FAEEDA')+';color:'+(w.priority==='High'?'#501313':'#633806')+';padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;margin-left:6px">'+w.priority+'</span>':'')
@@ -13642,6 +13643,7 @@ var DVI_DEFAULT_TPLS=[
     ['engine','U-joints','Crucetas'],
     ['engine','Center bearing (check for play)','Balero central (revisar juego)'],
     ['air','Air lines','L\u00edneas de aire'],
+    ['lights','All lights','Todas las luces'],
     ['frame','Loose parts (check whole truck)','Partes sueltas (revisar todo el cami\u00f3n)']
   ]},
   {id:'dot',en:'DOT Annual Inspection',es:'Inspecci\u00f3n Anual DOT',items:[
@@ -13811,6 +13813,27 @@ function dviEmailItemsHTML(d,es){
 }
 
 // \u2500\u2500 Start an inspection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+// Oil change / PM service orders must get the MT Full Inspection.
+function woIsOilChange(w){
+  if(!w)return false;
+  // Skip lines that came from an inspection ("Oil & filter change [Inspection]").
+  var txt=(w.complaint||'')+' '+(w.jobs||[]).map(function(j){return(j&&!/\[Inspection\]/.test(j.desc||''))?(j.desc||''):'';}).join(' ');
+  return /\boil\s*(&\s*filter\s*)?(change|chng|chnage|chg|service)|\b(change|chnage|chng|cambio)\s*(de\s*)?(oil|aceite)|\bpm\b/i.test(txt);
+}
+function mtFullTplIdx(){var a=dviTpls();for(var i=0;i<a.length;i++){if(a[i]&&a[i].id==='mtfull')return i;}return -1;}
+function mtOilBannerHTML(w){
+  if(!woIsOilChange(w))return'';
+  var ti=mtFullTplIdx();if(ti<0)return'';
+  var d=dviForWO(w.id).find(function(x){return x.tplId==='mtfull';});
+  if(d){
+    var n=(d.items||[]).length,done=(d.items||[]).filter(function(it){return!!it.rating;}).length;
+    if(done>=n||d.status!=='In progress')return'<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:10px;border-radius:12px;background:#EAF3DE;color:#27500A;font-size:14px;font-weight:600"><i class="ti ti-circle-check" style="font-size:20px"></i>'+t('mtOilDone')+'</div>';
+    return'<button onclick="TP_TAB=\'dvi\';DVI_CUR='+d.id+';DVI_OPEN={};tpRenderWO()" style="display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1.5px solid #BA7517;background:#FBF4E6;color:#633806;cursor:pointer;font-family:inherit">'
+      +'<div style="font-size:15px;font-weight:700"><i class="ti ti-clipboard-check"></i> '+t('mtOilReq')+'</div><div style="font-size:12px;margin-top:3px">'+t('mtOilReqCont').replace('{d}',done).replace('{n}',n)+'</div></button>';
+  }
+  return'<button onclick="TP_TAB=\'dvi\';dviStartAndOpen('+w.id+','+ti+',\'tp\')" style="display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1.5px solid #A32D2D;background:#FCEBEB;color:#501313;cursor:pointer;font-family:inherit">'
+    +'<div style="font-size:15px;font-weight:700"><i class="ti ti-alert-triangle"></i> '+t('mtOilReq')+'</div><div style="font-size:12px;margin-top:3px">'+t('mtOilReqStart')+'</div></button>';
+}
 function dviStart(woId,tplIdx,by){
   var w=WO[woId];var tp=dviTpls()[tplIdx];if(!w||!tp)return null;
   var cx=(w.custId!==undefined&&CUST[w.custId])?CUST[w.custId]:CUST.find(function(c){return c.name===w.customer;});
@@ -13919,7 +13942,7 @@ function dviTabHTML(w){
   var list=dviForWO(w.id);
   if(DVI_CUR&&!list.some(function(d){return d.id===DVI_CUR;}))DVI_CUR=null;
   if(DVI_CUR)return'<div id="dvi-host">'+dviChecklistHTML(dviGet(DVI_CUR))+'</div>';
-  var h='<div id="dvi-host">';
+  var h='<div id="dvi-host">'+mtOilBannerHTML(w);
   // Inspection tab = inspections only. Job reports (the complaint) live on the Job tab.
   list=list.filter(function(d){return d.kind!=='job';});
   if(list.length){
