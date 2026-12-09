@@ -70,7 +70,7 @@ tr:last-child td{border-bottom:none}
 .chk-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-radius:8px;margin-bottom:7px;border:0.5px solid var(--bd);cursor:pointer}
 .chk-item input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:var(--bl)}
 .chk-item label{font-size:14px;font-weight:500;cursor:pointer;flex:1}
-@media print{.no-print{display:none !important}}
+@media print{.no-print{display:none !important}html,body{height:auto !important;overflow:visible !important}.scr{position:static !important;overflow:visible !important;min-height:0 !important}}
 </style>
 </head>
 <body>
@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08f';
+var APP_BUILD='2026-12-08g';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -3996,7 +3996,9 @@ async function scanVendorInvoice(input, invId){
   }
 }
 
+var _sciItems=[];
 function showScannedItemsPreview(items, invId){
+  _sciItems=items||[];
   var rows=items.map(function(item,i){
     return'<tr>'
       +'<td style="padding:6px 8px"><input type="checkbox" checked id="sci-'+i+'" style="width:18px;height:18px;accent-color:#534AB7"></td>'
@@ -4031,13 +4033,12 @@ function addScannedToInvoice(count, invId){
     if(!chk||!chk.checked)continue;
     var qty=parseFloat((document.getElementById('scq-'+i)||{}).value)||1;
     var price=parseFloat((document.getElementById('scp-'+i)||{}).value)||0;
-    // Get description and partNum from the original items stored in rows
-    var descEl=document.querySelector('#sci-'+i+' ~ * ~ td');
-    var rows=document.querySelectorAll('tbody tr');
-    var row=rows[i];
-    var cells=row?row.querySelectorAll('td'):[];
-    var partNum=cells[1]?cells[1].textContent.trim():'';
-    var desc=cells[2]?cells[2].textContent.trim():'Part';
+    // Use the item Claude read off the vendor invoice. (This used to read the
+    // first table rows on the whole page - the invoice list behind this popup -
+    // so other customers' names and trucks landed in the part # / description.)
+    var it=_sciItems[i]||{};
+    var partNum=String(it.partNum||'').trim();
+    var desc=String(it.description||it.desc||'').trim()||'Part';
     inv.lines.push({type:'part',desc:desc,partNum:partNum,qty:qty,sell:price,subtotal:+(qty*price).toFixed(2)});
     added++;
   }
@@ -4336,6 +4337,7 @@ function aiCleanInvLine(invId, lineIdx){
 }
 
 // ── AI PARTS SUGGESTER ──────────────────────────────────────
+var _aspParts=[];
 async function aiSuggestParts(woId){
   var w=WO[woId];if(!w)return;
   var btn=event.target;
@@ -4365,6 +4367,7 @@ async function aiSuggestParts(woId){
     var clean=result.replace(/```json|```/g,'').trim();
     var parts=JSON.parse(clean);
     if(!parts||!parts.length){alert(t('errNoSpecificPartsFound'));return;}
+    _aspParts=parts;
 
     // Show parts with checkboxes
     var rows=parts.map(function(p,i){
@@ -4409,12 +4412,9 @@ function addAISuggestedParts(count, woId){
     var chk=document.getElementById('asp-'+i);
     if(!chk||!chk.checked)continue;
     var qty=parseFloat((document.getElementById('asq-'+i)||{}).value)||1;
-    var rows=document.querySelectorAll('tbody tr');
-    var row=rows[i];
-    var cells=row?row.querySelectorAll('td'):[];
-    var nameEl=cells[1];
-    var name=nameEl?nameEl.textContent.replace('In Stock','').replace('Need to Order','').trim():'Part';
-    var partNum=cells[2]?cells[2].textContent.trim():'';
+    var ap=_aspParts[i]||{};
+    var name=String(ap.name||'').trim()||'Part';
+    var partNum=String(ap.partNum||'').trim();
     w.lines.push({type:'part',desc:name,partNum:partNum==='—'?'':partNum,qty:qty,sell:0,subtotal:0});
     added++;
   }
@@ -4433,12 +4433,9 @@ function addAISuggestedAsRequest(count, woId){
     var chk=document.getElementById('asp-'+i);
     if(!chk||!chk.checked)continue;
     var qty=parseFloat((document.getElementById('asq-'+i)||{}).value)||1;
-    var rows=document.querySelectorAll('tbody tr');
-    var row=rows[i];
-    var cells=row?row.querySelectorAll('td'):[];
-    var nameEl=cells[1];
-    var name=nameEl?nameEl.textContent.replace('In Stock','').replace('Need to Order','').trim():'Part';
-    var partNum=cells[2]?cells[2].textContent.trim():'';
+    var ap=_aspParts[i]||{};
+    var name=String(ap.name||'').trim()||'Part';
+    var partNum=String(ap.partNum||'').trim();
     TECH_REQS.unshift({
       id:'PR-'+Date.now()+'-'+i,
       part:name+(partNum&&partNum!=='—'?' ('+partNum+')':''),
@@ -8633,13 +8630,62 @@ function wrapSubmitCITranslate(){
 // ── SHARED INVOICE PAGE ─────────────────────────────────────
 
 // ── PDF INVOICE GENERATOR ─────────────────────────────────
+// Turn an invoice / work order into flat rows for the PDF. Job-based records
+// (rec.jobs) become: job labor row, its parts (indented), then extras.
+// skipDeclined: work orders still hold customer-declined jobs; invoices don't.
+function pdfRows(rec,skipDeclined){
+  var out=[];
+  if(rec&&rec.jobs){
+    (rec.jobs||[]).forEach(function(j){
+      if(!j)return;
+      if(skipDeclined&&typeof jobApprEff==='function'&&jobApprEff(rec,j)==='declined')return;
+      out.push({type:'labor',desc:j.desc||'Labor',hrs:j.hrs||0,rate:j.rate||0,subtotal:parseFloat(j.laborSubtotal)||0,job:true});
+      (j.parts||[]).forEach(function(p){if(p)out.push({type:'part',desc:p.desc||'Part',qty:p.qty||1,sell:p.sell||0,subtotal:parseFloat(p.subtotal)||0,indent:true});});
+    });
+    (rec.extras||[]).forEach(function(x){if(x)out.push({type:'fee',desc:x.desc||'Fee',subtotal:parseFloat(x.subtotal)||0});});
+  }else{
+    (rec&&rec.lines||[]).forEach(function(l){if(l)out.push(l);});
+  }
+  return out;
+}
+// Draw table rows; long descriptions wrap instead of being cut off, and a new
+// page starts (with the column header repeated) whenever the page is full.
+function pdfDrawRows(doc,rows,y,W,margin,colR){
+  function hdr(){
+    doc.setFillColor(24,95,165);doc.rect(margin,y,W-2*margin,20,'F');
+    doc.setTextColor(255,255,255);doc.setFontSize(10);doc.setFont('helvetica','bold');
+    doc.text('DESCRIPTION',margin+8,y+14);doc.text('TYPE',margin+280,y+14);doc.text('QTY/HRS',margin+340,y+14);doc.text('RATE',margin+400,y+14);doc.text('AMOUNT',colR-8,y+14,{align:'right'});
+    y+=20;
+  }
+  rows.forEach(function(l,i2){
+    doc.setFontSize(10);doc.setFont('helvetica',l.job?'bold':'normal');
+    var dx=margin+8+(l.indent?12:0);
+    var dl=doc.splitTextToSize(String(l.desc||''),margin+270-dx);
+    var h=Math.max(18,dl.length*12+6);
+    if(y+h>730){doc.addPage();y=margin;hdr();doc.setFontSize(10);doc.setFont('helvetica',l.job?'bold':'normal');}
+    var bg=i2%2===0?[255,255,255]:[248,249,252];
+    doc.setFillColor(bg[0],bg[1],bg[2]);doc.rect(margin,y,W-2*margin,h,'F');
+    doc.setTextColor(29,29,31);
+    doc.text(dl,dx,y+13);
+    doc.setFont('helvetica','normal');
+    var tl=l.type==='labor'?'Labor':l.type==='part'?'Part':'Fee';
+    doc.text(tl,margin+280,y+13);
+    var qty2=l.type==='labor'?String(l.hrs||0)+'h':l.type==='part'?String(l.qty||1)+'x':'';
+    doc.text(qty2,margin+340,y+13);
+    var rt=l.type==='labor'?'$'+(l.rate||0)+'/h':l.type==='part'?'$'+(parseFloat(l.sell)||0).toFixed(2):'flat';
+    doc.text(rt,margin+400,y+13);
+    doc.text('$'+(parseFloat(l.subtotal)||0).toFixed(2),colR-8,y+13,{align:'right'});
+    y+=h;
+  });
+  return y;
+}
 async function buildInvoicePdfUrl(id){
   var inv=INV[id];if(!inv)return null;
   if(typeof window.jspdf==='undefined'||!window.jspdf.jsPDF)return null;
   try{
     var jsPDF=window.jspdf.jsPDF;
-    var doc=new jsPDF({orientation:'portrait',unit:'mm',format:'letter'});
-    var W=215.9, margin=15, y=margin, colR=W-margin;
+    var doc=new jsPDF({orientation:'portrait',unit:'pt',format:'letter'});
+    var W=612, margin=40, y=margin, colR=W-margin;
 
     // Header bar
     doc.setFillColor(24,95,165);
@@ -8691,30 +8737,15 @@ async function buildInvoicePdfUrl(id){
     doc.text('AMOUNT',colR-8,y+14,{align:'right'});
     y+=20;
 
-    // Lines
-    var lines2=inv.lines||[];
-    doc.setFont('helvetica','normal');
-    lines2.forEach(function(l,i2){
-      if(y>720){doc.addPage();y=margin;}
-      var bg=i2%2===0?[255,255,255]:[248,249,252];
-      doc.setFillColor(bg[0],bg[1],bg[2]);
-      doc.rect(margin,y,W-2*margin,18,'F');
-      doc.setTextColor(29,29,31);doc.setFontSize(10);
-      doc.text((l.desc||'').substring(0,38),margin+8,y+13);
-      var tl=l.type==='labor'?'Labor':l.type==='fee'?'Fee':'Part';
-      doc.text(tl,margin+280,y+13);
-      var qty2=l.type==='labor'?String(l.hrs||1)+'h':String(l.qty||1)+'x';
-      doc.text(qty2,margin+340,y+13);
-      var rt=l.type==='labor'?'$'+(l.rate||0)+'/h':l.type==='fee'?'flat':'$'+(l.sell||0);
-      doc.text(rt,margin+400,y+13);
-      doc.text('$'+((l.subtotal||0).toFixed(2)),colR-8,y+13,{align:'right'});
-      y+=18;
-    });
+    // Lines (job-based invoices are flattened: job labor, then its parts, then extras)
+    var lines2=pdfRows(inv,false);
+    y=pdfDrawRows(doc,lines2,y,W,margin,colR);
 
     // Totals
+    if(y>600){doc.addPage();y=margin;}
     y+=10;
     doc.setDrawColor(220,220,220);doc.line(margin,y,colR,y);y+=15;
-    var sub2=(lines2||[]).reduce(function(s,l){return s+(l.subtotal||0);},0);
+    var sub2=(lines2||[]).reduce(function(s,l){return s+(parseFloat(l.subtotal)||0);},0);
     var tax2=inv.tax||0;
     var total2=inv.total||sub2+tax2;
     doc.setFontSize(10);doc.setTextColor(100,100,100);
@@ -8727,17 +8758,27 @@ async function buildInvoicePdfUrl(id){
     doc.setFillColor(24,95,165);doc.rect(margin+300,y,W-margin-300,24,'F');
     doc.setTextColor(255,255,255);doc.setFontSize(13);doc.setFont('helvetica','bold');
     doc.text('TOTAL DUE:',margin+308,y+17);
-    doc.text('$'+total2.toFixed(2),colR-8,y+17,{align:'right'});
+    doc.text('$'+(parseFloat(total2)||0).toFixed(2),colR-8,y+17,{align:'right'});
     y+=40;
+    var paid3=invPaidAmt(inv);
+    if(paid3>0.005){
+      doc.setFontSize(10);doc.setFont('helvetica','normal');doc.setTextColor(59,109,17);
+      doc.text('Payments Received:',margin+350,y);doc.text('-$'+paid3.toFixed(2),colR-8,y,{align:'right'});y+=16;
+      doc.setFont('helvetica','bold');doc.setTextColor(163,45,45);
+      doc.text('Balance Due:',margin+350,y);doc.text('$'+invBal(inv).toFixed(2),colR-8,y,{align:'right'});y+=24;
+    }
 
     // Payment
     var pm=[];
+    if(inv.status==='Paid')pm=[];else{
     if(shop.clover)pm.push('Pay by Card: https://'+shop.clover);
     if(shop.venmo)pm.push('Venmo: '+shop.venmo);
     if(shop.cashapp)pm.push('CashApp: '+shop.cashapp);
     if(shop.zelle)pm.push('Zelle: '+shop.zelle);
     if(shop.paypal)pm.push('PayPal: '+shop.paypal);
+    }
     if(pm.length){
+      if(y+40+pm.length*14>735){doc.addPage();y=margin;}
       doc.setFillColor(234,243,222);doc.rect(margin,y,W-2*margin,30+(pm.length*14),'F');
       doc.setTextColor(59,109,17);doc.setFontSize(10);doc.setFont('helvetica','bold');
       doc.text('PAYMENT OPTIONS',margin+8,y+16);
@@ -8773,8 +8814,8 @@ async function buildEstimatePdfUrl(id){
   if(typeof window.jspdf==='undefined'||!window.jspdf.jsPDF)return null;
   try{
     var jsPDF=window.jspdf.jsPDF;
-    var doc=new jsPDF({orientation:'portrait',unit:'mm',format:'letter'});
-    var W=215.9, margin=15, y=margin, colR=W-margin;
+    var doc=new jsPDF({orientation:'portrait',unit:'pt',format:'letter'});
+    var W=612, margin=40, y=margin, colR=W-margin;
     var estTot=calcEstTot(id);
 
     // Header bar
@@ -8937,8 +8978,8 @@ async function buildWOPdfUrl(id){
   if(typeof window.jspdf==='undefined'||!window.jspdf.jsPDF)return null;
   try{
     var jsPDF=window.jspdf.jsPDF;
-    var doc=new jsPDF({orientation:'portrait',unit:'mm',format:'letter'});
-    var W=215.9, margin=15, y=margin, colR=W-margin;
+    var doc=new jsPDF({orientation:'portrait',unit:'pt',format:'letter'});
+    var W=612, margin=40, y=margin, colR=W-margin;
     var s2=calcS(w);
     var u=w.unit||{};
 
@@ -9036,26 +9077,11 @@ async function buildWOPdfUrl(id){
     doc.text('AMOUNT',colR-8,y+14,{align:'right'});
     y+=20;
 
-    var lines2=w.lines||[];
-    doc.setFont('helvetica','normal');
-    lines2.forEach(function(l,i2){
-      if(y>720){doc.addPage();y=margin;}
-      var bg=i2%2===0?[255,255,255]:[248,249,252];
-      doc.setFillColor(bg[0],bg[1],bg[2]);
-      doc.rect(margin,y,W-2*margin,18,'F');
-      doc.setTextColor(29,29,31);doc.setFontSize(10);
-      doc.text((l.desc||'').substring(0,38),margin+8,y+13);
-      var tl=l.type==='labor'?'Labor':l.type==='part'?'Part':'Fee';
-      doc.text(tl,margin+280,y+13);
-      var qty2=l.type==='labor'?String(l.hrs||1)+'h':l.type==='part'?String(l.qty||1)+'x':'';
-      doc.text(qty2,margin+340,y+13);
-      var rt=l.type==='labor'?'$'+(l.rate||0)+'/h':l.type==='part'?'$'+(l.sell||0):'';
-      doc.text(rt,margin+400,y+13);
-      doc.text('$'+((l.subtotal||0).toFixed(2)),colR-8,y+13,{align:'right'});
-      y+=18;
-    });
+    var lines2=pdfRows(w,true);
+    y=pdfDrawRows(doc,lines2,y,W,margin,colR);
 
     // Totals
+    if(y>600){doc.addPage();y=margin;}
     y+=10;
     doc.setDrawColor(220,220,220);doc.line(margin,y,colR,y);y+=15;
     doc.setFontSize(10);doc.setTextColor(100,100,100);
