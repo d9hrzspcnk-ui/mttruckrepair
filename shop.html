@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-08j';
+var APP_BUILD='2026-12-08k';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -4876,7 +4876,7 @@ function qboSecret(){try{return localStorage.getItem('mt_qbo_secret')||'';}catch
 async function qboPost(path,body){
   var r=await fetchT(qboUrl()+path,{method:'POST',headers:{'Content-Type':'application/json','X-App-Secret':qboSecret()},body:JSON.stringify(body)},60000);
   var d={};try{d=await r.json();}catch(e){}
-  if(r.status===404&&!d.error)throw new Error(t('qbOldVersion'));
+  if(r.status===404)throw new Error(t('qbOldVersion'));
   if(!r.ok||!d.ok)throw new Error((d&&d.error)||('HTTP '+r.status));
   return d;
 }
@@ -5019,7 +5019,7 @@ function qboSettingsCard(){
     +'<button class="btn xs" onclick="qboBulkCustomers(this)"><i class="ti ti-users"></i>'+t('qbSendCusts')+'</button>'
     +'<button class="btn xs" onclick="qboBulkExpenses(this)"><i class="ti ti-receipt"></i>'+t('qbSendExps')+(nExp?' ('+nExp+')':'')+'</button>'
     +'</div>'
-    +'<div style="font-size:11px;color:#888;margin-top:8px">'+t('qbExpNote')+(nInv?' · '+nInv+' '+t('qbInQB').toLowerCase():'')+'</div>'
+    +'<div style="font-size:11px;color:#888;margin-top:8px">'+t('qbExpNote')+(nInv?' \u00b7 '+t('qbInQB')+': '+nInv:'')+'</div>'
     +'</div>';
 }
 async function qboSaveTest(){
