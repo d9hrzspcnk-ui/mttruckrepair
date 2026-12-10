@@ -15,6 +15,10 @@
  *   POST /qbo/sync-invoice           Create or update an invoice (+ customer + payments)
  *   POST /qbo/sync-customer          Create or update a customer
  *   POST /qbo/sync-expense           Record a shop expense (Purchase)
+ *   POST /qbo/sync-estimate          Create or update an estimate/quote (no payments)
+ *   POST /qbo/sync-part              Create or update a part as a QuickBooks Item
+ *                                     (Inventory type with qty on hand when the QuickBooks
+ *                                     plan supports it, otherwise falls back to NonInventory)
  *   POST /qbo/send-invoice           Old June route (create + email with Pay Now) — kept
  *   All POST routes need header  X-App-Secret: <APP_SHARED_SECRET>
  *
@@ -29,11 +33,12 @@
  *   Service items:  Labor, Parts, Fees, Shop Supplies, Sales Tax (from app)
  *   Accounts:       "Sales Tax Collected (from app)" (liability, for the tax line)
  *                   an Expense account per expense category the app uses, if missing
+ *                   "Inventory Asset" / "Cost of Goods Sold", for parts sent as inventory
  *   The app already calculates tax, so tax goes in as its own line and every other
  *   line is marked non-taxable — QuickBooks never re-figures the tax.
  */
 
-const WORKER_VERSION = "2026-12-08";
+const WORKER_VERSION = "2026-12-09";
 const MINOR_VERSION = "73";
 const TOKEN_URL = "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer";
 const AUTHORIZE_URL = "https://appcenter.intuit.com/connect/oauth2";
@@ -450,6 +455,188 @@ async function syncInvoice(env, api, payload) {
   };
 }
 
+// ---- estimates ---------------------------------------------------------------
+// Same line-building idea as invoices, but no payments and no discount/supplies
+// fields (the app's estimate screen doesn't have those).
+
+async function buildEstimateLines(env, api, est) {
+  const out = [];
+  const nonTax = { value: "NON" };
+  for (const l of est.lines || []) {
+    const amount = money(l.subtotal != null ? l.subtotal : (Number(l.qty || l.hrs) || 1) * Number(l.sell || l.rate || 0));
+    if (!amount) continue;
+    const kind = l.type === "labor" ? "labor" : l.type === "fee" ? "fee" : "part";
+    const item = await ensureItem(env, api, kind);
+    let qty = Number(l.type === "labor" ? l.hrs : l.qty) || 1;
+    let rate = Number(l.type === "labor" ? l.rate : l.sell);
+    if (!isFinite(rate) || Math.abs(money(qty * rate) - amount) > 0.005) {
+      qty = 1;
+      rate = amount;
+    }
+    out.push({
+      DetailType: "SalesItemLineDetail",
+      Amount: amount,
+      Description: clip(l.desc, 4000),
+      SalesItemLineDetail: { ItemRef: { value: String(item.id) }, Qty: qty, UnitPrice: rate, TaxCodeRef: nonTax },
+    });
+  }
+  const tax = money(est.tax);
+  if (tax) {
+    const item = await ensureItem(env, api, "tax");
+    out.push({
+      DetailType: "SalesItemLineDetail",
+      Amount: tax,
+      Description: `Sales tax${est.taxPct ? " (" + est.taxPct + "%)" : ""}`,
+      SalesItemLineDetail: { ItemRef: { value: String(item.id) }, Qty: 1, UnitPrice: tax, TaxCodeRef: nonTax },
+    });
+  }
+  return out;
+}
+
+async function findEstimate(env, api, num) {
+  const ck = `est:${num}`;
+  const id = await env.QBO_KV.get(ck);
+  if (id) {
+    const r = await api.query(`select * from Estimate where Id = '${q(id)}'`);
+    const hit = (r.Estimate || [])[0];
+    if (hit) return hit;
+  }
+  const r = await api.query(`select * from Estimate where DocNumber = '${q(num)}'`);
+  return (r.Estimate || [])[0] || null;
+}
+
+async function syncEstimate(env, api, payload) {
+  const est = payload.estimate || {};
+  const num = clip(est.num, 21);
+  if (!num) throw new Error("Estimate number is missing");
+  const cust = await syncCustomer(env, api, est.customer || {});
+  const Line = await buildEstimateLines(env, api, est);
+  if (!Line.length) throw new Error("This estimate has no lines with an amount");
+
+  const body = { DocNumber: num, CustomerRef: { value: String(cust.id) }, Line };
+  const d = qbDate(est.date);
+  if (d) body.TxnDate = d;
+  if (est.customer && est.customer.email) body.BillEmail = { Address: clip(est.customer.email, 100) };
+  if (est.message) body.CustomerMemo = { value: clip(est.message, 1000) };
+
+  const existing = await findEstimate(env, api, num);
+  let saved;
+  if (existing) {
+    saved = (await api.call("POST", "/estimate", { ...body, Id: existing.Id, SyncToken: existing.SyncToken, sparse: true })).Estimate;
+  } else {
+    saved = (await api.call("POST", "/estimate", body)).Estimate;
+  }
+  await env.QBO_KV.put(`est:${num}`, String(saved.Id));
+  return {
+    ok: true,
+    created: !existing,
+    estimateId: saved.Id,
+    docNumber: saved.DocNumber || null,
+    customerId: cust.id,
+    customerName: cust.name,
+    total: saved.TotalAmt,
+  };
+}
+
+// ---- parts / inventory -------------------------------------------------------
+// One-way snapshot push: creates/updates a QuickBooks Item per part with its
+// current cost, price, and quantity on hand. QuickBooks only supports
+// Inventory-type items (with tracked quantity) on the Plus/Advanced plans -
+// on Simple Start/Essentials the Inventory create is rejected, so this falls
+// back to a plain NonInventory item (name/cost/price only, no quantity).
+
+async function inventoryAssetAccount(env, api) {
+  const ck = "acct:inventory-asset";
+  const cached = await kvJSON(env, ck);
+  if (cached) return cached;
+  const r = await api.query(`select * from Account where AccountSubType = 'Inventory'`);
+  let a = (r.Account || [])[0];
+  let out;
+  if (a) out = { id: a.Id, name: a.Name };
+  else out = await ensureAccount(env, api, "Inventory Asset", "Other Current Asset", "Inventory");
+  await env.QBO_KV.put(ck, JSON.stringify(out));
+  return out;
+}
+
+async function cogsAccount(env, api) {
+  const ck = "acct:cogs";
+  const cached = await kvJSON(env, ck);
+  if (cached) return cached;
+  let a = await firstAccountOfType(api, "Cost of Goods Sold");
+  if (!a) a = (await api.call("POST", "/account", { Name: "Cost of Goods Sold", AccountType: "Cost of Goods Sold" })).Account;
+  const out = { id: a.Id, name: a.Name };
+  await env.QBO_KV.put(ck, JSON.stringify(out));
+  return out;
+}
+
+async function findItemByKey(api, sku, name) {
+  if (sku) {
+    const r = await api.query(`select * from Item where Sku = '${q(sku)}'`);
+    const hit = (r.Item || [])[0];
+    if (hit) return hit;
+  }
+  const r2 = await api.query(`select * from Item where Name = '${q(name)}'`);
+  return (r2.Item || [])[0] || null;
+}
+
+async function syncPart(env, api, p) {
+  const key = clip(p.partNum || p.name, 100);
+  if (!key) throw new Error("Part name/number is missing");
+  const name = clip(p.partNum ? `${p.partNum} - ${p.name || ""}`.replace(/ - $/, "") : p.name, 100);
+  const sku = p.partNum ? clip(p.partNum, 100) : undefined;
+  const ck = `part:${key.toLowerCase()}`;
+  const qty = Number(p.qty) || 0;
+  const sell = money(p.sell);
+  const cost = money(p.cost);
+
+  let existing = null;
+  const cachedId = await env.QBO_KV.get(ck);
+  if (cachedId) {
+    const r = await api.query(`select * from Item where Id = '${q(cachedId)}'`);
+    existing = (r.Item || [])[0] || null;
+  }
+  if (!existing) existing = await findItemByKey(api, sku, name);
+
+  if (existing) {
+    const patch = { Id: existing.Id, SyncToken: existing.SyncToken, sparse: true };
+    if (sell) patch.UnitPrice = sell;
+    if (cost) patch.PurchaseCost = cost;
+    if (existing.TrackQtyOnHand) patch.QtyOnHand = qty;
+    const saved = (await api.call("POST", "/item", patch)).Item;
+    await env.QBO_KV.put(ck, String(saved.Id));
+    return { ok: true, itemId: saved.Id, tracked: !!saved.TrackQtyOnHand };
+  }
+
+  const income = await incomeAccount(env, api);
+  const base = { Name: name, Sku: sku, IncomeAccountRef: { value: String(income.id) } };
+  if (sell) base.UnitPrice = sell;
+  if (cost) base.PurchaseCost = cost;
+
+  try {
+    const asset = await inventoryAssetAccount(env, api);
+    const cogs = await cogsAccount(env, api);
+    const created = (
+      await api.call("POST", "/item", {
+        ...base,
+        Type: "Inventory",
+        TrackQtyOnHand: true,
+        QtyOnHand: qty,
+        InvStartDate: new Date().toISOString().slice(0, 10),
+        AssetAccountRef: { value: String(asset.id) },
+        ExpenseAccountRef: { value: String(cogs.id) },
+      })
+    ).Item;
+    await env.QBO_KV.put(ck, String(created.Id));
+    return { ok: true, itemId: created.Id, tracked: true };
+  } catch (e) {
+    // Inventory tracking likely isn't enabled on this QuickBooks plan - fall
+    // back to a plain item so the part's name/cost/price still land.
+    const created = (await api.call("POST", "/item", { ...base, Type: "NonInventory" })).Item;
+    await env.QBO_KV.put(ck, String(created.Id));
+    return { ok: true, itemId: created.Id, tracked: false, note: "Added without quantity tracking - your QuickBooks plan may not support inventory." };
+  }
+}
+
 // ---- expenses --------------------------------------------------------------
 
 async function payFromAccount(env, api) {
@@ -639,6 +826,8 @@ export default {
         return json({ ok: true, customerId: c.id, customerName: c.name }, 200, env);
       }
       if (pathname === "/qbo/sync-expense") return json(await syncExpense(env, api, payload), 200, env);
+      if (pathname === "/qbo/sync-estimate") return json(await syncEstimate(env, api, payload), 200, env);
+      if (pathname === "/qbo/sync-part") return json(await syncPart(env, api, payload.part || {}), 200, env);
       if (pathname === "/qbo/send-invoice") return json(await legacySendInvoice(env, api, payload), 200, env);
       return json({ ok: false, error: "Not found" }, 404, env);
     } catch (err) {
