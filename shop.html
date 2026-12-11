@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-09c';
+var APP_BUILD='2026-12-09d';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -5066,6 +5066,22 @@ function qboBulkParts(btn){
     p.qboId=d.itemId;p.qboTracked=!!d.tracked;p.qboAt=new Date().toISOString();
   });
 }
+function qboPartBtn(p,idx){
+  if(ROLE!=='owner')return'';
+  if(p.qboId)return'<span title="'+t('qbInQB')+'" style="color:#27500A;font-size:16px"><i class="ti ti-building-bank"></i></span>';
+  return'<button onclick="qboSendPart('+idx+',this)" title="'+t('qbSend')+'" style="background:#E6F1FB;border:none;color:#185FA5;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">QB</button>';
+}
+async function qboSendPart(idx,btn){
+  var p=PARTS[idx];if(!p||_qboBusy)return;
+  if(!qboSecret()){alert(t('qbNotSetup'));return;}
+  _qboBusy=true;if(btn){btn.disabled=true;btn.textContent='...';}
+  try{
+    var d=await qboPost('/qbo/sync-part',{part:{partNum:p.partNum||'',name:p.name||'',cost:parseFloat(p.cost)||0,sell:parseFloat(p.sell)||0,qty:parseFloat(p.qty)||0}});
+    p.qboId=d.itemId;p.qboTracked=!!d.tracked;p.qboAt=new Date().toISOString();
+    await saveAll();
+  }catch(e){alert(t('qbErr')+'\n\n'+(e&&e.message?e.message:e));}
+  _qboBusy=false;rParts();
+}
 // Estimates: same send/status pattern as invoices, no payments to track.
 function qboEstPayload(est){
   var ci=CUST.findIndex(function(c){return c.name===est.customer;});
@@ -6526,9 +6542,10 @@ function rParts(tab){
       +'<td style="padding:7px 9px;color:#185FA5">'+fm(p.sell)+'</td>'
       +'<td style="padding:7px 9px;font-size:11px">'+esc(vName)+'</td>'
       +'<td style="padding:7px 9px">'+(isLow?'<span style="background:#F8D7DA;color:#58151C;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">Low</span>':'<span style="background:#D1E7DD;color:#0A3622;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">OK</span>')+'</td>'
-      +'<td style="padding:7px 9px;display:flex;gap:3px">'
+      +'<td style="padding:7px 9px;display:flex;gap:3px;align-items:center">'
       +'<button class="btn xs" onclick="PARTS['+i+'].qty=Math.max(0,PARTS['+i+'].qty-1);saveAll();rParts()">-</button>'
       +'<button class="btn xs" onclick="PARTS['+i+'].qty++;saveAll();rParts()">+</button>'
+      +qboPartBtn(p,i)
       +'<button class="btn rd xs" onclick="if(confirm('+_jsq(t('confirmDeletePart'))+'))PARTS.splice('+i+',1);saveAll();rParts()">Del</button>'
       +'</td></tr>';
   }).join(''):'<tr><td colspan="11" style="padding:16px;color:#888;font-size:12px">No parts yet. Click Add Part.</td></tr>';
