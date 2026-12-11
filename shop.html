@@ -1863,7 +1863,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-09d';
+var APP_BUILD='2026-12-09e';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -5055,6 +5055,23 @@ function qboBulkCustomers(btn){
   var list=CUST.filter(function(c){return c&&c.name&&String(c.name).trim();});
   qboBulk(btn,list,async function(c){var d=await qboPost('/qbo/sync-customer',{customer:qboCust(c.name,CUST.indexOf(c))});c.qboId=d.customerId;});
 }
+function qboCustBtn(c,idx){
+  if(ROLE!=='owner')return'';
+  if(c.qboId)return'<span title="'+t('qbInQB')+'" style="color:#27500A;font-size:16px"><i class="ti ti-building-bank"></i></span>';
+  return'<button onclick="qboSendCust('+idx+',this)" title="'+t('qbSend')+'" style="background:#E6F1FB;border:none;color:#185FA5;border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">QB</button>';
+}
+async function qboSendCust(idx,btn){
+  var c=CUST[idx];if(!c||_qboBusy)return;
+  if(!qboSecret()){alert(t('qbNotSetup'));return;}
+  _qboBusy=true;if(btn){btn.disabled=true;btn.textContent='...';}
+  try{
+    var d=await qboPost('/qbo/sync-customer',{customer:qboCust(c.name,idx)});
+    c.qboId=d.customerId;c.qboAt=new Date().toISOString();
+    await saveAll();
+  }catch(e){alert(t('qbErr')+'\n\n'+(e&&e.message?e.message:e));}
+  _qboBusy=false;
+  if(el('cust-tb'))rCUST();
+}
 function qboBulkExpenses(btn){
   var list=(EXPENSES||[]).filter(function(e){return e&&e.freq==='onetime'&&!e.qboId&&parseFloat(e.amount)>0;});
   qboBulk(btn,list,async function(e){var d=await qboPost('/qbo/sync-expense',{expense:qboExpPayload(e)});e.qboId=d.purchaseId;e.qboAt=new Date().toISOString();});
@@ -5971,10 +5988,10 @@ function rCUST(){
     if(!invActive(iv))return;
     balByName[iv.customer]=(balByName[iv.customer]||0)+invBal(iv);
   });
-  var rows=CUST.length?CUST.map(function(c,i){var unp=balByName[c.name]||0;return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vCust('+i+')">'+esc(c.name)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.phone||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.dot||'—')+'</td><td style="padding:7px 9px">'+(c.units||[]).length+'</td><td style="padding:7px 9px">'+(c.jobs||0)+'</td><td style="padding:7px 9px;'+(unp?'color:#A32D2D;font-weight:600':'')+'">'+( unp?fm(unp):'—')+'</td><td style="padding:7px 9px;font-size:11px">'+(c.lastVisit||'—')+'</td><td style="padding:7px 9px"><button class="btn xs" onclick="vCust('+i+')">View</button></td></tr>';}).join(''):'<tr><td colspan="8" style="padding:16px;color:#888;font-size:12px">No customers yet. Added automatically on check-in.</td></tr>';
+  var rows=CUST.length?CUST.map(function(c,i){var unp=balByName[c.name]||0;return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vCust('+i+')">'+esc(c.name)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.phone||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.dot||'—')+'</td><td style="padding:7px 9px">'+(c.units||[]).length+'</td><td style="padding:7px 9px">'+(c.jobs||0)+'</td><td style="padding:7px 9px;'+(unp?'color:#A32D2D;font-weight:600':'')+'">'+( unp?fm(unp):'—')+'</td><td style="padding:7px 9px;font-size:11px">'+(c.lastVisit||'—')+'</td><td style="padding:7px 9px;display:flex;gap:4px;align-items:center"><button class="btn xs" onclick="vCust('+i+')">View</button>'+qboCustBtn(c,i)+'</td></tr>';}).join(''):'<tr><td colspan="8" style="padding:16px;color:#888;font-size:12px">No customers yet. Added automatically on check-in.</td></tr>';
   el('pg-body').innerHTML='<div style="display:flex;gap:8px;margin-bottom:10px"><button onclick="rFleetAccounts()" style="background:#185FA5;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><i class="ti ti-building-factory"></i> Fleet Accounts</button></div>'+'<div class="sr"><i class="ti ti-search" style="color:#888"></i><input placeholder="Search customers..." oninput="fCUST(this.value)"></div><div class="tbl"><table><thead><tr><th>Name</th><th>Phone</th><th>DOT</th><th>Units</th><th>Jobs</th><th>Balance</th><th>Last Visit</th><th></th></tr></thead><tbody id="cust-tb">'+rows+'</tbody></table></div>';
 }
-function fCUST(q){var r=el('cust-tb');if(!r)return;r.innerHTML=CUST.filter(function(c){return c.name.toLowerCase().includes(q.toLowerCase())||(c.phone||'').includes(q);}).map(function(c,i){var ri=CUST.indexOf(c);return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vCust('+ri+')">'+esc(c.name)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.phone||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.dot||'—')+'</td><td style="padding:7px 9px">'+(c.units||[]).length+'</td><td style="padding:7px 9px">'+(c.jobs||0)+'</td><td style="padding:7px 9px">—</td><td style="padding:7px 9px;font-size:11px">'+(c.lastVisit||'—')+'</td><td style="padding:7px 9px"><button class="btn xs" onclick="vCust('+ri+')">View</button></td></tr>';}).join('');}
+function fCUST(q){var r=el('cust-tb');if(!r)return;r.innerHTML=CUST.filter(function(c){return c.name.toLowerCase().includes(q.toLowerCase())||(c.phone||'').includes(q);}).map(function(c,i){var ri=CUST.indexOf(c);return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vCust('+ri+')">'+esc(c.name)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.phone||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(c.dot||'—')+'</td><td style="padding:7px 9px">'+(c.units||[]).length+'</td><td style="padding:7px 9px">'+(c.jobs||0)+'</td><td style="padding:7px 9px">—</td><td style="padding:7px 9px;font-size:11px">'+(c.lastVisit||'—')+'</td><td style="padding:7px 9px;display:flex;gap:4px;align-items:center"><button class="btn xs" onclick="vCust('+ri+')">View</button>'+qboCustBtn(c,ri)+'</td></tr>';}).join('');}
 function vCust(i){
   var c=CUST[i];var jobs=activeWO().filter(function(w){return w.customer===c.name;});var invs=activeInv().filter(function(iv){return iv.customer===c.name;});
   var rev=invs.reduce(function(s,iv){return s+parseFloat(iv.total||0);},0);var unp=invs.filter(invActive).reduce(function(s,iv){return s+invBal(iv);},0);
