@@ -468,6 +468,7 @@ function getSell(cost){return parseFloat((parseFloat(cost)*(1+getMarkup(cost)/10
 
 var TR={
   en:{
+    phTitle:'Scan a Photo',phDashSub:'Quote, invoice or part photo \u2192 estimate, invoice, work order or inventory',phIntro:'Take a picture of a vendor quote, invoice, receipt, or a part box/label. You can pick several pages or a PDF. AI reads the parts and you choose where they go.',phTake:'Take Photo',phUpload:'Upload Photos / PDF',phUploadSub:'Pick one or more pages',phCancel:'Cancel',phReading:'Reading the parts...',phFiles:'page(s)',phNone:'No parts found in that photo. Try a clearer, closer picture.',phErr:'Could not read the photo: ',phRead:'Read',phItems:'parts',phReviewHelp:'Check the parts. Uncheck any you do not want. Cost is what you pay; Mark % is your markup (cores stay at 0%).',phMarkAll:'Markup % for all:',phApply:'Apply',phTiered:'Use my tiers',phDesc:'Description',phQty:'Qty',phCost:'Cost $',phMk:'Mark %',phSell:'Total',phYourCost:'Your cost',phCustPays:'Customer pays',phProfit:'Profit',phWhere:'Where should these parts go?',phNewEst:'New Estimate',phAddEst:'Add to Estimate',phAddInv:'Add to Invoice',phAddWO:'Add to Work Order',phAddParts:'Add to Inventory (stock)',phRetake:'New Photo',phPickOne:'Check at least one part.',phCustomer:'Customer',phTypeCust:'Type customer name...',phVehicle:'Vehicle / Unit',phWork:'Description of Work',phLaborDesc:'Labor description',phLaborPh:'e.g. Engine overhaul (flat rate)',phLaborAmt:'Labor $ (optional)',phPartsWillAdd:'part line(s) will be added.',phCreateEst:'Create Estimate',phBack:'Back',phSearch:'Type to search...',phAddBtn:'Add Parts',phNewJob:'+ New job for these parts',phWhichJob:'Which job?',phPickTarget:'Pick one from the list first.',phNoOpen:'Nothing open to add to.',phConfirmInvPre:'Add ',phConfirmInvPost:' part(s) to inventory stock? Core charges are skipped.',phInvDonePre:'Inventory updated: ',phInvDoneMid:' new part(s) added, ',phInvDonePost:' existing part(s) restocked.',phFromPhoto:'From Photo',phFromPhotoSub:'Snap a parts quote, AI builds the estimate',phPartsBtn:'Photo',
     homeCheckIn:'Check In My Truck',homeCheckInSub:'Fill out your vehicle info',
     homeShop:'Shop Management',homeShopSub:'Owner / staff access',
     homeTech:'Tech Portal',homeTechSub:'Clock in · Work orders · Parts requests',
@@ -810,6 +811,7 @@ var TR={
     warnDataNotConfirmed:'⚠️ Some of your data could not be confirmed loaded (connection trouble). The app will still open, but saving is paused until you reload with a good signal — this protects your information from being overwritten by mistake.'
   },
   es:{
+    phTitle:'Escanear Foto',phDashSub:'Cotizacion, factura o foto de pieza \u2192 estimado, factura, orden o inventario',phIntro:'Tome una foto de una cotizacion, factura, recibo, o la caja/etiqueta de una pieza. Puede elegir varias paginas o un PDF. La IA lee las piezas y usted elige a donde van.',phTake:'Tomar Foto',phUpload:'Subir Fotos / PDF',phUploadSub:'Elija una o mas paginas',phCancel:'Cancelar',phReading:'Leyendo las piezas...',phFiles:'pagina(s)',phNone:'No se encontraron piezas. Intente una foto mas clara y de cerca.',phErr:'No se pudo leer la foto: ',phRead:'Leidas',phItems:'piezas',phReviewHelp:'Revise las piezas. Desmarque las que no quiera. Costo es lo que usted paga; Marg % es su ganancia (cores quedan en 0%).',phMarkAll:'Margen % para todas:',phApply:'Aplicar',phTiered:'Usar mis niveles',phDesc:'Descripcion',phQty:'Cant',phCost:'Costo $',phMk:'Marg %',phSell:'Total',phYourCost:'Su costo',phCustPays:'Cliente paga',phProfit:'Ganancia',phWhere:'A donde van estas piezas?',phNewEst:'Nuevo Estimado',phAddEst:'Agregar a Estimado',phAddInv:'Agregar a Factura',phAddWO:'Agregar a Orden de Trabajo',phAddParts:'Agregar a Inventario',phRetake:'Nueva Foto',phPickOne:'Marque al menos una pieza.',phCustomer:'Cliente',phTypeCust:'Escriba el nombre del cliente...',phVehicle:'Vehiculo / Unidad',phWork:'Descripcion del Trabajo',phLaborDesc:'Descripcion de mano de obra',phLaborPh:'ej. Overhaul de motor (precio fijo)',phLaborAmt:'Mano de obra $ (opcional)',phPartsWillAdd:'linea(s) de piezas se agregaran.',phCreateEst:'Crear Estimado',phBack:'Atras',phSearch:'Escriba para buscar...',phAddBtn:'Agregar Piezas',phNewJob:'+ Trabajo nuevo para estas piezas',phWhichJob:'Cual trabajo?',phPickTarget:'Primero elija uno de la lista.',phNoOpen:'No hay nada abierto para agregar.',phConfirmInvPre:'Agregar ',phConfirmInvPost:' pieza(s) al inventario? Los cores no se agregan.',phInvDonePre:'Inventario actualizado: ',phInvDoneMid:' pieza(s) nuevas, ',phInvDonePost:' pieza(s) existentes con mas stock.',phFromPhoto:'Desde Foto',phFromPhotoSub:'Tome foto de una cotizacion, la IA hace el estimado',phPartsBtn:'Foto',
     homeCheckIn:'Registrar Mi Camion',homeCheckInSub:'Complete la informacion de su vehiculo',
     homeShop:'Gestion del Taller',homeShopSub:'Acceso propietario / personal',
     homeTech:'Portal del Tecnico',homeTechSub:'Marcar entrada · Ordenes · Piezas',
@@ -1863,7 +1865,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-09e';
+var APP_BUILD='2026-12-11a';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -2028,6 +2030,7 @@ function rDash(){
   var capped=unp.filter(function(i){return i.reminderCapped;});
   var failedConfirm=wo.filter(function(w){return w.textConfirmSent===false;});
   var h='';
+  if(ROLE!=='tech')h+='<div onclick="phStart()" style="background:#534AB7;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;cursor:pointer;color:#fff"><i class="ti ti-camera-ai" style="font-size:26px"></i><div style="flex:1"><div style="font-size:15px;font-weight:600">'+t('phTitle')+'</div><div style="font-size:12px;opacity:.85">'+t('phDashSub')+'</div></div><i class="ti ti-chevron-right" style="font-size:18px"></i></div>';
   if(nc.length)h+='<div style="background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px"><i class="ti ti-bell" style="color:#185FA5;font-size:18px"></i><div style="font-size:13px;color:#0C447C"><strong>'+nc.length+'</strong> new check-in(s) — <span style="text-decoration:underline;cursor:pointer" onclick="goP(\'w\')">view orders</span></div></div>';
   if(failedConfirm.length)h+='<div style="background:#FFF3CD;border:0.5px solid #E8C27A;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px"><i class="ti ti-message-off" style="color:#8a5a00;font-size:18px"></i><div style="font-size:13px;color:#664D03"><strong>'+failedConfirm.length+'</strong> check-in confirmation text(s) failed to send — <span style="text-decoration:underline;cursor:pointer" onclick="goP(\'w\')">view orders</span></div></div>';
   if(dpm)h+='<div style="background:#FBF4E6;border:0.5px solid #E8C27A;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px"><i class="ti ti-calendar-due" style="color:#BA7517;font-size:18px"></i><div style="font-size:13px;color:#8a5a00"><strong>'+dpm+'</strong> vehicle(s) due for oil change / inspection / smog — <span style="text-decoration:underline;cursor:pointer" onclick="goP(\'pm\')">view PM tracker</span></div></div>';
@@ -3383,6 +3386,10 @@ function nEst(){
     +'<i class="ti ti-robot" style="font-size:28px;color:#534AB7;display:block;margin-bottom:8px"></i>'
     +'<div style="font-size:14px;font-weight:600;color:#3C3489">AI Builder</div>'
     +'<div style="font-size:12px;color:#534AB7;margin-top:4px">Describe the job, AI does the rest</div></div>'
+    +'<div onclick="phStart()" style="grid-column:1/-1;border:1.5px solid #534AB7;border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:#EEEDFE">'
+    +'<i class="ti ti-camera" style="font-size:26px;color:#534AB7;display:block;margin-bottom:6px"></i>'
+    +'<div style="font-size:14px;font-weight:600;color:#3C3489">'+t('phFromPhoto')+'</div>'
+    +'<div style="font-size:12px;color:#534AB7;margin-top:4px">'+t('phFromPhotoSub')+'</div></div>'
     +'</div>',
     '<button class="btn" onclick="cM()">Cancel</button>'
   );
@@ -4053,6 +4060,255 @@ function addScannedToInvoice(count, invId){
     var msg=document.getElementById('notif-msg');
     if(bar&&msg){msg.textContent='✓ '+added+' parts added to invoice';bar.style.background='#3B6D11';bar.style.display='flex';setTimeout(function(){bar.style.display='none';bar.style.background='#185FA5';},3000);}
   },200);
+}
+
+// ── PHOTO SCANNER: photo/PDF of a quote, invoice, receipt or part -> estimate,
+// invoice, work order or inventory. One reader, then the owner picks where the
+// parts go. Cost comes off the paper; sell = cost + markup (tiered by default,
+// or one % for everything). Core charges go at cost with no markup.
+var _ph={items:[],vendor:'',docNum:''};
+function phStart(){
+  var tile='border:1.5px solid #534AB7;border-radius:12px;padding:18px 10px;text-align:center;cursor:pointer;background:#EEEDFE;display:block';
+  oM(t('phTitle'),
+    '<div style="font-size:13px;color:#666;margin-bottom:12px">'+t('phIntro')+'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+    +'<label style="'+tile+'"><i class="ti ti-camera" style="font-size:30px;color:#534AB7;display:block;margin-bottom:6px"></i>'
+    +'<div style="font-size:14px;font-weight:600;color:#3C3489">'+t('phTake')+'</div>'
+    +'<input type="file" accept="image/*" capture="environment" style="display:none" onchange="phRead(this)"></label>'
+    +'<label style="'+tile+'"><i class="ti ti-photo-up" style="font-size:30px;color:#534AB7;display:block;margin-bottom:6px"></i>'
+    +'<div style="font-size:14px;font-weight:600;color:#3C3489">'+t('phUpload')+'</div>'
+    +'<div style="font-size:11px;color:#534AB7;margin-top:3px">'+t('phUploadSub')+'</div>'
+    +'<input type="file" accept="image/*,application/pdf" multiple style="display:none" onchange="phRead(this)"></label>'
+    +'</div>',
+    '<button class="btn" onclick="cM()">'+t('phCancel')+'</button>'
+  );
+}
+function _phFileB64(file){
+  return new Promise(function(res,rej){var rd=new FileReader();rd.onload=function(e){res(e.target.result);};rd.onerror=rej;rd.readAsDataURL(file);});
+}
+async function phRead(input){
+  var files=[].slice.call(input.files||[]);
+  input.value='';
+  if(!files.length)return;
+  el('m-body').innerHTML='<style>@keyframes phspin{to{transform:rotate(360deg)}}</style><div style="text-align:center;padding:30px 10px"><i class="ti ti-loader-2" style="font-size:34px;color:#534AB7;display:inline-block;animation:phspin 1s linear infinite"></i>'
+    +'<div style="font-size:14px;font-weight:600;margin-top:10px">'+t('phReading')+'</div>'
+    +'<div style="font-size:12px;color:#888;margin-top:4px">'+files.length+' '+t('phFiles')+'</div></div>';
+  el('m-act').innerHTML='';
+  try{
+    var content=[];
+    for(var i=0;i<files.length;i++){
+      var f=files[i];
+      var url=await _phFileB64(f);
+      if(f.type==='application/pdf'){
+        content.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:url.split(',')[1]}});
+      }else{
+        var small=await _rcResize(url,1568,0.82);
+        content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:small.split(',')[1]}});
+      }
+    }
+    content.push({type:'text',text:'These pages are from a truck repair shop. They may be a vendor parts quote, estimate, invoice or receipt (possibly several pages of one document), or a photo of a part, its box or its label. List every part line item. Skip subtotal, tax, shipping, total and payment rows, and skip label rows like "VIN#...". Keep duplicate lines as separate items exactly as printed. unitPrice is the price per one item (the shop\'s cost). Mark core charge lines (description or part number contains CORE) with "core":true. If a price is not shown use 0. Return ONLY valid JSON, no markdown, in this shape: {"vendor":"","docNum":"","items":[{"partNum":"","description":"","qty":1,"unitPrice":0,"core":false}]}'});
+    var resp=await fetch(AIPROXY,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:AI_MODEL,max_tokens:4000,messages:[{role:'user',content:content}]})});
+    var data=await resp.json();
+    if(data.error){cM();alert(t('errAIErrorPre')+(data.error.message||JSON.stringify(data.error)));return;}
+    var raw=(data.content||[]).map(function(x){return x.text||'';}).join('').replace(/```json|```/g,'').trim();
+    var a=raw.indexOf('{'),b=raw.lastIndexOf('}');
+    var parsed=JSON.parse(a>=0&&b>a?raw.slice(a,b+1):raw);
+    var items=(parsed.items||[]).map(function(x){
+      var cost=parseFloat(x.unitPrice)||0;
+      var core=!!x.core||/core/i.test((x.description||'')+' '+(x.partNum||''));
+      return{partNum:String(x.partNum||'').trim(),desc:String(x.description||'').trim()||'Part',qty:parseFloat(x.qty)||1,cost:cost,core:core,markup:core?0:getMarkup(cost)};
+    });
+    if(!items.length){cM();alert(t('phNone'));return;}
+    _ph={items:items,vendor:String(parsed.vendor||''),docNum:String(parsed.docNum||'')};
+    phReview();
+  }catch(err){
+    console.error(err);cM();
+    alert(t('phErr')+(err&&err.message?err.message:err));
+  }
+}
+function phReview(){
+  var inS='padding:5px;font-size:13px;border:0.5px solid var(--bd);border-radius:6px;font-family:inherit';
+  var rows=_ph.items.map(function(it,i){
+    return'<tr>'
+      +'<td style="padding:5px"><input type="checkbox" id="phc-'+i+'"'+(it.off?'':' checked')+' onchange="phTot()" style="width:18px;height:18px;accent-color:#534AB7"></td>'
+      +'<td style="padding:5px;font-size:11px;color:#888">'+esc(it.partNum||'—')+(it.core?'<div style="color:#BA7517;font-weight:600">CORE</div>':'')+'</td>'
+      +'<td style="padding:5px"><input id="phd-'+i+'" value="'+esc(it.desc)+'" style="'+inS+';width:100%;min-width:140px"></td>'
+      +'<td style="padding:5px"><input id="phq-'+i+'" type="number" step="0.01" value="'+it.qty+'" oninput="phTot()" style="'+inS+';width:52px;text-align:center"></td>'
+      +'<td style="padding:5px"><input id="phk-'+i+'" type="number" step="0.01" value="'+it.cost+'" oninput="phTot()" style="'+inS+';width:80px"></td>'
+      +'<td style="padding:5px"><input id="phm-'+i+'" type="number" step="0.1" value="'+it.markup+'" oninput="phTot()" style="'+inS+';width:52px;text-align:center"></td>'
+      +'<td style="padding:5px;font-weight:600;color:#185FA5;white-space:nowrap" id="phs-'+i+'"></td>'
+      +'</tr>';
+  }).join('');
+  var dB='display:flex;align-items:center;gap:8px;padding:11px 12px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;text-align:left;width:100%';
+  oM(t('phRead')+' '+_ph.items.length+' '+t('phItems')+(_ph.vendor?' — '+_ph.vendor:''),
+    '<div style="font-size:12px;color:#666;margin-bottom:8px">'+t('phReviewHelp')+'</div>'
+    +'<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;font-size:13px">'
+    +'<span>'+t('phMarkAll')+'</span><input id="ph-mkall" type="number" step="0.1" placeholder="30" style="'+inS+';width:64px">'
+    +'<button class="btn xs" onclick="phApplyMk()">'+t('phApply')+'</button>'
+    +'<button class="btn xs" onclick="phTierMk()">'+t('phTiered')+'</button></div>'
+    +'<div class="tbl" style="max-height:42vh;overflow:auto"><table><thead><tr><th></th><th>Part #</th><th>'+t('phDesc')+'</th><th>'+t('phQty')+'</th><th>'+t('phCost')+'</th><th>'+t('phMk')+'</th><th>'+t('phSell')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div id="ph-tot" style="text-align:right;font-size:13px;padding:8px 0;border-top:0.5px solid var(--bd);margin-top:6px"></div>'
+    +'<div style="font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:8px 0 6px">'+t('phWhere')+'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+    +'<button style="'+dB+';border-color:#534AB7;background:#EEEDFE;color:#3C3489" onclick="phToNewEst()"><i class="ti ti-file-plus" style="font-size:18px"></i>'+t('phNewEst')+'</button>'
+    +'<button style="'+dB+'" onclick="phPick(\'est\')"><i class="ti ti-file-text" style="font-size:18px;color:#185FA5"></i>'+t('phAddEst')+'</button>'
+    +'<button style="'+dB+'" onclick="phPick(\'inv\')"><i class="ti ti-receipt" style="font-size:18px;color:#185FA5"></i>'+t('phAddInv')+'</button>'
+    +'<button style="'+dB+'" onclick="phPick(\'wo\')"><i class="ti ti-tool" style="font-size:18px;color:#185FA5"></i>'+t('phAddWO')+'</button>'
+    +'<button style="'+dB+';grid-column:1/-1" onclick="phToParts()"><i class="ti ti-packages" style="font-size:18px;color:#3B6D11"></i>'+t('phAddParts')+'</button>'
+    +'</div>',
+    '<button class="btn" onclick="phStart()"><i class="ti ti-camera"></i>'+t('phRetake')+'</button><button class="btn" onclick="cM()">'+t('phCancel')+'</button>'
+  );
+  phTot();
+}
+function _phRow(i){
+  var cost=parseFloat((el('phk-'+i)||{}).value)||0,mk=parseFloat((el('phm-'+i)||{}).value)||0,qty=parseFloat((el('phq-'+i)||{}).value)||0;
+  var sell=+(cost*(1+mk/100)).toFixed(2);
+  return{cost:cost,markup:mk,qty:qty,sell:sell,sub:+(qty*sell).toFixed(2)};
+}
+function phTot(){
+  var c=0,s=0;
+  _ph.items.forEach(function(it,i){
+    var r=_phRow(i);var o=el('phs-'+i);if(o)o.textContent=fm(r.sub);
+    var ck=el('phc-'+i);if(ck&&ck.checked){c+=r.qty*r.cost;s+=r.sub;}
+  });
+  var o=el('ph-tot');if(o)o.innerHTML=t('phYourCost')+' <strong>'+fm(c)+'</strong> &nbsp;|&nbsp; '+t('phCustPays')+' <strong style="color:#185FA5">'+fm(s)+'</strong> &nbsp;|&nbsp; '+t('phProfit')+' <strong style="color:#3B6D11">'+fm(s-c)+'</strong>';
+}
+function phApplyMk(){
+  var v=parseFloat(gv('ph-mkall'));if(isNaN(v))return;
+  _ph.items.forEach(function(it,i){if(!it.core){var m=el('phm-'+i);if(m)m.value=v;}});phTot();
+}
+function phTierMk(){
+  _ph.items.forEach(function(it,i){if(!it.core){var m=el('phm-'+i);if(m)m.value=getMarkup(parseFloat((el('phk-'+i)||{}).value)||0);}});phTot();
+}
+// Read the review table before it closes: only the checked rows, with edits.
+function phCollect(){
+  var out=[];
+  _ph.items.forEach(function(it,i){
+    var ck=el('phc-'+i);
+    var r=_phRow(i);
+    var d=(gv('phd-'+i)||it.desc);
+    // Remember edits so "Back" shows them again instead of the original read.
+    if(ck){it.desc=d;it.qty=r.qty||it.qty;it.cost=r.cost;it.markup=r.markup;it.off=!ck.checked;}
+    if(!ck||!ck.checked)return;
+    if(it.core&&!/core/i.test(d))d='CORE CHARGE - '+d;
+    out.push({partNum:it.partNum,desc:d,qty:r.qty||1,cost:r.cost,markup:r.markup,sell:r.sell,subtotal:+((r.qty||1)*r.sell).toFixed(2),core:it.core});
+  });
+  return out;
+}
+function phToNewEst(){
+  var sel=phCollect();if(!sel.length){alert(t('phPickOne'));return;}
+  _ph.sel=sel;
+  var F='style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;width:100%;font-family:inherit"';
+  oM(t('phNewEst'),
+    '<div class="g2">'
+    +'<div class="fg full"><label>'+t('phCustomer')+' *</label>'+spHtml('ph-cx',t('phTypeCust'))+'<input type="hidden" id="ph-cx"></div>'
+    +'<div class="fg full"><label>'+t('phVehicle')+'</label><input id="ph-veh" '+F+'></div>'
+    +'<div class="fg full"><label>'+t('phWork')+'</label><textarea id="ph-desc" rows="2" '+F+'></textarea></div>'
+    +'<div class="fg"><label>'+t('phLaborDesc')+'</label><input id="ph-ld" placeholder="'+t('phLaborPh')+'" '+F+'></div>'
+    +'<div class="fg"><label>'+t('phLaborAmt')+'</label><input id="ph-la" type="number" step="0.01" placeholder="0.00" '+F+'></div>'
+    +'<div class="fg"><label>Tax %</label><input id="ph-tax" type="number" step="0.01" value="'+(parseFloat(shop.taxRate)||0)+'" '+F+'></div>'
+    +'</div>'
+    +'<div style="font-size:12px;color:#888;margin-top:6px">'+sel.length+' '+t('phPartsWillAdd')+'</div>',
+    '<button class="btn bl" onclick="phSaveNewEst()"><i class="ti ti-check"></i>'+t('phCreateEst')+'</button><button class="btn" onclick="phReview()">'+t('phBack')+'</button>'
+  );
+  spSetup('ph-cx',custPickerItems(),function(idx){
+    el('ph-cx').value=idx;var cx=CUST[parseInt(idx,10)];
+    if(cx&&cx.units&&cx.units.length){var u=cx.units[cx.units.length-1];el('ph-veh').value=((u.num?u.num+' - ':'')+(u.year||'')+' '+(u.make||'')+' '+(u.model||'')).trim();}
+  });
+}
+function _phEstLines(sel){
+  return sel.map(function(p){return{type:'part',desc:p.desc,partNum:p.partNum,qty:p.qty,cost:p.cost,sell:p.sell,markup:p.markup,mkMan:false,subtotal:p.subtotal};});
+}
+async function phSaveNewEst(){
+  var ci=gv('ph-cx');if(ci===''){alert(t('errSelectCustomer'));return;}
+  var cx=CUST[parseInt(ci,10)];
+  var lines=[];
+  var la=parseFloat(gv('ph-la'))||0;
+  if(la>0)lines.push({type:'labor',desc:gv('ph-ld')||'Labor',hrs:1,rate:la,tax:false,subtotal:la});
+  lines=lines.concat(_phEstLines(_ph.sel||[]));
+  var est={id:ESTIMATES.length,num:estc++,customer:cx?cx.name:'',phone:cx?cx.phone||'':'',email:cx?cx.email||'':'',
+    vehicle:gv('ph-veh'),description:gv('ph-desc'),lines:lines,subtotal:0,tax:0,taxPct:parseFloat(gv('ph-tax'))||0,total:0,
+    status:'Draft',sentAt:'',notes:_ph.vendor?('Parts per '+_ph.vendor+(_ph.docNum?' #'+_ph.docNum:'')):'',convertedToWO:null,convertedToInv:null,date:td()};
+  ESTIMATES.push(est);
+  calcEstTot(est.id);
+  var ok=await saveAll();if(!ok)return;
+  cM();vEst(est.id);
+}
+// Pick an existing estimate / invoice / work order to add the parts to.
+function phPick(kind){
+  var sel=phCollect();if(!sel.length){alert(t('phPickOne'));return;}
+  _ph.sel=sel;
+  var items=[],title='';
+  if(kind==='est'){title=t('phAddEst');
+    ESTIMATES.forEach(function(e,i){if(!e.deleted&&e.status!=='Converted')items.push({label:'#'+e.num+' '+(e.customer||''),sub:(e.vehicle||'')+' '+fm(e.total||0),value:i});});}
+  else if(kind==='inv'){title=t('phAddInv');
+    INV.forEach(function(v,i){if(!v.deleted&&invActive(v))items.push({label:'#'+v.num+' '+(v.customer||''),sub:fm(v.total||0),value:i});});}
+  else{title=t('phAddWO');
+    WO.forEach(function(w,i){if(!w.deleted&&w.status!=='Completed')items.push({label:'SO #'+w.ticket+' '+(w.customer||''),sub:(w.unit||w.vehicle||'')+' · '+(w.status||''),value:i});});}
+  items.reverse();
+  if(!items.length){alert(t('phNoOpen'));return;}
+  oM(title,
+    '<div style="font-size:12px;color:#888;margin-bottom:8px">'+sel.length+' '+t('phPartsWillAdd')+'</div>'
+    +spHtml('ph-tg',t('phSearch'))+'<input type="hidden" id="ph-tg"><div id="ph-job" style="margin-top:10px"></div>',
+    '<button class="btn bl" onclick="phAddTo(\''+kind+'\')"><i class="ti ti-check"></i>'+t('phAddBtn')+'</button><button class="btn" onclick="phReview()">'+t('phBack')+'</button>'
+  );
+  spSetup('ph-tg',items,function(v){
+    el('ph-tg').value=v;
+    if(kind==='wo'){
+      var w=WO[parseInt(v,10)];var opts='<option value="__new">'+t('phNewJob')+'</option>';
+      (w.jobs||[]).forEach(function(j,ji){opts+='<option value="'+ji+'">'+esc(j.desc||('Job '+(ji+1)))+'</option>';});
+      el('ph-job').innerHTML='<label style="font-size:12px;color:#666">'+t('phWhichJob')+'</label><select id="ph-jobsel" style="padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;width:100%;font-family:inherit">'+opts+'</select>';
+    }
+  });
+}
+function phAddTo(kind){
+  var v=gv('ph-tg');if(v===''){alert(t('phPickTarget'));return;}
+  var idx=parseInt(v,10),sel=_ph.sel||[];
+  if(kind==='est'){
+    var e=ESTIMATES[idx];e.lines=(e.lines||[]).concat(_phEstLines(sel));
+    calcEstTot(idx);saveAll();cM();vEst(idx);
+  }else if(kind==='inv'){
+    var iv=INV[idx];iv.lines=iv.lines||[];
+    sel.forEach(function(p){iv.lines.push({type:'part',desc:p.desc,partNum:p.partNum,qty:p.qty,cost:p.cost,markup:p.markup,sell:p.sell,subtotal:p.subtotal});});
+    recalcInv(idx);saveAll();cM();setTimeout(function(){eInv(idx);},100);
+  }else{
+    var w=WO[idx];if(!w.jobs)w.jobs=[];
+    var js=el('ph-jobsel'),ji;
+    if(!js||js.value==='__new'){w.jobs.push({desc:'Parts'+(_ph.vendor?' - '+_ph.vendor:''),hrs:0,rate:0,tax:true,parts:[],laborSubtotal:0,subtotal:0});ji=w.jobs.length-1;}
+    else ji=parseInt(js.value,10);
+    w.jobs[ji].parts=w.jobs[ji].parts||[];
+    sel.forEach(function(p){w.jobs[ji].parts.push({partNum:p.partNum,desc:p.desc,cost:p.cost,markup:p.markup,qty:p.qty,sell:p.sell,tax:true,subtotal:p.subtotal});});
+    jobRecalc(idx,ji);saveAll();cM();vWO(idx);
+  }
+}
+// Inventory: match by part # and add stock + a price-history entry; new part
+// numbers become new inventory parts. Core charges are skipped (not stock).
+function phToParts(){
+  var sel=phCollect().filter(function(p){return !p.core;});
+  if(!sel.length){alert(t('phPickOne'));return;}
+  if(!confirm(t('phConfirmInvPre')+sel.length+t('phConfirmInvPost')))return;
+  var upd=0,add=0;
+  sel.forEach(function(p){
+    var pn=(p.partNum||'').toUpperCase().replace(/\s+/g,'');
+    var ex=pn?PARTS.find(function(x){return String(x.partNum||'').toUpperCase().replace(/\s+/g,'')===pn;}):null;
+    var pe={vendorName:_ph.vendor||'',cost:p.cost,date:td(),po:_ph.docNum||''};
+    if(ex){
+      ex.qty=(parseFloat(ex.qty)||0)+p.qty;
+      if(p.cost){ex.cost=p.cost.toFixed(2);ex.sell=p.sell.toFixed(2);ex.markup=p.markup;}
+      ex.prices=ex.prices||[];ex.prices.push(pe);
+      if(_ph.vendor&&!ex.vendor)ex.vendor=_ph.vendor;
+      upd++;
+    }else{
+      PARTS.push({name:p.desc,partNum:p.partNum,upc:'',manufacturer:'',cat:'General',uom:'ea',packRatio:'1',location:'',tags:'',crossRef:'',
+        vendor:_ph.vendor||'',cost:p.cost.toFixed(2),sell:p.sell.toFixed(2),markup:p.markup,qty:p.qty,min:2,max:0,website:'',notes:'',
+        status:'Active',trackQty:true,image:'',prices:p.cost?[pe]:[]});
+      add++;
+    }
+  });
+  saveAll();cM();rDash();
+  if(el('pts-tb'))rParts();
+  alert(t('phInvDonePre')+add+t('phInvDoneMid')+upd+t('phInvDonePost'));
 }
 
 // ── AI HELPER ─────────────────────────────────────────────
@@ -6566,7 +6822,7 @@ function rParts(tab){
       +'<button class="btn rd xs" onclick="if(confirm('+_jsq(t('confirmDeletePart'))+'))PARTS.splice('+i+',1);saveAll();rParts()">Del</button>'
       +'</td></tr>';
   }).join(''):'<tr><td colspan="11" style="padding:16px;color:#888;font-size:12px">No parts yet. Click Add Part.</td></tr>';
-  el('pg-body').innerHTML=tabBar+'<div style="display:flex;gap:8px;margin-bottom:12px"><input oninput="fParts(this.value)" placeholder="Search parts, tags, cross-ref..." style="flex:1;padding:9px 12px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;color:#1d1d1f"><button class="btn bl" onclick="nPart()"><i class="ti ti-plus"></i>Add Part</button><button class="btn gr" onclick="scanBarcode()"><i class="ti ti-barcode"></i>Scan</button><button onclick="aiStockSuggestions()" style="background:#534AB7;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-robot"></i></button></div><div class="tbl"><table><thead><tr><th>Name</th><th>Part#</th><th>UOM</th><th>Location</th><th>Stock</th><th>Min/Max</th><th>Cost</th><th>Sell</th><th>Vendor</th><th>Status</th><th></th></tr></thead><tbody id="pts-tb">'+rows+'</tbody></table></div>';
+  el('pg-body').innerHTML=tabBar+'<div style="display:flex;gap:8px;margin-bottom:12px"><input oninput="fParts(this.value)" placeholder="Search parts, tags, cross-ref..." style="flex:1;padding:9px 12px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;color:#1d1d1f"><button class="btn bl" onclick="nPart()"><i class="ti ti-plus"></i>Add Part</button><button class="btn gr" onclick="scanBarcode()"><i class="ti ti-barcode"></i>Scan</button><button class="btn" onclick="phStart()" style="background:#534AB7;color:#fff"><i class="ti ti-camera"></i>'+t('phPartsBtn')+'</button><button onclick="aiStockSuggestions()" style="background:#534AB7;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-robot"></i></button></div><div class="tbl"><table><thead><tr><th>Name</th><th>Part#</th><th>UOM</th><th>Location</th><th>Stock</th><th>Min/Max</th><th>Cost</th><th>Sell</th><th>Vendor</th><th>Status</th><th></th></tr></thead><tbody id="pts-tb">'+rows+'</tbody></table></div>';
 }
 function fParts(q){var r=el('pts-tb');if(!r)return;var f=PARTS.filter(function(p){return p.name.toLowerCase().includes(q.toLowerCase())||(p.partNum||'').toLowerCase().includes(q.toLowerCase());});r.innerHTML=f.map(function(p,i){return'<tr><td style="padding:7px 9px;font-weight:600">'+esc(p.name)+'</td><td style="padding:7px 9px;font-size:10px">'+esc(p.partNum||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(p.cat||'—')+'</td><td style="padding:7px 9px">'+p.qty+'</td><td style="padding:7px 9px">'+p.min+'</td>'+'<td style="padding:7px 9px">'+fm(p.cost)+'</td>'+'<td style="padding:7px 9px;color:#185FA5">'+fm(p.sell)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(p.vendor||'—')+'</td><td style="padding:7px 9px"><span style="background:'+(p.qty<=p.min?'#F8D7DA':'#D1E7DD')+';color:'+(p.qty<=p.min?'#58151C':'#0A3622')+';padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">'+(p.qty<=p.min?'Low':'OK')+'</span></td><td style="padding:7px 9px"><button class="btn xs" onclick="PARTS['+PARTS.indexOf(p)+'].qty++;saveAll();rParts()">+</button></td></tr>';}).join('');}
 var UOM_LIST=['ea','ft','gal','in','kg','kit','lb','lf','liter','m','ml','oz','pair','qt','set','yd'];
