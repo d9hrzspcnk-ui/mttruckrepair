@@ -71,6 +71,45 @@ tr:last-child td{border-bottom:none}
 .chk-item input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:var(--bl)}
 .chk-item label{font-size:14px;font-weight:500;cursor:pointer;flex:1}
 @media print{.no-print{display:none !important}html,body{height:auto !important;overflow:visible !important}.scr{position:static !important;overflow:visible !important;min-height:0 !important}}
+/* ── PHONE + COMPUTER LAYOUT (2026-12-11) ───────────────────────────── */
+/* Grid cells may shrink so wide tables scroll inside their card instead of
+   pushing the whole page sideways on a phone. */
+[style*="display:grid"]>*,.g2>*,.dash-stats>*,.dash-cards>*{min-width:0}
+.dash-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.dash-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bnav{padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:1023px){
+  /* Bottom menu: swipe left/right so every page (Reports, Profit, Techs,
+     Settings...) is reachable instead of being squeezed off the screen. */
+  .bnav{overflow-x:auto;scrollbar-width:none}
+  .bnav::-webkit-scrollbar{display:none}
+  .ni{flex:0 0 auto;min-width:72px;font-size:10px;padding:7px 6px}
+  .ni i{font-size:22px}
+}
+@media (max-width:760px){
+  .dash-cards{grid-template-columns:1fr}
+  .modal-bg{padding:8px}
+  .modal{padding:14px 12px}
+  /* 16px stops iPhone from zooming in every time you tap a box */
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+}
+@media (min-width:900px){
+  .dash-stats{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+}
+@media (min-width:1024px){
+  /* Computer: the bottom menu becomes a menu down the left side */
+  #SS{padding-bottom:0!important;padding-left:208px}
+  #SS .bnav{top:0;bottom:0;right:auto;width:208px;flex-direction:column;border-top:none;border-right:0.5px solid var(--bd);overflow-y:auto;padding:12px 10px;box-shadow:none;z-index:40}
+  #SS .bnav::before{content:'MT Truck & Trailer';display:block;font-size:15px;font-weight:700;color:var(--bl);padding:6px 12px 14px}
+  #SS .ni{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:10px;font-size:13px;padding:9px 12px;border-top:none;border-radius:8px;margin-bottom:2px}
+  #SS .ni i{font-size:18px}
+  #SS .ni:hover{background:#f5f5f7}
+  #SS .ni.on{background:#E6F1FB;border-top-color:transparent}
+  #SS .nb{position:static;margin-left:auto}
+  #SS .lock-fab{bottom:16px!important}
+  #pg-body{max-width:1500px}
+  .modal{max-width:880px}
+}
 </style>
 </head>
 <body>
@@ -213,7 +252,7 @@ tr:last-child td{border-bottom:none}
     <div class="ni" id="n-sr" onclick="goP('sr')"><i class="ti ti-clipboard-list"></i>Requests<span class="nb" id="nb-sr" style="display:none">0</span></div>
     <div class="ni" id="n-r" onclick="goP('r')"><i class="ti ti-chart-bar"></i>Reports</div><div class="ni" id="n-pf" onclick="goP('pf')"><i class="ti ti-chart-pie"></i>Profit</div><div class="ni" id="n-t" onclick="goP('t')"><i class="ti ti-id-badge"></i>Techs<span class="nb" id="nb-t">0</span></div><div class="ni" id="n-s" onclick="goP('s')"><i class="ti ti-settings"></i>Settings</div>
   </div>
-  <div onclick="goHome()" style="position:fixed;bottom:78px;right:12px;background:#fff;border:0.5px solid var(--bd);border-radius:50px;padding:8px 14px;font-size:12px;color:#888;cursor:pointer;display:flex;align-items:center;gap:5px;box-shadow:0 1px 3px rgba(0,0,0,0.1);z-index:25"><i class="ti ti-lock"></i>Lock</div>
+  <div class="lock-fab" onclick="goHome()" style="position:fixed;bottom:78px;right:12px;background:#fff;border:0.5px solid var(--bd);border-radius:50px;padding:8px 14px;font-size:12px;color:#888;cursor:pointer;display:flex;align-items:center;gap:5px;box-shadow:0 1px 3px rgba(0,0,0,0.1);z-index:25"><i class="ti ti-lock"></i>Lock</div>
 </div>
 
 <!-- MODAL -->
@@ -1780,6 +1819,7 @@ function goP(p){
   el('hdr-lbl').textContent=b[p]||'New';
   document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on');});
   var nav=el('n-'+p);if(nav)nav.classList.add('on');
+  if(nav&&nav.parentNode&&nav.parentNode.scrollWidth>nav.parentNode.clientWidth+4){var bn=nav.parentNode;bn.scrollLeft=nav.offsetLeft-bn.clientWidth/2+nav.offsetWidth/2;}
   if(p==='d')rDash();else if(p==='w')rWO();else if(p==='e')rEST();else if(p==='i')rINV();else if(p==='c')rCUST();else if(p==='p')rParts();else if(p==='pm')rPM();else if(p==='a')rAppts();else if(p==='sr')rSvcReq();else if(p==='r')rReports();else if(p==='s')rSet();else if(p==='t')rOwnerTechs();else if(p==='pf')rProfit();else if(p==='cr')rEngineRef();
 }
 
@@ -1865,7 +1905,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-11b';
+var APP_BUILD='2026-12-11c';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -2036,10 +2076,10 @@ function rDash(){
   if(dpm)h+='<div style="background:#FBF4E6;border:0.5px solid #E8C27A;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px"><i class="ti ti-calendar-due" style="color:#BA7517;font-size:18px"></i><div style="font-size:13px;color:#8a5a00"><strong>'+dpm+'</strong> vehicle(s) due for oil change / inspection / smog — <span style="text-decoration:underline;cursor:pointer" onclick="goP(\'pm\')">view PM tracker</span></div></div>';
   if(srq.length)h+='<div style="background:#FBF4E6;border:0.5px solid #E8C27A;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px"><i class="ti ti-clipboard-list" style="color:#BA7517;font-size:18px"></i><div style="font-size:13px;color:#8a5a00"><strong>'+srq.length+'</strong> customer service request(s) waiting for review — <span style="text-decoration:underline;cursor:pointer" onclick="goP(\'sr\')">review now</span></div></div>';
   if(capped.length)h+='<div style="background:#FCEBEB;border:0.5px solid #F0B8B8;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px"><i class="ti ti-phone-off" style="color:#A32D2D;font-size:18px"></i><div style="font-size:13px;color:#A32D2D"><strong>'+capped.length+'</strong> invoice(s) auto-reminded 4x with no response — <span style="text-decoration:underline;cursor:pointer" onclick="goP(\'i\')">needs a personal follow-up</span></div></div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">';
+  h+='<div class="dash-stats">';
   function st(l,v,c){return'<div class="stat"><div class="sl">'+l+'</div><div class="sv"'+(c?' style="color:'+c+'"':'')+'">'+v+'</div></div>';}
   h+=st('Revenue',fm(rev),'#185FA5')+st('Open Orders',ow.length)+st('Unpaid',unp.length,unp.length?'#A32D2D':null)+st('Unpaid Balance',fm(unpBal),'#A32D2D')+st('Low Stock',low.length,low.length?'#A32D2D':null)+st('Customers',CUST.length)+st('Rev/Customer',fm(CUST.length?rev/CUST.length:0))+st('Total Orders',inv.length)+st('Rev/Order',fm(inv.length?rev/inv.length:0));
-  h+='</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">';
+  h+='</div><div class="dash-cards">';
   var wR=wo.length?wo.slice(-5).reverse().map(function(w){return'<tr><td style="padding:7px 9px;color:#185FA5;cursor:pointer;font-weight:600" onclick="vWO('+w.id+')">#'+w.ticket+(w.isNew?'<span style="background:#FFF3CD;color:#664D03;padding:1px 5px;border-radius:10px;font-size:9px;margin-left:4px">New</span>':'')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(w.customer)+'</td><td style="padding:7px 9px">'+bdg(w.status)+'</td></tr>';}).join(''):'<tr><td colspan="3" style="padding:12px;color:#888;font-size:11px">None yet</td></tr>';
   var iR=unp.length?unp.slice(-5).map(function(i){return'<tr><td style="padding:7px 9px;color:#185FA5;font-weight:600">#'+i.num+(i.status==='Partial'?'<span style="background:#FFF3CD;color:#664D03;padding:1px 5px;border-radius:10px;font-size:9px;margin-left:4px">Partial</span>':'')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(i.customer)+'</td><td style="padding:7px 9px;color:#A32D2D;font-weight:600">'+fm(invBal(i))+'</td></tr>';}).join(''):'<tr><td colspan="3" style="padding:12px;color:#888;font-size:11px">All paid</td></tr>';
   h+='<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:13px;font-weight:600">Recent Orders</div><button class="btn xs" onclick="goP(\'w\')">All</button></div><div class="tbl"><table><thead><tr><th>SO#</th><th>Customer</th><th>Status</th></tr></thead><tbody>'+wR+'</tbody></table></div></div>';
@@ -6826,7 +6866,7 @@ function rParts(tab){
       +'<button class="btn rd xs" onclick="if(confirm('+_jsq(t('confirmDeletePart'))+'))PARTS.splice('+i+',1);saveAll();rParts()">Del</button>'
       +'</td></tr>';
   }).join(''):'<tr><td colspan="11" style="padding:16px;color:#888;font-size:12px">No parts yet. Click Add Part.</td></tr>';
-  el('pg-body').innerHTML=tabBar+'<div style="display:flex;gap:8px;margin-bottom:12px"><input oninput="fParts(this.value)" placeholder="Search parts, tags, cross-ref..." style="flex:1;padding:9px 12px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;color:#1d1d1f"><button class="btn bl" onclick="nPart()"><i class="ti ti-plus"></i>Add Part</button><button class="btn gr" onclick="scanBarcode()"><i class="ti ti-barcode"></i>Scan</button><button class="btn" onclick="phStart()" style="background:#534AB7;color:#fff"><i class="ti ti-camera"></i>'+t('phPartsBtn')+'</button><button onclick="aiStockSuggestions()" style="background:#534AB7;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-robot"></i></button></div><div class="tbl"><table><thead><tr><th>Name</th><th>Part#</th><th>UOM</th><th>Location</th><th>Stock</th><th>Min/Max</th><th>Cost</th><th>Sell</th><th>Vendor</th><th>Status</th><th></th></tr></thead><tbody id="pts-tb">'+rows+'</tbody></table></div>';
+  el('pg-body').innerHTML=tabBar+'<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><input oninput="fParts(this.value)" placeholder="Search parts, tags, cross-ref..." style="flex:1 1 220px;padding:9px 12px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;background:#fff;color:#1d1d1f"><button class="btn bl" onclick="nPart()"><i class="ti ti-plus"></i>Add Part</button><button class="btn gr" onclick="scanBarcode()"><i class="ti ti-barcode"></i>Scan</button><button class="btn" onclick="phStart()" style="background:#534AB7;color:#fff"><i class="ti ti-camera"></i>'+t('phPartsBtn')+'</button><button onclick="aiStockSuggestions()" style="background:#534AB7;color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-robot"></i></button></div><div class="tbl"><table><thead><tr><th>Name</th><th>Part#</th><th>UOM</th><th>Location</th><th>Stock</th><th>Min/Max</th><th>Cost</th><th>Sell</th><th>Vendor</th><th>Status</th><th></th></tr></thead><tbody id="pts-tb">'+rows+'</tbody></table></div>';
 }
 function fParts(q){var r=el('pts-tb');if(!r)return;var f=PARTS.filter(function(p){return p.name.toLowerCase().includes(q.toLowerCase())||(p.partNum||'').toLowerCase().includes(q.toLowerCase());});r.innerHTML=f.map(function(p,i){return'<tr><td style="padding:7px 9px;font-weight:600">'+esc(p.name)+'</td><td style="padding:7px 9px;font-size:10px">'+esc(p.partNum||'—')+'</td><td style="padding:7px 9px;font-size:11px">'+esc(p.cat||'—')+'</td><td style="padding:7px 9px">'+p.qty+'</td><td style="padding:7px 9px">'+p.min+'</td>'+'<td style="padding:7px 9px">'+fm(p.cost)+'</td>'+'<td style="padding:7px 9px;color:#185FA5">'+fm(p.sell)+'</td><td style="padding:7px 9px;font-size:11px">'+esc(p.vendor||'—')+'</td><td style="padding:7px 9px"><span style="background:'+(p.qty<=p.min?'#F8D7DA':'#D1E7DD')+';color:'+(p.qty<=p.min?'#58151C':'#0A3622')+';padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">'+(p.qty<=p.min?'Low':'OK')+'</span></td><td style="padding:7px 9px"><button class="btn xs" onclick="PARTS['+PARTS.indexOf(p)+'].qty++;saveAll();rParts()">+</button></td></tr>';}).join('');}
 var UOM_LIST=['ea','ft','gal','in','kg','kit','lb','lf','liter','m','ml','oz','pair','qt','set','yd'];
