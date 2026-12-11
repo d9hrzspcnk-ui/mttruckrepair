@@ -1647,14 +1647,43 @@ async function checkForConflicts(keys){
     (Array.isArray(rows)?rows:[]).forEach(function(row){serverTs[row.key]=row.updated_at;});
     var conflicts=[];
     keys.forEach(function(k){
-      if((_LOAD_TS[k]||null)!==(serverTs[k]||null))conflicts.push(k.replace('mttr-',''));
+      if(!_tsEq(_LOAD_TS[k],serverTs[k]))conflicts.push(k.replace('mttr-',''));
     });
     return{ok:true,conflicts:conflicts};
   }catch(e){return{ok:false,conflicts:[]};}
 }
 window.addEventListener('beforeunload',function(e){if(_saveInFlight>0){e.preventDefault();e.returnValue='';return '';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&el('MOD')&&el('MOD').style.display==='block')cM();});
-async function saveAll(){
+// Saves run one at a time. Before this, changing two boxes quickly (cost, then
+// markup) started a second save while the first was still on its way back from
+// the server; the second one then saw the first one's change on the server,
+// thought another device had made it, and refused with the "Someone or
+// something else saved changes" warning. Now a save that arrives while one is
+// running waits for it, and several quick saves collapse into one that
+// includes all of the changes.
+var _svRunning=null,_svQueued=null;
+function saveAll(){
+  if(_svQueued)return _svQueued;
+  if(_svRunning){
+    _svQueued=_svRunning.then(function(){},function(){}).then(function(){_svQueued=null;return _svStart();});
+    return _svQueued;
+  }
+  return _svStart();
+}
+function _svStart(){
+  var pr=_saveAllNow();_svRunning=pr;
+  function clr(){if(_svRunning===pr)_svRunning=null;}
+  pr.then(clr,clr);
+  return pr;
+}
+// Same moment in time, written two ways ("...Z" from this device vs "+00:00"
+// from the server) must count as equal, or every save looks like a conflict.
+function _tsEq(a,b){
+  if(!a||!b)return (a||null)===(b||null);
+  var x=Date.parse(a),y=Date.parse(b);
+  return (isNaN(x)||isNaN(y))?a===b:x===y;
+}
+async function _saveAllNow(){
   if(_loadState!=='ok'){
     var si=el('sv-ind');
     if(si){si.innerHTML='<i class="ti ti-alert-triangle"></i>NOT SAVED';si.style.color='#A32D2D';si.style.opacity='1';}
@@ -1883,7 +1912,7 @@ async function liveSync(){
     for(var i=0;i<rows.length;i++){
       var k=rows[i].key;
       if(_LIVE_SKIP.indexOf(k)!==-1||!(k in cur))continue;
-      if(!rows[i].updated_at||rows[i].updated_at===_LOAD_TS[k])continue;
+      if(!rows[i].updated_at||_tsEq(rows[i].updated_at,_LOAD_TS[k]))continue;
       if(cur[k]!==_LAST_SAVED[k])continue; // unsaved edits here - keep them
       var res=await dbL(k);if(!res.ok||!res.value)continue;
       if(_currentCategoryJSON()[k]!==_LAST_SAVED[k])continue; // user edited while we fetched
@@ -1905,7 +1934,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-11c';
+var APP_BUILD='2026-12-11d';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
