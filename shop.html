@@ -1934,7 +1934,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-11h';
+var APP_BUILD='2026-12-11i';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -10527,7 +10527,7 @@ function tlFlags(e){
 }
 // ── CLOCK SELFIE + PHONE ID ─────────────────────────────
 function clkDevId(){try{var k='mttr-dev-id',v=localStorage.getItem(k);if(!v){v='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(k,v);}return v;}catch(e){return null;}}
-function clkSelfieOn(){return shop.clockSelfie!==false;}
+function clkSelfieOn(){return shop.clockSelfie===true;} // off unless the owner turns it on
 function clkShrink(file,cb){
   try{
     var fr=new FileReader();
