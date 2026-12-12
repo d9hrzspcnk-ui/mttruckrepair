@@ -534,7 +534,7 @@ var TR={
     tpClockIn:'Clock In',tpClockOut:'Clock Out',tpClockedIn:'Clocked in',tpNotClockedIn:'Not clocked in',
     tpLunch:'Start Lunch Break',tpEndLunch:'End Lunch — Back to Work',tpOnLunch:'On Lunch Break',
     tpPreShift:'Pre-Shift Checklist',tpPostShift:'End-of-Shift Checklist',tpChkSave:'Done',tpChkSkip:'Skip for now',
-    tpRestroom:'Restroom duty this week',tpRestroomYou:'You have restroom duty this week',tpCleanRestroom:'Clean the restroom (your week)',clkChecking:'Checking location...',clkOffsite:'You are {d} from the shop. Your time will be marked OFF-SITE for the owner.',clkNoGps:'Your location is off or blocked. Your time will be marked NO LOCATION. Turn on location for this app to avoid this.',clkAnyway:'Continue anyway?',clkNoNet:'Could not reach the shop server. Your phone time was used and will be marked for the owner to check.',
+    tpRestroom:'Restroom duty this week',tpRestroomYou:'You have restroom duty this week',tpCleanRestroom:'Clean the restroom (your week)',clkChecking:'Checking location...',clkOffsite:'You are {d} from the shop. Your time will be marked OFF-SITE for the owner.',clkNoGps:'Your location is off or blocked. Your time will be marked NO LOCATION. Turn on location for this app to avoid this.',clkAnyway:'Continue anyway?',clkSelfieNote:'Clock in and clock out take a quick selfie.',clkForgotT:'Missed clock-out',clkForgotMsg:'You did not clock out on {d} (you clocked in at {t}). What time did you leave that day?',clkForgotNote:'The owner will see that you entered this time yourself.',clkForgotNeed:'Please enter the time you left.',clkNoNet:'Could not reach the shop server. Your phone time was used and will be marked for the owner to check.',
     tpMyOrders:'My Work Orders',tpNoOrders:'No open orders assigned to you',
     tpBack:'Back to My Orders',
     tpJob:'Job',tpPhotos:'Photos',tpCodes:'Diag Codes',tpParts:'Parts',
@@ -877,7 +877,7 @@ var TR={
     tpClockIn:'Marcar Entrada',tpClockOut:'Marcar Salida',tpClockedIn:'Entrada marcada',tpNotClockedIn:'Sin marcar entrada',
     tpLunch:'Iniciar Descanso',tpEndLunch:'Fin de Descanso — Regresar al trabajo',tpOnLunch:'En Descanso',
     tpPreShift:'Lista de Inicio de Turno',tpPostShift:'Lista de Fin de Turno',tpChkSave:'Listo',tpChkSkip:'Omitir por ahora',
-    tpRestroom:'Turno de limpieza del ba\u00F1o esta semana',tpRestroomYou:'Le toca limpiar el ba\u00F1o esta semana',tpCleanRestroom:'Limpiar el ba\u00F1o (su semana)',clkChecking:'Verificando ubicacion...',clkOffsite:'Esta a {d} del taller. Su hora se marcara FUERA DEL TALLER para el due\u00F1o.',clkNoGps:'Su ubicacion esta apagada o bloqueada. Su hora se marcara SIN UBICACION. Active la ubicacion para esta app.',clkAnyway:'Continuar de todos modos?',clkNoNet:'No se pudo conectar con el servidor del taller. Se uso la hora de su telefono y se marcara para que el due\u00F1o la revise.',
+    tpRestroom:'Turno de limpieza del ba\u00F1o esta semana',tpRestroomYou:'Le toca limpiar el ba\u00F1o esta semana',tpCleanRestroom:'Limpiar el ba\u00F1o (su semana)',clkChecking:'Verificando ubicacion...',clkOffsite:'Esta a {d} del taller. Su hora se marcara FUERA DEL TALLER para el due\u00F1o.',clkNoGps:'Su ubicacion esta apagada o bloqueada. Su hora se marcara SIN UBICACION. Active la ubicacion para esta app.',clkAnyway:'Continuar de todos modos?',clkSelfieNote:'Al marcar entrada y salida se toma una selfie rapida.',clkForgotT:'Salida no marcada',clkForgotMsg:'No marco su salida el {d} (entro a las {t}). A que hora se fue ese dia?',clkForgotNote:'El due\u00F1o vera que usted escribio esta hora.',clkForgotNeed:'Escriba la hora en que se fue.',clkNoNet:'No se pudo conectar con el servidor del taller. Se uso la hora de su telefono y se marcara para que el due\u00F1o la revise.',
     tpMyOrders:'Mis Ordenes de Trabajo',tpNoOrders:'No tiene ordenes asignadas',
     tpBack:'Regresar a Mis Ordenes',
     tpJob:'Trabajo',tpPhotos:'Fotos',tpCodes:'Codigos Diag',tpParts:'Piezas',
@@ -1934,7 +1934,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-11g';
+var APP_BUILD='2026-12-11h';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -1990,6 +1990,7 @@ async function appUpdNow(){
 function liveStart(){
   if(_LIVE_T)return;
   _LIVE_T=setInterval(liveSync,10000);
+  clkStaleStart();
   appVerStart();
   function wake(){if(!document.hidden){liveSync();appVerCheck();if(_APP_UPD&&!(typeof TP_USER!=='undefined'&&TP_USER)&&!_liveUserBusy()&&_appNoUnsaved())_appHardReload();}}
   document.addEventListener('visibilitychange',wake);
@@ -8319,6 +8320,8 @@ function buildWorkbook(){
   add('Expenses',expRows);
   add('Appointments',xflat(appts));
   add('PM Schedule',xflat(pms));
+  add('Weekly Hours',tlWeekRows(TECH_TIMELOG));
+  add('Timesheet',tlSheetRows(TECH_TIMELOG));
 
   var fname='MT_Truck_Full_Export_'+new Date().toISOString().split('T')[0]+'.xlsx';
   X.writeFile(wb,fname);
@@ -10275,7 +10278,7 @@ function tpPk(n){
   if(TP_PIN.length===4){
     var techs=getTechList();
     var found=techs.find(function(t){return t.pin===TP_PIN;});
-    if(found){TP_USER=found;TP_PIN='';tpLangStart(found);tpStartPoll();if(found.isParts){ppShowDash();}else{tpShowDash();}}
+    if(found){TP_USER=found;TP_PIN='';tpLangStart(found);tpStartPoll();if(found.isParts){ppShowDash();}else{tpShowDash();setTimeout(tpCheckForgot,400);}}
     else{var e=el('tp-err');if(e)e.style.display='block';setTimeout(function(){TP_PIN='';tpUpdD();var e2=el('tp-err');if(e2)e2.style.display='none';},800);}
   }
 }
@@ -10325,6 +10328,7 @@ function tpRenderDash(){
     +'</div>'
     +(clkd?'<button onclick="tpLunchToggle()" style="width:100%;padding:9px;background:'+(onLunch?'#3B6D11':'#BA7517')+';color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-'+(onLunch?'player-play':'coffee')+'"></i>'+(onLunch?t('tpEndLunch'):t('tpLunch'))+'</button>':'')
     +'</div>';
+  if(clkSelfieOn())h+='<div style="font-size:11px;color:#888;margin:-4px 2px 10px"><i class="ti ti-camera"></i> '+t('clkSelfieNote')+'</div>';
   var rTech=restroomDutyTech();
   if(rTech){
     var isMe=rTech.name===TP_USER.name;
@@ -10448,7 +10452,7 @@ async function clkStamp(withGeo){
   var srv=await clkServerNow();
   var pos=await posP;
   var ts=srv||Date.now();
-  var chk={src:srv?'server':'phone',drift:srv?Math.round((Date.now()-srv)/60000):null};
+  var chk={src:srv?'server':'phone',drift:srv?Math.round((Date.now()-srv)/60000):null,dev:clkDevId()};
   if(withGeo){
     if(pos&&pos.p){
       var L=clkShopLoc();
@@ -10462,6 +10466,7 @@ async function clkStamp(withGeo){
 // Plain-English problems with one clock check, for the owner's timesheet.
 function clkIssues(c){
   var out=[];if(!c)return out;
+  if(c.src==='tech-entered'){out.push({k:'tech',l:'ENTERED BY TECH LATER',bad:false});return out;}
   if(c.geoErr)out.push({k:'nogps',l:'NO LOCATION',bad:false});
   else if(c.off)out.push({k:'off',l:'OFF-SITE '+clkFmtDist(c.dist),bad:true});
   if(c.src==='phone')out.push({k:'phone',l:'PHONE TIME',bad:false});
@@ -10471,6 +10476,190 @@ function clkIssues(c){
 function clkMapLink(c,label){
   if(!c||c.lat==null)return label;
   return'<a href="https://maps.google.com/?q='+c.lat+','+c.lng+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">'+label+'</a>';
+}
+// ── TIMESHEET RECORD HELPERS ────────────────────────────
+// Deleted entries are kept (marked deleted) so nothing disappears without a
+// trace, and every edit/force-out/delete/restore is written to e.history
+// with who did it and the times before and after.
+var CLK_STALE_MS=12*3600000;
+function tlLive(e){return !!(e&&!e.deleted);}
+function tlOpen(name){return TECH_TIMELOG.find(function(e){return tlLive(e)&&e.techName===name&&!e.clockOut;});}
+function tlDayKey(ts){var d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function tlDate(ts){return new Date(ts).toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});}
+function tlDayLbl(ts){return new Date(ts).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});}
+function tlDT(ts){return ts?new Date(ts).toLocaleString('en-US',{month:'2-digit',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'}):'';}
+function tlSnap(e){return{clockIn:e.clockIn||null,lunchStart:e.lunchStart||null,lunchEnd:e.lunchEnd||null,clockOut:e.clockOut||null};}
+function tlHist(e,action,before,by){
+  e.history=e.history||[];
+  e.history.push({at:clkNow(),by:by||prWho(),action:action,before:before||null,after:tlSnap(e)});
+}
+var TL_FLD={clockIn:'In',lunchStart:'Lunch start',lunchEnd:'Lunch end',clockOut:'Out'};
+var TL_ACT={edit:'edited',force:'forced out',del:'deleted',restore:'restored','tech-fix':'entered a missed clock-out'};
+function tlHistTxt(h){
+  var parts=[];
+  if(h.before&&h.after)Object.keys(TL_FLD).forEach(function(k){if((h.before[k]||null)!==(h.after[k]||null))parts.push(TL_FLD[k]+' '+(h.before[k]?fmtTS(h.before[k]):'—')+' → '+(h.after[k]?fmtTS(h.after[k]):'—'));});
+  return tlDT(h.at)+' — '+(h.by||'?')+' '+(TL_ACT[h.action]||h.action)+(parts.length?': '+parts.join(', '):'');
+}
+function tlBreaks(e,end){
+  var out=(e.breaks||[]).map(function(b){return[b.s,b.e];});
+  if(e.lunchStart){var le=e.lunchEnd;if(!le||le<e.lunchStart)le=end;out.push([e.lunchStart,le]);}
+  return out;
+}
+function tlLocTxt(c){if(!c)return'';if(c.src==='tech-entered')return'Entered by tech later';if(c.geoErr)return'No location ('+c.geoErr+')';if(c.lat==null)return'';return c.lat+', '+c.lng+' ('+clkFmtDist(c.dist)+' from shop)';}
+// Same phone used by another tech within 16 hours = possible buddy punch.
+function tlSharedWith(e,kind){
+  var c=e[kind+'Chk'];if(!c||!c.dev)return null;
+  var hit=TECH_TIMELOG.find(function(x){return tlLive(x)&&x.techName!==e.techName&&Math.abs((x.clockIn||0)-(e.clockIn||0))<57600000&&((x.inChk&&x.inChk.dev===c.dev)||(x.outChk&&x.outChk.dev===c.dev));});
+  return hit?hit.techName:null;
+}
+function tlFlags(e){
+  var f=[];
+  if(e.forced)f.push('Forced Out');else if(e.edited)f.push('Edited');
+  if(e.techFixed)f.push('Clock-out entered by tech later');
+  clkIssues(e.inChk).forEach(function(x){f.push('In: '+x.l);});
+  clkIssues(e.outChk).forEach(function(x){f.push('Out: '+x.l);});
+  var si=tlSharedWith(e,'in'),so=tlSharedWith(e,'out');
+  if(si)f.push('In: same phone as '+si);
+  if(so&&so!==si)f.push('Out: same phone as '+so);
+  if(e.inPhotoErr)f.push('In: no photo');
+  if(e.outPhotoErr)f.push('Out: no photo');
+  return f;
+}
+// ── CLOCK SELFIE + PHONE ID ─────────────────────────────
+function clkDevId(){try{var k='mttr-dev-id',v=localStorage.getItem(k);if(!v){v='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(k,v);}return v;}catch(e){return null;}}
+function clkSelfieOn(){return shop.clockSelfie!==false;}
+function clkShrink(file,cb){
+  try{
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var m=480,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        cb(c.toDataURL('image/jpeg',0.6));
+      };
+      img.onerror=function(){cb(null);};
+      img.src=fr.result;
+    };
+    fr.onerror=function(){cb(null);};
+    fr.readAsDataURL(file);
+  }catch(e){cb(null);}
+}
+function clkTakeSelfie(cb){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','user');inp.style.display='none';
+  inp.onchange=function(){var f=inp.files&&inp.files[0];inp.remove();if(!f)return;clkShrink(f,cb);};
+  document.body.appendChild(inp);inp.click();
+}
+async function clkUploadPhoto(entryId,kind,dataUrl){
+  var path='clock/'+entryId+'-'+kind+'-'+Date.now()+'.jpg';
+  var p=await uploadReceiptPrivate(dataUrl,path);
+  var e=TECH_TIMELOG.find(function(x){return x.id===entryId;});if(!e)return;
+  if(p){e[kind+'Photo']=p;delete e[kind+'PhotoErr'];}else e[kind+'PhotoErr']=true;
+  saveAll();
+}
+async function clkViewPhoto(path){
+  try{
+    var res=await fetch(SB+'/storage/v1/object/sign/receipts/'+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':SK,'Authorization':'Bearer '+SK},body:JSON.stringify({expiresIn:3600})});
+    var d=await res.json();var su=d&&(d.signedURL||d.signedUrl);
+    if(!su){alert('Could not open the photo.');return;}
+    oM('Clock photo','<img src="'+esc(SB+'/storage/v1'+su)+'" style="width:100%;border-radius:10px">','<button class="btn" onclick="cM()">Close</button>');
+  }catch(e){alert('Could not open the photo.');}
+}
+// ── FORGOTTEN CLOCK-OUTS ────────────────────────────────
+// Any open copy of the app checks every minute. A shift open 12+ hours sends
+// one alert (bell + text to the alert phone in Settings).
+var _clkStaleT=null;
+function clkStaleStart(){if(_clkStaleT)return;_clkStaleT=setInterval(clkStaleCheck,60000);setTimeout(clkStaleCheck,20000);}
+function clkStaleCheck(){
+  if(typeof _loadState!=='undefined'&&_loadState!=='ok')return;
+  var now=clkNow(),hit=[];
+  TECH_TIMELOG.forEach(function(e){
+    if(!tlLive(e)||e.clockOut||e.staleAlerted||!e.clockIn)return;
+    if(now-e.clockIn<CLK_STALE_MS)return;
+    e.staleAlerted=now;hit.push(e);
+  });
+  if(!hit.length)return;
+  hit.forEach(function(e){
+    var msg='Time clock: '+e.techName+' has been clocked in 12+ hours (since '+tlDT(e.clockIn)+'). Forgot to clock out? Fix it in Techs > Timesheet.';
+    try{NOTIFS.unshift({id:'N-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),type:'clock',icon:'ti-clock-exclamation',color:'#A32D2D',bg:'#FCEBEB',msg:msg,read:false,ts:Date.now(),link:'t'});if(typeof updNotifBell==='function')updNotifBell();}catch(x){}
+    try{ownerAlert(msg);}catch(x){}
+  });
+  saveAll();
+}
+// When a tech logs in and still has a shift open from an earlier day, ask
+// what time they left. Saved as a tech-entered clock-out the owner can see.
+function tpCheckForgot(){
+  if(!TP_USER||TP_USER.isParts)return;
+  var e=tlOpen(TP_USER.name);if(!e)return;
+  if(tlDayKey(e.clockIn)===tlDayKey(clkNow()))return;
+  var dl=new Date(e.clockIn).toLocaleDateString(APP_LANG==='es'?'es-US':'en-US',{weekday:'long',month:'long',day:'numeric'});
+  oM(t('clkForgotT'),
+    '<div style="font-size:15px;margin-bottom:12px;line-height:1.45">'+t('clkForgotMsg').replace('{d}',dl).replace('{t}',fmtTS(e.clockIn))+'</div>'
+    +'<input type="time" id="tf-out" style="width:100%;padding:10px;font-size:18px;border:0.5px solid var(--bd);border-radius:8px;font-family:inherit;background:#fff">'
+    +'<div style="font-size:12px;color:#888;margin-top:8px">'+t('clkForgotNote')+'</div>',
+    '<button class="btn bl" onclick="tpSaveForgot(this.dataset.id)" data-id="'+e.id+'"><i class="ti ti-check"></i>'+t('prSave')+'</button>');
+}
+function tpSaveForgot(id){
+  var e=TECH_TIMELOG.find(function(x){return x.id===id;});if(!e||!TP_USER)return;
+  var v=el('tf-out')?el('tf-out').value:'';
+  if(!v){alert(t('clkForgotNeed'));return;}
+  var before=tlSnap(e);
+  var out=combineDT(new Date(e.clockIn),v);if(out<e.clockIn)out+=86400000;
+  var now=clkNow();if(out>now)out=now;
+  e.clockOut=out;
+  if(e.lunchStart&&!e.lunchEnd)e.lunchEnd=out;
+  e.techFixed=true;e.outChk={src:'tech-entered',dev:clkDevId()};
+  tlHist(e,'tech-fix',before,TP_USER.name);
+  var clk=TECH_CLOCKS[e.techName];if(clk&&getClkTs(clk)===e.clockIn)delete TECH_CLOCKS[e.techName];
+  saveAll();cM();tpShowDash();
+}
+// Weekly hours with California overtime: per day over 8 = 1.5x, over 12 = 2x;
+// regular hours past 40 in the week = 1.5x; 7th straight day in the week:
+// first 8 = 1.5x, rest 2x. Week = Monday to Sunday.
+function tlMonday(ts){var d=new Date(ts);d.setHours(0,0,0,0);var dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return d.getTime();}
+function tlWeekly(entries){
+  var by={};
+  entries.forEach(function(e){
+    if(!tlLive(e)||!e.clockIn)return;
+    var mon=tlMonday(e.clockIn),k=e.techName+'|'+mon;
+    var r=by[k]||(by[k]={tech:e.techName,mon:mon,days:{},open:0});
+    if(!e.clockOut){r.open++;return;}
+    var dk=tlDayKey(e.clockIn);r.days[dk]=(r.days[dk]||0)+calcHrs(e);
+  });
+  return Object.keys(by).map(function(k){
+    var r=by[k],keys=Object.keys(r.days).sort(),reg=0,ot=0,dt=0,tot=0;
+    var worked=keys.filter(function(d){return r.days[d]>0;});
+    var seventh=worked.length===7?worked[6]:null;
+    keys.forEach(function(d){
+      var h=r.days[d];tot+=h;
+      if(d===seventh){ot+=Math.min(h,8);dt+=Math.max(h-8,0);return;}
+      var dr=Math.min(h,8),dot=Math.min(Math.max(h-8,0),4),ddt=Math.max(h-12,0);
+      if(reg+dr>40){var over=reg+dr-40;dr-=over;dot+=over;}
+      reg+=dr;ot+=dot;dt+=ddt;
+    });
+    return{tech:r.tech,mon:r.mon,days:worked.length,total:tot,reg:reg,ot:ot,dt:dt,open:r.open};
+  }).sort(function(a,b){return b.mon-a.mon||a.tech.localeCompare(b.tech);});
+}
+function tlSheetRows(list){
+  return list.filter(tlLive).filter(function(e){return e.clockIn;}).slice().sort(function(a,b){return a.clockIn-b.clockIn;}).map(function(e){
+    return{'Date':tlDate(e.clockIn),'Technician':e.techName,'Clock In':tlDT(e.clockIn),'Clock Out':e.clockOut?tlDT(e.clockOut):'(still clocked in)',
+      'Lunch/Breaks (min)':Math.round(lunchMs(e)/60000),'Hours Worked':+calcHrs(e).toFixed(2),'Flags':tlFlags(e).join(', '),
+      'Clock-In Location':tlLocTxt(e.inChk),'Clock-Out Location':tlLocTxt(e.outChk),'Change History':(e.history||[]).map(tlHistTxt).join(' | ')};
+  });
+}
+function tlWeekRows(list){
+  return tlWeekly(list).map(function(w){
+    var sun=new Date(w.mon);sun.setDate(sun.getDate()+6);
+    return{'Technician':w.tech,'Week (Mon-Sun)':tlDate(w.mon)+' - '+tlDate(sun.getTime()),'Days Worked':w.days,'Total Hours':+w.total.toFixed(2),
+      'Regular':+w.reg.toFixed(2),'Overtime 1.5x':+w.ot.toFixed(2),'Double Time 2x':+w.dt.toFixed(2),'Note':w.open?w.open+' shift(s) still open, not counted yet':''};
+  });
+}
+function tlDeletedRows(list){
+  return list.filter(function(e){return e&&e.deleted&&e.clockIn;}).map(function(e){
+    return{'Date':tlDate(e.clockIn),'Technician':e.techName,'Clock In':tlDT(e.clockIn),'Clock Out':e.clockOut?tlDT(e.clockOut):'','Hours':+calcHrs(e).toFixed(2),
+      'Deleted By':e.deletedBy||'','Deleted At':tlDT(e.deletedAt),'Change History':(e.history||[]).map(tlHistTxt).join(' | ')};
+  });
 }
 // Total lunch/break time in ms: earlier breaks this shift + the current/last one.
 function lunchMs(o,now){
@@ -10559,23 +10748,30 @@ function clkBtnBusy(on){
   if(on){b.dataset.lbl=b.innerHTML;b.innerHTML='<i class="ti ti-loader" style="animation:spin 1s linear infinite;display:inline-block"></i> '+t('clkChecking');}
   else if(b.dataset.lbl)b.innerHTML=b.dataset.lbl;
 }
-async function tpClockToggle(){
+function tpClockToggle(){
+  if(!TP_USER||_clkBusy)return;
+  // The camera has to open right on the tap (phones block it after a wait).
+  if(clkSelfieOn()){clkTakeSelfie(function(d){tpClockDo(d,true);});return;}
+  tpClockDo(null,false);
+}
+async function tpClockDo(photo,wantPhoto){
   if(!TP_USER||_clkBusy)return;
   _clkBusy=true;clkBtnBusy(true);
   var me=TP_USER.name;
   try{
     var st=await clkStamp(true);
-    var c=st.chk;
+    var c=st.chk;c.selfie=!!wantPhoto;
     if(c.geoErr){if(!confirm(t('clkNoGps')+'\n\n'+t('clkAnyway')))return;}
     else if(c.off){if(!confirm(t('clkOffsite').replace('{d}',clkFmtDist(c.dist))+'\n\n'+t('clkAnyway')))return;}
     if(c.src==='phone')alert(t('clkNoNet'));
     if(!TP_USER||TP_USER.name!==me)return;
     var clk=TECH_CLOCKS[me];
     if(clk){
-      var entry=TECH_TIMELOG.find(function(e){return e.techName===me&&!e.clockOut;});
+      var entry=tlOpen(me);
       if(entry){
         entry.clockOut=Math.max(st.ts,entry.clockIn);
         entry.outChk=c;
+        if(photo)clkUploadPhoto(entry.id,'out',photo);else if(wantPhoto)entry.outPhotoErr=true;
         if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=entry.clockOut;
       }
       jtPauseFor(me,'clockout');
@@ -10584,9 +10780,12 @@ async function tpClockToggle(){
       if(entry)tpShiftChecklist('post',entry.id);
     } else {
       var ts=st.ts;
-      var today=new Date(ts).toLocaleDateString();
+      var today=tlDate(ts);
       TECH_CLOCKS[me]={clockIn:ts,onLunch:false,lunchStart:null,lunchEnd:null,priorLunchMs:0};
-      TECH_TIMELOG.unshift({id:'TL-'+ts,techName:me,date:today,clockIn:ts,clockOut:null,lunchStart:null,lunchEnd:null,priorLunchMs:0,inChk:c});
+      var ne={id:'TL-'+ts,techName:me,date:today,clockIn:ts,clockOut:null,lunchStart:null,lunchEnd:null,priorLunchMs:0,inChk:c};
+      if(!photo&&wantPhoto)ne.inPhotoErr=true;
+      TECH_TIMELOG.unshift(ne);
+      if(photo)clkUploadPhoto(ne.id,'in',photo);
       saveAll();tpShowDash();
       tpGreeting(function(){tpShiftChecklist('pre','TL-'+ts);});
     }
@@ -10602,7 +10801,7 @@ async function tpLunchToggle(){
     var clk=TECH_CLOCKS[me];
     if(!clk||!TP_USER||TP_USER.name!==me)return;
     if(typeof clk==='number')clk=TECH_CLOCKS[me]={clockIn:clk,onLunch:false,lunchStart:null,lunchEnd:null};
-    var entry=TECH_TIMELOG.find(function(e){return e.techName===me&&!e.clockOut;});
+    var entry=tlOpen(me);
     if(clk.onLunch){
       clk.onLunch=false;clk.lunchEnd=now;
       if(entry){entry.lunchEnd=now;}
@@ -10611,7 +10810,7 @@ async function tpLunchToggle(){
       // priorLunchMs instead of overwriting it, so it is not paid as work.
       [clk,entry].forEach(function(o){
         if(!o)return;
-        if(o.lunchStart&&o.lunchEnd&&o.lunchEnd>=o.lunchStart)o.priorLunchMs=(o.priorLunchMs||0)+(o.lunchEnd-o.lunchStart);
+        if(o.lunchStart&&o.lunchEnd&&o.lunchEnd>=o.lunchStart){o.priorLunchMs=(o.priorLunchMs||0)+(o.lunchEnd-o.lunchStart);o.breaks=(o.breaks||[]).concat([{s:o.lunchStart,e:o.lunchEnd}]);}
         o.lunchStart=now;o.lunchEnd=null;
         o.lunchCount=(o.lunchCount||0)+1;
       });
@@ -11115,13 +11314,16 @@ function startJTTick(woId){
 function prodPaidIntervals(name,nowMs){
   var out=[];
   TECH_TIMELOG.forEach(function(e){
-    if(!e||e.techName!==name||!e.clockIn)return;
+    if(!tlLive(e)||e.techName!==name||!e.clockIn)return;
     var end=e.clockOut||nowMs;if(end<=e.clockIn)return;
-    if(e.lunchStart&&e.lunchStart>e.clockIn&&e.lunchStart<end){
-      var le=Math.min(e.lunchEnd||end,end);
-      out.push([e.clockIn,e.lunchStart]);
-      if(le<end)out.push([le,end]);
-    } else out.push([e.clockIn,end]);
+    var segs=[[e.clockIn,end]];
+    tlBreaks(e,end).forEach(function(b){
+      var bs=Math.max(b[0],e.clockIn),bf=Math.min(b[1],end);if(bf<=bs)return;
+      var nx=[];
+      segs.forEach(function(g){if(bf<=g[0]||bs>=g[1]){nx.push(g);return;}if(bs>g[0])nx.push([g[0],bs]);if(bf<g[1])nx.push([bf,g[1]]);});
+      segs=nx;
+    });
+    segs.forEach(function(g){out.push(g);});
   });
   return out;
 }
@@ -11417,6 +11619,7 @@ function tpStartPoll(){
   if(_tpPollT)clearInterval(_tpPollT);
   _tpSeen=tpSnapshot();
   _tpPollT=setInterval(tpPoll,15000);
+  clkStaleStart();
   appVerStart();
 }
 function tpStopPoll(){if(_tpPollT){clearInterval(_tpPollT);_tpPollT=null;}_tpSeen=null;}
@@ -12530,9 +12733,9 @@ function rOwnerTechs(tab){
       var rawSecs=clkd?Math.floor((now-clkTs)/1000):0;
       var netSecs=rawSecs;
       if(clkd&&typeof clk==='object')netSecs=Math.max(0,rawSecs-Math.floor(lunchMs(clk,now)/1000));
-      var liveE=clkd?TECH_TIMELOG.find(function(x){return x.techName===t.name&&!x.clockOut;}):null;
+      var liveE=clkd?tlOpen(t.name):null;
       var liveIss=liveE?clkIssues(liveE.inChk):[];
-      var stale=clkd&&(now-clkTs)>57600000;
+      var stale=clkd&&(now-clkTs)>CLK_STALE_MS;
       var initials=t.name.split(' ').map(function(n){return n[0];}).join('').slice(0,2).toUpperCase();
       h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:'+(i<arr.length-1?'0.5px solid rgba(0,0,0,0.08)':'none')+'">'
         +'<div style="display:flex;align-items:center;gap:10px">'
@@ -12540,7 +12743,7 @@ function rOwnerTechs(tab){
         +'<div><div style="font-size:14px;font-weight:500">'+esc(t.name)+'</div>'
         +'<div style="font-size:11px;color:#888">'+(clkd?'In: '+fmtTS(clkTs)+(clk.lunchStart?'  |  Lunch: '+fmtTS(clk.lunchStart):''):'Not clocked in')+'</div>'
         +(clkd?'<div style="font-size:12px;color:'+(onL?'#BA7517':'#3B6D11')+';font-weight:500">'+(onL?'\u23F8 On lunch':'\u23F1 '+fmtClk(netSecs)+' worked')+'</div>':'')
-        +(stale?'<div style="font-size:11px;color:#A32D2D;font-weight:500">\u26A0 Clocked in over 16 hrs — forgot to clock out?</div>':'')
+        +(stale?'<div style="font-size:11px;color:#A32D2D;font-weight:500">\u26A0 Clocked in over 12 hrs — forgot to clock out?</div>':'')
         +(liveIss.length?'<div style="font-size:11px;color:#A32D2D;font-weight:500">\u26A0 Clock-in: '+clkMapLink(liveE.inChk,liveIss.map(function(x){return x.l;}).join(', '))+'</div>':'')
         +'</div></div>'
         +'<div style="display:flex;align-items:center;gap:8px">'
@@ -12551,65 +12754,7 @@ function rOwnerTechs(tab){
     h+='</div>';
   }
 
-  if(_ownerTechsTab==='timesheet'){
-    // Backfill ids on legacy entries so editing works
-    TECH_TIMELOG.forEach(function(e){if(!e.id)e.id='TL-'+e.clockIn;});
-    // Filter & group by date
-    var filter=el('ts-filter')?el('ts-filter').value:'';
-    var logs=TECH_TIMELOG.filter(function(e){return !filter||e.techName===filter;});
-    h+='<div style="margin-bottom:10px;display:flex;gap:8px;align-items:center">'
-      +'<select id="ts-filter" onchange="tsTechFilter()" style="flex:1;padding:7px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit">'
-      +'<option value="">All Technicians</option>'
-      +techs.map(function(t){return'<option value="'+esc(t.name)+'"'+(filter===t.name?' selected':'')+'>'+esc(t.name)+'</option>';}).join('')
-      +'</select>'
-      +'<button onclick="expTimesheet()" class="btn xs"><i class="ti ti-download"></i>Export CSV</button>'
-      +'</div>'
-      +(function(){var L=clkShopLoc();return'<div style="font-size:11px;color:#888;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><i class="ti ti-map-pin"></i>Clock-ins farther than '+clkFmtDist(L.r)+' from the <a href="https://maps.google.com/?q='+L.lat+','+L.lng+'" target="_blank" rel="noopener" style="color:#185FA5">shop</a> are flagged OFF-SITE.'
-        +'<button class="btn xs" onclick="clkSetShopLoc()" style="margin-left:auto">Set shop location here</button><button class="btn xs" onclick="clkSetRadius()">Change distance</button></div>';})();
-    if(!logs.length){
-      h+='<div class="card" style="font-size:13px;color:#888">No timesheet records yet. Techs need to clock in using the Tech Portal.</div>';
-    } else {
-      // Group by date
-      var dates=[...new Set(logs.map(function(e){return e.date;}))];
-      dates.forEach(function(date){
-        var dayLogs=logs.filter(function(e){return e.date===date;});
-        h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:10px 0 5px">'+date+'</div>';
-        dayLogs.forEach(function(e){
-          var hrs=calcHrs(e);
-          var lunchMin=Math.floor(lunchMs(e)/60000);
-          var inIss=clkIssues(e.inChk),outIss=clkIssues(e.outChk);
-          var preDone=e.preShift?e.preShift.filter(function(x){return x.done;}).length:0;
-          var postDone=e.postShift?e.postShift.filter(function(x){return x.done;}).length:0;
-          h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;border:0.5px solid rgba(0,0,0,0.1)'+(e.clockOut?'':';border-left:3px solid #3B6D11')+'">'
-            +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'
-            +'<div style="font-size:13px;font-weight:600">'+esc(e.techName)+'</div>'
-            +'<div style="display:flex;align-items:center;gap:6px">'
-            +'<div style="font-size:13px;font-weight:600;color:#185FA5">'+hrs.toFixed(2)+' hrs</div>'
-            +'<button onclick="editTimelog(this.dataset.id)" data-id="'+e.id+'" title="Edit entry" style="background:none;border:none;color:#888;cursor:pointer;padding:2px 4px;font-size:15px;line-height:1"><i class="ti ti-pencil"></i></button>'
-            +'</div>'
-            +'</div>'
-            +'<div style="display:flex;gap:14px;font-size:12px;color:#888;flex-wrap:wrap">'
-            +'<span><i class="ti ti-login" style="font-size:12px;vertical-align:-1px"></i> In: '+fmtTS(e.clockIn)+'</span>'
-            +((e.lunchStart||e.priorLunchMs)?'<span><i class="ti ti-coffee" style="font-size:12px;vertical-align:-1px"></i> Lunch: '+lunchMin+' min'+((e.lunchCount||0)>1?' ('+e.lunchCount+' breaks)':'')+'</span>':'')
-            +'<span><i class="ti ti-logout" style="font-size:12px;vertical-align:-1px"></i> Out: '+(e.clockOut?fmtTS(e.clockOut):'<span style="color:#3B6D11;font-weight:500">Active</span>')+'</span>'
-            +'</div>'
-            +((inIss.length||outIss.length)?'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
-              +inIss.map(function(x){return'<span style="background:'+(x.bad?'#FCEBEB':'#FAEEDA')+';color:'+(x.bad?'#A32D2D':'#633806')+';border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">IN: '+clkMapLink(e.inChk,x.l)+'</span>';}).join('')
-              +outIss.map(function(x){return'<span style="background:'+(x.bad?'#FCEBEB':'#FAEEDA')+';color:'+(x.bad?'#A32D2D':'#633806')+';border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">OUT: '+clkMapLink(e.outChk,x.l)+'</span>';}).join('')
-            +'</div>':'')
-            +((e.forced||e.edited||e.preShift||e.postShift)?'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
-              +(e.forced?'<span style="background:#FCEBEB;color:#A32D2D;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">FORCED OUT</span>':'')
-              +(e.edited&&!e.forced?'<span style="background:#FAEEDA;color:#633806;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">EDITED</span>':'')
-              +(e.preShift?'<span style="background:#E6F1FB;color:#0C447C;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">PRE '+preDone+'/'+e.preShift.length+'</span>':'')
-              +(e.postShift?'<span style="background:#E6F1FB;color:#0C447C;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">POST '+postDone+'/'+e.postShift.length+'</span>':'')
-            +'</div>':'')
-            +'</div>';
-        });
-        var dayTot=dayLogs.reduce(function(s,e){return s+calcHrs(e);},0);
-        h+='<div style="text-align:right;font-size:12px;color:#888;margin-bottom:8px">Day total: <strong style="color:#1d1d1f">'+dayTot.toFixed(2)+' hrs</strong></div>';
-      });
-    }
-  }
+  if(_ownerTechsTab==='timesheet'){h+=tsHTML(techs);}
   if(_ownerTechsTab==='findings'){h+=otFindingsHTML();}
     if(_ownerTechsTab==='history'){
     var completedWOs=activeWO().filter(function(w){return w.completedBy;});
@@ -12635,7 +12780,7 @@ function rOwnerTechs(tab){
       h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">';
       techs.forEach(function(t){
         var st=techStats[t.name]||{jobs:0};
-        var logs=TECH_TIMELOG.filter(function(e){return e.techName===t.name&&e.clockOut;});
+        var logs=TECH_TIMELOG.filter(function(e){return tlLive(e)&&e.techName===t.name&&e.clockOut;});
         var totalHrs=logs.reduce(function(s,e){return s+calcHrs(e);},0);
         h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;border:0.5px solid rgba(0,0,0,0.1)">'
           +'<div style="font-size:13px;font-weight:600;margin-bottom:4px">'+esc(t.name)+'</div>'
@@ -12762,7 +12907,7 @@ function combineDT(baseDate,hhmm){
 }
 function forceClockOut(idx){
   var tech=getTechList()[idx];if(!tech)return;
-  var entry=TECH_TIMELOG.find(function(e){return e.techName===tech.name&&!e.clockOut;});
+  var entry=tlOpen(tech.name);
   var clk=TECH_CLOCKS[tech.name];
   var inTs=entry?entry.clockIn:(clk?getClkTs(clk):Date.now());
   var nowD=new Date();
@@ -12776,14 +12921,16 @@ function forceClockOut(idx){
 }
 function svForceClockOut(idx){
   var tech=getTechList()[idx];if(!tech)return;
-  var entry=TECH_TIMELOG.find(function(e){return e.techName===tech.name&&!e.clockOut;});
+  var entry=tlOpen(tech.name);
   var tv=el('fco-time')?el('fco-time').value:'';
   if(entry){
-    var out=combineDT(new Date(entry.clockIn),tv)||Date.now();
+    var before=tlSnap(entry);
+    var out=combineDT(new Date(entry.clockIn),tv)||clkNow();
     if(out<entry.clockIn)out+=86400000;
     entry.clockOut=out;
-    if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=Math.min(out,Date.now());
-    entry.forced=true;entry.edited=true;entry.editedAt=new Date().toLocaleString();
+    if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=Math.min(out,clkNow());
+    entry.forced=true;entry.edited=true;entry.editedAt=tlDT(clkNow());entry.editedBy=prWho();
+    tlHist(entry,'force',before);
   }
   jtPauseFor(tech.name,'forced',entry?Math.min(entry.clockOut,Date.now()):Date.now());
   delete TECH_CLOCKS[tech.name];
@@ -12792,19 +12939,23 @@ function svForceClockOut(idx){
 function editTimelog(id){
   var e=TECH_TIMELOG.find(function(x){return x.id===id;});if(!e)return;
   function fld(l,i,v){return'<label style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px">'+l+'</label><input type="time" id="'+i+'" value="'+v+'" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--bd);border-radius:8px;margin:4px 0 10px;font-family:inherit;background:#fff">';}
+  var hist=(e.history||[]).slice().reverse();
   oM('Edit Timesheet — '+e.techName,
-    '<div style="font-size:12px;color:#888;margin-bottom:10px">'+e.date+(e.editedAt?' \u00B7 Last edited '+e.editedAt:'')+'</div>'
+    '<div style="font-size:12px;color:#888;margin-bottom:10px">'+tlDayLbl(e.clockIn)+(e.editedAt?' · Last edited '+esc(String(e.editedAt))+(e.editedBy?' by '+esc(e.editedBy):''):'')+'</div>'
     +fld('Clock In','et-in',timeVal(e.clockIn))
     +'<div style="display:flex;gap:10px"><div style="flex:1">'+fld('Lunch Start','et-ls',timeVal(e.lunchStart))+'</div><div style="flex:1">'+fld('Lunch End','et-le',timeVal(e.lunchEnd))+'</div></div>'
     +fld('Clock Out','et-out',timeVal(e.clockOut))
     +(e.priorLunchMs?'<div style="font-size:12px;color:#633806;margin-bottom:8px">Plus earlier breaks this shift: '+Math.round(e.priorLunchMs/60000)+' min (also taken off the hours).</div>':'')
-    +'<div style="font-size:11px;color:#888">Leave Clock Out blank to make the shift active again. Leave lunch fields blank to remove the break. Times before Clock In roll to the next day.</div>',
+    +'<div style="font-size:11px;color:#888">Leave Clock Out blank to make the shift active again. Leave lunch fields blank to remove the break. Times before Clock In roll to the next day. Every change is kept in the history below.</div>'
+    +(hist.length?'<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px">Change history</div>'
+      +hist.map(function(x){return'<div style="font-size:12px;color:#555;padding:5px 0;border-bottom:0.5px solid var(--bd)">'+esc(tlHistTxt(x))+'</div>';}).join(''):''),
     '<button class="btn bl" onclick="svTimelog(this.dataset.id)" data-id="'+id+'"><i class="ti ti-device-floppy"></i>Save</button>'
     +'<button class="btn" style="color:#A32D2D" onclick="delTimelog(this.dataset.id)" data-id="'+id+'"><i class="ti ti-trash"></i>Delete</button>'
     +'<button class="btn" onclick="cM()">Cancel</button>');
 }
 function svTimelog(id){
   var e=TECH_TIMELOG.find(function(x){return x.id===id;});if(!e)return;
+  var before=tlSnap(e);
   var origIn=e.clockIn;
   var base=new Date(e.clockIn);
   var vIn=combineDT(base,el('et-in')?el('et-in').value:'');
@@ -12822,38 +12973,148 @@ function svTimelog(id){
     if(clk&&getClkTs(clk)===origIn)delete TECH_CLOCKS[e.techName];
   } else {
     e.clockOut=null;
-    if(!TECH_CLOCKS[e.techName])TECH_CLOCKS[e.techName]={clockIn:e.clockIn,onLunch:false,lunchStart:e.lunchStart,lunchEnd:e.lunchEnd};
+    if(!TECH_CLOCKS[e.techName])TECH_CLOCKS[e.techName]={clockIn:e.clockIn,onLunch:false,lunchStart:e.lunchStart,lunchEnd:e.lunchEnd,priorLunchMs:e.priorLunchMs||0,breaks:e.breaks||[]};
   }
-  e.edited=true;e.editedAt=new Date().toLocaleString();
+  if(JSON.stringify(before)!==JSON.stringify(tlSnap(e))){
+    e.edited=true;e.editedAt=tlDT(clkNow());e.editedBy=prWho();
+    tlHist(e,'edit',before);
+  }
   saveAll();cM();rOwnerTechs('timesheet');
 }
 function delTimelog(id){
-  var i=TECH_TIMELOG.findIndex(function(x){return x.id===id;});if(i===-1)return;
-  var e=TECH_TIMELOG[i];
-  if(!confirm(t('confirmDeleteTimesheetPre')+e.techName+t('confirmDeleteTimesheetMid')+e.date+t('confirmDeleteTimesheetSuffix')))return;
+  var e=TECH_TIMELOG.find(function(x){return x.id===id;});if(!e)return;
+  if(!confirm(t('confirmDeleteTimesheetPre')+e.techName+t('confirmDeleteTimesheetMid')+tlDate(e.clockIn)+t('confirmDeleteTimesheetSuffix')))return;
   var clk=TECH_CLOCKS[e.techName];
   if(clk&&getClkTs(clk)===e.clockIn)delete TECH_CLOCKS[e.techName];
-  TECH_TIMELOG.splice(i,1);
+  e.deleted=true;e.deletedAt=clkNow();e.deletedBy=prWho();
+  tlHist(e,'del',tlSnap(e));
   saveAll();cM();rOwnerTechs('timesheet');
 }
-function expTimesheet(){
-  if(!TECH_TIMELOG.length){alert(t('okNoTimesheetRecords'));return;}
-  var rows=['"Date","Technician","Clock In","Lunch Start","Lunch End","Lunch (min)","Clock Out","Hours Worked","Flags","Clock-In Location","Clock-Out Location"'];
-  function locTxt(c){if(!c)return'';if(c.geoErr)return'No location ('+c.geoErr+')';if(c.lat==null)return'';return c.lat+', '+c.lng+' ('+clkFmtDist(c.dist)+' from shop)';}
-  TECH_TIMELOG.forEach(function(e){
-    var hrs=calcHrs(e).toFixed(2);
-    var lunchMin=Math.round(lunchMs(e)/60000);
-    var flags=[];if(e.forced)flags.push('Forced Out');else if(e.edited)flags.push('Edited');
-    clkIssues(e.inChk).forEach(function(x){flags.push('In: '+x.l);});
-    clkIssues(e.outChk).forEach(function(x){flags.push('Out: '+x.l);});
-    rows.push('"'+e.date+'","'+e.techName+'","'+fmtTS(e.clockIn)+'","'+fmtTS(e.lunchStart)+'","'+fmtTS(e.lunchEnd)+'","'+lunchMin+'","'+fmtTS(e.clockOut)+'","'+hrs+'","'+flags.join(', ')+'","'+locTxt(e.inChk)+'","'+locTxt(e.outChk)+'"');
-  });
-  var csv=rows.join('\n');
-  var blob=new Blob([csv],{type:'text/csv'});
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');a.href=url;
-  a.download='MT_Truck_Timesheet_'+new Date().toISOString().split('T')[0]+'.csv';
+function restoreTimelog(id){
+  var e=TECH_TIMELOG.find(function(x){return x.id===id;});if(!e||!e.deleted)return;
+  if(!e.clockOut&&tlOpen(e.techName)){alert(e.techName+' already has an open shift. Close it first, then restore this one.');return;}
+  delete e.deleted;
+  tlHist(e,'restore',tlSnap(e));
+  if(!e.clockOut&&!TECH_CLOCKS[e.techName])TECH_CLOCKS[e.techName]={clockIn:e.clockIn,onLunch:false,lunchStart:e.lunchStart,lunchEnd:e.lunchEnd,priorLunchMs:e.priorLunchMs||0,breaks:e.breaks||[]};
+  saveAll();rOwnerTechs('timesheet');
+}
+function tsFiltered(){
+  var f=el('ts-filter')?el('ts-filter').value:'';
+  return TECH_TIMELOG.filter(function(e){return e&&e.clockIn&&(!f||e.techName===f);});
+}
+function tsDownload(name,text,type){
+  var blob=new Blob([text],{type:type});var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name;
   document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+function expTimesheet(){
+  var rows=tlSheetRows(tsFiltered());
+  if(!rows.length){alert(t('okNoTimesheetRecords'));return;}
+  var keys=Object.keys(rows[0]);
+  function q(v){return'"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+  var csv=[keys.map(q).join(',')].concat(rows.map(function(r){return keys.map(function(k){return q(r[k]);}).join(',');})).join('\n');
+  tsDownload('MT_Truck_Timesheet_'+tlDayKey(Date.now())+'.csv','﻿'+csv,'text/csv');
+}
+function expTimesheetXlsx(){
+  var X=window.XLSX;if(!X){alert(t('errSpreadsheetLibNotReady'));return;}
+  var list=tsFiltered();
+  if(!list.filter(tlLive).length){alert(t('okNoTimesheetRecords'));return;}
+  var wb=X.utils.book_new();
+  function add(name,rows){if(!rows.length)rows=[{'(empty)':'None'}];X.utils.book_append_sheet(wb,X.utils.json_to_sheet(rows),name);}
+  add('Weekly Hours',tlWeekRows(list));
+  add('Timesheet',tlSheetRows(list));
+  add('Deleted Entries',tlDeletedRows(list));
+  X.writeFile(wb,'MT_Truck_Timesheet_'+tlDayKey(Date.now())+'.xlsx');
+}
+var _tsShowDel=false;
+function tsToggleDel(){_tsShowDel=!_tsShowDel;rOwnerTechs('timesheet');}
+function tsToggleSelfie(){shop.clockSelfie=!clkSelfieOn();saveAll();rOwnerTechs('timesheet');}
+function tsBadge(txt,kind){
+  var c=kind==='bad'?['#FCEBEB','#A32D2D']:kind==='blue'?['#E6F1FB','#0C447C']:kind==='grey'?['#F1EFE8','#444']:['#FAEEDA','#633806'];
+  return'<span style="background:'+c[0]+';color:'+c[1]+';border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">'+txt+'</span>';
+}
+function tsHTML(techs){
+  var h='';
+  TECH_TIMELOG.forEach(function(e){if(!e.id)e.id='TL-'+e.clockIn;});
+  var filter=el('ts-filter')?el('ts-filter').value:'';
+  var all=tsFiltered();
+  var nDel=all.filter(function(e){return e.deleted;}).length;
+  var logs=all.filter(function(e){return _tsShowDel||!e.deleted;});
+  h+='<div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+    +'<select id="ts-filter" onchange="tsTechFilter()" style="flex:1;min-width:140px;padding:7px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:8px;background:#f5f5f7;font-family:inherit">'
+    +'<option value="">All Technicians</option>'
+    +techs.map(function(t){return'<option value="'+esc(t.name)+'"'+(filter===t.name?' selected':'')+'>'+esc(t.name)+'</option>';}).join('')
+    +'</select>'
+    +'<button onclick="expTimesheetXlsx()" class="btn xs bl"><i class="ti ti-file-spreadsheet"></i>Export Excel</button>'
+    +'<button onclick="expTimesheet()" class="btn xs"><i class="ti ti-download"></i>CSV</button>'
+    +'</div>';
+  var L=clkShopLoc();
+  h+='<div style="font-size:11px;color:#888;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><i class="ti ti-map-pin"></i>Clock-ins farther than '+clkFmtDist(L.r)+' from the <a href="https://maps.google.com/?q='+L.lat+','+L.lng+'" target="_blank" rel="noopener" style="color:#185FA5">shop</a> are flagged OFF-SITE.'
+    +'<button class="btn xs" onclick="clkSetShopLoc()" style="margin-left:auto">Set shop location here</button><button class="btn xs" onclick="clkSetRadius()">Change distance</button></div>';
+  h+='<div style="font-size:11px;color:#888;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><i class="ti ti-camera"></i>Selfie at clock in/out: <strong style="color:#1d1d1f">'+(clkSelfieOn()?'On':'Off')+'</strong>'
+    +'<button class="btn xs" onclick="tsToggleSelfie()">'+(clkSelfieOn()?'Turn off':'Turn on')+'</button>'
+    +(nDel?'<button class="btn xs" onclick="tsToggleDel()" style="margin-left:auto">'+(_tsShowDel?'Hide deleted':'Show deleted ('+nDel+')')+'</button>':'')+'</div>';
+  // This week's hours with overtime
+  var wk=tlWeekly(all).filter(function(w){return w.mon===tlMonday(clkNow());});
+  if(wk.length){
+    h+='<div class="card" style="padding:10px 12px;margin-bottom:10px"><div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">This week (Mon–Sun, finished shifts)</div>';
+    wk.forEach(function(w){
+      h+='<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span>'+esc(w.tech)+'</span><span><strong>'+w.total.toFixed(2)+' hrs</strong>'
+        +(w.ot||w.dt?' <span style="color:#A32D2D">· OT '+w.ot.toFixed(2)+(w.dt?' · DT '+w.dt.toFixed(2):'')+'</span>':'')+'</span></div>';
+    });
+    h+='</div>';
+  }
+  if(!logs.length){
+    return h+'<div class="card" style="font-size:13px;color:#888">No timesheet records yet. Techs need to clock in using the Tech Portal.</div>';
+  }
+  var seen={},keys=[];
+  logs.forEach(function(e){var k=tlDayKey(e.clockIn);if(!seen[k]){seen[k]=[];keys.push(k);}seen[k].push(e);});
+  keys.sort().reverse();
+  keys.forEach(function(k){
+    var dayLogs=seen[k].slice().sort(function(a,b){return a.clockIn-b.clockIn;});
+    h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:10px 0 5px">'+tlDayLbl(dayLogs[0].clockIn)+'</div>';
+    dayLogs.forEach(function(e){
+      var del=!!e.deleted;
+      var hrs=calcHrs(e);
+      var lunchMin=Math.floor(lunchMs(e)/60000);
+      var preDone=e.preShift?e.preShift.filter(function(x){return x.done;}).length:0;
+      var postDone=e.postShift?e.postShift.filter(function(x){return x.done;}).length:0;
+      var b=[];
+      if(del)b.push(tsBadge('DELETED by '+esc(e.deletedBy||'?')+' '+tlDT(e.deletedAt),'grey'));
+      clkIssues(e.inChk).forEach(function(x){b.push(tsBadge('IN: '+clkMapLink(e.inChk,x.l),x.bad?'bad':''));});
+      clkIssues(e.outChk).forEach(function(x){b.push(tsBadge('OUT: '+clkMapLink(e.outChk,x.l),x.bad?'bad':''));});
+      var si=tlSharedWith(e,'in'),so=tlSharedWith(e,'out');
+      if(si)b.push(tsBadge('IN: SAME PHONE AS '+esc(si.toUpperCase()),'bad'));
+      if(so&&so!==si)b.push(tsBadge('OUT: SAME PHONE AS '+esc(so.toUpperCase()),'bad'));
+      if(e.inPhotoErr)b.push(tsBadge('IN: NO PHOTO',''));
+      if(e.outPhotoErr)b.push(tsBadge('OUT: NO PHOTO',''));
+      if(e.techFixed)b.push(tsBadge('OUT ENTERED BY TECH',''));
+      if(e.forced)b.push(tsBadge('FORCED OUT','bad'));
+      else if(e.edited)b.push(tsBadge('EDITED'+(e.editedBy?' BY '+esc(String(e.editedBy).toUpperCase()):''),''));
+      if(e.preShift)b.push(tsBadge('PRE '+preDone+'/'+e.preShift.length,'blue'));
+      if(e.postShift)b.push(tsBadge('POST '+postDone+'/'+e.postShift.length,'blue'));
+      var photos=(e.inPhoto?'<button class="btn xs" onclick="clkViewPhoto(this.dataset.p)" data-p="'+esc(e.inPhoto)+'"><i class="ti ti-camera"></i>In</button>':'')
+        +(e.outPhoto?'<button class="btn xs" onclick="clkViewPhoto(this.dataset.p)" data-p="'+esc(e.outPhoto)+'"><i class="ti ti-camera"></i>Out</button>':'');
+      h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;border:0.5px solid rgba(0,0,0,0.1)'+(del?';opacity:.55':(e.clockOut?'':';border-left:3px solid #3B6D11'))+'">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'
+        +'<div style="font-size:13px;font-weight:600'+(del?';text-decoration:line-through':'')+'">'+esc(e.techName)+'</div>'
+        +'<div style="display:flex;align-items:center;gap:6px">'
+        +'<div style="font-size:13px;font-weight:600;color:#185FA5">'+hrs.toFixed(2)+' hrs</div>'
+        +(del?'<button class="btn xs" onclick="restoreTimelog(this.dataset.id)" data-id="'+e.id+'"><i class="ti ti-rotate"></i>Restore</button>'
+          :'<button onclick="editTimelog(this.dataset.id)" data-id="'+e.id+'" title="Edit entry" style="background:none;border:none;color:#888;cursor:pointer;padding:2px 4px;font-size:15px;line-height:1"><i class="ti ti-pencil"></i></button>')
+        +'</div></div>'
+        +'<div style="display:flex;gap:14px;font-size:12px;color:#888;flex-wrap:wrap">'
+        +'<span><i class="ti ti-login" style="font-size:12px;vertical-align:-1px"></i> In: '+fmtTS(e.clockIn)+'</span>'
+        +((e.lunchStart||e.priorLunchMs)?'<span><i class="ti ti-coffee" style="font-size:12px;vertical-align:-1px"></i> Lunch: '+lunchMin+' min'+((e.lunchCount||0)>1?' ('+e.lunchCount+' breaks)':'')+'</span>':'')
+        +'<span><i class="ti ti-logout" style="font-size:12px;vertical-align:-1px"></i> Out: '+(e.clockOut?fmtTS(e.clockOut)+(tlDayKey(e.clockOut)!==k?' (next day)':''):'<span style="color:#3B6D11;font-weight:500">Active</span>')+'</span>'
+        +'</div>'
+        +((b.length||photos)?'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center">'+b.join('')+photos+'</div>':'')
+        +'</div>';
+    });
+    var dayTot=dayLogs.filter(tlLive).reduce(function(s2,e){return s2+calcHrs(e);},0);
+    h+='<div style="text-align:right;font-size:12px;color:#888;margin-bottom:8px">Day total: <strong style="color:#1d1d1f">'+dayTot.toFixed(2)+' hrs</strong></div>';
+  });
+  return h;
 }
 
 function tpDecideYes(id){tpDecide(id,true);}
