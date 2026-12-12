@@ -534,7 +534,7 @@ var TR={
     tpClockIn:'Clock In',tpClockOut:'Clock Out',tpClockedIn:'Clocked in',tpNotClockedIn:'Not clocked in',
     tpLunch:'Start Lunch Break',tpEndLunch:'End Lunch — Back to Work',tpOnLunch:'On Lunch Break',
     tpPreShift:'Pre-Shift Checklist',tpPostShift:'End-of-Shift Checklist',tpChkSave:'Done',tpChkSkip:'Skip for now',
-    tpRestroom:'Restroom duty this week',tpRestroomYou:'You have restroom duty this week',tpCleanRestroom:'Clean the restroom (your week)',
+    tpRestroom:'Restroom duty this week',tpRestroomYou:'You have restroom duty this week',tpCleanRestroom:'Clean the restroom (your week)',clkChecking:'Checking location...',clkOffsite:'You are {d} from the shop. Your time will be marked OFF-SITE for the owner.',clkNoGps:'Your location is off or blocked. Your time will be marked NO LOCATION. Turn on location for this app to avoid this.',clkAnyway:'Continue anyway?',clkNoNet:'Could not reach the shop server. Your phone time was used and will be marked for the owner to check.',
     tpMyOrders:'My Work Orders',tpNoOrders:'No open orders assigned to you',
     tpBack:'Back to My Orders',
     tpJob:'Job',tpPhotos:'Photos',tpCodes:'Diag Codes',tpParts:'Parts',
@@ -877,7 +877,7 @@ var TR={
     tpClockIn:'Marcar Entrada',tpClockOut:'Marcar Salida',tpClockedIn:'Entrada marcada',tpNotClockedIn:'Sin marcar entrada',
     tpLunch:'Iniciar Descanso',tpEndLunch:'Fin de Descanso — Regresar al trabajo',tpOnLunch:'En Descanso',
     tpPreShift:'Lista de Inicio de Turno',tpPostShift:'Lista de Fin de Turno',tpChkSave:'Listo',tpChkSkip:'Omitir por ahora',
-    tpRestroom:'Turno de limpieza del ba\u00F1o esta semana',tpRestroomYou:'Le toca limpiar el ba\u00F1o esta semana',tpCleanRestroom:'Limpiar el ba\u00F1o (su semana)',
+    tpRestroom:'Turno de limpieza del ba\u00F1o esta semana',tpRestroomYou:'Le toca limpiar el ba\u00F1o esta semana',tpCleanRestroom:'Limpiar el ba\u00F1o (su semana)',clkChecking:'Verificando ubicacion...',clkOffsite:'Esta a {d} del taller. Su hora se marcara FUERA DEL TALLER para el due\u00F1o.',clkNoGps:'Su ubicacion esta apagada o bloqueada. Su hora se marcara SIN UBICACION. Active la ubicacion para esta app.',clkAnyway:'Continuar de todos modos?',clkNoNet:'No se pudo conectar con el servidor del taller. Se uso la hora de su telefono y se marcara para que el due\u00F1o la revise.',
     tpMyOrders:'Mis Ordenes de Trabajo',tpNoOrders:'No tiene ordenes asignadas',
     tpBack:'Regresar a Mis Ordenes',
     tpJob:'Trabajo',tpPhotos:'Fotos',tpCodes:'Codigos Diag',tpParts:'Piezas',
@@ -1934,7 +1934,7 @@ var _liveGoP=goP;goP=function(){_FORM_DIRTY=false;return _liveGoP.apply(this,arg
 // APP_BUILD with version.txt on the website - a real version number, not
 // the web server's ETag/Last-Modified headers, which GitHub Pages changes
 // between servers and caused false "New version" bars.
-var APP_BUILD='2026-12-11f';
+var APP_BUILD='2026-12-11g';
 var _APP_VER=null,_APP_UPD=false;
 var _APP_VER_T=null;
 function appVerStart(){if(_APP_VER_T)return;_APP_VER_T=setInterval(appVerCheck,120000);appVerCheck();document.addEventListener('visibilitychange',function(){if(!document.hidden)appVerCheck();});}
@@ -10295,11 +10295,9 @@ function tpShowDash(){
     var t=el('tp-clk-timer');
     if(t&&clk){
       var start=typeof clk==='number'?clk:clk.clockIn;
-      var secs=Math.floor((Date.now()-start)/1000);
-      if(typeof clk==='object'&&clk.lunchStart){
-        var le=clk.lunchEnd||Date.now();
-        secs-=Math.floor((le-clk.lunchStart)/1000);
-      }
+      var nw=clkNow();
+      var secs=Math.floor((nw-start)/1000);
+      secs-=Math.floor(lunchMs(clk,nw)/1000);
       t.textContent=fmtClk(Math.max(0,secs));
     }
   },1000);
@@ -10309,13 +10307,13 @@ function tpRenderDash(){
   var myWOs=activeWO().filter(function(w){return getTN(w.tech||'')===TP_USER.name&&w.status!=='Completed';});
   var myReqs=TECH_REQS.filter(function(r){return r.techName===TP_USER.name;});
   var clkd=!!TECH_CLOCKS[TP_USER.name];
-  var secs=clkd?Math.floor((Date.now()-getClkTs(TECH_CLOCKS[TP_USER.name]))/1000):0;
+  var secs=clkd?Math.floor((clkNow()-getClkTs(TECH_CLOCKS[TP_USER.name]))/1000):0;
   var h='';
   var clkObj=TECH_CLOCKS[TP_USER.name];
   var onLunch=isOnLunch(clkObj);
   var clkStart=clkd?(typeof clkObj==='number'?clkObj:clkObj.clockIn):0;
   var netSecs=clkd?secs:0;
-  if(clkd&&typeof clkObj==='object'&&clkObj.lunchStart){var le=clkObj.lunchEnd||Date.now();netSecs=Math.max(0,secs-Math.floor((le-clkObj.lunchStart)/1000));}
+  if(clkd&&typeof clkObj==='object')netSecs=Math.max(0,secs-Math.floor(lunchMs(clkObj,clkNow())/1000));
   h+='<div style="background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;border:0.5px solid '+(onLunch?'#BA7517':clkd?'#3B6D11':'rgba(0,0,0,0.1)')+';background:'+(onLunch?'#FAEEDA':clkd?'#EAF3DE':'#fff')+'">'
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:'+(clkd?'10':'0')+'px">'
     +'<div>'
@@ -10323,7 +10321,7 @@ function tpRenderDash(){
     +(clkd?'<div id="tp-clk-timer" style="font-size:26px;font-weight:600;color:'+(onLunch?'#BA7517':'#27500A')+';font-variant-numeric:tabular-nums;letter-spacing:1px">'+fmtClk(netSecs)+'</div>':'')
     +(clkd?'<div style="font-size:11px;color:#888">In: '+fmtTS(clkStart)+(clkObj&&clkObj.lunchStart?'  |  Lunch: '+fmtTS(clkObj.lunchStart)+(clkObj.lunchEnd?' – '+fmtTS(clkObj.lunchEnd):'  (ongoing)'):'')+'</div>':'')
     +'</div>'
-    +'<button onclick="tpClockToggle()" style="background:'+(clkd?'#FCEBEB':'#185FA5')+';color:'+(clkd?'#A32D2D':'#fff')+';border:1px solid '+(clkd?'#A32D2D':'#185FA5')+';border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">'+(clkd?t('tpClockOut'):t('tpClockIn'))+'</button>'
+    +'<button id="tp-clk-btn" onclick="tpClockToggle()" style="background:'+(clkd?'#FCEBEB':'#185FA5')+';color:'+(clkd?'#A32D2D':'#fff')+';border:1px solid '+(clkd?'#A32D2D':'#185FA5')+';border-radius:10px;padding:10px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">'+(clkd?t('tpClockOut'):t('tpClockIn'))+'</button>'
     +'</div>'
     +(clkd?'<button onclick="tpLunchToggle()" style="width:100%;padding:9px;background:'+(onLunch?'#3B6D11':'#BA7517')+';color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px"><i class="ti ti-'+(onLunch?'player-play':'coffee')+'"></i>'+(onLunch?t('tpEndLunch'):t('tpLunch'))+'</button>':'')
     +'</div>';
@@ -10405,11 +10403,91 @@ function tpRenderDash(){
 function getClkTs(e){return typeof e==='number'?e:e.clockIn;}
 function isOnLunch(e){return e&&typeof e==='object'&&e.onLunch;}
 function fmtTS(ts){if(!ts)return'—';return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+// ── TIME CLOCK CHECKS ───────────────────────────────────
+// Clock in/out, lunch: the time comes from the shop's server (Supabase), not
+// the phone, so changing the phone's clock does nothing. The phone's GPS is
+// checked against the shop's location; far away, blocked or no GPS = flagged
+// on the timesheet (not blocked - road calls happen).
+var CLK_OFFSET=0; // server time minus phone time, in ms
+var CLK_DEF_LOC={lat:34.5668445,lng:-117.3988077,r:300}; // 12200 Hibiscus Rd
+function clkNow(){return Date.now()+CLK_OFFSET;}
+function clkShopLoc(){var g=shop.clockGeo;return (g&&g.lat!=null&&g.lng!=null)?{lat:g.lat,lng:g.lng,r:g.r||CLK_DEF_LOC.r}:CLK_DEF_LOC;}
+function clkDistM(a1,o1,a2,o2){
+  var R=6371000,r=Math.PI/180,da=(a2-a1)*r,dn=(o2-o1)*r;
+  var x=Math.sin(da/2)*Math.sin(da/2)+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dn/2)*Math.sin(dn/2);
+  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function clkFmtDist(m){var ft=m*3.28084;return ft<1000?Math.round(ft)+' ft':(m/1609.34).toFixed(1)+' mi';}
+function clkGetPos(cb){
+  var done=false;function fin(a,b){if(done)return;done=true;cb(a,b);}
+  if(!navigator.geolocation){fin(null,'unsupported');return;}
+  setTimeout(function(){fin(null,'timeout');},15000);
+  try{
+    navigator.geolocation.getCurrentPosition(function(p){
+      fin({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)});
+    },function(err){fin(null,err&&err.code===1?'denied':'error');},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+  }catch(x){fin(null,'error');}
+}
+async function clkServerNow(){
+  try{
+    var t0=Date.now();
+    var r=await fetchT(SB+'/rest/v1/rpc/server_now',{method:'POST',headers:{'Content-Type':'application/json','apikey':SK,'Authorization':'Bearer '+SK},body:'{}'},8000);
+    var t1=Date.now();
+    if(!r.ok)return null;
+    var v=await r.json();
+    v=String(v||'').replace(' ','T').replace(/(\.\d{3})\d+/,'$1').replace(/\+00$/,'+00:00');
+    var srv=Date.parse(v);if(isNaN(srv))return null;
+    CLK_OFFSET=srv-Math.round((t0+t1)/2);
+    return srv+(Date.now()-t1);
+  }catch(e){return null;}
+}
+// Gets the server time (and the GPS position if withGeo) and returns
+// {ts, chk} where chk is what gets saved on the timesheet for the owner.
+async function clkStamp(withGeo){
+  var posP=withGeo?new Promise(function(res){clkGetPos(function(p,err){res({p:p,err:err});});}):Promise.resolve(null);
+  var srv=await clkServerNow();
+  var pos=await posP;
+  var ts=srv||Date.now();
+  var chk={src:srv?'server':'phone',drift:srv?Math.round((Date.now()-srv)/60000):null};
+  if(withGeo){
+    if(pos&&pos.p){
+      var L=clkShopLoc();
+      var d=Math.round(clkDistM(L.lat,L.lng,pos.p.lat,pos.p.lng));
+      chk.lat=+pos.p.lat.toFixed(6);chk.lng=+pos.p.lng.toFixed(6);chk.acc=pos.p.acc;chk.dist=d;
+      chk.off=(d-Math.min(pos.p.acc||0,150))>L.r;
+    } else chk.geoErr=(pos&&pos.err)||'error';
+  }
+  return{ts:ts,chk:chk};
+}
+// Plain-English problems with one clock check, for the owner's timesheet.
+function clkIssues(c){
+  var out=[];if(!c)return out;
+  if(c.geoErr)out.push({k:'nogps',l:'NO LOCATION',bad:false});
+  else if(c.off)out.push({k:'off',l:'OFF-SITE '+clkFmtDist(c.dist),bad:true});
+  if(c.src==='phone')out.push({k:'phone',l:'PHONE TIME',bad:false});
+  else if(c.drift!=null&&Math.abs(c.drift)>=3)out.push({k:'drift',l:'PHONE CLOCK OFF '+Math.abs(c.drift)+'m',bad:true});
+  return out;
+}
+function clkMapLink(c,label){
+  if(!c||c.lat==null)return label;
+  return'<a href="https://maps.google.com/?q='+c.lat+','+c.lng+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">'+label+'</a>';
+}
+// Total lunch/break time in ms: earlier breaks this shift + the current/last one.
+function lunchMs(o,now){
+  if(!o||typeof o!=='object')return 0;
+  var tot=o.priorLunchMs||0;
+  if(o.lunchStart){
+    var le=o.lunchEnd;
+    if(!le||le<o.lunchStart)le=o.clockOut||now||clkNow();
+    tot+=Math.max(0,le-o.lunchStart);
+  }
+  return tot;
+}
 function calcHrs(e){
   if(!e||!e.clockIn)return 0;
-  var end=e.clockOut||Date.now();
+  var end=e.clockOut||clkNow();
   var tot=(end-e.clockIn)/3600000;
-  if(e.lunchStart){var le=e.lunchEnd||(e.clockOut?e.clockOut:Date.now());tot-=(le-e.lunchStart)/3600000;}
+  tot-=lunchMs(e,end)/3600000;
   return Math.max(0,tot);
 }
 var TP_GREET_WORDS={en:{m:'Good morning',a:'Good afternoon',e:'Good evening'},es:{m:'Buenos dias',a:'Buenas tardes',e:'Buenas noches'}};
@@ -10474,43 +10552,74 @@ function svShiftChecklist(kind,entryId){
   if(entry)entry[kind==='pre'?'preShift':'postShift']=res;
   saveAll();cM();
 }
-function tpClockToggle(){
-  if(!TP_USER)return;
-  var clk=TECH_CLOCKS[TP_USER.name];
-  if(clk){
-    var entry=TECH_TIMELOG.find(function(e){return e.techName===TP_USER.name&&!e.clockOut;});
-    if(entry){
-      entry.clockOut=Date.now();
-      if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=Date.now();
-    }
-    jtPauseFor(TP_USER.name,'clockout');
-    delete TECH_CLOCKS[TP_USER.name];
-    saveAll();tpShowDash();
-    if(entry)tpShiftChecklist('post',entry.id);
-  } else {
-    var ts=Date.now();
-    var today=new Date().toLocaleDateString();
-    TECH_CLOCKS[TP_USER.name]={clockIn:ts,onLunch:false,lunchStart:null,lunchEnd:null};
-    TECH_TIMELOG.unshift({id:'TL-'+ts,techName:TP_USER.name,date:today,clockIn:ts,clockOut:null,lunchStart:null,lunchEnd:null});
-    saveAll();tpShowDash();
-    tpGreeting(function(){tpShiftChecklist('pre','TL-'+ts);});
-  }
+var _clkBusy=false;
+function clkBtnBusy(on){
+  var b=el('tp-clk-btn');if(!b)return;
+  b.disabled=on;
+  if(on){b.dataset.lbl=b.innerHTML;b.innerHTML='<i class="ti ti-loader" style="animation:spin 1s linear infinite;display:inline-block"></i> '+t('clkChecking');}
+  else if(b.dataset.lbl)b.innerHTML=b.dataset.lbl;
 }
-function tpLunchToggle(){
-  if(!TP_USER)return;
-  var clk=TECH_CLOCKS[TP_USER.name];
-  if(!clk)return;
-  if(typeof clk==='number')clk=TECH_CLOCKS[TP_USER.name]={clockIn:clk,onLunch:false,lunchStart:null,lunchEnd:null};
-  var entry=TECH_TIMELOG.find(function(e){return e.techName===TP_USER.name&&!e.clockOut;});
-  if(clk.onLunch){
-    clk.onLunch=false;clk.lunchEnd=Date.now();
-    if(entry){entry.lunchEnd=Date.now();}
-  } else {
-    clk.onLunch=true;clk.lunchStart=Date.now();
-    if(entry){entry.lunchStart=Date.now();}
-    jtPauseFor(TP_USER.name,'lunch');
-  }
-  saveAll();tpShowDash();
+async function tpClockToggle(){
+  if(!TP_USER||_clkBusy)return;
+  _clkBusy=true;clkBtnBusy(true);
+  var me=TP_USER.name;
+  try{
+    var st=await clkStamp(true);
+    var c=st.chk;
+    if(c.geoErr){if(!confirm(t('clkNoGps')+'\n\n'+t('clkAnyway')))return;}
+    else if(c.off){if(!confirm(t('clkOffsite').replace('{d}',clkFmtDist(c.dist))+'\n\n'+t('clkAnyway')))return;}
+    if(c.src==='phone')alert(t('clkNoNet'));
+    if(!TP_USER||TP_USER.name!==me)return;
+    var clk=TECH_CLOCKS[me];
+    if(clk){
+      var entry=TECH_TIMELOG.find(function(e){return e.techName===me&&!e.clockOut;});
+      if(entry){
+        entry.clockOut=Math.max(st.ts,entry.clockIn);
+        entry.outChk=c;
+        if(entry.lunchStart&&!entry.lunchEnd)entry.lunchEnd=entry.clockOut;
+      }
+      jtPauseFor(me,'clockout');
+      delete TECH_CLOCKS[me];
+      saveAll();tpShowDash();
+      if(entry)tpShiftChecklist('post',entry.id);
+    } else {
+      var ts=st.ts;
+      var today=new Date(ts).toLocaleDateString();
+      TECH_CLOCKS[me]={clockIn:ts,onLunch:false,lunchStart:null,lunchEnd:null,priorLunchMs:0};
+      TECH_TIMELOG.unshift({id:'TL-'+ts,techName:me,date:today,clockIn:ts,clockOut:null,lunchStart:null,lunchEnd:null,priorLunchMs:0,inChk:c});
+      saveAll();tpShowDash();
+      tpGreeting(function(){tpShiftChecklist('pre','TL-'+ts);});
+    }
+  } finally {_clkBusy=false;clkBtnBusy(false);}
+}
+async function tpLunchToggle(){
+  if(!TP_USER||_clkBusy)return;
+  var me=TP_USER.name;
+  if(!TECH_CLOCKS[me])return;
+  _clkBusy=true;
+  try{
+    var st=await clkStamp(false);var now=st.ts;
+    var clk=TECH_CLOCKS[me];
+    if(!clk||!TP_USER||TP_USER.name!==me)return;
+    if(typeof clk==='number')clk=TECH_CLOCKS[me]={clockIn:clk,onLunch:false,lunchStart:null,lunchEnd:null};
+    var entry=TECH_TIMELOG.find(function(e){return e.techName===me&&!e.clockOut;});
+    if(clk.onLunch){
+      clk.onLunch=false;clk.lunchEnd=now;
+      if(entry){entry.lunchEnd=now;}
+    } else {
+      // A second (or third) break: keep the earlier break's minutes in
+      // priorLunchMs instead of overwriting it, so it is not paid as work.
+      [clk,entry].forEach(function(o){
+        if(!o)return;
+        if(o.lunchStart&&o.lunchEnd&&o.lunchEnd>=o.lunchStart)o.priorLunchMs=(o.priorLunchMs||0)+(o.lunchEnd-o.lunchStart);
+        o.lunchStart=now;o.lunchEnd=null;
+        o.lunchCount=(o.lunchCount||0)+1;
+      });
+      clk.onLunch=true;
+      jtPauseFor(me,'lunch');
+    }
+    saveAll();tpShowDash();
+  } finally {_clkBusy=false;}
 }
 function tpOpenWO(id){TP_WO_ID=id;TP_TAB='job';DVI_CUR=null;tpRenderWO();}
 function tpMarkDone(id){
@@ -12420,7 +12529,9 @@ function rOwnerTechs(tab){
       var clkTs=clkd?getClkTs(clk):0;
       var rawSecs=clkd?Math.floor((now-clkTs)/1000):0;
       var netSecs=rawSecs;
-      if(clkd&&typeof clk==='object'&&clk.lunchStart){var le=clk.lunchEnd||now;netSecs=Math.max(0,rawSecs-Math.floor((le-clk.lunchStart)/1000));}
+      if(clkd&&typeof clk==='object')netSecs=Math.max(0,rawSecs-Math.floor(lunchMs(clk,now)/1000));
+      var liveE=clkd?TECH_TIMELOG.find(function(x){return x.techName===t.name&&!x.clockOut;}):null;
+      var liveIss=liveE?clkIssues(liveE.inChk):[];
       var stale=clkd&&(now-clkTs)>57600000;
       var initials=t.name.split(' ').map(function(n){return n[0];}).join('').slice(0,2).toUpperCase();
       h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:'+(i<arr.length-1?'0.5px solid rgba(0,0,0,0.08)':'none')+'">'
@@ -12430,6 +12541,7 @@ function rOwnerTechs(tab){
         +'<div style="font-size:11px;color:#888">'+(clkd?'In: '+fmtTS(clkTs)+(clk.lunchStart?'  |  Lunch: '+fmtTS(clk.lunchStart):''):'Not clocked in')+'</div>'
         +(clkd?'<div style="font-size:12px;color:'+(onL?'#BA7517':'#3B6D11')+';font-weight:500">'+(onL?'\u23F8 On lunch':'\u23F1 '+fmtClk(netSecs)+' worked')+'</div>':'')
         +(stale?'<div style="font-size:11px;color:#A32D2D;font-weight:500">\u26A0 Clocked in over 16 hrs — forgot to clock out?</div>':'')
+        +(liveIss.length?'<div style="font-size:11px;color:#A32D2D;font-weight:500">\u26A0 Clock-in: '+clkMapLink(liveE.inChk,liveIss.map(function(x){return x.l;}).join(', '))+'</div>':'')
         +'</div></div>'
         +'<div style="display:flex;align-items:center;gap:8px">'
         +(clkd?'<button onclick="forceClockOut(this.dataset.n)" data-n="'+i+'" style="background:#FCEBEB;color:#A32D2D;border:1px solid #A32D2D;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap">Force Out</button>':'')
@@ -12451,7 +12563,9 @@ function rOwnerTechs(tab){
       +techs.map(function(t){return'<option value="'+esc(t.name)+'"'+(filter===t.name?' selected':'')+'>'+esc(t.name)+'</option>';}).join('')
       +'</select>'
       +'<button onclick="expTimesheet()" class="btn xs"><i class="ti ti-download"></i>Export CSV</button>'
-      +'</div>';
+      +'</div>'
+      +(function(){var L=clkShopLoc();return'<div style="font-size:11px;color:#888;margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><i class="ti ti-map-pin"></i>Clock-ins farther than '+clkFmtDist(L.r)+' from the <a href="https://maps.google.com/?q='+L.lat+','+L.lng+'" target="_blank" rel="noopener" style="color:#185FA5">shop</a> are flagged OFF-SITE.'
+        +'<button class="btn xs" onclick="clkSetShopLoc()" style="margin-left:auto">Set shop location here</button><button class="btn xs" onclick="clkSetRadius()">Change distance</button></div>';})();
     if(!logs.length){
       h+='<div class="card" style="font-size:13px;color:#888">No timesheet records yet. Techs need to clock in using the Tech Portal.</div>';
     } else {
@@ -12462,7 +12576,8 @@ function rOwnerTechs(tab){
         h+='<div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.5px;margin:10px 0 5px">'+date+'</div>';
         dayLogs.forEach(function(e){
           var hrs=calcHrs(e);
-          var lunchMin=e.lunchStart?(Math.floor(((e.lunchEnd||Date.now())-(e.lunchStart))/60000)):0;
+          var lunchMin=Math.floor(lunchMs(e)/60000);
+          var inIss=clkIssues(e.inChk),outIss=clkIssues(e.outChk);
           var preDone=e.preShift?e.preShift.filter(function(x){return x.done;}).length:0;
           var postDone=e.postShift?e.postShift.filter(function(x){return x.done;}).length:0;
           h+='<div style="background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;border:0.5px solid rgba(0,0,0,0.1)'+(e.clockOut?'':';border-left:3px solid #3B6D11')+'">'
@@ -12475,9 +12590,13 @@ function rOwnerTechs(tab){
             +'</div>'
             +'<div style="display:flex;gap:14px;font-size:12px;color:#888;flex-wrap:wrap">'
             +'<span><i class="ti ti-login" style="font-size:12px;vertical-align:-1px"></i> In: '+fmtTS(e.clockIn)+'</span>'
-            +(e.lunchStart?'<span><i class="ti ti-coffee" style="font-size:12px;vertical-align:-1px"></i> Lunch: '+lunchMin+' min</span>':'')
+            +((e.lunchStart||e.priorLunchMs)?'<span><i class="ti ti-coffee" style="font-size:12px;vertical-align:-1px"></i> Lunch: '+lunchMin+' min'+((e.lunchCount||0)>1?' ('+e.lunchCount+' breaks)':'')+'</span>':'')
             +'<span><i class="ti ti-logout" style="font-size:12px;vertical-align:-1px"></i> Out: '+(e.clockOut?fmtTS(e.clockOut):'<span style="color:#3B6D11;font-weight:500">Active</span>')+'</span>'
             +'</div>'
+            +((inIss.length||outIss.length)?'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
+              +inIss.map(function(x){return'<span style="background:'+(x.bad?'#FCEBEB':'#FAEEDA')+';color:'+(x.bad?'#A32D2D':'#633806')+';border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">IN: '+clkMapLink(e.inChk,x.l)+'</span>';}).join('')
+              +outIss.map(function(x){return'<span style="background:'+(x.bad?'#FCEBEB':'#FAEEDA')+';color:'+(x.bad?'#A32D2D':'#633806')+';border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">OUT: '+clkMapLink(e.outChk,x.l)+'</span>';}).join('')
+            +'</div>':'')
             +((e.forced||e.edited||e.preShift||e.postShift)?'<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'
               +(e.forced?'<span style="background:#FCEBEB;color:#A32D2D;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">FORCED OUT</span>':'')
               +(e.edited&&!e.forced?'<span style="background:#FAEEDA;color:#633806;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:600">EDITED</span>':'')
@@ -12616,6 +12735,25 @@ function expFindings(){
   document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
 }
 function tsTechFilter(){rOwnerTechs('timesheet');}
+function clkSetShopLoc(){
+  if(!confirm('Stand at the shop, then press OK. The app will save where you are right now as the shop location for the time clock.'))return;
+  clkGetPos(function(p,err){
+    if(!p){alert('Could not get your location ('+err+'). Turn on location for this app and try again.');return;}
+    var L=clkShopLoc();
+    shop.clockGeo={lat:+p.lat.toFixed(6),lng:+p.lng.toFixed(6),r:L.r};
+    saveAll();rOwnerTechs('timesheet');
+    alert('Shop location saved (accuracy about '+clkFmtDist(p.acc||0)+').');
+  });
+}
+function clkSetRadius(){
+  var L=clkShopLoc();
+  var v=prompt('Flag clock-ins farther than how many FEET from the shop?',String(Math.round(L.r*3.28084)));
+  if(v===null)return;
+  var ft=parseInt(v,10);
+  if(!ft||ft<150){alert('Please enter a number of feet, 150 or more.');return;}
+  shop.clockGeo={lat:L.lat,lng:L.lng,r:Math.round(ft/3.28084)};
+  saveAll();rOwnerTechs('timesheet');
+}
 function timeVal(ts){if(!ts)return'';var d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function combineDT(baseDate,hhmm){
   if(!hhmm)return null;
@@ -12659,6 +12797,7 @@ function editTimelog(id){
     +fld('Clock In','et-in',timeVal(e.clockIn))
     +'<div style="display:flex;gap:10px"><div style="flex:1">'+fld('Lunch Start','et-ls',timeVal(e.lunchStart))+'</div><div style="flex:1">'+fld('Lunch End','et-le',timeVal(e.lunchEnd))+'</div></div>'
     +fld('Clock Out','et-out',timeVal(e.clockOut))
+    +(e.priorLunchMs?'<div style="font-size:12px;color:#633806;margin-bottom:8px">Plus earlier breaks this shift: '+Math.round(e.priorLunchMs/60000)+' min (also taken off the hours).</div>':'')
     +'<div style="font-size:11px;color:#888">Leave Clock Out blank to make the shift active again. Leave lunch fields blank to remove the break. Times before Clock In roll to the next day.</div>',
     '<button class="btn bl" onclick="svTimelog(this.dataset.id)" data-id="'+id+'"><i class="ti ti-device-floppy"></i>Save</button>'
     +'<button class="btn" style="color:#A32D2D" onclick="delTimelog(this.dataset.id)" data-id="'+id+'"><i class="ti ti-trash"></i>Delete</button>'
@@ -12699,12 +12838,15 @@ function delTimelog(id){
 }
 function expTimesheet(){
   if(!TECH_TIMELOG.length){alert(t('okNoTimesheetRecords'));return;}
-  var rows=['"Date","Technician","Clock In","Lunch Start","Lunch End","Lunch (min)","Clock Out","Hours Worked","Flags"'];
+  var rows=['"Date","Technician","Clock In","Lunch Start","Lunch End","Lunch (min)","Clock Out","Hours Worked","Flags","Clock-In Location","Clock-Out Location"'];
+  function locTxt(c){if(!c)return'';if(c.geoErr)return'No location ('+c.geoErr+')';if(c.lat==null)return'';return c.lat+', '+c.lng+' ('+clkFmtDist(c.dist)+' from shop)';}
   TECH_TIMELOG.forEach(function(e){
     var hrs=calcHrs(e).toFixed(2);
-    var lunchMin=e.lunchStart?Math.round(((e.lunchEnd||Date.now())-e.lunchStart)/60000):0;
+    var lunchMin=Math.round(lunchMs(e)/60000);
     var flags=[];if(e.forced)flags.push('Forced Out');else if(e.edited)flags.push('Edited');
-    rows.push('"'+e.date+'","'+e.techName+'","'+fmtTS(e.clockIn)+'","'+fmtTS(e.lunchStart)+'","'+fmtTS(e.lunchEnd)+'","'+lunchMin+'","'+fmtTS(e.clockOut)+'","'+hrs+'","'+flags.join(', ')+'"');
+    clkIssues(e.inChk).forEach(function(x){flags.push('In: '+x.l);});
+    clkIssues(e.outChk).forEach(function(x){flags.push('Out: '+x.l);});
+    rows.push('"'+e.date+'","'+e.techName+'","'+fmtTS(e.clockIn)+'","'+fmtTS(e.lunchStart)+'","'+fmtTS(e.lunchEnd)+'","'+lunchMin+'","'+fmtTS(e.clockOut)+'","'+hrs+'","'+flags.join(', ')+'","'+locTxt(e.inChk)+'","'+locTxt(e.outChk)+'"');
   });
   var csv=rows.join('\n');
   var blob=new Blob([csv],{type:'text/csv'});
